@@ -119,6 +119,8 @@ def run():
             page.get_by_role('link', name='Usuarios y créditos').click()
             expect(page.get_by_role('heading', name='Usuarios y créditos')).to_be_visible()
             page.screenshot(path=str(output / 'mobile-light.png'), full_page=True)
+            page.set_viewport_size({'width': 320, 'height': 810})
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
             page.get_by_role('button', name='Salir', exact=True).click()
             expect(page.get_by_role('heading', name='Acceso protegido')).to_be_visible()
             expect(page.locator('.ac-table')).to_have_count(0)

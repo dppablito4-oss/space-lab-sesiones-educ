@@ -9850,6 +9850,8 @@ function Qe() {
 										]
 									})]
 								}), t && /* @__PURE__ */ (0, A.jsxs)("button", {
+									className: "ac-sign-out",
+									"aria-label": "Salir",
 									onClick: async () => {
 										try {
 											let t = await e?.auth.signOut();
@@ -9858,7 +9860,10 @@ function Qe() {
 											g(Fe(e));
 										}
 									},
-									children: [/* @__PURE__ */ (0, A.jsx)(_e, { size: 16 }), "Salir"]
+									children: [/* @__PURE__ */ (0, A.jsx)(_e, {
+										size: 16,
+										"aria-hidden": "true"
+									}), /* @__PURE__ */ (0, A.jsx)("span", { children: "Salir" })]
 								})]
 							})
 						]
