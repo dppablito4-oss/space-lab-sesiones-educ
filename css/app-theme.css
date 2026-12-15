@@ -472,10 +472,8 @@ body,
 .command-menu-heading {
     padding: 6px 8px 4px;
     color: var(--color-subtle-foreground);
-    font-size: 0.68rem;
+    font-size: 0.82rem;
     font-weight: 650;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
 }
 
 .command-menu-panel .btn {

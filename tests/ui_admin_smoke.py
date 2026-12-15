@@ -107,9 +107,10 @@ def run():
             assert page.evaluate("async()=>!(await SupabaseClient.client.rpc('admin_cc_read',{p_resource:'runtime',p_query:{}})).data.aiEnabled")
             page.get_by_label('Tema', exact=True).select_option('dark')
             assert page.locator('html').get_attribute('data-theme') == 'dark'
-            assert page.locator('.ac-layout').evaluate("el=>getComputedStyle(el).backgroundColor") == 'rgb(5, 5, 6)'
+            expect(page.locator('.ac-layout')).to_have_css('background-color', 'rgb(15, 20, 18)')
             page.screenshot(path=str(output / 'desktop-dark.png'), full_page=True)
             page.get_by_label('Tema', exact=True).select_option('light')
+            expect(page.locator('.ac-layout')).to_have_css('background-color', 'rgb(247, 245, 240)')
             page.screenshot(path=str(output / 'desktop-light.png'), full_page=True)
             page.set_viewport_size({'width': 390, 'height': 844})
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
