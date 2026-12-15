@@ -96,8 +96,8 @@
     --border-accent:  rgba(34, 190, 235, 0.22);
 
     /* ── Tipografía */
-    --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    --font-heading: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-heading: 'Bricolage Grotesque', 'Source Sans 3', sans-serif;
     --font-mono: 'JetBrains Mono', monospace;
 
     /* ── Layout */

@@ -21,16 +21,16 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Outfit:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
     <style>
         :root {
-            --bg: #030712;
-            --card-bg: rgba(10, 15, 30, 0.65);
-            --card-border: rgba(6, 182, 212, 0.15);
-            --cyan: #06b6d4;
-            --cyan-glow: rgba(6, 182, 212, 0.4);
-            --blue: #3b82f6;
+            --bg: #101513;
+            --card-bg: #161D1A;
+            --card-border: rgba(226, 232, 224, 0.14);
+            --cyan: #34B395;
+            --cyan-glow: rgba(52, 179, 149, 0.25);
+            --blue: var(--color-primary, #0F5C4A);
             --blue-glow: rgba(59, 130, 246, 0.3);
             --yellow: #f59e0b;
             --green: #10b981;
@@ -40,15 +40,15 @@
         }
 
         html[data-theme="light"] {
-            --bg: #f5f6f8;
-            --card-bg: rgba(255, 255, 255, 0.94);
-            --card-border: rgba(15, 108, 189, 0.2);
-            --cyan: #0f6cbd;
+            --bg: #F7F5F0;
+            --card-bg: #FFFFFF;
+            --card-border: #DDD8CE;
+            --cyan: #0F5C4A;
             --cyan-glow: rgba(15, 108, 189, 0.3);
-            --blue: #115ea3;
+            --blue: #0B4638;
             --blue-glow: rgba(17, 94, 163, 0.2);
-            --text-main: #1b1a19;
-            --text-muted: #4f4d4b;
+            --text-main: #181A17;
+            --text-muted: #4F544C;
         }
 
         html[data-theme="light"] body::before,
@@ -73,7 +73,7 @@
         }
 
         body {
-            font-family: 'Outfit', sans-serif;
+            font-family: 'Source Sans 3', sans-serif;
             background-color: var(--bg);
             color: var(--text-main);
             min-height: 100vh;
@@ -126,7 +126,7 @@
         }
 
         /* Auroras de fondo / Orbes cósmicos */
-        .glow-orb-1 {
+        .glow-orb-1 { display: none;
             position: absolute;
             top: 10%; left: 15%;
             width: 450px; height: 450px;
@@ -137,7 +137,7 @@
             animation: driftOrb1 20s infinite ease-in-out;
         }
 
-        .glow-orb-2 {
+        .glow-orb-2 { display: none;
             position: absolute;
             bottom: 10%; right: 15%;
             width: 450px; height: 450px;
@@ -169,8 +169,8 @@
         /* Tarjeta de Cristal Glassmorphism con bordes brillantes */
         .card {
             background: var(--card-bg);
-            backdrop-filter: blur(25px);
-            -webkit-backdrop-filter: blur(25px);
+            
+            -webkit-
             border: 1px solid rgba(255, 255, 255, 0.05);
             border-radius: 32px;
             padding: 50px 45px;
@@ -196,15 +196,14 @@
         }
 
         h1 {
-            font-family: 'Space Grotesk', sans-serif;
+            font-family: 'Bricolage Grotesque', sans-serif;
             font-size: 3rem;
             font-weight: 700;
             margin-bottom: 8px;
             letter-spacing: -0.04em;
-            background: linear-gradient(90deg, #22d3ee, #06b6d4, #3b82f6, #6366f1);
+            color: var(--color-foreground, #181A17);
             background-size: 200% auto;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            
             animation: shineText 6s linear infinite;
         }
 
@@ -215,7 +214,7 @@
         .version {
             font-size: 0.85rem;
             color: var(--cyan);
-            font-family: 'Fira Code', monospace;
+            font-family: 'JetBrains Mono', monospace;
             margin-bottom: 25px;
             display: inline-block;
             background: rgba(6, 182, 212, 0.08);
@@ -239,13 +238,13 @@
             align-items: center;
             justify-content: center;
             gap: 12px;
-            font-family: 'Fira Code', monospace;
+            font-family: 'JetBrains Mono', monospace;
             color: #ffffff;
             text-decoration: none;
             font-size: 1.15rem;
             font-weight: 600;
             padding: 18px 36px;
-            background: linear-gradient(135deg, #0891b2 0%, #0284c7 50%, #2563eb 100%);
+            background: var(--color-primary, #0F5C4A);
             background-size: 200% auto;
             border: none;
             border-radius: 16px;
@@ -314,7 +313,7 @@
         .terminal-dot.green { background: #10b981; }
 
         .terminal-title {
-            font-family: 'Fira Code', monospace;
+            font-family: 'JetBrains Mono', monospace;
             font-size: 0.75rem;
             color: #64748b;
             margin-left: 10px;
@@ -322,7 +321,7 @@
 
         .terminal-body {
             padding: 20px;
-            font-family: 'Consolas', 'Fira Code', monospace;
+            font-family: 'JetBrains Mono', monospace;
             font-size: 0.85rem;
             line-height: 1.6;
             color: #cbd5e1;
@@ -351,7 +350,7 @@
         }
 
         .steps-title {
-            font-family: 'Space Grotesk', sans-serif;
+            font-family: 'Bricolage Grotesque', sans-serif;
             font-size: 1.25rem;
             font-weight: 600;
             color: #ffffff;
@@ -385,7 +384,7 @@
         }
 
         .step-num {
-            font-family: 'Fira Code', monospace;
+            font-family: 'JetBrains Mono', monospace;
             background: rgba(6, 182, 212, 0.1);
             color: var(--cyan);
             border: 1px solid rgba(6, 182, 212, 0.25);
