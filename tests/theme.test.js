@@ -108,6 +108,10 @@ for (const [name, tokens] of [['claro', lightTokens], ['oscuro', darkTokens]]) {
         `El acento del tema ${name} necesita contraste AA`);
     assert.ok(contrast(tokens['color-primary-foreground'], tokens['color-primary']) >= 4.5,
         `El botón primario del tema ${name} necesita contraste AA`);
+    assert.ok(contrast(tokens['color-foreground'], tokens['color-action-secondary']) >= 4.5,
+        `El botón secundario del tema ${name} necesita contraste AA`);
+    assert.ok(contrast(tokens['color-choice-selected-text'], tokens['color-choice-selected']) >= 4.5,
+        `La selección activa del tema ${name} necesita contraste AA`);
     assert.ok(contrast(tokens['color-border-control'], tokens['color-card-surface']) >= 3.2,
         `Los bordes de controles del tema ${name} deben distinguirse del panel`);
     const expectedWarningContrast = name === 'claro' ? 6.1 : 9.2;

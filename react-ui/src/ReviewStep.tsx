@@ -5,7 +5,7 @@ import {entries, type Bridge, type Snapshot} from './bridge';
 export function ReviewStep({state,bridge}:{state:Snapshot;bridge:Bridge}) {
     const f=state.fields;
     return <section className="sl-card sl-main-card" aria-labelledby="react-step-heading">
-        <SectionHeading icon={CheckCheck} eyebrow="DALE EL ÚLTIMO VISTAZO" title="Tu sesión está tomando forma" description="Revisa el contexto y ajusta lo que necesites antes de generar."/>
+        <SectionHeading icon={CheckCheck} title="Tu sesión está tomando forma" description="Revisa el contexto y ajusta lo que necesites antes de generar."/>
         <div className="sl-form-body">
             <div className="sl-review-title"><span className="sl-review-check"><Check size={22}/></span><div><small>SESIÓN DE APRENDIZAJE</small><h3>{f.titulo}</h3><p>{[f.nivel, f.grado, f.area].filter(Boolean).join(' · ')}<span> · {f.duracion}</span></p></div></div>
             <div className="sl-review-grid">{[
@@ -15,7 +15,7 @@ export function ReviewStep({state,bridge}:{state:Snapshot;bridge:Bridge}) {
             {state.warnings.length>0 && <Disclosure icon={TriangleAlert} title="Aspectos para revisar" note={`${state.warnings.length} observaciones · no bloquean por sí solas la generación`}>
                 <ul className="sl-warning-list">{state.warnings.map(warning=><li key={warning}>{warning}</li>)}</ul>
             </Disclosure>}
-            <div className="sl-section-label"><h3>A tu manera</h3><span>Opciones adicionales</span></div>
+            <div className="sl-section-label"><h3>Opciones de la sesión</h3></div>
             <Disclosure icon={Settings2} title="IA y metodología" note="Calidad de generación y enfoque didáctico">
                 <div className="sl-field-grid"><FormField name="quality" label="Modo de calidad" state={state} bridge={bridge} options={state.qualities}/>
                     <FormField name="methodology" label="Metodología" state={state} bridge={bridge} options={state.methodologies}/></div>

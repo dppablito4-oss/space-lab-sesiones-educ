@@ -10,7 +10,7 @@ import zipfile
 
 from docx import Document
 import pymupdf
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -154,15 +154,20 @@ def run():
 
                 page.get_by_role('button', name='Continuar', exact=True).click()
                 assert page.locator('.sl-notice').is_visible()
-                page.get_by_role('button', name='Inicial', exact=True).click()
+                page.get_by_role('radio', name='Inicial', exact=True).check()
                 page.locator('#react-grado').select_option('5 años')
-                page.get_by_role('button', name='Primaria', exact=True).click()
+                page.get_by_role('radio', name='Inicial', exact=True).press('ArrowRight')
+                expect(page.get_by_role('radio', name='Primaria', exact=True)).to_be_checked()
                 assert page.locator('#react-grado').input_value() == '5 años'
                 page.get_by_role('button', name='Continuar', exact=True).click()
                 assert page.locator('#react-grado').get_attribute('aria-invalid') == 'true'
                 page.locator('#react-grado').select_option('2°')
                 page.locator('#react-area').select_option('Matemática')
                 page.locator('#react-titulo').fill('Contamos semillas en el aula')
+                page.get_by_role('radio', name='60 min', exact=True).check()
+                assert page.locator('#react-duracion').input_value() == '60 min'
+                page.locator('#react-duracion').fill('80 min')
+                expect(page.get_by_role('radio', name='60 min', exact=True)).not_to_be_checked()
                 assert page.locator('#input-titulo').input_value() == 'Contamos semillas en el aula'
                 page.get_by_role('button', name='Continuar', exact=True).focus()
                 page.keyboard.press('Enter')

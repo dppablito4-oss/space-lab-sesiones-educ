@@ -787,11 +787,31 @@ html[data-theme="dark"] .theme-toggle .theme-toggle-sun { display: inline; }
 .editor-context #session-context-title { font-size: 1rem; color: var(--color-foreground); white-space: nowrap; text-wrap: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .editor-context .save-indicator { display: inline-flex; margin: 0; color: var(--color-muted-foreground); }
 .editor-context #btn-home-nav:not([hidden]) + .editor-home-brand { display: none; }
-.editor-mode-switch { border: 1px solid var(--color-border-control); border-radius: 8px; padding: 2px; gap: 2px; }
-#app-view .editor-mode-switch .btn { border: 0; white-space: nowrap; gap: 6px; padding-inline: 9px; min-height: 34px; }
-#app-view .editor-mode-switch .btn[aria-pressed="true"] { color: var(--color-primary-dim-text); background: var(--color-primary-dim); }
+.editor-mode-switch { background: var(--color-card-surface); border: 1px solid var(--color-border-control); border-radius: 8px; padding: 2px; gap: 2px; }
+#app-view .editor-mode-switch .btn { border: 0 !important; white-space: nowrap; gap: 6px; padding-inline: 9px; min-height: 34px; border-radius: 5px !important; }
+#app-view .editor-mode-switch .btn[aria-pressed="true"] {
+    color: var(--color-choice-selected-text) !important;
+    background: var(--color-choice-selected) !important;
+}
+#app-view .editor-mode-switch .btn[aria-pressed="false"]:hover { background: var(--color-action-secondary) !important; }
 .editor-commands .btn { gap: 5px; white-space: nowrap; }
 .editor-commands summary { cursor: pointer; }
+#app-view :is(.editor-commands summary.btn-ghost, #btn-close-sidebar),
+body.sidebar-open #app-view #export-command-menu > summary.btn {
+    background: var(--color-action-secondary) !important;
+    color: var(--color-foreground) !important;
+    border: 1px solid var(--color-border-control) !important;
+    box-shadow: none !important;
+}
+#app-view :is(.editor-commands summary.btn-ghost, #btn-close-sidebar):hover,
+body.sidebar-open #app-view #export-command-menu > summary.btn:hover { background: var(--color-action-secondary-hover) !important; }
+#app-view #btn-generate:disabled {
+    opacity: 1;
+    background: var(--color-card-surface) !important;
+    color: var(--color-subtle-foreground) !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
 .editor-commands summary .ui-icon { width: 16px; height: 16px; flex: none; }
 .editor-commands .command-menu-panel .btn { white-space: normal; text-align: start; }
 .editor-commands .command-menu-panel .btn-label { display: inline; }

@@ -3210,7 +3210,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			n = n();
 		} else n = t();
 		var s = !Yr((I || a).memoizedState, n);
-		if (s && (a.memoizedState = n, Ic = !0), a = a.queue, Us(Ss.bind(null, r, a, e), [e]), e = a.getSnapshot !== t || s || L !== null && !!(L.memoizedState.tag & 1), B(e ? 9 : 8, { destroy: void 0 }, xs.bind(null, r, a, n, t), null), e) {
+		if (s && (a.memoizedState = n, Ic = !0), a = a.queue, Us(Ss.bind(null, r, a, e), [e]), e = a.getSnapshot !== t || s || L !== null && !!(L.memoizedState.tag & 1), zs(e ? 9 : 8, { destroy: void 0 }, xs.bind(null, r, a, n, t), null), e) {
 			if (r.flags |= 2048, G === null) throw Error(i(349));
 			o || Jo & 127 || bs(r, t, n);
 		}
@@ -3389,7 +3389,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		else r = t;
 		t = z();
 		var i = t.queue, a = i.dispatch;
-		return n !== t.memoizedState && (F.flags |= 2048, B(9, { destroy: void 0 }, Ls.bind(null, i, n), null)), [
+		return n !== t.memoizedState && (F.flags |= 2048, zs(9, { destroy: void 0 }, Ls.bind(null, i, n), null)), [
 			r,
 			a,
 			e
@@ -3409,7 +3409,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			!1
 		];
 	}
-	function B(e, t, n, r) {
+	function zs(e, t, n, r) {
 		return e = {
 			tag: e,
 			create: n,
@@ -3418,21 +3418,21 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			next: null
 		}, t = F.updateQueue, t === null && (t = ds(), F.updateQueue = t), n = t.lastEffect, n === null ? t.lastEffect = e.next = e : (r = n.next, n.next = e, e.next = r, t.lastEffect = e), e;
 	}
-	function zs() {
+	function Bs() {
 		return z().memoizedState;
 	}
-	function Bs(e, t, n, r) {
+	function B(e, t, n, r) {
 		var i = us();
-		F.flags |= e, i.memoizedState = B(1 | t, { destroy: void 0 }, n, r === void 0 ? null : r);
+		F.flags |= e, i.memoizedState = zs(1 | t, { destroy: void 0 }, n, r === void 0 ? null : r);
 	}
 	function Vs(e, t, n, r) {
 		var i = z();
 		r = r === void 0 ? null : r;
 		var a = i.memoizedState.inst;
-		I !== null && r !== null && ns(r, I.memoizedState.deps) ? i.memoizedState = B(t, a, n, r) : (F.flags |= e, i.memoizedState = B(1 | t, a, n, r));
+		I !== null && r !== null && ns(r, I.memoizedState.deps) ? i.memoizedState = zs(t, a, n, r) : (F.flags |= e, i.memoizedState = zs(1 | t, a, n, r));
 	}
 	function Hs(e, t) {
-		Bs(8390656, 8, e, t);
+		B(8390656, 8, e, t);
 	}
 	function Us(e, t) {
 		Vs(2048, 8, e, t);
@@ -3687,13 +3687,13 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		useContext: ja,
 		useEffect: Hs,
 		useImperativeHandle: function(e, t, n) {
-			n = n == null ? null : n.concat([e]), Bs(4194308, 4, Js.bind(null, t, e), n);
+			n = n == null ? null : n.concat([e]), B(4194308, 4, Js.bind(null, t, e), n);
 		},
 		useLayoutEffect: function(e, t) {
-			return Bs(4194308, 4, e, t);
+			return B(4194308, 4, e, t);
 		},
 		useInsertionEffect: function(e, t) {
-			Bs(4, 2, e, t);
+			B(4, 2, e, t);
 		},
 		useMemo: function(e, t) {
 			var n = us();
@@ -3761,7 +3761,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 				value: n,
 				getSnapshot: t
 			};
-			return a.queue = o, Hs(Ss.bind(null, r, o, e), [e]), r.flags |= 2048, B(9, { destroy: void 0 }, xs.bind(null, r, o, n, t), null), n;
+			return a.queue = o, Hs(Ss.bind(null, r, o, e), [e]), r.flags |= 2048, zs(9, { destroy: void 0 }, xs.bind(null, r, o, n, t), null), n;
 		},
 		useId: function() {
 			var e = us(), t = G.identifierPrefix;
@@ -3808,7 +3808,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		useLayoutEffect: qs,
 		useMemo: Qs,
 		useReducer: gs,
-		useRef: zs,
+		useRef: Bs,
 		useState: function() {
 			return gs(hs);
 		},
@@ -3842,7 +3842,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		useLayoutEffect: qs,
 		useMemo: Qs,
 		useReducer: vs,
-		useRef: zs,
+		useRef: Bs,
 		useState: function() {
 			return vs(hs);
 		},
@@ -12603,40 +12603,54 @@ function I({ name: e, label: t, state: n, bridge: r, placeholder: i, error: a, h
 		]
 	});
 }
-function L({ eyebrow: e, title: t, description: n, icon: r }) {
+function L({ title: e, description: t, icon: n }) {
 	return /* @__PURE__ */ (0, T.jsxs)("div", {
 		className: "sl-card-heading",
 		children: [/* @__PURE__ */ (0, T.jsx)("span", {
 			className: "sl-card-icon",
-			children: /* @__PURE__ */ (0, T.jsx)(r, { size: 23 })
-		}), /* @__PURE__ */ (0, T.jsxs)("div", { children: [
-			e && /* @__PURE__ */ (0, T.jsx)("span", {
-				className: "sl-eyebrow",
-				children: e
-			}),
-			/* @__PURE__ */ (0, T.jsx)("h2", {
-				id: "react-step-heading",
-				tabIndex: -1,
-				children: t
-			}),
-			/* @__PURE__ */ (0, T.jsx)("p", { children: n })
-		] })]
+			children: /* @__PURE__ */ (0, T.jsx)(n, {
+				size: 23,
+				"aria-hidden": "true"
+			})
+		}), /* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsx)("h2", {
+			id: "react-step-heading",
+			tabIndex: -1,
+			children: e
+		}), /* @__PURE__ */ (0, T.jsx)("p", { children: t })] })]
 	});
 }
 // react-ui/src/DataStep.tsx
-function Yo({ state: e, bridge: t, errors: n }) {
-	let r = {
-		INICIAL: "Inicial",
-		PRIMARIA: "Primaria",
-		SECUNDARIA: "Secundaria"
-	}, i = e.grades.includes(e.fields.grado), a = [{
+var Yo = [
+	{
+		value: "INICIAL",
+		label: "Inicial",
+		Icon: ma
+	},
+	{
+		value: "PRIMARIA",
+		label: "Primaria",
+		Icon: ui
+	},
+	{
+		value: "SECUNDARIA",
+		label: "Secundaria",
+		Icon: Mi
+	}
+], Xo = [
+	45,
+	60,
+	90,
+	120
+];
+function Zo({ state: e, bridge: t, errors: n }) {
+	let r = e.grades.includes(e.fields.grado), i = Number(e.fields.duracion.match(/^\s*(\d+)\s*(?:min(?:utos)?\.?)?\s*$/i)?.[1]), a = [{
 		value: "",
 		label: e.fields.nivel === "INICIAL" ? "Selecciona la edad" : "Selecciona el grado"
 	}, ...e.grades.map((e) => ({
 		value: e,
 		label: e.includes("años") ? e : `${e.replace("°", ".º")} grado`
 	}))];
-	return e.fields.grado && !i && a.push({
+	return e.fields.grado && !r && a.push({
 		value: e.fields.grado,
 		label: `${e.fields.grado} · revisa el nivel`
 	}), /* @__PURE__ */ (0, T.jsxs)("section", {
@@ -12650,31 +12664,24 @@ function Yo({ state: e, bridge: t, errors: n }) {
 			className: "sl-form-body",
 			children: [
 				/* @__PURE__ */ (0, T.jsxs)("fieldset", {
-					className: "sl-level-field",
+					className: "sl-choice-field",
 					children: [/* @__PURE__ */ (0, T.jsx)("legend", { children: "Nivel educativo" }), /* @__PURE__ */ (0, T.jsx)("div", {
 						className: "sl-levels",
-						children: [
-							{
-								value: "INICIAL",
-								Icon: ma
-							},
-							{
-								value: "PRIMARIA",
-								Icon: ui
-							},
-							{
-								value: "SECUNDARIA",
-								Icon: Mi
-							}
-						].map(({ value: n, Icon: i }) => /* @__PURE__ */ (0, T.jsxs)("button", {
-							type: "button",
-							className: e.fields.nivel === n ? "sl-level selected" : "sl-level",
-							"aria-pressed": e.fields.nivel === n,
-							onClick: () => t.setField("nivel", n),
+						children: Yo.map(({ value: n, label: r, Icon: i }) => /* @__PURE__ */ (0, T.jsxs)("label", {
+							className: "sl-choice sl-level",
 							children: [
-								/* @__PURE__ */ (0, T.jsx)(i, { size: 22 }),
-								/* @__PURE__ */ (0, T.jsx)("span", { children: r[n] }),
-								/* @__PURE__ */ (0, T.jsx)("span", { className: "sl-radio-dot" })
+								/* @__PURE__ */ (0, T.jsx)("input", {
+									type: "radio",
+									name: "react-level",
+									value: n,
+									checked: e.fields.nivel === n,
+									onChange: () => t.setField("nivel", n)
+								}),
+								/* @__PURE__ */ (0, T.jsx)(i, {
+									size: 20,
+									"aria-hidden": "true"
+								}),
+								/* @__PURE__ */ (0, T.jsx)("span", { children: r })
 							]
 						}, n))
 					})]
@@ -12713,30 +12720,31 @@ function Yo({ state: e, bridge: t, errors: n }) {
 						}),
 						/* @__PURE__ */ (0, T.jsxs)("div", {
 							className: "sl-duration sl-wide",
-							children: [/* @__PURE__ */ (0, T.jsxs)("div", {
-								className: "sl-duration-heading",
-								children: [/* @__PURE__ */ (0, T.jsx)(wi, { size: 17 }), /* @__PURE__ */ (0, T.jsx)("span", { children: "Tiempo para aprender" })]
-							}), /* @__PURE__ */ (0, T.jsxs)("div", {
-								className: "sl-duration-options",
-								children: [[
-									45,
-									60,
-									90,
-									120
-								].map((n) => /* @__PURE__ */ (0, T.jsxs)("button", {
-									type: "button",
-									"aria-pressed": parseInt(e.fields.duracion) === n,
-									className: parseInt(e.fields.duracion) === n ? "selected" : "",
-									onClick: () => t.setField("duracion", `${n} min`),
-									children: [n, /* @__PURE__ */ (0, T.jsx)("small", { children: " min" })]
-								}, n)), /* @__PURE__ */ (0, T.jsx)(I, {
-									name: "duracion",
-									label: "Duración personalizada",
-									state: e,
-									bridge: t,
-									placeholder: "Ej. 80 min",
-									error: n.duracion
+							children: [/* @__PURE__ */ (0, T.jsxs)("fieldset", {
+								className: "sl-choice-field",
+								children: [/* @__PURE__ */ (0, T.jsxs)("legend", { children: [/* @__PURE__ */ (0, T.jsx)(wi, {
+									size: 17,
+									"aria-hidden": "true"
+								}), " Duraciones habituales"] }), /* @__PURE__ */ (0, T.jsx)("div", {
+									className: "sl-duration-options",
+									children: Xo.map((e) => /* @__PURE__ */ (0, T.jsxs)("label", {
+										className: "sl-choice",
+										children: [/* @__PURE__ */ (0, T.jsx)("input", {
+											type: "radio",
+											name: "react-duration",
+											value: e,
+											checked: i === e,
+											onChange: () => t.setField("duracion", `${e} min`)
+										}), /* @__PURE__ */ (0, T.jsxs)("span", { children: [e, " min"] })]
+									}, e))
 								})]
+							}), /* @__PURE__ */ (0, T.jsx)(I, {
+								name: "duracion",
+								label: "Duración en minutos",
+								state: e,
+								bridge: t,
+								placeholder: "Ej. 80 min",
+								error: n.duracion
 							})]
 						})
 					]
@@ -12791,16 +12799,15 @@ function Yo({ state: e, bridge: t, errors: n }) {
 	});
 }
 // react-ui/src/bridge.ts
-var Xo = (e) => e.split(/[;\n]+/).map((e) => e.trim().replace(/^[•*]\s*/, "")).filter(Boolean), Zo = (e) => e.trim().replace(/[.。]+$/u, "").replace(/\s+/g, " ").toLocaleLowerCase("es"), Qo = (e, t) => Xo(e).some((e) => Zo(e) === Zo(t));
+var Qo = (e) => e.split(/[;\n]+/).map((e) => e.trim().replace(/^[•*]\s*/, "")).filter(Boolean), $o = (e) => e.trim().replace(/[.。]+$/u, "").replace(/\s+/g, " ").toLocaleLowerCase("es"), es = (e, t) => Qo(e).some((e) => $o(e) === $o(t));
 // react-ui/src/LearningStep.tsx
-function $o({ state: e, bridge: t }) {
-	let n = e.profiles.filter((t) => Qo(e.fields.competencia, t.competency.officialName));
+function ts({ state: e, bridge: t }) {
+	let n = e.profiles.filter((t) => es(e.fields.competencia, t.competency.officialName));
 	return /* @__PURE__ */ (0, T.jsxs)("section", {
 		className: "sl-card sl-main-card",
 		"aria-labelledby": "react-step-heading",
 		children: [/* @__PURE__ */ (0, T.jsx)(L, {
 			icon: ci,
-			eyebrow: "CON INTENCIÓN PEDAGÓGICA",
 			title: "Define los aprendizajes",
 			description: "Elige qué trabajarán tus estudiantes y aporta tus ideas para la clase."
 		}), /* @__PURE__ */ (0, T.jsxs)("div", {
@@ -12820,7 +12827,7 @@ function $o({ state: e, bridge: t }) {
 				/* @__PURE__ */ (0, T.jsx)("div", {
 					className: "sl-competencies",
 					children: e.profiles.map((n, r) => {
-						let i = Qo(e.fields.competencia, n.competency.officialName);
+						let i = es(e.fields.competencia, n.competency.officialName);
 						return /* @__PURE__ */ (0, T.jsxs)("div", {
 							className: `sl-competency${i ? " selected" : ""}`,
 							children: [/* @__PURE__ */ (0, T.jsxs)("label", {
@@ -12834,7 +12841,7 @@ function $o({ state: e, bridge: t }) {
 								className: "sl-capacities",
 								children: n.capacities.map((n, i) => /* @__PURE__ */ (0, T.jsxs)("label", { children: [/* @__PURE__ */ (0, T.jsx)("input", {
 									type: "checkbox",
-									checked: Qo(e.fields.capacidad, n.officialName),
+									checked: es(e.fields.capacidad, n.officialName),
 									onChange: () => t.toggleCapacity(r, i)
 								}), /* @__PURE__ */ (0, T.jsx)("span", { children: n.officialName })] }, n.officialName))
 							})]
@@ -12885,11 +12892,7 @@ function $o({ state: e, bridge: t }) {
 					children: [
 						/* @__PURE__ */ (0, T.jsxs)("div", {
 							className: "sl-ideas-heading",
-							children: [
-								/* @__PURE__ */ (0, T.jsx)("span", { children: /* @__PURE__ */ (0, T.jsx)(Pi, { size: 21 }) }),
-								/* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsx)("h3", { children: "Tus ideas hacen la diferencia" }), /* @__PURE__ */ (0, T.jsx)("p", { children: "Propuestas editables, separadas de las referencias curriculares." })] }),
-								/* @__PURE__ */ (0, T.jsx)(fa, { size: 19 })
-							]
+							children: [/* @__PURE__ */ (0, T.jsx)("span", { children: /* @__PURE__ */ (0, T.jsx)(Pi, { size: 21 }) }), /* @__PURE__ */ (0, T.jsx)("h3", { children: "Propuestas para la clase" })]
 						}),
 						/* @__PURE__ */ (0, T.jsx)(I, {
 							name: "activities",
@@ -12926,14 +12929,13 @@ function $o({ state: e, bridge: t }) {
 	});
 }
 // react-ui/src/ReviewStep.tsx
-function es({ state: e, bridge: t }) {
+function R({ state: e, bridge: t }) {
 	let n = e.fields;
 	return /* @__PURE__ */ (0, T.jsxs)("section", {
 		className: "sl-card sl-main-card",
 		"aria-labelledby": "react-step-heading",
 		children: [/* @__PURE__ */ (0, T.jsx)(L, {
 			icon: gi,
-			eyebrow: "DALE EL ÚLTIMO VISTAZO",
 			title: "Tu sesión está tomando forma",
 			description: "Revisa el contexto y ajusta lo que necesites antes de generar."
 		}), /* @__PURE__ */ (0, T.jsxs)("div", {
@@ -12974,9 +12976,9 @@ function es({ state: e, bridge: t }) {
 						children: e.warnings.map((e) => /* @__PURE__ */ (0, T.jsx)("li", { children: e }, e))
 					})
 				}),
-				/* @__PURE__ */ (0, T.jsxs)("div", {
+				/* @__PURE__ */ (0, T.jsx)("div", {
 					className: "sl-section-label",
-					children: [/* @__PURE__ */ (0, T.jsx)("h3", { children: "A tu manera" }), /* @__PURE__ */ (0, T.jsx)("span", { children: "Opciones adicionales" })]
+					children: /* @__PURE__ */ (0, T.jsx)("h3", { children: "Opciones de la sesión" })
 				}),
 				/* @__PURE__ */ (0, T.jsxs)(F, {
 					icon: ua,
@@ -13081,7 +13083,7 @@ function es({ state: e, bridge: t }) {
 				/* @__PURE__ */ (0, T.jsx)(F, {
 					icon: Aa,
 					title: "Estudiantes",
-					note: Xo(n.alumnos).length ? `${Xo(n.alumnos).length} registrados` : "Opcional · puedes generar sin una lista",
+					note: Qo(n.alumnos).length ? `${Qo(n.alumnos).length} registrados` : "Opcional · puedes generar sin una lista",
 					children: /* @__PURE__ */ (0, T.jsx)(I, {
 						name: "alumnos",
 						label: "Lista de estudiantes",
@@ -13104,8 +13106,8 @@ function es({ state: e, bridge: t }) {
 	});
 }
 // react-ui/src/SessionSummary.tsx
-function ts({ state: e }) {
-	let { titulo: t, grado: n, duracion: r, area: i, competencia: a } = e.fields, o = Xo(a);
+function ns({ state: e }) {
+	let { titulo: t, grado: n, duracion: r, area: i, competencia: a } = e.fields, o = Qo(a);
 	return /* @__PURE__ */ (0, T.jsx)("aside", {
 		className: "sl-summary",
 		"aria-labelledby": "sl-summary-title",
@@ -13137,12 +13139,12 @@ function ts({ state: e }) {
 	});
 }
 // react-ui/src/App.tsx
-var R = [
+var rs = [
 	"Datos",
 	"Aprendizajes",
 	"Revisión"
 ];
-function ns({ bridge: e }) {
+function is({ bridge: e }) {
 	let t = (0, _.useSyncExternalStore)(e.subscribe, e.getSnapshot), [n, r] = (0, _.useState)(0), [i, a] = (0, _.useState)({}), [o, s] = (0, _.useState)(""), c = (0, _.useRef)(null);
 	(0, _.useEffect)(() => {
 		if (![
@@ -13200,7 +13202,7 @@ function ns({ bridge: e }) {
 					/* @__PURE__ */ (0, T.jsxs)("span", {
 						className: "sl-mobile-brand",
 						children: [
-							/* @__PURE__ */ (0, T.jsx)(is, {}),
+							/* @__PURE__ */ (0, T.jsx)(os, {}),
 							"Space",
 							/* @__PURE__ */ (0, T.jsx)("span", { children: "Lab" })
 						]
@@ -13223,7 +13225,7 @@ function ns({ bridge: e }) {
 								onClick: () => e.toggleTheme(),
 								children: t.theme === "dark" ? /* @__PURE__ */ (0, T.jsx)(ga, { size: 19 }) : /* @__PURE__ */ (0, T.jsx)(Xi, { size: 19 })
 							}),
-							/* @__PURE__ */ (0, T.jsx)(as, {}),
+							/* @__PURE__ */ (0, T.jsx)(ss, {}),
 							/* @__PURE__ */ (0, T.jsxs)("button", {
 								type: "button",
 								className: "sl-account",
@@ -13236,7 +13238,7 @@ function ns({ bridge: e }) {
 						]
 					})
 				]
-			}), f ? /* @__PURE__ */ (0, T.jsx)(rs, {}) : /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [/* @__PURE__ */ (0, T.jsx)("main", {
+			}), f ? /* @__PURE__ */ (0, T.jsx)(as, {}) : /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [/* @__PURE__ */ (0, T.jsx)("main", {
 				className: "sl-main",
 				ref: c,
 				children: /* @__PURE__ */ (0, T.jsxs)("div", {
@@ -13254,7 +13256,7 @@ function ns({ bridge: e }) {
 						/* @__PURE__ */ (0, T.jsx)("nav", {
 							className: "sl-stepper",
 							"aria-label": "Pasos del generador",
-							children: R.map((e, t) => /* @__PURE__ */ (0, T.jsxs)("button", {
+							children: rs.map((e, t) => /* @__PURE__ */ (0, T.jsxs)("button", {
 								type: "button",
 								className: `sl-step ${n === t ? "current" : t < n ? "done" : ""}`,
 								"aria-current": n === t ? "step" : void 0,
@@ -13274,21 +13276,21 @@ function ns({ bridge: e }) {
 							className: "sl-content-grid",
 							children: [/* @__PURE__ */ (0, T.jsxs)("div", {
 								className: "sl-step-content",
-								children: [n === 0 ? /* @__PURE__ */ (0, T.jsx)(Yo, {
+								children: [n === 0 ? /* @__PURE__ */ (0, T.jsx)(Zo, {
 									state: t,
 									bridge: e,
 									errors: i
-								}) : n === 1 ? /* @__PURE__ */ (0, T.jsx)($o, {
+								}) : n === 1 ? /* @__PURE__ */ (0, T.jsx)(ts, {
 									state: t,
 									bridge: e
-								}) : /* @__PURE__ */ (0, T.jsx)(es, {
+								}) : /* @__PURE__ */ (0, T.jsx)(R, {
 									state: t,
 									bridge: e
 								}), /* @__PURE__ */ (0, T.jsxs)("div", {
 									className: "sl-trust-line",
 									children: [/* @__PURE__ */ (0, T.jsx)(Oi, { size: 15 }), /* @__PURE__ */ (0, T.jsx)("span", { children: t.hasDocument ? "Tus cambios se guardan con el documento." : "Podrás guardar y exportar tu sesión cuando esté generada." })]
 								})]
-							}), /* @__PURE__ */ (0, T.jsx)(ts, { state: t })]
+							}), /* @__PURE__ */ (0, T.jsx)(ns, { state: t })]
 						})
 					]
 				})
@@ -13308,7 +13310,7 @@ function ns({ bridge: e }) {
 							"PASO ",
 							n + 1,
 							" DE 3"
-						] }), /* @__PURE__ */ (0, T.jsx)("strong", { children: t.busy ? "Preparando tu sesión…" : R[n] })]
+						] }), /* @__PURE__ */ (0, T.jsx)("strong", { children: t.busy ? "Preparando tu sesión…" : rs[n] })]
 					}),
 					/* @__PURE__ */ (0, T.jsx)("button", {
 						type: "button",
@@ -13325,7 +13327,7 @@ function ns({ bridge: e }) {
 		})]
 	})] });
 }
-function rs() {
+function as() {
 	let e = (0, _.useRef)(null);
 	return (0, _.useLayoutEffect)(() => {
 		let t = document.getElementById("planning-dialog");
@@ -13341,7 +13343,7 @@ function rs() {
 		ref: e
 	});
 }
-function is() {
+function os() {
 	return /* @__PURE__ */ (0, T.jsx)("img", {
 		className: "sl-brand-logo",
 		src: "assets/favicon.svg",
@@ -13350,7 +13352,7 @@ function is() {
 		height: 40
 	});
 }
-function as() {
+function ss() {
 	return /* @__PURE__ */ (0, T.jsxs)(Sr, { children: [/* @__PURE__ */ (0, T.jsx)(wr, {
 		asChild: !0,
 		children: /* @__PURE__ */ (0, T.jsx)("button", {
@@ -13394,7 +13396,7 @@ function as() {
 	})] });
 }
 // react-ui/src/surfaces/Icons.tsx
-function os() {
+function cs() {
 	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [
 		" ",
 		/* @__PURE__ */ (0, T.jsxs)("svg", {
@@ -13741,7 +13743,7 @@ function os() {
 	] });
 }
 // react-ui/src/regions.tsx
-var ss = /* @__PURE__ */ new Map(), cs = /* @__PURE__ */ new Set([
+var ls = /* @__PURE__ */ new Map(), us = /* @__PURE__ */ new Set([
 	"script",
 	"iframe",
 	"object",
@@ -13750,7 +13752,7 @@ var ss = /* @__PURE__ */ new Map(), cs = /* @__PURE__ */ new Set([
 	"link",
 	"meta",
 	"style"
-]), ls = /* @__PURE__ */ new Set([
+]), z = /* @__PURE__ */ new Set([
 	"disabled",
 	"hidden",
 	"required",
@@ -13759,7 +13761,7 @@ var ss = /* @__PURE__ */ new Map(), cs = /* @__PURE__ */ new Set([
 	"readonly",
 	"autofocus",
 	"checked"
-]), us = {
+]), ds = {
 	class: "className",
 	for: "htmlFor",
 	tabindex: "tabIndex",
@@ -13775,10 +13777,10 @@ var ss = /* @__PURE__ */ new Map(), cs = /* @__PURE__ */ new Set([
 	"stroke-width": "strokeWidth",
 	"stroke-linecap": "strokeLinecap",
 	"stroke-linejoin": "strokeLinejoin"
-}, z = (e) => e.replace(/-([a-z])/g, (e, t) => t.toUpperCase());
-function ds(e, t) {
+}, fs = (e) => e.replace(/-([a-z])/g, (e, t) => t.toUpperCase());
+function ps(e, t) {
 	if (e.nodeType === Node.TEXT_NODE) return e.textContent;
-	if (!(e instanceof Element) || cs.has(e.localName)) return null;
+	if (!(e instanceof Element) || us.has(e.localName)) return null;
 	let n = e.localName, r = { key: t };
 	for (let { name: t, value: i } of Array.from(e.attributes)) if (!(t.startsWith("on") || [
 		"srcdoc",
@@ -13805,13 +13807,13 @@ function ds(e, t) {
 				continue;
 			}
 		}
-		t === "value" && ["input", "textarea"].includes(n) ? r.defaultValue = i : t === "checked" ? r.defaultChecked = !0 : r[us[t] || t] = ls.has(t) ? !0 : i;
+		t === "value" && ["input", "textarea"].includes(n) ? r.defaultValue = i : t === "checked" ? r.defaultChecked = !0 : r[ds[t] || t] = z.has(t) ? !0 : i;
 	}
 	if (e instanceof HTMLElement) {
 		let t = {};
 		for (let n of Array.from(e.style)) {
 			let r = e.style.getPropertyValue(n);
-			/(?:url\s*\(|expression\s*\(|javascript\s*:)/i.test(r) || (t[n.startsWith("--") ? n : z(n)] = r);
+			/(?:url\s*\(|expression\s*\(|javascript\s*:)/i.test(r) || (t[n.startsWith("--") ? n : fs(n)] = r);
 		}
 		r.style = t;
 	}
@@ -13828,33 +13830,33 @@ function ds(e, t) {
 		"col",
 		"source",
 		"wbr"
-	].includes(n) ? (0, _.createElement)(n, r) : (0, _.createElement)(n, r, ...Array.from(e.childNodes, ds));
+	].includes(n) ? (0, _.createElement)(n, r) : (0, _.createElement)(n, r, ...Array.from(e.childNodes, ps));
 }
-function fs(e, t) {
-	for (let [t, n] of ss) t !== e && e.contains(t) && (n.root.unmount(), ss.delete(t));
-	let n = ss.get(e);
+function ms(e, t) {
+	for (let [t, n] of ls) t !== e && e.contains(t) && (n.root.unmount(), ls.delete(t));
+	let n = ls.get(e);
 	n || (n = {
 		root: (0, v.createRoot)(e),
 		revision: 0
-	}, ss.set(e, n));
+	}, ls.set(e, n));
 	let r = document.createElement("template");
 	r.innerHTML = String(t);
-	let i = Array.from(r.content.childNodes, ds), a = n;
+	let i = Array.from(r.content.childNodes, ps), a = n;
 	return (0, k.flushSync)(() => a.root.render((0, _.createElement)(_.Fragment, { key: ++a.revision }, ...i))), t;
 }
-function ps() {
+function hs() {
 	let e = new MutationObserver(() => {
-		for (let [e, t] of ss) e.isConnected || (t.root.unmount(), ss.delete(e));
+		for (let [e, t] of ls) e.isConnected || (t.root.unmount(), ls.delete(e));
 	});
 	return e.observe(document.body, {
 		childList: !0,
 		subtree: !0
 	}), () => {
-		e.disconnect(), ss.forEach((e) => e.root.unmount()), ss.clear();
+		e.disconnect(), ls.forEach((e) => e.root.unmount()), ls.clear();
 	};
 }
 // react-ui/src/live.tsx
-function ms(e) {
+function gs(e) {
 	let t = e, n = /* @__PURE__ */ new Set();
 	return {
 		get: () => t,
@@ -13865,28 +13867,28 @@ function ms(e) {
 		}
 	};
 }
-var hs = ms([]), gs = ms({
+var _s = gs([]), vs = gs({
 	signedIn: !1,
 	isAdmin: !1
-}), _s = ms([]), vs = /* @__PURE__ */ new Map(), ys = 0, bs = (e) => {
-	clearTimeout(vs.get(e)), vs.delete(e), _s.set(_s.get().filter((t) => t.id !== e));
+}), ys = gs([]), bs = /* @__PURE__ */ new Map(), xs = 0, Ss = (e) => {
+	clearTimeout(bs.get(e)), bs.delete(e), ys.set(ys.get().filter((t) => t.id !== e));
 };
-function xs({ name: e }) {
+function Cs({ name: e }) {
 	return /* @__PURE__ */ (0, T.jsx)("svg", {
 		className: "ui-icon",
 		"aria-hidden": "true",
 		children: /* @__PURE__ */ (0, T.jsx)("use", { href: `#icon-${e}` })
 	});
 }
-function Ss() {
-	let e = (0, _.useSyncExternalStore)(hs.subscribe, hs.get, hs.server);
+function ws() {
+	let e = (0, _.useSyncExternalStore)(_s.subscribe, _s.get, _s.server);
 	return e.length ? /* @__PURE__ */ (0, T.jsx)(T.Fragment, { children: e.map((e) => /* @__PURE__ */ (0, T.jsxs)("article", {
 		className: "home-session-item",
 		children: [/* @__PURE__ */ (0, T.jsxs)("div", {
 			className: "home-session-main",
 			children: [/* @__PURE__ */ (0, T.jsx)("span", {
 				className: "home-session-symbol",
-				children: /* @__PURE__ */ (0, T.jsx)(xs, { name: "file" })
+				children: /* @__PURE__ */ (0, T.jsx)(Cs, { name: "file" })
 			}), /* @__PURE__ */ (0, T.jsxs)("div", {
 				className: "home-session-copy",
 				children: [/* @__PURE__ */ (0, T.jsx)("strong", { children: e.title }), /* @__PURE__ */ (0, T.jsx)("span", { children: e.description })]
@@ -13901,26 +13903,26 @@ function Ss() {
 				type: "button",
 				className: "btn btn-ghost btn-sm home-open-session",
 				"data-session-id": e.id,
-				children: ["Abrir ", /* @__PURE__ */ (0, T.jsx)(xs, { name: "arrow-right" })]
+				children: ["Abrir ", /* @__PURE__ */ (0, T.jsx)(Cs, { name: "arrow-right" })]
 			})]
 		})]
 	}, e.id)) }) : /* @__PURE__ */ (0, T.jsxs)("div", {
 		className: "home-empty-sessions",
 		children: [
-			/* @__PURE__ */ (0, T.jsx)("span", { children: /* @__PURE__ */ (0, T.jsx)(xs, { name: "folder" }) }),
+			/* @__PURE__ */ (0, T.jsx)("span", { children: /* @__PURE__ */ (0, T.jsx)(Cs, { name: "folder" }) }),
 			/* @__PURE__ */ (0, T.jsx)("h3", { children: "Aún no tienes sesiones guardadas" }),
 			/* @__PURE__ */ (0, T.jsx)("p", { children: "Las sesiones que guardes desde el editor aparecerán aquí." })
 		]
 	});
 }
-function Cs() {
-	let e = (0, _.useSyncExternalStore)(gs.subscribe, gs.get, gs.server);
+function Ts() {
+	let e = (0, _.useSyncExternalStore)(vs.subscribe, vs.get, vs.server);
 	return e.signedIn ? /* @__PURE__ */ (0, T.jsxs)("div", {
 		className: "user-menu-container",
 		children: [e.isAdmin && /* @__PURE__ */ (0, T.jsxs)("a", {
 			href: "admin.html",
 			className: "btn btn-accent btn-sm",
-			children: [/* @__PURE__ */ (0, T.jsx)(xs, { name: "shield" }), /* @__PURE__ */ (0, T.jsx)("span", {
+			children: [/* @__PURE__ */ (0, T.jsx)(Cs, { name: "shield" }), /* @__PURE__ */ (0, T.jsx)("span", {
 				className: "auth-label",
 				children: "Admin"
 			})]
@@ -13929,7 +13931,7 @@ function Cs() {
 			className: "btn btn-ghost btn-sm",
 			title: "Cerrar sesión",
 			onClick: e.onLogout,
-			children: [/* @__PURE__ */ (0, T.jsx)(xs, { name: "logout" }), /* @__PURE__ */ (0, T.jsx)("span", {
+			children: [/* @__PURE__ */ (0, T.jsx)(Cs, { name: "logout" }), /* @__PURE__ */ (0, T.jsx)("span", {
 				className: "auth-label",
 				children: "Salir"
 			})]
@@ -13939,16 +13941,16 @@ function Cs() {
 		className: "btn btn-ghost btn-sm",
 		"aria-label": "Iniciar sesión",
 		onClick: e.onLogin,
-		children: [/* @__PURE__ */ (0, T.jsx)(xs, { name: "user" }), /* @__PURE__ */ (0, T.jsx)("span", {
+		children: [/* @__PURE__ */ (0, T.jsx)(Cs, { name: "user" }), /* @__PURE__ */ (0, T.jsx)("span", {
 			className: "auth-label",
 			children: "Iniciar sesión"
 		})]
 	});
 }
-function ws() {
-	let e = (0, _.useSyncExternalStore)(_s.subscribe, _s.get, _s.server);
+function Es() {
+	let e = (0, _.useSyncExternalStore)(ys.subscribe, ys.get, ys.server);
 	(0, _.useEffect)(() => () => {
-		vs.forEach(clearTimeout), vs.clear();
+		bs.forEach(clearTimeout), bs.clear();
 	}, []);
 	let t = {
 		success: "check",
@@ -13959,11 +13961,11 @@ function ws() {
 	return /* @__PURE__ */ (0, T.jsx)(T.Fragment, { children: e.map((e) => /* @__PURE__ */ (0, T.jsxs)("div", {
 		className: `toast toast-${e.type}`,
 		role: e.type === "error" ? "alert" : "status",
-		onClick: () => bs(e.id),
+		onClick: () => Ss(e.id),
 		children: [
 			/* @__PURE__ */ (0, T.jsx)("span", {
 				className: "toast-icon",
-				children: /* @__PURE__ */ (0, T.jsx)(xs, { name: t[e.type] || "sparkles" })
+				children: /* @__PURE__ */ (0, T.jsx)(Cs, { name: t[e.type] || "sparkles" })
 			}),
 			/* @__PURE__ */ (0, T.jsx)("span", {
 				className: "toast-msg",
@@ -13973,29 +13975,29 @@ function ws() {
 				type: "button",
 				className: "btn btn-ghost btn-sm",
 				"aria-label": "Cerrar aviso",
-				onClick: () => bs(e.id),
+				onClick: () => Ss(e.id),
 				children: "×"
 			})
 		]
 	}, e.id)) });
 }
-function Ts() {
+function Ds() {
 	window.SpaceLabReactUI = {
-		region: fs,
-		sessions: (e) => hs.set(e),
-		auth: (e) => gs.set(e),
+		region: ms,
+		sessions: (e) => _s.set(e),
+		auth: (e) => vs.set(e),
 		toast(e, t = "info", n = 3500) {
-			let r = ++ys;
-			_s.get().length >= 5 && bs(_s.get()[0].id), _s.set([..._s.get(), {
+			let r = ++xs;
+			ys.get().length >= 5 && Ss(ys.get()[0].id), ys.set([...ys.get(), {
 				id: r,
 				message: String(e ?? ""),
 				type: t
-			}]), vs.set(r, setTimeout(() => bs(r), Math.max(0, n)));
+			}]), bs.set(r, setTimeout(() => Ss(r), Math.max(0, n)));
 		}
 	};
 }
 // react-ui/src/surfaces/AuthDialog.tsx
-function Es() {
+function Os() {
 	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [
 		" ",
 		"\n",
@@ -14348,7 +14350,7 @@ function Es() {
 	] });
 }
 // react-ui/src/surfaces/ConfirmDialogSurface.tsx
-function Ds() {
+function ks() {
 	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [
 		" ",
 		"\n",
@@ -14416,7 +14418,7 @@ function Ds() {
 	] });
 }
 // react-ui/src/surfaces/EngineRequired.tsx
-function Os() {
+function As() {
 	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [
 		" ",
 		"\n",
@@ -14532,7 +14534,7 @@ function Os() {
 	] });
 }
 // react-ui/src/surfaces/PdfGuide.tsx
-function ks() {
+function js() {
 	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [
 		" ",
 		"\n",
@@ -14794,7 +14796,7 @@ function ks() {
 	] });
 }
 // react-ui/src/surfaces/TermsDialog.tsx
-function As() {
+function Ms() {
 	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [
 		" ",
 		"\n",
@@ -15307,21 +15309,21 @@ function As() {
 	] });
 }
 // react-ui/src/surfaces/GlobalOverlays.tsx
-function js() {
+function Ns() {
 	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [
 		" ",
 		"\n",
 		/* @__PURE__ */ (0, T.jsx)("div", {
 			id: "toast-container",
 			className: "toast-container",
-			children: /* @__PURE__ */ (0, T.jsx)(ws, {})
+			children: /* @__PURE__ */ (0, T.jsx)(Es, {})
 		}),
 		"\n",
-		/* @__PURE__ */ (0, T.jsx)(Ds, {}),
+		/* @__PURE__ */ (0, T.jsx)(ks, {}),
 		"\n",
-		/* @__PURE__ */ (0, T.jsx)(Es, {}),
+		/* @__PURE__ */ (0, T.jsx)(Os, {}),
 		"\n",
-		/* @__PURE__ */ (0, T.jsx)(As, {}),
+		/* @__PURE__ */ (0, T.jsx)(Ms, {}),
 		"\n",
 		"\n",
 		/* @__PURE__ */ (0, T.jsxs)("div", {
@@ -15360,9 +15362,9 @@ function js() {
 			]
 		}),
 		"\n",
-		/* @__PURE__ */ (0, T.jsx)(ks, {}),
+		/* @__PURE__ */ (0, T.jsx)(js, {}),
 		"\n",
-		/* @__PURE__ */ (0, T.jsx)(Os, {}),
+		/* @__PURE__ */ (0, T.jsx)(As, {}),
 		"\n",
 		"\n",
 		/* @__PURE__ */ (0, T.jsx)("canvas", {
@@ -15375,7 +15377,7 @@ function js() {
 	] });
 }
 // react-ui/src/surfaces/ThemeToggle.tsx
-function Ms() {
+function Ps() {
 	return /* @__PURE__ */ (0, T.jsxs)("button", {
 		className: "btn btn-ghost theme-toggle",
 		type: "button",
@@ -15393,24 +15395,24 @@ function Ms() {
 	});
 }
 // react-ui/src/surfaces/Landing.tsx
-var Ns = [
+var Fs = [
 	["#como-funciona", "Cómo funciona"],
 	["#motor-local", "Motor local"],
 	["#modelos-ia", "Modelos IA"],
 	["#preguntas-frecuentes", "FAQ"]
-], Ps = [
+], Is = [
 	["¿Necesito instalar el motor local?", "Puedes preparar, editar, guardar e imprimir sesiones desde el navegador. El motor local para Windows habilita la exportación a Word editable."],
 	["¿Qué partes de la sesión puedo editar?", "Puedes ajustar los datos de la clase, el propósito, los criterios de evaluación y las actividades. También puedes cambiar el diseño del documento y añadir el logo de tu institución."],
 	["¿Cómo se guarda mi trabajo?", "Las sesiones se guardan en este dispositivo. Con una cuenta, también puedes sincronizar tu biblioteca en la nube."],
 	["¿Cuándo uso créditos de IA?", "La generación con IA usa créditos de tu cuenta. Consulta tu saldo y tu plan en Mi espacio."]
 ];
-function Fs() {
-	return /* @__PURE__ */ (0, T.jsx)("ul", { children: Ns.map(([e, t]) => /* @__PURE__ */ (0, T.jsx)("li", { children: /* @__PURE__ */ (0, T.jsx)("a", {
+function Ls() {
+	return /* @__PURE__ */ (0, T.jsx)("ul", { children: Fs.map(([e, t]) => /* @__PURE__ */ (0, T.jsx)("li", { children: /* @__PURE__ */ (0, T.jsx)("a", {
 		href: e,
 		children: t
 	}) }, e)) });
 }
-function Is() {
+function Rs() {
 	return /* @__PURE__ */ (0, T.jsxs)("div", {
 		id: "landing-view",
 		className: "landing-view",
@@ -15439,12 +15441,12 @@ function Is() {
 						/* @__PURE__ */ (0, T.jsx)("nav", {
 							className: "landing-nav-links",
 							"aria-label": "Secciones de la portada",
-							children: /* @__PURE__ */ (0, T.jsx)(Fs, {})
+							children: /* @__PURE__ */ (0, T.jsx)(Ls, {})
 						}),
 						/* @__PURE__ */ (0, T.jsxs)("div", {
 							className: "landing-nav-actions",
 							children: [
-								/* @__PURE__ */ (0, T.jsx)(Ms, {}),
+								/* @__PURE__ */ (0, T.jsx)(Ps, {}),
 								/* @__PURE__ */ (0, T.jsx)("button", {
 									type: "button",
 									className: "btn btn-ghost landing-login",
@@ -15469,7 +15471,7 @@ function Is() {
 									}), /* @__PURE__ */ (0, T.jsxs)("nav", {
 										className: "command-menu-panel",
 										"aria-label": "Secciones de la portada",
-										children: [/* @__PURE__ */ (0, T.jsx)(Fs, {}), /* @__PURE__ */ (0, T.jsx)("button", {
+										children: [/* @__PURE__ */ (0, T.jsx)(Ls, {}), /* @__PURE__ */ (0, T.jsx)("button", {
 											type: "button",
 											className: "btn btn-ghost",
 											"data-action": "open-login",
@@ -15628,7 +15630,7 @@ function Is() {
 							children: "Preguntas frecuentes"
 						}), /* @__PURE__ */ (0, T.jsx)("div", {
 							className: "landing-questions",
-							children: Ps.map(([e, t]) => /* @__PURE__ */ (0, T.jsxs)("details", { children: [/* @__PURE__ */ (0, T.jsxs)("summary", { children: [e, /* @__PURE__ */ (0, T.jsx)(vi, {
+							children: Is.map(([e, t]) => /* @__PURE__ */ (0, T.jsxs)("details", { children: [/* @__PURE__ */ (0, T.jsxs)("summary", { children: [e, /* @__PURE__ */ (0, T.jsx)(vi, {
 								size: 18,
 								"aria-hidden": "true"
 							})] }), /* @__PURE__ */ (0, T.jsx)("p", { children: t })] }, e))
@@ -15705,7 +15707,7 @@ function Is() {
 	});
 }
 // react-ui/src/surfaces/Home.tsx
-function Ls() {
+function zs() {
 	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [/* @__PURE__ */ (0, T.jsxs)("div", {
 		id: "home-view",
 		className: "home-view hidden",
@@ -15717,7 +15719,7 @@ function Ls() {
 					children: "Mi espacio"
 				}), /* @__PURE__ */ (0, T.jsxs)("div", {
 					className: "home-account",
-					children: [/* @__PURE__ */ (0, T.jsx)(Ms, {}), /* @__PURE__ */ (0, T.jsxs)("details", {
+					children: [/* @__PURE__ */ (0, T.jsx)(Ps, {}), /* @__PURE__ */ (0, T.jsxs)("details", {
 						className: "command-menu home-account-menu",
 						children: [/* @__PURE__ */ (0, T.jsxs)("summary", {
 							className: "btn btn-ghost",
@@ -15876,7 +15878,7 @@ function Ls() {
 							id: "home-session-list",
 							className: "home-session-list",
 							"aria-live": "polite",
-							children: /* @__PURE__ */ (0, T.jsx)(Ss, {})
+							children: /* @__PURE__ */ (0, T.jsx)(ws, {})
 						})]
 					})
 				]
@@ -16230,7 +16232,7 @@ function Ls() {
 	}), "\n"] });
 }
 // react-ui/src/surfaces/PlanningHost.tsx
-function Rs() {
+function Bs() {
 	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [
 		" ",
 		/* @__PURE__ */ (0, T.jsx)("dialog", {
@@ -16249,7 +16251,7 @@ function B({ name: e }) {
 		children: /* @__PURE__ */ (0, T.jsx)("use", { href: `#icon-${e}` })
 	});
 }
-function zs({ label: e, children: t }) {
+function Vs({ label: e, children: t }) {
 	return /* @__PURE__ */ (0, T.jsxs)("details", {
 		className: "command-menu toolbar-menu",
 		children: [/* @__PURE__ */ (0, T.jsxs)("summary", {
@@ -16267,7 +16269,7 @@ function zs({ label: e, children: t }) {
 		})]
 	});
 }
-var Bs = [
+var Hs = [
 	{
 		id: "left",
 		label: "Alinear a la izquierda",
@@ -16289,7 +16291,7 @@ var Bs = [
 		Icon: Sa
 	}
 ];
-function Vs() {
+function Us() {
 	return /* @__PURE__ */ (0, T.jsxs)("div", {
 		className: "preview-toolbar no-print",
 		"aria-label": "Herramientas del documento",
@@ -16343,7 +16345,7 @@ function Vs() {
 						"aria-pressed": "false",
 						children: "U"
 					}),
-					/* @__PURE__ */ (0, T.jsxs)(zs, {
+					/* @__PURE__ */ (0, T.jsxs)(Vs, {
 						label: "Formato",
 						children: [
 							/* @__PURE__ */ (0, T.jsxs)("div", {
@@ -16375,7 +16377,7 @@ function Vs() {
 								children: [/* @__PURE__ */ (0, T.jsx)("p", {
 									className: "command-menu-heading",
 									children: "Alineación"
-								}), Bs.map(({ id: e, label: t, Icon: n }) => /* @__PURE__ */ (0, T.jsxs)("button", {
+								}), Hs.map(({ id: e, label: t, Icon: n }) => /* @__PURE__ */ (0, T.jsxs)("button", {
 									type: "button",
 									id: `btn-format-align-${e}`,
 									className: "btn btn-ghost",
@@ -16440,7 +16442,7 @@ function Vs() {
 				className: "toolbar-group",
 				role: "group",
 				"aria-label": "Herramientas de tabla",
-				children: /* @__PURE__ */ (0, T.jsxs)(zs, {
+				children: /* @__PURE__ */ (0, T.jsxs)(Vs, {
 					label: "Tabla",
 					children: [/* @__PURE__ */ (0, T.jsxs)("button", {
 						type: "button",
@@ -16461,7 +16463,7 @@ function Vs() {
 				className: "toolbar-group toolbar-ai",
 				role: "group",
 				"aria-label": "Copiloto IA",
-				children: /* @__PURE__ */ (0, T.jsxs)(zs, {
+				children: /* @__PURE__ */ (0, T.jsxs)(Vs, {
 					label: "Copiloto IA",
 					children: [
 						/* @__PURE__ */ (0, T.jsxs)("button", {
@@ -16489,7 +16491,7 @@ function Vs() {
 	});
 }
 // react-ui/src/surfaces/EditorHeader.tsx
-function Hs() {
+function Ws() {
 	return /* @__PURE__ */ (0, T.jsxs)("header", {
 		className: "app-header editor-header",
 		children: [
@@ -16763,7 +16765,7 @@ function Hs() {
 								/* @__PURE__ */ (0, T.jsx)("div", {
 									id: "auth-header-container",
 									className: "auth-header-container",
-									children: /* @__PURE__ */ (0, T.jsx)(Cs, {})
+									children: /* @__PURE__ */ (0, T.jsx)(Ts, {})
 								})
 							]
 						})]
@@ -16784,7 +16786,7 @@ function Hs() {
 	});
 }
 // react-ui/src/surfaces/QuickSession.tsx
-function Us() {
+function Gs() {
 	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [
 		" ",
 		/* @__PURE__ */ (0, T.jsxs)("div", {
@@ -17009,7 +17011,7 @@ function Us() {
 	] });
 }
 // react-ui/src/surfaces/SessionPreview.tsx
-function Ws() {
+function Ks() {
 	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [
 		" ",
 		"\n",
@@ -17089,7 +17091,7 @@ function Ws() {
 						}),
 						"\n",
 						"\n",
-						/* @__PURE__ */ (0, T.jsx)(Vs, {}),
+						/* @__PURE__ */ (0, T.jsx)(Us, {}),
 						/* @__PURE__ */ (0, T.jsxs)("div", {
 							id: "time-balance-warning",
 							className: "time-balance-banner no-print hidden",
@@ -17119,7 +17121,7 @@ function Ws() {
 	] });
 }
 // react-ui/src/surfaces/SessionEditor.tsx
-function Gs() {
+function qs() {
 	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [
 		" ",
 		"\n",
@@ -17129,7 +17131,7 @@ function Gs() {
 			children: [
 				"\n",
 				"\n",
-				/* @__PURE__ */ (0, T.jsx)(Hs, {}),
+				/* @__PURE__ */ (0, T.jsx)(Ws, {}),
 				/* @__PURE__ */ (0, T.jsxs)("main", {
 					className: "app-main",
 					children: [
@@ -17443,7 +17445,7 @@ function Gs() {
 											autoComplete: "off",
 											children: [
 												"\n",
-												/* @__PURE__ */ (0, T.jsx)(Us, {}),
+												/* @__PURE__ */ (0, T.jsx)(Gs, {}),
 												"\n",
 												"\n",
 												/* @__PURE__ */ (0, T.jsxs)("div", {
@@ -19669,7 +19671,7 @@ function Gs() {
 							]
 						}),
 						"\n",
-						/* @__PURE__ */ (0, T.jsx)(Ws, {}),
+						/* @__PURE__ */ (0, T.jsx)(Ks, {}),
 						/* @__PURE__ */ (0, T.jsxs)("div", {
 							id: "design-a4-popover",
 							popover: "auto",
@@ -19711,7 +19713,7 @@ function Gs() {
 	] });
 }
 // react-ui/src/surfaces/LogoGallery.tsx
-function Ks() {
+function Js() {
 	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [
 		" ",
 		"\n",
@@ -19894,7 +19896,7 @@ function Ks() {
 	] });
 }
 // react-ui/src/surfaces/RefineText.tsx
-function qs() {
+function Ys() {
 	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [
 		" ",
 		"\n",
@@ -20133,7 +20135,7 @@ function qs() {
 	] });
 }
 // react-ui/src/surfaces/SessionLibraryDialog.tsx
-function Js() {
+function Xs() {
 	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [
 		" ",
 		"\n",
@@ -20192,7 +20194,7 @@ function Js() {
 	] });
 }
 // react-ui/src/surfaces/EditorOverlays.tsx
-function Ys() {
+function Zs() {
 	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [
 		" ",
 		"\n",
@@ -20322,7 +20324,7 @@ function Ys() {
 			]
 		}),
 		"\n",
-		/* @__PURE__ */ (0, T.jsx)(Js, {}),
+		/* @__PURE__ */ (0, T.jsx)(Xs, {}),
 		"\n",
 		"\n",
 		/* @__PURE__ */ (0, T.jsxs)("div", {
@@ -20695,9 +20697,9 @@ function Ys() {
 			]
 		}),
 		"\n",
-		/* @__PURE__ */ (0, T.jsx)(qs, {}),
+		/* @__PURE__ */ (0, T.jsx)(Ys, {}),
 		"\n",
-		/* @__PURE__ */ (0, T.jsx)(Ks, {}),
+		/* @__PURE__ */ (0, T.jsx)(Js, {}),
 		"\n",
 		"\n",
 		/* @__PURE__ */ (0, T.jsxs)("div", {
@@ -20820,7 +20822,7 @@ function Ys() {
 	] });
 }
 // react-ui/src/FrontendShell.tsx
-var Xs = (0, _.memo)(function() {
+var Qs = (0, _.memo)(function() {
 	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [
 		/* @__PURE__ */ (0, T.jsx)("div", { id: "react-preview-root" }),
 		/* @__PURE__ */ (0, T.jsx)("a", {
@@ -20828,20 +20830,20 @@ var Xs = (0, _.memo)(function() {
 			href: "#session-form",
 			children: "Ir al formulario de sesión"
 		}),
-		/* @__PURE__ */ (0, T.jsx)(os, {}),
-		/* @__PURE__ */ (0, T.jsx)(js, {}),
-		/* @__PURE__ */ (0, T.jsx)(Is, {}),
-		/* @__PURE__ */ (0, T.jsx)(Ls, {}),
+		/* @__PURE__ */ (0, T.jsx)(cs, {}),
+		/* @__PURE__ */ (0, T.jsx)(Ns, {}),
 		/* @__PURE__ */ (0, T.jsx)(Rs, {}),
-		/* @__PURE__ */ (0, T.jsx)(Gs, {}),
-		/* @__PURE__ */ (0, T.jsx)(Ys, {})
+		/* @__PURE__ */ (0, T.jsx)(zs, {}),
+		/* @__PURE__ */ (0, T.jsx)(Bs, {}),
+		/* @__PURE__ */ (0, T.jsx)(qs, {}),
+		/* @__PURE__ */ (0, T.jsx)(Zs, {})
 	] });
 });
-function Zs({ onReady: e }) {
-	return (0, _.useEffect)(() => e?.(), [e]), /* @__PURE__ */ (0, T.jsx)(Xs, {});
+function $s({ onReady: e }) {
+	return (0, _.useEffect)(() => e?.(), [e]), /* @__PURE__ */ (0, T.jsx)(Qs, {});
 }
 // react-ui/src/surfaces/Downloads.tsx
-function Qs() {
+function ec() {
 	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [
 		"\n",
 		/* @__PURE__ */ (0, T.jsxs)("label", {
@@ -21251,7 +21253,7 @@ function Qs() {
 	] });
 }
 // react-ui/src/ConnectionPage.tsx
-function $s() {
+function tc() {
 	let [e, t] = (0, _.useState)("system"), n = () => window.SpaceLabTheme;
 	return (0, _.useEffect)(() => {
 		t(n()?.getPreference() || "system");
@@ -21285,7 +21287,7 @@ function $s() {
 		})]
 	});
 }
-function ec() {
+function nc() {
 	let [e, t] = (0, _.useState)("ready"), [n, r] = (0, _.useState)(""), i = (0, _.useRef)(""), a = (0, _.useRef)(null);
 	(0, _.useEffect)(() => (i.current = new URLSearchParams(window.location.search).get("token") || "", i.current || (t("error"), r("Falta el token de enlace seguro. Asegúrate de abrir la URL enviada por el ejecutable.")), () => a.current?.abort()), []), (0, _.useEffect)(() => {
 		if (e !== "connected") return;
@@ -21315,7 +21317,7 @@ function ec() {
 		}
 	}
 	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [
-		/* @__PURE__ */ (0, T.jsx)($s, {}),
+		/* @__PURE__ */ (0, T.jsx)(tc, {}),
 		/* @__PURE__ */ (0, T.jsx)("div", { className: "grid-bg" }),
 		/* @__PURE__ */ (0, T.jsx)("div", {
 			className: "container",
@@ -21399,7 +21401,7 @@ function ec() {
 	] });
 }
 // react-ui/src/runtime.ts
-async function tc() {
+async function rc() {
 	let e = window.SpaceLabFrontend;
 	if (!window.SpaceLabControllerBoot) throw Error("No se cargó el arranque de la aplicación.");
 	await window.SpaceLabControllerBoot.start(), document.querySelectorAll("[data-theme-selector],#theme-preference").forEach((e) => {
@@ -21407,7 +21409,7 @@ async function tc() {
 		t && (e.value = t.getPreference(), e.addEventListener("change", () => t.setPreference(e.value)));
 	}), e.ready = !0, window.dispatchEvent(new CustomEvent("spacelab:frontend-ready"));
 }
-function nc() {
+function ic() {
 	let e = window.matchMedia("(prefers-reduced-motion: reduce)"), t, n = (n) => {
 		if (e.matches) return;
 		let r = n.detail?.view, i = r === "app" ? document.querySelector("#app-view .preview-area") : r === "home" ? document.getElementById("home-main") : r ? document.getElementById(`${r}-view`) : document.querySelector(".sl-main");
@@ -21427,7 +21429,7 @@ function nc() {
 	};
 }
 // react-ui/src/main.tsx
-function rc() {
+function ac() {
 	let e = document.getElementById("react-preview-root");
 	if (!e || new URLSearchParams(location.search).get("ui") === "legacy") return;
 	[
@@ -21438,21 +21440,21 @@ function rc() {
 	let t = performance.now();
 	function n() {
 		let r = window.SpaceLabReactBridge;
-		r ? (e.dataset.ready = "true", (0, v.createRoot)(e).render(/* @__PURE__ */ (0, T.jsx)(ns, { bridge: r }))) : performance.now() - t > 15e3 ? (e.replaceChildren(), delete document.body.dataset.reactPreview) : window.setTimeout(n, 50);
+		r ? (e.dataset.ready = "true", (0, v.createRoot)(e).render(/* @__PURE__ */ (0, T.jsx)(is, { bridge: r }))) : performance.now() - t > 15e3 ? (e.replaceChildren(), delete document.body.dataset.reactPreview) : window.setTimeout(n, 50);
 	}
 	n();
 }
-var ic = document.getElementById("frontend-root"), ac = document.getElementById("standalone-root");
-window.SpaceLabFrontend?.mode === "recovery" || (ac ? (0, v.hydrateRoot)(ac, ac.dataset.page === "Downloads" ? /* @__PURE__ */ (0, T.jsx)(Qs, {}) : /* @__PURE__ */ (0, T.jsx)(ec, {})) : ic ? (window.SpaceLabFrontend = {
+var oc = document.getElementById("frontend-root"), sc = document.getElementById("standalone-root");
+window.SpaceLabFrontend?.mode === "recovery" || (sc ? (0, v.hydrateRoot)(sc, sc.dataset.page === "Downloads" ? /* @__PURE__ */ (0, T.jsx)(ec, {}) : /* @__PURE__ */ (0, T.jsx)(nc, {})) : oc ? (window.SpaceLabFrontend = {
 	hydrated: !1,
 	ready: !1,
 	failures: []
-}, (0, v.hydrateRoot)(ic, /* @__PURE__ */ (0, T.jsx)(Zs, { onReady: () => {
-	window.SpaceLabFrontend.hydrated = !0, Ts();
-	let e = nc(), t = ps();
-	return tc().then(rc), () => {
+}, (0, v.hydrateRoot)(oc, /* @__PURE__ */ (0, T.jsx)($s, { onReady: () => {
+	window.SpaceLabFrontend.hydrated = !0, Ds();
+	let e = ic(), t = hs();
+	return rc().then(ac), () => {
 		e(), t();
 	};
 } }), { onRecoverableError(e) {
 	window.SpaceLabFrontend.failures.push("hydration"), console.error("Frontend hydration failed", e);
-} })) : rc());
+} })) : ac());

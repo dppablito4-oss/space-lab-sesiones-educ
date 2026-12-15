@@ -25,6 +25,6 @@ export function FormField({name,label,state,bridge,placeholder,error,hint,rows,o
         {(error || hint) && <small id={`${id}-hint`} className={error ? 'sl-field-error' : ''}>{error || hint}</small>}
     </div>;
 }
-export function SectionHeading({eyebrow,title,description,icon:Icon}:{eyebrow?:string;title:string;description:string;icon:LucideIcon}) {
-    return <div className="sl-card-heading"><span className="sl-card-icon"><Icon size={23}/></span><div>{eyebrow && <span className="sl-eyebrow">{eyebrow}</span>}<h2 id="react-step-heading" tabIndex={-1}>{title}</h2><p>{description}</p></div></div>;
+export function SectionHeading({title,description,icon:Icon}:{title:string;description:string;icon:LucideIcon}) {
+    return <div className="sl-card-heading"><span className="sl-card-icon"><Icon size={23} aria-hidden="true"/></span><div><h2 id="react-step-heading" tabIndex={-1}>{title}</h2><p>{description}</p></div></div>;
 }
