@@ -285,7 +285,7 @@ export function Downloads(){return <>
 {"Auditoría técnica:"}
 </strong>
 {" "}
-<a href="https://github.com/dppablito4-oss/space-lab-sesiones-educ/blob/main/AUDITORIA_SEGURIDAD_MOTOR_LOCAL.md" target="_blank" rel="noopener noreferrer" style={{"color": "var(--cyan)", "textDecoration": "underline"} as CSSProperties}>
+<a href="https://github.com/dppablito4-oss/space-lab-sesiones-educ/blob/main/docs/reports/AUDITORIA_SEGURIDAD_MOTOR_LOCAL.md" target="_blank" rel="noopener noreferrer" style={{"color": "var(--cyan)", "textDecoration": "underline"} as CSSProperties}>
 {"Reporte de Seguridad y Aislamiento"}
 </a>
 </div>
