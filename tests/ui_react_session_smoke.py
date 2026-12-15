@@ -187,7 +187,7 @@ def run():
                 if width <= 800:
                     page.get_by_role('button', name='Abrir navegación').click()
                 page.get_by_role('button', name='Volver al asistente').click()
-                assert page.locator('.sl-app').is_visible()
+                page.locator('.sl-app').wait_for(state='visible')
                 assert page.locator('#react-step-heading').inner_text() == 'Tu sesión está tomando forma'
 
                 # A guest cannot reach the provider; the original Auth UI remains usable.
