@@ -426,7 +426,6 @@
         });
 
         // Action buttons
-        document.getElementById('btn-return-generator')?.addEventListener('click', () => window.SpaceLabReactBridge?.prepare());
         DOM.btnToggleEdit.addEventListener('click', () => setPreviewMode(false));
         DOM.btnPreview.addEventListener('click', () => setPreviewMode(true));
         DOM.btnExportPdf.addEventListener('click', () => {
@@ -1396,7 +1395,10 @@
         DOM.sidebar.classList.remove('open');
         document.body.classList.remove('sidebar-open');
         DOM.btnMenuMobile.setAttribute('aria-expanded', 'false');
-        if (returnFocus) $('.sidebar-tab.active')?.focus();
+        if (returnFocus) {
+            const active = $('.sidebar-tab.active');
+            (active?.getClientRects().length ? active : $('.workspace-mobile-trigger'))?.focus();
+        }
     }
 
     // ═══════════════════════════════════════

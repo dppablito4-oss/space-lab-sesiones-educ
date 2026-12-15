@@ -25,7 +25,6 @@ export function EditorHeader() {
                     <button type="button" id="btn-load" className="btn btn-ghost"><ToolbarIcon name="folder"/> Cargar sesión</button>
                     <button type="button" id="btn-import-json" className="btn btn-ghost"><ToolbarIcon name="upload"/> Importar JSON</button>
                     <input type="file" id="input-import-file" className="hidden" accept=".json"/>
-                    <button type="button" id="btn-return-generator" className="btn btn-ghost">Volver al generador</button>
                     <span className="command-menu-separator" aria-hidden="true"/>
                     <button type="button" id="btn-new" className="btn btn-ghost command-destructive">Limpiar formulario</button>
                     <button type="button" id="btn-close-session" className="btn btn-ghost command-destructive">Cerrar y crear nueva sesión</button>

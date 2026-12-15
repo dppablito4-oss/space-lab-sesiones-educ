@@ -107,7 +107,7 @@ def run():
             assert page.evaluate("async()=>!(await SupabaseClient.client.rpc('admin_cc_read',{p_resource:'runtime',p_query:{}})).data.aiEnabled")
             page.get_by_label('Tema', exact=True).select_option('dark')
             assert page.locator('html').get_attribute('data-theme') == 'dark'
-            expect(page.locator('.ac-layout')).to_have_css('background-color', 'rgb(15, 20, 18)')
+            expect(page.locator('.ac-layout')).to_have_css('background-color', 'rgb(16, 17, 20)')
             page.screenshot(path=str(output / 'desktop-dark.png'), full_page=True)
             page.get_by_label('Tema', exact=True).select_option('light')
             expect(page.locator('.ac-layout')).to_have_css('background-color', 'rgb(247, 245, 240)')

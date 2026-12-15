@@ -59,7 +59,7 @@ def run() -> None:
                     return ['--color-background', '--color-card', '--color-card-surface', '--color-elevated', '--color-popover']
                         .map(token => styles.getPropertyValue(token).trim());
                 }""")
-                assert hierarchy_colors[0] in ('#F7F5F0', '#0F1412')
+                assert hierarchy_colors[0] in ('#F7F5F0', '#101114')
                 if width > 1100:
                     assert page.evaluate("""() => {
                         const context = document.querySelector('.editor-context').getBoundingClientRect();

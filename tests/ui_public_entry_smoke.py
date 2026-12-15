@@ -76,8 +76,9 @@ def run():
                     page.get_by_role('button',name='Nueva sesión',exact=True).click()
                     page.locator('.sl-main').wait_for()
                     page.get_by_role('button',name='Modo avanzado',exact=True).click()
-                    page.locator('#file-command-menu > summary').click()
-                    page.get_by_role('button',name='Volver al generador').click()
+                    if width <= 800:
+                        page.get_by_role('button', name='Abrir navegación').click()
+                    page.get_by_role('button', name='Volver al asistente').click()
                     page.locator('.sl-main').wait_for()
                     assert not errors,errors
                     page.close()

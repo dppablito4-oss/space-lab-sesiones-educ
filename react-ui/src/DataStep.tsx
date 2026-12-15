@@ -9,7 +9,7 @@ export function DataStep({state,bridge,errors}:{state:Snapshot;bridge:Bridge;err
         ...state.grades.map(value=>({value,label:value.includes('años') ? value : `${value.replace('°','.º')} grado`}))];
     if (state.fields.grado && !validGrade) grades.push({value:state.fields.grado,label:`${state.fields.grado} · revisa el nivel`});
     return <section className="sl-card sl-main-card" aria-labelledby="react-step-heading">
-        <SectionHeading icon={GraduationCap} eyebrow="EL PUNTO DE PARTIDA" title="Cuéntanos sobre tu clase" description="Solo lo esencial para crear una sesión que conecte con tus estudiantes."/>
+        <SectionHeading icon={GraduationCap} title="Cuéntanos sobre tu clase" description="Elige el grupo, el área y la duración de la clase."/>
         <div className="sl-form-body">
             <fieldset className="sl-level-field"><legend>Nivel educativo</legend><div className="sl-levels">
                 {([{value:'INICIAL',Icon:Sprout},{value:'PRIMARIA',Icon:BookOpen},{value:'SECUNDARIA',Icon:GraduationCap}]).map(({value,Icon}) =>

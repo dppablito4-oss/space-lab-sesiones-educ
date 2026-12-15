@@ -9,7 +9,7 @@ assert(fs.existsSync(path.join(ROOT, 'css/impeccable-world.css')), 'css/impeccab
 
 const appTheme = fs.readFileSync(path.join(ROOT, 'css/tokens.css'), 'utf8');
 assert(appTheme.includes('#0F5C4A'), 'tokens.css debe usar el acento Botánico #0F5C4A en modo claro');
-assert(appTheme.includes('#38B899'), 'tokens.css debe usar el acento Salvia #38B899 en modo oscuro');
+assert(appTheme.includes('#32C86A'), 'tokens.css debe usar el acento verde #32C86A en modo oscuro');
 assert(!appTheme.includes('#00D4FF'), 'app-theme.css no debe mantener el cian neón #00D4FF heredado');
 
 for (const htmlFile of ['index.html', 'admin.html', 'conexion.html', 'descargas_landing.html']) {

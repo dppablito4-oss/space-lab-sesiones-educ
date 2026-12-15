@@ -26,7 +26,7 @@ body.session-quick-mode #quick-open-planner { display: block; white-space: norma
 body.session-quick-mode #select-cneb-competencia,
 body.session-quick-mode #select-cneb-capacidad,
 body.session-quick-mode #session-form > .tab-pane,
-body.session-quick-mode .workflow-rail .sidebar-tabs,
+body.session-quick-mode #workflow-tabs,
 body.session-quick-mode .session-planning-summary { display: none !important; }
 body.session-quick-mode:not(.session-quick-review) .sidebar-primary-action { display: none; }
 /* The advanced layout reserves a summary column. Quick mode owns the full row. */

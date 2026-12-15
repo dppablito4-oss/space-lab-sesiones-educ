@@ -1,6 +1,6 @@
 import {useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore} from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
-import {ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Check, ChevronRight, CircleHelp, FileText, GraduationCap, LoaderCircle, LogIn, Mail, Moon, SlidersHorizontal, Sparkles, Sun, X} from 'lucide-react';
+import {ArrowLeft, ArrowRight, Check, ChevronRight, CircleHelp, FileText, LoaderCircle, LogIn, Mail, Moon, SlidersHorizontal, Sparkles, Sun, X} from 'lucide-react';
 import type {Bridge, Field} from './bridge';
 import {WorkspaceNavigation} from './WorkspaceNavigation';
 import {DataStep} from './DataStep';
@@ -8,7 +8,7 @@ import {LearningStep} from './LearningStep';
 import {ReviewStep} from './ReviewStep';
 import {SessionSummary} from './SessionSummary';
 
-const steps=[{title:'Datos',description:'El contexto de tu clase',Icon:GraduationCap},{title:'Aprendizajes',description:'Qué y cómo aprenderán',Icon:BookOpen},{title:'Revisar y generar',description:'Tu último vistazo',Icon:Sparkles}];
+const steps=['Datos','Aprendizajes','Revisión'];
 
 export function App({bridge}:{bridge:Bridge}) {
     const state=useSyncExternalStore(bridge.subscribe,bridge.getSnapshot);
@@ -66,8 +66,8 @@ export function App({bridge}:{bridge:Bridge}) {
                 </div>
             </header>
             {planning ? <PlanningSurface/> : <><main className="sl-main" ref={scroll}>
-                <div className="sl-page-width"><div className="sl-page-heading"><div><h1>{state.linked ? 'Sesión vinculada' : 'Planificar una sesión'}</h1><p>Configura el contexto, selecciona los aprendizajes y revisa tu sesión.</p></div><button className="sl-advanced-link" type="button" onClick={()=>bridge.showLegacy('advanced')}><SlidersHorizontal size={17}/><span>Modo avanzado</span><ArrowUpRight size={15}/></button></div>
-                    <nav className="sl-stepper" aria-label="Pasos del generador">{steps.map(({title,description,Icon},index)=><button type="button" key={title} className={`sl-step ${step===index ? 'current' : index<step ? 'done' : ''}`} aria-current={step===index ? 'step' : undefined} onClick={()=>goTo(index)}><span className="sl-step-number">{index<step ? <Check size={18}/> : index+1}</span><span><strong>{title}</strong><small>{description}</small></span><Icon size={21} className="sl-step-icon"/></button>)}</nav>
+                <div className="sl-page-width"><div className="sl-page-heading"><div><h1>{state.linked ? 'Sesión vinculada' : 'Planificar una sesión'}</h1><p>Configura el contexto, selecciona los aprendizajes y revisa tu sesión.</p></div><button className="sl-advanced-link" type="button" onClick={()=>bridge.showLegacy('advanced')}><SlidersHorizontal size={17}/><span>Modo avanzado</span></button></div>
+                    <nav className="sl-stepper" aria-label="Pasos del generador">{steps.map((title,index)=><button type="button" key={title} className={`sl-step ${step===index ? 'current' : index<step ? 'done' : ''}`} aria-current={step===index ? 'step' : undefined} onClick={()=>goTo(index)}><span className="sl-step-number">{index<step ? <Check size={18}/> : index+1}</span><strong>{title}</strong></button>)}</nav>
                     {notice && <div className="sl-notice" role="alert">{notice}</div>}
                     <div className="sl-content-grid"><div className="sl-step-content">
                         {step===0 ? <DataStep state={state} bridge={bridge} errors={errors}/> : step===1 ? <LearningStep state={state} bridge={bridge}/> : <ReviewStep state={state} bridge={bridge}/>}
@@ -75,7 +75,7 @@ export function App({bridge}:{bridge:Bridge}) {
                     </div><SessionSummary state={state}/></div>
                 </div>
             </main>
-            <footer className="sl-footer"><div><button type="button" className="sl-back-button" onClick={()=>goTo(step-1)} disabled={step===0 || state.busy}><ArrowLeft size={18}/>Anterior</button><span className="sl-footer-status"><span>PASO {step+1} DE 3</span><strong>{state.busy ? 'Preparando tu sesión…' : steps[step].title}</strong></span><button type="button" className="sl-primary-button" disabled={state.busy} onClick={()=>step===2 ? void generate() : goTo(step+1)}>{state.busy ? <><LoaderCircle size={19} className="sl-spin"/>Generando…</> : step===2 ? <><Sparkles size={19}/>Generar mi sesión</> : <>Continuar<ArrowRight size={19}/></>}</button></div></footer></>}
+            <footer className="sl-footer"><div><button type="button" className="sl-back-button" onClick={()=>goTo(step-1)} disabled={step===0 || state.busy}><ArrowLeft size={18}/>Anterior</button><span className="sl-footer-status"><span>PASO {step+1} DE 3</span><strong>{state.busy ? 'Preparando tu sesión…' : steps[step]}</strong></span><button type="button" className="sl-primary-button" disabled={state.busy} onClick={()=>step===2 ? void generate() : goTo(step+1)}>{state.busy ? <><LoaderCircle size={19} className="sl-spin"/>Generando…</> : step===2 ? <><Sparkles size={19}/>Generar mi sesión</> : <>Continuar<ArrowRight size={19}/></>}</button></div></footer></>}
         </div>
     </div>}</>;
 }

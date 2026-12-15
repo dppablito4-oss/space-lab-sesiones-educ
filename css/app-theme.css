@@ -770,7 +770,6 @@ html[data-theme="dark"] .theme-toggle .theme-toggle-sun { display: inline; }
 .command-menu-panel [hidden] { display: none; }
 
 /* Editor command bar and document canvas. */
-body:not([data-workspace-nav]) #btn-return-generator { display: none; }
 #app-view { height: 100dvh; isolation: isolate; }
 #app-view .editor-header {
     position: relative;

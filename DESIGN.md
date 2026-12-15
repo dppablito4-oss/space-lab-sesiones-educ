@@ -9,19 +9,19 @@ Reemplaza el tema heredado (azul corporativo Fluent en claro y negro neón cian/
 ### Escena física de uso
 Docentes peruanos (Inicial, Primaria y Secundaria) preparando sesiones de aprendizaje alineadas al CNEB de noche en casa, en sala de profesores con luz fluorescente o desde móvil entre clases. Prioriza legibilidad sostenida, contraste alto y jerarquía inmediata sin ruido decorativo.
 
-### Estrategia de color (Committed Botanical Emerald + Alabaster / Slate Forest)
+### Estrategia de color (Committed Botanical Emerald + Alabaster / Graphite)
 
 | Token | Modo Claro (Default) | Modo Oscuro (Nocturno) | Uso |
 | --- | --- | --- | --- |
-| `--color-background` | `#F7F5F0` | `#0F1412` | Lienzo principal (papel alabastro / pizarra bosque) |
-| `--color-card` | `#FFFFFF` | `#161D1A` | Superficies elevadas y tarjetas |
-| `--color-card-surface` | `#EFECE4` | `#1D2622` | Paneles secundarios y barras |
-| `--color-foreground` | `#181A17` | `#F1EFE9` | Texto principal (contraste > 14:1) |
-| `--color-muted-foreground` | `#4B524A` | `#A3ADA6` | Texto secundario y etiquetas (contraste ≥ 7:1) |
-| `--color-border` | `#D8D3C8` | `rgba(232, 237, 233, 0.14)` | Bordes minerales de 1px |
-| `--color-primary` | `#0F5C4A` | `#38B899` | Acción primaria (Verde Botánico / Salvia) |
-| `--color-primary-hover` | `#0A4235` | `#4FC9AB` | Hover primario |
-| `--color-primary-dim` | `#E3F1EC` | `#133028` | Fondos tintados y estados activos |
+| `--color-background` | `#F7F5F0` | `#101114` | Lienzo principal (papel alabastro / grafito) |
+| `--color-card` | `#FFFFFF` | `#17191D` | Superficies elevadas y tarjetas |
+| `--color-card-surface` | `#EFECE4` | `#1E2026` | Paneles secundarios y barras |
+| `--color-foreground` | `#181A17` | `#F3F4F6` | Texto principal (contraste > 14:1) |
+| `--color-muted-foreground` | `#4B524A` | `#ACB1BA` | Texto secundario y etiquetas (contraste ≥ 7:1) |
+| `--color-border` | `#D8D3C8` | `rgba(232, 234, 237, 0.14)` | Bordes minerales de 1px |
+| `--color-primary` | `#0F5C4A` | `#32C86A` | Acción primaria (verde botánico / verde funcional) |
+| `--color-primary-hover` | `#0A4235` | `#52DA81` | Hover primario |
+| `--color-primary-dim` | `#E3F1EC` | `#25282D` | Fondos tintados y estados activos |
 | `--color-accent-warm` | `#8A4B08` | `#F0B45A` | Acento editorial cálido (badges CNEB, avisos) |
 | `--color-success` | `#115E38` | `#52DE87` | Confirmaciones y estado conectado |
 | `--color-destructive` | `#9E1C14` | `#F87979` | Errores y acciones destructivas |

@@ -14,8 +14,10 @@ window.SpaceLabReactSessionBridge = (() => {
         const isReady = () => byId('react-preview-root')?.dataset.ready === 'true';
         const listeners = new Set();
         let busy = false, generated = 0, snapshot, planningRoute = '';
-        let legacyDestination = ['#/home','#/sessions'].includes(window.location.hash)
+        const initialHash = window.location.hash;
+        let legacyDestination = ['#/home','#/sessions'].includes(initialHash)
             || !byId('home-view')?.classList.contains('hidden') ? 'home' : 'landing';
+        if (/^#\/sessions\/[^/]+\/edit$/.test(initialHash)) legacyDestination = 'document';
         const options = id => Array.from(byId(id)?.options || []).filter(option => !option.hidden || option.selected)
             .map(option => ({value:option.value, label:option.textContent.trim(), disabled:option.disabled}));
         function read() {
@@ -97,6 +99,9 @@ window.SpaceLabReactSessionBridge = (() => {
             if (event.detail.view === 'landing' || event.detail.view === 'home') {
                 legacyDestination = event.detail.view;
                 document.body.dataset.reactPreview = 'legacy';
+                emit();
+            } else if (event.detail.view === 'app' && document.body.dataset.reactPreview !== 'wizard' && legacyDestination !== 'advanced') {
+                legacyDestination = 'document';
                 emit();
             }
         });

@@ -29,8 +29,10 @@ export function SessionEditor() {
 {"\n"}
 </button>
 {"\n"}
-<button type="button" id="quick-open-planner" className="btn btn-ghost" aria-controls="sidebar">
-{"Editar sesión"}
+<div id="workflow-controls">
+<button type="button" id="quick-open-planner" className="btn btn-ghost" aria-controls="sidebar" aria-label="Editar datos" title="Editar datos">
+<svg className="ui-icon" aria-hidden="true"><use href="#icon-edit"/></svg>
+<span className="workflow-quick-label">Editar datos</span>
 </button>
 {"\n"}
 <div id="workflow-tabs" className="sidebar-tabs" role="group" aria-label="Secciones de la sesión">
@@ -173,6 +175,7 @@ export function SessionEditor() {
 {"\n"}
 </button>
 {"\n"}
+</div>
 </div>
 {"\n"}
 </nav>
