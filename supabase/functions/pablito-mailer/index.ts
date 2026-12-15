@@ -1,6 +1,6 @@
-import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.39.8";
 import nodemailer from "npm:nodemailer";
+import { corsHeaders, jsonResponse, preflightResponse } from "../_shared/cors.ts";
 
 function stripHtml(html: string): string {
   return html
@@ -12,21 +12,16 @@ function stripHtml(html: string): string {
     .trim();
 }
 
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
-};
-
-serve(async (req) => {
+Deno.serve(async (req) => {
   // Preflight
-  if (req.method === "OPTIONS") {
-    return new Response("ok", { headers: corsHeaders });
-  }
+  const preflight = preflightResponse(req);
+  if (preflight) return preflight;
   if (req.method !== "POST") {
-    return new Response(
-      JSON.stringify({ error: "Método no permitido.", code: "METHOD_NOT_ALLOWED" }),
-      { headers: { ...corsHeaders, "Content-Type": "application/json", "Allow": "POST, OPTIONS" }, status: 405 }
+    return jsonResponse(
+      req,
+      { error: "Método no permitido.", code: "METHOD_NOT_ALLOWED" },
+      405,
+      { "Allow": "POST, OPTIONS" }
     );
   }
 
@@ -36,7 +31,7 @@ serve(async (req) => {
     if (!authHeader) {
       return new Response(
         JSON.stringify({ error: "Cabecera de autorización faltante." }),
-        { headers: { ...corsHeaders, "Content-Type": "application/json" }, status: 401 }
+        { headers: { ...corsHeaders(req), "Content-Type": "application/json" }, status: 401 }
       );
     }
 
@@ -52,7 +47,7 @@ serve(async (req) => {
     if (userError || !user) {
       return new Response(
         JSON.stringify({ error: "Token inválido o usuario no autenticado." }),
-        { headers: { ...corsHeaders, "Content-Type": "application/json" }, status: 401 }
+        { headers: { ...corsHeaders(req), "Content-Type": "application/json" }, status: 401 }
       );
     }
 
@@ -66,7 +61,7 @@ serve(async (req) => {
     if (profileError || !profile || (profile.role !== "admin" && profile.role !== "superadmin")) {
       return new Response(
         JSON.stringify({ error: "Acceso denegado: Se requiere rol de administrador." }),
-        { headers: { ...corsHeaders, "Content-Type": "application/json" }, status: 403 }
+        { headers: { ...corsHeaders(req), "Content-Type": "application/json" }, status: 403 }
       );
     }
 
@@ -76,14 +71,14 @@ serve(async (req) => {
     } catch {
       return new Response(
         JSON.stringify({ error: "Solicitud JSON inválida.", code: "INVALID_JSON" }),
-        { headers: { ...corsHeaders, "Content-Type": "application/json" }, status: 400 }
+        { headers: { ...corsHeaders(req), "Content-Type": "application/json" }, status: 400 }
       );
     }
     const { action, payload } = input || {};
     if (!payload || !["MANUAL_BLAST", "GET_SMTP_CONFIG", "UPDATE_SMTP_CONFIG"].includes(action)) {
       return new Response(
         JSON.stringify({ error: "Acción no soportada o payload vacío." }),
-        { headers: { ...corsHeaders, "Content-Type": "application/json" }, status: 400 }
+        { headers: { ...corsHeaders(req), "Content-Type": "application/json" }, status: 400 }
       );
     }
 
@@ -98,7 +93,7 @@ serve(async (req) => {
     });
     if (permissionError) {
       return new Response(JSON.stringify({ error: "Se requiere propietario activo y segundo factor para modificar correo." }),
-        { headers: { ...corsHeaders, "Content-Type": "application/json" }, status: 403 });
+        { headers: { ...corsHeaders(req), "Content-Type": "application/json" }, status: 403 });
     }
 
     if (action === "GET_SMTP_CONFIG") {
@@ -108,14 +103,14 @@ serve(async (req) => {
         .eq("id", 1)
         .maybeSingle();
       if (error) throw error;
-      return new Response(JSON.stringify(data || {}), { headers: { ...corsHeaders, "Content-Type": "application/json" }, status: 200 });
+      return new Response(JSON.stringify(data || {}), { headers: { ...corsHeaders(req), "Content-Type": "application/json" }, status: 200 });
     }
 
     if (action === "UPDATE_SMTP_CONFIG") {
       const { email, password, host, port, secure } = payload;
       if (typeof email !== "string" || typeof password !== "string" || typeof host !== "string" ||
           !email.includes("@") || password.length < 8 || !host.trim() || !Number.isInteger(Number(port))) {
-        return new Response(JSON.stringify({ error: "Configuración SMTP inválida." }), { headers: { ...corsHeaders, "Content-Type": "application/json" }, status: 400 });
+        return new Response(JSON.stringify({ error: "Configuración SMTP inválida." }), { headers: { ...corsHeaders(req), "Content-Type": "application/json" }, status: 400 });
       }
       const { error } = await supabaseClient.from("corporate_email_settings").upsert({
         id: 1,
@@ -127,7 +122,7 @@ serve(async (req) => {
         updated_at: new Date().toISOString()
       });
       if (error) throw error;
-      return new Response(JSON.stringify({ message: "Configuración SMTP actualizada." }), { headers: { ...corsHeaders, "Content-Type": "application/json" }, status: 200 });
+      return new Response(JSON.stringify({ message: "Configuración SMTP actualizada." }), { headers: { ...corsHeaders(req), "Content-Type": "application/json" }, status: 200 });
     }
 
     const { target, subject, customHtml } = payload;
@@ -135,7 +130,7 @@ serve(async (req) => {
         subject.length > 200 || customHtml.length > 50_000) {
       return new Response(
         JSON.stringify({ error: "Asunto o contenido de correo inválido." }),
-        { headers: { ...corsHeaders, "Content-Type": "application/json" }, status: 400 }
+        { headers: { ...corsHeaders(req), "Content-Type": "application/json" }, status: 400 }
       );
     }
 
@@ -149,7 +144,7 @@ serve(async (req) => {
     if (smtpError || !smtpConfig) {
       return new Response(
         JSON.stringify({ error: "Configuración SMTP corporativa no configurada en la base de datos." }),
-        { headers: { ...corsHeaders, "Content-Type": "application/json" }, status: 500 }
+        { headers: { ...corsHeaders(req), "Content-Type": "application/json" }, status: 500 }
       );
     }
 
@@ -179,13 +174,13 @@ serve(async (req) => {
     if (emails.length === 0) {
       return new Response(
         JSON.stringify({ message: "No hay destinatarios registrados." }),
-        { headers: { ...corsHeaders, "Content-Type": "application/json" }, status: 200 }
+        { headers: { ...corsHeaders(req), "Content-Type": "application/json" }, status: 200 }
       );
     }
     if (emails.length > 500) {
       return new Response(
         JSON.stringify({ error: "El envío masivo supera el límite de 500 destinatarios." }),
-        { headers: { ...corsHeaders, "Content-Type": "application/json" }, status: 400 }
+        { headers: { ...corsHeaders(req), "Content-Type": "application/json" }, status: 400 }
       );
     }
 
@@ -230,14 +225,14 @@ serve(async (req) => {
 
     return new Response(
       JSON.stringify({ message: `¡Despacho completado! Se enviaron ${sentCount} de ${emails.length} correos con éxito.` }),
-      { headers: { ...corsHeaders, "Content-Type": "application/json" }, status: 200 }
+      { headers: { ...corsHeaders(req), "Content-Type": "application/json" }, status: 200 }
     );
 
   } catch (error) {
     console.error("Error en pablito-mailer:", error);
     return new Response(
       JSON.stringify({ error: error instanceof Error ? error.message : String(error) }),
-      { headers: { ...corsHeaders, "Content-Type": "application/json" }, status: 500 }
+      { headers: { ...corsHeaders(req), "Content-Type": "application/json" }, status: 500 }
     );
   }
 });

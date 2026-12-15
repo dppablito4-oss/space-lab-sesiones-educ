@@ -1,4 +1,3 @@
-import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { getAuthenticatedContext } from "../_shared/auth.ts";
 import { corsHeaders, jsonResponse, preflightResponse } from "../_shared/cors.ts";
 import {
@@ -13,6 +12,7 @@ import { createTrustedLinkedSnapshot, replaceLinkedSnapshot, requestedLinkedSnap
 import { fetchWithTimeout, gatewayAttemptTimeoutMs } from "../_shared/ai-runtime.ts";
 import { availableSessionQualities } from "../_shared/ai-capabilities.ts";
 import { AiCreditError, creditErrorPayload } from "../_shared/ai-credits.ts";
+import { internalGatewayHeaders } from "../_shared/internal-gateway.ts";
 
 interface GatewayAttempt {
   requestId: string;
@@ -207,6 +207,7 @@ async function handleRequest(req: Request): Promise<Response> {
           "apikey": apiKey,
           "Content-Type": "application/json",
           "X-AI-Gateway": "v1",
+          ...internalGatewayHeaders(),
           "X-AI-Parent-Request-Id": requestId,
           "X-AI-Timeout-Ms": String(attemptTimeout),
         },
@@ -301,7 +302,7 @@ async function handleRequest(req: Request): Promise<Response> {
   return new Response(responseBody, { status: responseStatus, headers: responseHeaders });
 }
 
-serve(async (req) => {
+Deno.serve(async (req) => {
   try {
     return await handleRequest(req);
   } catch (error) {

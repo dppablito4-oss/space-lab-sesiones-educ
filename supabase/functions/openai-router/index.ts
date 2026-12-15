@@ -1,6 +1,6 @@
-import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { getAuthenticatedContext } from "../_shared/auth.ts";
 import { preflightResponse, jsonResponse } from "../_shared/cors.ts";
+import { requireInternalGateway } from "../_shared/internal-gateway.ts";
 import { providerErrorResponse, providerTimeoutResponse, configurationErrorResponse, internalErrorResponse, entitlementErrorResponse } from "../_shared/ai-errors.ts";
 import { AiCreditError, completeAiUsage, creditErrorPayload, refundAiUsage, reserveAiCredits } from "../_shared/ai-credits.ts";
 import { buildPromptRequest, type BuiltPrompt } from "../_shared/prompt-builder.ts";
@@ -12,10 +12,12 @@ const ALLOWED_MODELS = new Set(["gpt-6-luna", "gpt-6.1-sol", "gpt-6-sol", "gpt-5
 const MAX_SOURCE_CHARS = 30_000;
 const MAX_IMAGE_BASE64_CHARS = 4 * 1024 * 1024;
 
-serve(async (req) => {
+Deno.serve(async (req) => {
   const preflight = preflightResponse(req);
   if (preflight) return preflight;
   if (req.method !== "POST") return jsonResponse(req, { error: "Método no permitido.", code: "METHOD_NOT_ALLOWED" }, 405);
+  const gatewayDenied = requireInternalGateway(req);
+  if (gatewayDenied) return gatewayDenied;
   const unavailable = aiAvailabilityResponse(req, "openai");
   if (unavailable) return unavailable;
 

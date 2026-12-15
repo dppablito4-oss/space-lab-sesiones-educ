@@ -1,6 +1,6 @@
-import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { getAuthenticatedContext } from "../_shared/auth.ts";
 import { preflightResponse, jsonResponse } from "../_shared/cors.ts";
+import { requireInternalGateway } from "../_shared/internal-gateway.ts";
 import { providerErrorResponse, providerTimeoutResponse, configurationErrorResponse, internalErrorResponse, entitlementErrorResponse } from "../_shared/ai-errors.ts";
 import { AiCreditError, completeAiUsage, creditErrorPayload, refundAiUsage, reserveAiCredits } from "../_shared/ai-credits.ts";
 import { buildPromptRequest, type BuiltPrompt } from "../_shared/prompt-builder.ts";
@@ -8,10 +8,12 @@ import { calculateProviderCostUsd } from "../_shared/model-catalog.ts";
 import { checkFeatureEntitlements, getRequiredFeatureKeys } from "../_shared/entitlements.ts";
 import { aiAvailabilityResponse, fetchWithTimeout, isAiTimeout, providerRequestTimeoutMs } from "../_shared/ai-runtime.ts";
 
-serve(async (req) => {
+Deno.serve(async (req) => {
   const preflight = preflightResponse(req);
   if (preflight) return preflight;
   if (req.method !== "POST") return jsonResponse(req, { error: "Método no permitido.", code: "METHOD_NOT_ALLOWED" }, 405);
+  const gatewayDenied = requireInternalGateway(req);
+  if (gatewayDenied) return gatewayDenied;
   const unavailable = aiAvailabilityResponse(req, "deepseek");
   if (unavailable) return unavailable;
 
