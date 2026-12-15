@@ -890,6 +890,7 @@ body[data-react-preview="wizard"] #chatbot-container { bottom: calc(84px + env(s
 @media (max-width: 520px) {
     #app-view .editor-header { padding-inline: 8px; }
     .editor-context .save-indicator { padding-inline: 4px; }
+    .editor-context .save-indicator .save-text { display: inline; white-space: nowrap; }
     #app-view .editor-mode-switch .ui-icon, #app-view .editor-commands summary .ui-icon:last-child:not(:first-child) { display: none; }
     #app-view .editor-commands summary { padding-inline: 7px; }
     #app-view .editor-commands { gap: 3px; }

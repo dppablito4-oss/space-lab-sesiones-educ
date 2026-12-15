@@ -73,7 +73,7 @@ def run() -> None:
             assert page.locator("#landing-view").is_visible()
 
             page.locator('[data-action="open-login"]').first.click()
-            assert page.locator("#auth-modal").is_visible()
+            page.locator("#auth-modal").wait_for(state="visible")
 
             # Una lectura local de autenticación bloqueada no debe ocultar ni
             # congelar el workspace provisional.
