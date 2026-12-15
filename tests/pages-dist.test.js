@@ -1,4 +1,4 @@
-const assert = require('assert');
+﻿const assert = require('assert');
 const { execFileSync } = require('child_process');
 const fs = require('fs');
 const os = require('os');
@@ -9,7 +9,7 @@ const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'spacelab-dist-test-'));
 
 try {
     const output = execFileSync(
-        'python3',
+        (process.platform === 'win32' ? 'python' : 'python3'),
         [path.join(ROOT, 'scripts/build_pages_dist.py'), '--out', tmpDir, '--verify'],
         { encoding: 'utf8' }
     );
@@ -17,7 +17,7 @@ try {
 
     // Verify public files exist
     for (const reqFile of ['index.html', 'admin.html', 'conexion.html', 'descargas_landing.html', 'CNAME', 'assets/react-ui/app.js']) {
-        assert(fs.existsSync(path.join(tmpDir, reqFile)), `Falta archivo público esperado: ${reqFile}`);
+        assert(fs.existsSync(path.join(tmpDir, reqFile)), `Falta archivo pÃºblico esperado: ${reqFile}`);
     }
 
     // Verify sensitive/internal paths are excluded
@@ -39,3 +39,4 @@ try {
 } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
 }
+

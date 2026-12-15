@@ -113,6 +113,11 @@ jobs:
           node tests/storage-conflicts.test.js
           node tests/auth-session-boundaries.test.js
           node tests/ai-provider-routing.test.js
+          node tests/p0-quick-wins.test.js
+          node tests/internal-gateway-guard.test.js
+          node tests/pages-dist.test.js
+          node tests/impeccable-design-system.test.js
+          node tests/bloque3-modernization.test.js
           node tests/theme.test.js
           node tests/app-utils.test.js
           node tests/local-export-client.test.js

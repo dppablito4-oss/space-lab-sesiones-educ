@@ -1,3 +1,6 @@
+-- AVISO: Archivo historico de referencia.
+-- La fuente de verdad oficial del esquema esta en supabase/migrations/.
+
 -- =======================================================
 -- Space Lab: Esquema de Base de Datos & Políticas RLS
 -- Motor: Supabase PostgreSQL
