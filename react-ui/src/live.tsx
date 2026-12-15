@@ -26,7 +26,7 @@ export function SessionCards() {
         <div className="home-session-main"><span className="home-session-symbol"><Icon name="file"/></span>
             <div className="home-session-copy"><strong>{item.title}</strong><span>{item.description}</span></div></div>
         <div className="home-session-actions"><time className="home-session-date" dateTime={item.lastSaved}>{item.date}</time>
-            <button type="button" className="btn btn-ghost btn-sm home-open-session" data-session-id={item.id}>Abrir <Icon name="arrow-right"/></button></div>
+            <button type="button" className="btn btn-secondary btn-sm home-open-session" data-session-id={item.id}>Abrir <Icon name="arrow-right"/></button></div>
     </article>)}</>;
 }
 

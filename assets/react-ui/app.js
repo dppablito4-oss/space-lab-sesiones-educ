@@ -13247,7 +13247,7 @@ function is({ bridge: e }) {
 						/* @__PURE__ */ (0, T.jsxs)("div", {
 							className: "sl-page-heading",
 							children: [/* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsx)("h1", { children: t.linked ? "Sesión vinculada" : "Planificar una sesión" }), /* @__PURE__ */ (0, T.jsx)("p", { children: "Configura el contexto, selecciona los aprendizajes y revisa tu sesión." })] }), /* @__PURE__ */ (0, T.jsxs)("button", {
-								className: "sl-advanced-link",
+								className: "sl-advanced-link btn-alternate",
 								type: "button",
 								onClick: () => e.showLegacy("advanced"),
 								children: [/* @__PURE__ */ (0, T.jsx)(P, { size: 17 }), /* @__PURE__ */ (0, T.jsx)("span", { children: "Modo avanzado" })]
@@ -13299,7 +13299,7 @@ function is({ bridge: e }) {
 				children: /* @__PURE__ */ (0, T.jsxs)("div", { children: [
 					/* @__PURE__ */ (0, T.jsxs)("button", {
 						type: "button",
-						className: "sl-back-button",
+						className: "sl-back-button btn-secondary",
 						onClick: () => u(n - 1),
 						disabled: n === 0 || t.busy,
 						children: [/* @__PURE__ */ (0, T.jsx)(ii, { size: 18 }), "Anterior"]
@@ -13901,7 +13901,7 @@ function ws() {
 				children: e.date
 			}), /* @__PURE__ */ (0, T.jsxs)("button", {
 				type: "button",
-				className: "btn btn-ghost btn-sm home-open-session",
+				className: "btn btn-secondary btn-sm home-open-session",
 				"data-session-id": e.id,
 				children: ["Abrir ", /* @__PURE__ */ (0, T.jsx)(Cs, { name: "arrow-right" })]
 			})]
@@ -15449,13 +15449,13 @@ function Rs() {
 								/* @__PURE__ */ (0, T.jsx)(Ps, {}),
 								/* @__PURE__ */ (0, T.jsx)("button", {
 									type: "button",
-									className: "btn btn-ghost landing-login",
+									className: "btn btn-secondary landing-login",
 									"data-action": "open-login",
 									children: "Iniciar sesión"
 								}),
 								/* @__PURE__ */ (0, T.jsx)("button", {
 									type: "button",
-									className: "btn btn-primary landing-editor",
+									className: "btn btn-secondary landing-editor",
 									"data-action": "enter-app",
 									children: "Ir al editor"
 								}),
@@ -15518,7 +15518,7 @@ function Rs() {
 										})]
 									}), /* @__PURE__ */ (0, T.jsx)("a", {
 										href: "#como-funciona",
-										className: "landing-outline",
+										className: "btn-alternate",
 										children: "Ver cómo funciona"
 									})]
 								})
@@ -15589,7 +15589,7 @@ function Rs() {
 							className: "landing-actions",
 							children: [/* @__PURE__ */ (0, T.jsxs)("a", {
 								href: "descargas_landing.html",
-								className: "landing-outline",
+								className: "btn-alternate",
 								children: [/* @__PURE__ */ (0, T.jsx)(Ei, {
 									size: 17,
 									"aria-hidden": "true"
@@ -15652,7 +15652,7 @@ function Rs() {
 										href: "https://wa.me/51918165428",
 										target: "_blank",
 										rel: "noopener noreferrer",
-										className: "landing-outline",
+										className: "btn-secondary",
 										children: [/* @__PURE__ */ (0, T.jsx)(Ji, {
 											size: 17,
 											"aria-hidden": "true"
@@ -15660,7 +15660,7 @@ function Rs() {
 									}),
 									/* @__PURE__ */ (0, T.jsxs)("a", {
 										href: "mailto:pabloclsa87@gmail.com",
-										className: "landing-outline",
+										className: "btn-secondary",
 										children: [/* @__PURE__ */ (0, T.jsx)(Wi, {
 											size: 17,
 											"aria-hidden": "true"
@@ -15670,7 +15670,7 @@ function Rs() {
 										href: "https://space.sypablitodp.site",
 										target: "_blank",
 										rel: "noopener noreferrer",
-										className: "landing-outline",
+										className: "landing-text-link",
 										children: [/* @__PURE__ */ (0, T.jsx)(Ai, {
 											size: 17,
 											"aria-hidden": "true"
@@ -15722,7 +15722,7 @@ function zs() {
 					children: [/* @__PURE__ */ (0, T.jsx)(Ps, {}), /* @__PURE__ */ (0, T.jsxs)("details", {
 						className: "command-menu home-account-menu",
 						children: [/* @__PURE__ */ (0, T.jsxs)("summary", {
-							className: "btn btn-ghost",
+							className: "btn btn-secondary",
 							"aria-label": "Menú de cuenta",
 							children: [
 								/* @__PURE__ */ (0, T.jsx)("span", {
@@ -15809,7 +15809,7 @@ function zs() {
 										/* @__PURE__ */ (0, T.jsxs)("button", {
 											type: "button",
 											id: "home-continue-session",
-											className: "btn btn-ghost home-secondary-button hidden",
+											className: "btn btn-alternate hidden",
 											"data-home-action": "continue-session",
 											children: ["Continuar último borrador", /* @__PURE__ */ (0, T.jsx)(oi, {
 												size: 17,
@@ -15819,7 +15819,7 @@ function zs() {
 										/* @__PURE__ */ (0, T.jsxs)("button", {
 											type: "button",
 											id: "home-resume-wizard",
-											className: "btn btn-ghost home-secondary-button hidden",
+											className: "btn btn-alternate hidden",
 											"data-home-action": "resume-wizard",
 											children: ["Continuar planificación", /* @__PURE__ */ (0, T.jsx)(oi, {
 												size: 17,
@@ -15854,7 +15854,7 @@ function zs() {
 						"aria-label": "Planificación",
 						children: /* @__PURE__ */ (0, T.jsx)("button", {
 							type: "button",
-							className: "btn btn-ghost",
+							className: "btn btn-secondary",
 							"data-open-planning": "",
 							children: "Unidades y Proyectos de aprendizaje"
 						})
@@ -15871,7 +15871,7 @@ function zs() {
 							}), /* @__PURE__ */ (0, T.jsx)("button", {
 								type: "button",
 								id: "home-toggle-all-sessions",
-								className: "btn btn-ghost btn-sm hidden",
+								className: "btn btn-secondary btn-sm hidden",
 								children: "Ver todas"
 							})]
 						}), /* @__PURE__ */ (0, T.jsx)("div", {
@@ -20842,452 +20842,148 @@ var Qs = (0, _.memo)(function() {
 function $s({ onReady: e }) {
 	return (0, _.useEffect)(() => e?.(), [e]), /* @__PURE__ */ (0, T.jsx)(Qs, {});
 }
-// react-ui/src/surfaces/Downloads.tsx
+// react-ui/src/surfaces/EngineHeader.tsx
 function ec() {
-	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [
-		"\n",
-		/* @__PURE__ */ (0, T.jsxs)("label", {
-			className: "theme-picker standalone-theme-picker",
-			title: "Tema de la aplicación",
-			children: [
-				"\n",
-				/* @__PURE__ */ (0, T.jsx)("span", {
-					className: "sr-only",
-					children: "Tema de la aplicación"
-				}),
-				"\n",
-				/* @__PURE__ */ (0, T.jsxs)("select", {
-					id: "theme-preference",
-					"aria-label": "Tema de la aplicación",
-					children: [
-						"\n",
-						/* @__PURE__ */ (0, T.jsx)("option", {
-							value: "system",
-							children: "Sistema"
-						}),
-						"\n",
-						/* @__PURE__ */ (0, T.jsx)("option", {
-							value: "light",
-							children: "Claro"
-						}),
-						"\n",
-						/* @__PURE__ */ (0, T.jsx)("option", {
-							value: "dark",
-							children: "Oscuro"
-						}),
-						"\n"
-					]
-				}),
-				"\n"
-			]
-		}),
-		"\n",
-		/* @__PURE__ */ (0, T.jsx)("div", { className: "stars" }),
-		"\n",
-		/* @__PURE__ */ (0, T.jsx)("div", { className: "stars-anim" }),
-		"\n",
-		/* @__PURE__ */ (0, T.jsx)("div", { className: "glow-orb-1" }),
-		"\n",
-		/* @__PURE__ */ (0, T.jsx)("div", { className: "glow-orb-2" }),
-		"\n",
-		/* @__PURE__ */ (0, T.jsxs)("div", {
-			className: "container",
-			children: [
-				"\n",
-				/* @__PURE__ */ (0, T.jsxs)("div", {
-					className: "card",
-					children: [
-						"\n",
-						/* @__PURE__ */ (0, T.jsx)("h1", { children: "S.Y. PABLITO_DP" }),
-						"\n",
-						/* @__PURE__ */ (0, T.jsx)("div", {
-							className: "version",
-							children: "> Motor de Exportación Local v1.4.5"
-						}),
-						"\n",
-						/* @__PURE__ */ (0, T.jsx)("p", { children: "\n                Activa el motor de exportación local en Windows para generar PDF en A4 y documentos de Word (.docx) editables desde la web, con tablas y fórmulas matemáticas.\n            " }),
-						"\n",
-						"\n",
-						/* @__PURE__ */ (0, T.jsxs)("a", {
-							href: "https://github.com/dppablito4-oss/space-lab-sesiones-educ/releases/download/v1.4.5/pablitopyhost.exe",
-							className: "btn-download",
-							children: [
-								"\n",
-								/* @__PURE__ */ (0, T.jsxs)("svg", {
-									className: "download-icon",
-									viewBox: "0 0 24 24",
-									fill: "none",
-									stroke: "currentColor",
-									strokeWidth: "2.5",
-									children: [
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("path", { d: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" }),
-										"\n"
-									]
-								}),
-								"\n",
-								/* @__PURE__ */ (0, T.jsx)("span", { children: "DESCARGAR MOTOR DE EXPORTACIÓN" }),
-								"\n"
-							]
-						}),
-						"\n",
-						"\n",
-						/* @__PURE__ */ (0, T.jsxs)("div", {
-							className: "mockup-terminal",
-							children: [
-								"\n",
-								/* @__PURE__ */ (0, T.jsxs)("div", {
-									className: "terminal-header",
-									children: [
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("div", { className: "terminal-dot red" }),
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("div", { className: "terminal-dot yellow" }),
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("div", { className: "terminal-dot green" }),
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("span", {
-											className: "terminal-title",
-											children: "pablitopyhost.exe"
-										}),
-										"\n"
-									]
-								}),
-								"\n",
-								/* @__PURE__ */ (0, T.jsxs)("div", {
-									className: "terminal-body",
-									children: [
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("span", {
-											className: "t-cyan",
-											children: "S.Y. PABLITO_DP - Servidor Local v1.4.5"
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("span", {
-											className: "t-muted",
-											children: "Escaneando motor de renderizado Chromium..."
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("span", {
-											className: "t-green",
-											children: "[LISTO] Motor Chromium extraído y disponible en ./bin/chrome-win/"
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("span", {
-											className: "t-muted",
-											children: "Iniciando servidor local en el puerto 8000..."
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("span", {
-											className: "t-magenta",
-											children: "[MOTOR ONLINE] Servidor de exportación disponible en http://localhost:8000"
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("span", {
-											className: "t-yellow",
-											children: "[IMPORTANTE] Mantén esta ventana abierta en segundo plano."
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("span", {
-											className: "t-green",
-											children: "[CONECTADO] El enlace de seguridad fue establecido con la web."
-										}),
-										"\n"
-									]
-								}),
-								"\n"
-							]
-						}),
-						"\n",
-						/* @__PURE__ */ (0, T.jsx)("div", { className: "divider" }),
-						"\n",
-						/* @__PURE__ */ (0, T.jsxs)("div", {
-							className: "steps-container",
-							children: [
-								"\n",
-								/* @__PURE__ */ (0, T.jsx)("div", {
-									className: "steps-title",
-									children: "\n                    GUÍA DE INICIO RÁPIDO:\n                "
-								}),
-								"\n",
-								/* @__PURE__ */ (0, T.jsxs)("div", {
-									className: "install-steps",
-									children: [
-										"\n",
-										/* @__PURE__ */ (0, T.jsxs)("div", {
-											className: "install-step",
-											children: [
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("div", {
-													className: "step-num",
-													children: "1"
-												}),
-												"\n",
-												/* @__PURE__ */ (0, T.jsxs)("div", {
-													className: "step-text",
-													children: [
-														"Descarga el archivo ",
-														/* @__PURE__ */ (0, T.jsx)("strong", { children: "pablitopyhost.exe" }),
-														" desde el botón superior."
-													]
-												}),
-												"\n"
-											]
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsxs)("div", {
-											className: "install-step",
-											children: [
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("div", {
-													className: "step-num",
-													children: "2"
-												}),
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("div", {
-													className: "step-text",
-													children: "Ejecuta el archivo. Verás iniciarse la terminal hacker de color negro profundo."
-												}),
-												"\n"
-											]
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsxs)("div", {
-											className: "install-step",
-											children: [
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("div", {
-													className: "step-num",
-													children: "3"
-												}),
-												"\n",
-												/* @__PURE__ */ (0, T.jsxs)("div", {
-													className: "step-text",
-													children: [
-														"Haz clic en el enlace ",
-														/* @__PURE__ */ (0, T.jsx)("strong", { children: "[ CLIC AQUÍ PARA VINCULAR ]" }),
-														" dentro de la consola para emparejar tu navegador."
-													]
-												}),
-												"\n"
-											]
-										}),
-										"\n"
-									]
-								}),
-								"\n"
-							]
-						}),
-						"\n",
-						/* @__PURE__ */ (0, T.jsxs)("div", {
-							className: "warning-box",
-							children: [
-								"\n",
-								/* @__PURE__ */ (0, T.jsx)("div", {
-									className: "warning-title",
-									children: "NOTA DE SEGURIDAD (Windows SmartScreen):"
-								}),
-								"\n",
-								/* @__PURE__ */ (0, T.jsxs)("ul", {
-									className: "warning-steps-list",
-									children: [
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("li", { children: "Al ser una aplicación de desarrollo independiente (no firmada digitalmente), Windows podría lanzar una advertencia." }),
-										"\n",
-										/* @__PURE__ */ (0, T.jsxs)("li", { children: [
-											"Comprueba el origen y el hash de la descarga indicados abajo. Para continuar, haz clic en ",
-											/* @__PURE__ */ (0, T.jsx)("strong", { children: "\"Más información\"" }),
-											"."
-										] }),
-										"\n",
-										/* @__PURE__ */ (0, T.jsxs)("li", { children: [
-											"Presiona el botón ",
-											/* @__PURE__ */ (0, T.jsx)("strong", { children: "\"Ejecutar de todas formas\"" }),
-											" para iniciar el puente de exportación local."
-										] }),
-										"\n"
-									]
-								}),
-								"\n"
-							]
-						}),
-						"\n",
-						/* @__PURE__ */ (0, T.jsxs)("div", {
-							className: "verify-box",
-							style: {
-								background: "rgba(6, 182, 212, 0.03)",
-								border: "1px solid rgba(6, 182, 212, 0.2)",
-								borderRadius: "16px",
-								padding: "24px",
-								textAlign: "left",
-								marginTop: "25px"
-							},
-							children: [
-								"\n",
-								/* @__PURE__ */ (0, T.jsxs)("div", {
-									style: {
-										color: "var(--cyan)",
-										fontWeight: "700",
-										fontSize: "0.98rem",
-										marginBottom: "12px",
-										display: "flex",
-										alignItems: "center",
-										gap: "8px"
-									},
-									children: [
-										"\n",
-										/* @__PURE__ */ (0, T.jsxs)("svg", {
-											width: "20",
-											height: "20",
-											viewBox: "0 0 24 24",
-											fill: "none",
-											stroke: "currentColor",
-											strokeWidth: "2",
-											children: [/* @__PURE__ */ (0, T.jsx)("path", { d: "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" }), /* @__PURE__ */ (0, T.jsx)("polyline", { points: "9 12 11 14 15 10" })]
-										}),
-										"\n                    VERIFICACIÓN DE INTEGRIDAD Y SEGURIDAD\n                "
-									]
-								}),
-								"\n",
-								/* @__PURE__ */ (0, T.jsx)("div", {
-									style: {
-										fontSize: "0.88rem",
-										color: "#cbd5e1",
-										lineHeight: "1.6",
-										marginBottom: "12px"
-									},
-									children: "\n                    Comprueba que el SHA-256 de tu descarga coincida con el ejecutable publicado y compilado en GitHub Actions:\n                "
-								}),
-								"\n",
-								/* @__PURE__ */ (0, T.jsxs)("div", {
-									style: {
-										background: "rgba(0,0,0,0.5)",
-										padding: "12px",
-										borderRadius: "8px",
-										fontFamily: "'Fira Code', monospace",
-										fontSize: "0.78rem",
-										wordBreak: "break-all",
-										color: "#a5f3fc",
-										border: "1px solid rgba(6, 182, 212, 0.2)",
-										marginBottom: "14px"
-									},
-									children: [
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("span", {
-											style: {
-												color: "#64748b",
-												display: "block",
-												fontSize: "0.7rem",
-												textTransform: "uppercase"
-											},
-											children: "Hash SHA-256 Oficial:"
-										}),
-										"\n                    46F3CABDE6A5B58C8F59D5E15E811E33C7D66917DA84D9BA5A53BCD34620BDAB\n                "
-									]
-								}),
-								"\n",
-								/* @__PURE__ */ (0, T.jsxs)("div", {
-									style: {
-										fontSize: "0.82rem",
-										color: "#94a3b8",
-										display: "flex",
-										flexDirection: "column",
-										gap: "6px"
-									},
-									children: [
-										"\n",
-										/* @__PURE__ */ (0, T.jsxs)("div", { children: [
-											"• ",
-											/* @__PURE__ */ (0, T.jsx)("strong", { children: "Versión:" }),
-											" v1.4.5 | ",
-											/* @__PURE__ */ (0, T.jsx)("strong", { children: "Publicación:" }),
-											" 2026-10-24 02:24 UTC | ",
-											/* @__PURE__ */ (0, T.jsx)("strong", { children: "Tamaño:" }),
-											" 106.536.121 bytes"
-										] }),
-										"\n",
-										/* @__PURE__ */ (0, T.jsxs)("div", { children: [
-											"• ",
-											/* @__PURE__ */ (0, T.jsx)("strong", { children: "Código fuente público:" }),
-											" ",
-											/* @__PURE__ */ (0, T.jsx)("a", {
-												href: "https://github.com/dppablito4-oss/space-lab-sesiones-educ/tree/v1.4.5/backend",
-												target: "_blank",
-												rel: "noopener noreferrer",
-												style: {
-													color: "var(--cyan)",
-													textDecoration: "underline"
-												},
-												children: "Ver backend en GitHub"
-											})
-										] }),
-										"\n",
-										/* @__PURE__ */ (0, T.jsxs)("div", { children: [
-											"• ",
-											/* @__PURE__ */ (0, T.jsx)("strong", { children: "Auditoría técnica:" }),
-											" ",
-											/* @__PURE__ */ (0, T.jsx)("a", {
-												href: "https://github.com/dppablito4-oss/space-lab-sesiones-educ/blob/main/docs/reports/AUDITORIA_SEGURIDAD_MOTOR_LOCAL.md",
-												target: "_blank",
-												rel: "noopener noreferrer",
-												style: {
-													color: "var(--cyan)",
-													textDecoration: "underline"
-												},
-												children: "Reporte de Seguridad y Aislamiento"
-											})
-										] }),
-										"\n"
-									]
-								}),
-								"\n"
-							]
-						}),
-						"\n"
-					]
-				}),
-				"\n"
-			]
-		}),
-		"\n"
-	] });
-}
-// react-ui/src/ConnectionPage.tsx
-function tc() {
-	let [e, t] = (0, _.useState)("system"), n = () => window.SpaceLabTheme;
-	return (0, _.useEffect)(() => {
-		t(n()?.getPreference() || "system");
-	}, []), /* @__PURE__ */ (0, T.jsxs)("label", {
-		className: "theme-picker standalone-theme-picker",
-		title: "Tema de la aplicación",
-		children: [/* @__PURE__ */ (0, T.jsx)("span", {
-			className: "sr-only",
-			children: "Tema de la aplicación"
-		}), /* @__PURE__ */ (0, T.jsxs)("select", {
-			id: "theme-preference",
-			"aria-label": "Tema de la aplicación",
-			value: e,
-			onChange: (e) => {
-				t(e.target.value), n()?.setPreference(e.target.value);
-			},
-			children: [
-				/* @__PURE__ */ (0, T.jsx)("option", {
-					value: "system",
-					children: "Sistema"
-				}),
-				/* @__PURE__ */ (0, T.jsx)("option", {
-					value: "light",
-					children: "Claro"
-				}),
-				/* @__PURE__ */ (0, T.jsx)("option", {
-					value: "dark",
-					children: "Oscuro"
-				})
-			]
+	return /* @__PURE__ */ (0, T.jsxs)("header", {
+		className: "engine-header",
+		children: [/* @__PURE__ */ (0, T.jsxs)("a", {
+			className: "engine-brand",
+			href: "./",
+			children: [/* @__PURE__ */ (0, T.jsx)("img", {
+				src: "assets/favicon.svg",
+				alt: "",
+				width: "33",
+				height: "33"
+			}), /* @__PURE__ */ (0, T.jsx)("span", { children: "Space Lab" })]
+		}), /* @__PURE__ */ (0, T.jsxs)("label", {
+			className: "engine-theme",
+			children: [/* @__PURE__ */ (0, T.jsx)("span", { children: "Tema" }), /* @__PURE__ */ (0, T.jsxs)("select", {
+				id: "theme-preference",
+				"aria-label": "Tema de la aplicación",
+				children: [
+					/* @__PURE__ */ (0, T.jsx)("option", {
+						value: "system",
+						children: "Sistema"
+					}),
+					/* @__PURE__ */ (0, T.jsx)("option", {
+						value: "light",
+						children: "Claro"
+					}),
+					/* @__PURE__ */ (0, T.jsx)("option", {
+						value: "dark",
+						children: "Oscuro"
+					})
+				]
+			})]
 		})]
 	});
 }
-function nc() {
+// react-ui/src/surfaces/Downloads.tsx
+var tc = "v1.4.5", nc = "46F3CABDE6A5B58C8F59D5E15E811E33C7D66917DA84D9BA5A53BCD34620BDAB";
+function rc() {
+	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [/* @__PURE__ */ (0, T.jsx)(ec, {}), /* @__PURE__ */ (0, T.jsxs)("main", {
+		className: "engine-main",
+		"aria-labelledby": "download-title",
+		children: [
+			/* @__PURE__ */ (0, T.jsxs)("section", {
+				className: "engine-card",
+				children: [
+					/* @__PURE__ */ (0, T.jsxs)("p", {
+						className: "version",
+						children: ["Windows · ", tc]
+					}),
+					/* @__PURE__ */ (0, T.jsx)("h1", {
+						id: "download-title",
+						children: "Motor de exportación local"
+					}),
+					/* @__PURE__ */ (0, T.jsx)("p", { children: "Exporta sesiones a PDF en A4 y Word editable con sus tablas y fórmulas desde Space Lab." }),
+					/* @__PURE__ */ (0, T.jsxs)("div", {
+						className: "engine-actions",
+						children: [/* @__PURE__ */ (0, T.jsxs)("a", {
+							href: `https://github.com/dppablito4-oss/space-lab-sesiones-educ/releases/download/${tc}/pablitopyhost.exe`,
+							className: "btn-download",
+							children: [/* @__PURE__ */ (0, T.jsx)(Ei, {
+								size: 19,
+								"aria-hidden": "true"
+							}), " Descargar para Windows"]
+						}), /* @__PURE__ */ (0, T.jsx)("a", {
+							className: "btn-alternate",
+							href: "#instalacion",
+							children: "Ver cómo instalar"
+						})]
+					})
+				]
+			}),
+			/* @__PURE__ */ (0, T.jsxs)("section", {
+				className: "engine-card",
+				id: "instalacion",
+				"aria-labelledby": "install-title",
+				children: [
+					/* @__PURE__ */ (0, T.jsx)("h2", {
+						id: "install-title",
+						children: "Instala y vincula el motor"
+					}),
+					/* @__PURE__ */ (0, T.jsxs)("ol", {
+						className: "engine-steps",
+						children: [
+							/* @__PURE__ */ (0, T.jsxs)("li", { children: [
+								"Descarga ",
+								/* @__PURE__ */ (0, T.jsx)("strong", { children: "pablitopyhost.exe" }),
+								" y comprueba su hash SHA-256 con el valor publicado abajo."
+							] }),
+							/* @__PURE__ */ (0, T.jsx)("li", { children: "Ejecuta el archivo y mantén abierta la ventana del motor durante la exportación." }),
+							/* @__PURE__ */ (0, T.jsxs)("li", { children: [
+								"Abre el enlace de vinculación que muestra el motor y elige ",
+								/* @__PURE__ */ (0, T.jsx)("strong", { children: "Vincular con Motor Local" }),
+								"."
+							] })
+						]
+					}),
+					/* @__PURE__ */ (0, T.jsxs)("details", {
+						className: "engine-details",
+						children: [/* @__PURE__ */ (0, T.jsx)("summary", { children: "Si Windows SmartScreen bloquea el archivo" }), /* @__PURE__ */ (0, T.jsxs)("p", { children: [
+							"Windows puede mostrar una advertencia porque el ejecutable no cuenta con firma digital. Tras verificar la descarga, elige ",
+							/* @__PURE__ */ (0, T.jsx)("strong", { children: "Más información" }),
+							" y luego ",
+							/* @__PURE__ */ (0, T.jsx)("strong", { children: "Ejecutar de todas formas" }),
+							"."
+						] })]
+					})
+				]
+			}),
+			/* @__PURE__ */ (0, T.jsxs)("section", {
+				className: "engine-card",
+				"aria-labelledby": "checksum-title",
+				children: [
+					/* @__PURE__ */ (0, T.jsx)("h2", {
+						id: "checksum-title",
+						children: "Verifica la descarga"
+					}),
+					/* @__PURE__ */ (0, T.jsxs)("dl", {
+						className: "engine-facts",
+						children: [
+							/* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsx)("dt", { children: "Hash SHA-256" }), /* @__PURE__ */ (0, T.jsx)("dd", { children: /* @__PURE__ */ (0, T.jsx)("code", { children: nc }) })] }),
+							/* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsx)("dt", { children: "Publicación" }), /* @__PURE__ */ (0, T.jsx)("dd", { children: "24 de octubre de 2026, 02:24 UTC" })] }),
+							/* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsx)("dt", { children: "Tamaño" }), /* @__PURE__ */ (0, T.jsx)("dd", { children: "106.536.121 bytes" })] })
+						]
+					}),
+					/* @__PURE__ */ (0, T.jsxs)("div", {
+						className: "engine-links",
+						children: [/* @__PURE__ */ (0, T.jsx)("a", {
+							href: `https://github.com/dppablito4-oss/space-lab-sesiones-educ/tree/${tc}/backend`,
+							children: "Código fuente en GitHub"
+						}), /* @__PURE__ */ (0, T.jsx)("a", {
+							href: "https://github.com/dppablito4-oss/space-lab-sesiones-educ/blob/main/docs/reports/AUDITORIA_SEGURIDAD_MOTOR_LOCAL.md",
+							children: "Auditoría técnica"
+						})]
+					})
+				]
+			})
+		]
+	})] });
+}
+// react-ui/src/ConnectionPage.tsx
+function ic() {
 	let [e, t] = (0, _.useState)("ready"), [n, r] = (0, _.useState)(""), i = (0, _.useRef)(""), a = (0, _.useRef)(null);
 	(0, _.useEffect)(() => (i.current = new URLSearchParams(window.location.search).get("token") || "", i.current || (t("error"), r("Falta el token de enlace seguro. Asegúrate de abrir la URL enviada por el ejecutable.")), () => a.current?.abort()), []), (0, _.useEffect)(() => {
 		if (e !== "connected") return;
@@ -21316,92 +21012,58 @@ function nc() {
 			t("error"), r(e instanceof Error && e.message === "TOKEN_EXPIRED" ? "El token de enlace está vencido. Abre de nuevo el enlace de vinculación en pablitopyhost.exe." : "No se pudo establecer la conexión segura. Mantén abierto pablitopyhost.exe y permite a este sitio conectarse al motor local antes de reintentar.");
 		}
 	}
-	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [
-		/* @__PURE__ */ (0, T.jsx)(tc, {}),
-		/* @__PURE__ */ (0, T.jsx)("div", { className: "grid-bg" }),
-		/* @__PURE__ */ (0, T.jsx)("div", {
-			className: "container",
-			children: /* @__PURE__ */ (0, T.jsxs)("div", {
-				id: "card",
-				className: "glass-card",
-				children: [
-					/* @__PURE__ */ (0, T.jsxs)("div", {
-						id: "link-box",
-						className: `link-animation-box${e === "connected" ? " connected" : ""}`,
-						children: [
-							/* @__PURE__ */ (0, T.jsx)("div", {
-								className: "node node-left",
-								title: "Navegador web",
-								children: /* @__PURE__ */ (0, T.jsxs)("svg", {
-									viewBox: "0 0 24 24",
-									"aria-hidden": "true",
-									children: [/* @__PURE__ */ (0, T.jsx)("circle", {
-										cx: "12",
-										cy: "12",
-										r: "9"
-									}), /* @__PURE__ */ (0, T.jsx)("path", { d: "M3 12h18M12 3c3 3.5 3 14 0 18M12 3c-3 3.5-3 14 0 18" })]
-								})
-							}),
-							/* @__PURE__ */ (0, T.jsx)("div", {
-								className: "connection-beam",
-								children: /* @__PURE__ */ (0, T.jsx)("div", { className: "connection-pulse" })
-							}),
-							/* @__PURE__ */ (0, T.jsx)("div", {
-								className: "node node-right",
-								title: "Motor local",
-								children: /* @__PURE__ */ (0, T.jsxs)("svg", {
-									viewBox: "0 0 24 24",
-									"aria-hidden": "true",
-									children: [/* @__PURE__ */ (0, T.jsx)("rect", {
-										x: "4",
-										y: "5",
-										width: "16",
-										height: "14",
-										rx: "2"
-									}), /* @__PURE__ */ (0, T.jsx)("path", { d: "M8 9h8M8 13h5M8 17h3" })]
-								})
-							})
-						]
-					}),
-					/* @__PURE__ */ (0, T.jsx)("h1", {
-						id: "title",
-						children: e === "connected" ? "Motor Enlazado" : "Enlazar Motor Local"
-					}),
-					/* @__PURE__ */ (0, T.jsx)("p", {
-						id: "description",
-						children: e === "connected" ? "El motor de exportación local en Python ha sido vinculado correctamente. Redirigiéndote al editor..." : "Detectamos una solicitud de conexión segura para activar la exportación premium (PDF impecable y Word nativo)."
-					}),
-					/* @__PURE__ */ (0, T.jsx)("button", {
+	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [/* @__PURE__ */ (0, T.jsx)(ec, {}), /* @__PURE__ */ (0, T.jsx)("main", {
+		className: "engine-main",
+		"aria-labelledby": "title",
+		children: /* @__PURE__ */ (0, T.jsxs)("section", {
+			id: "card",
+			className: "engine-card",
+			children: [
+				/* @__PURE__ */ (0, T.jsx)("h1", {
+					id: "title",
+					children: e === "connected" ? "Motor Enlazado" : "Enlazar motor local"
+				}),
+				/* @__PURE__ */ (0, T.jsx)("p", {
+					id: "description",
+					children: e === "connected" ? "El motor local está vinculado. El editor se abrirá en unos segundos." : "Mantén abierto el motor de exportación en Windows y vincúlalo con este navegador."
+				}),
+				/* @__PURE__ */ (0, T.jsx)("div", {
+					id: "status-message",
+					className: "engine-status",
+					role: "status",
+					children: n
+				}),
+				/* @__PURE__ */ (0, T.jsxs)("div", {
+					className: "engine-actions",
+					children: [/* @__PURE__ */ (0, T.jsx)("button", {
 						id: "btn-connect",
-						className: `btn-connect${e === "connected" ? " btn-success" : ""}`,
+						className: "btn-primary",
+						type: "button",
 						onClick: () => void o(),
 						disabled: e === "checking" || e === "connected" || e === "error" && !i.current,
 						children: /* @__PURE__ */ (0, T.jsx)("span", {
 							id: "btn-text",
-							children: e === "checking" ? "Comprobando conexión..." : e === "connected" ? "¡Enlace Exitoso!" : "Vincular con Motor Local"
+							children: e === "checking" ? "Comprobando conexión…" : e === "connected" ? "Conexión verificada" : "Vincular con Motor Local"
 						})
-					}),
-					/* @__PURE__ */ (0, T.jsx)("div", {
-						id: "status-message",
-						className: n ? "status-alert alert-error" : "status-alert",
-						role: "status",
-						style: n ? { display: "block" } : void 0,
-						children: n
-					}),
-					/* @__PURE__ */ (0, T.jsxs)("div", {
-						className: "footer-info",
-						children: ["Desarrollado por Samuel Pablo | ", /* @__PURE__ */ (0, T.jsx)("a", {
-							href: "./",
-							children: "Ir al Panel de Control"
-						})]
+					}), /* @__PURE__ */ (0, T.jsx)("a", {
+						className: "btn-alternate",
+						href: "descargas_landing.html",
+						children: "Descargar motor local"
+					})]
+				}),
+				/* @__PURE__ */ (0, T.jsx)("div", {
+					className: "engine-links",
+					children: /* @__PURE__ */ (0, T.jsx)("a", {
+						href: "./",
+						children: "Volver a Space Lab"
 					})
-				]
-			})
+				})
+			]
 		})
-	] });
+	})] });
 }
 // react-ui/src/runtime.ts
-async function rc() {
+async function ac() {
 	let e = window.SpaceLabFrontend;
 	if (!window.SpaceLabControllerBoot) throw Error("No se cargó el arranque de la aplicación.");
 	await window.SpaceLabControllerBoot.start(), document.querySelectorAll("[data-theme-selector],#theme-preference").forEach((e) => {
@@ -21409,7 +21071,7 @@ async function rc() {
 		t && (e.value = t.getPreference(), e.addEventListener("change", () => t.setPreference(e.value)));
 	}), e.ready = !0, window.dispatchEvent(new CustomEvent("spacelab:frontend-ready"));
 }
-function ic() {
+function oc() {
 	let e = window.matchMedia("(prefers-reduced-motion: reduce)"), t, n = (n) => {
 		if (e.matches) return;
 		let r = n.detail?.view, i = r === "app" ? document.querySelector("#app-view .preview-area") : r === "home" ? document.getElementById("home-main") : r ? document.getElementById(`${r}-view`) : document.querySelector(".sl-main");
@@ -21429,7 +21091,7 @@ function ic() {
 	};
 }
 // react-ui/src/main.tsx
-function ac() {
+function sc() {
 	let e = document.getElementById("react-preview-root");
 	if (!e || new URLSearchParams(location.search).get("ui") === "legacy") return;
 	[
@@ -21444,17 +21106,17 @@ function ac() {
 	}
 	n();
 }
-var oc = document.getElementById("frontend-root"), sc = document.getElementById("standalone-root");
-window.SpaceLabFrontend?.mode === "recovery" || (sc ? (0, v.hydrateRoot)(sc, sc.dataset.page === "Downloads" ? /* @__PURE__ */ (0, T.jsx)(ec, {}) : /* @__PURE__ */ (0, T.jsx)(nc, {})) : oc ? (window.SpaceLabFrontend = {
+var cc = document.getElementById("frontend-root"), lc = document.getElementById("standalone-root");
+window.SpaceLabFrontend?.mode === "recovery" || (lc ? (0, v.hydrateRoot)(lc, lc.dataset.page === "Downloads" ? /* @__PURE__ */ (0, T.jsx)(rc, {}) : /* @__PURE__ */ (0, T.jsx)(ic, {})) : cc ? (window.SpaceLabFrontend = {
 	hydrated: !1,
 	ready: !1,
 	failures: []
-}, (0, v.hydrateRoot)(oc, /* @__PURE__ */ (0, T.jsx)($s, { onReady: () => {
+}, (0, v.hydrateRoot)(cc, /* @__PURE__ */ (0, T.jsx)($s, { onReady: () => {
 	window.SpaceLabFrontend.hydrated = !0, Ds();
-	let e = ic(), t = hs();
-	return rc().then(ac), () => {
+	let e = oc(), t = hs();
+	return ac().then(sc), () => {
 		e(), t();
 	};
 } }), { onRecoverableError(e) {
 	window.SpaceLabFrontend.failures.push("hydration"), console.error("Frontend hydration failed", e);
-} })) : ac());
+} })) : sc());

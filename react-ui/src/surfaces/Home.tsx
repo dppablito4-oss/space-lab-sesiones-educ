@@ -10,7 +10,7 @@ export function Home() {
         <div className="home-account">
             <ThemeToggle/>
             <details className="command-menu home-account-menu">
-                <summary className="btn btn-ghost" aria-label="Menú de cuenta">
+                <summary className="btn btn-secondary" aria-label="Menú de cuenta">
                     <span id="home-account-avatar" className="home-account-avatar" aria-hidden="true">D</span>
                     <span id="home-account-name">Docente</span><ChevronDown size={16} aria-hidden="true"/>
                 </summary>
@@ -30,8 +30,8 @@ export function Home() {
                 <p>Consulta tus sesiones y retoma la planificación de tu próxima clase.</p>
                 <div className="home-primary-actions">
                     <button type="button" id="home-new-session" className="btn btn-primary home-primary-button" data-home-action="new-session"><Plus size={19} aria-hidden="true"/><span>Crear mi primera sesión</span></button>
-                    <button type="button" id="home-continue-session" className="btn btn-ghost home-secondary-button hidden" data-home-action="continue-session">Continuar último borrador<ArrowRight size={17} aria-hidden="true"/></button>
-                    <button type="button" id="home-resume-wizard" className="btn btn-ghost home-secondary-button hidden" data-home-action="resume-wizard">Continuar planificación<ArrowRight size={17} aria-hidden="true"/></button>
+                    <button type="button" id="home-continue-session" className="btn btn-alternate hidden" data-home-action="continue-session">Continuar último borrador<ArrowRight size={17} aria-hidden="true"/></button>
+                    <button type="button" id="home-resume-wizard" className="btn btn-alternate hidden" data-home-action="resume-wizard">Continuar planificación<ArrowRight size={17} aria-hidden="true"/></button>
                 </div>
             </div>
         </section>
@@ -41,12 +41,12 @@ export function Home() {
             <div><dt>Plan actual</dt><dd id="home-plan-name">Docente</dd></div>
         </dl>
         <nav className="home-fallback-nav" aria-label="Planificación">
-            <button type="button" className="btn btn-ghost" data-open-planning="">Unidades y Proyectos de aprendizaje</button>
+            <button type="button" className="btn btn-secondary" data-open-planning="">Unidades y Proyectos de aprendizaje</button>
         </nav>
         <section id="home-sessions-section" className="home-section home-sessions-section" aria-labelledby="home-sessions-title">
             <div className="home-section-heading">
                 <h2 id="home-sessions-title">Mis sesiones</h2>
-                <button type="button" id="home-toggle-all-sessions" className="btn btn-ghost btn-sm hidden">Ver todas</button>
+                <button type="button" id="home-toggle-all-sessions" className="btn btn-secondary btn-sm hidden">Ver todas</button>
             </div>
             <div id="home-session-list" className="home-session-list" aria-live="polite"><SessionCards/></div>
         </section>

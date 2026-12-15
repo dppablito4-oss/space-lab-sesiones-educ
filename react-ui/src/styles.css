@@ -10,11 +10,6 @@
     --sl-warning: var(--color-accent-warm);
     --sl-warning-bg: var(--color-accent-warm-bg);
     --sl-surface: var(--color-card-surface);
-    --sl-blue: var(--color-card-surface);
-    --sl-mint: var(--color-primary-dim);
-    --sl-lilac: var(--color-card-surface);
-    --sl-selected-surface: var(--color-primary-dim);
-    --sl-selected-border: var(--color-primary);
     --sl-action: var(--color-primary);
     --sl-action-hover: var(--color-primary-hover);
     --sl-action-text: var(--color-primary-foreground);
@@ -59,12 +54,11 @@ body[data-react-preview] #toast-container {bottom:calc(112px + env(safe-area-ins
 .sl-planning-surface .planning-library {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;}
 .sl-planning-surface .planning-card {margin:0;padding:22px;background:var(--sl-bg);}
 .sl-planning-surface .planning-ai-choice {padding:32px;border:1px solid var(--sl-border);border-radius:16px;background:var(--sl-bg);}
-.sl-planning-surface .planning-shell > .planning-actions {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));}
-.sl-planning-surface .planning-shell > .planning-actions button {min-height:96px;background:var(--sl-soft);border:1px solid var(--sl-border);border-radius:14px;color:var(--sl-primary);font-weight:650;}
+.sl-planning-surface .planning-shell > .planning-actions {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));}
+.sl-planning-surface .planning-shell > .planning-actions button {min-height:64px;}
 .sl-planning-surface .planning-field > span {font-size:13px;font-weight:600;}
 .sl-planning-surface .planning-field input,.sl-planning-surface .planning-field select,.sl-planning-surface .planning-field textarea {border:1px solid var(--color-border-control);border-radius:10px;min-height:44px;background:var(--sl-card);color:var(--sl-text);}
 .sl-planning-surface .planning-form-card {box-shadow:none;}
-.sl-planning-surface .planning-step[aria-current="step"] {color:var(--sl-primary);}
 @media(max-width:1000px) {
     .sl-planning-surface {padding:16px;}
     .sl-planning-surface .planning-studio-layout {display:flex;flex-direction:column;}
@@ -80,8 +74,6 @@ body[data-react-preview] #toast-container {bottom:calc(112px + env(safe-area-ins
     .sl-planning-surface {padding:10px;}
     .sl-planning-surface .planning-grid {grid-template-columns:1fr;}
     .sl-planning-surface .planning-header {padding:16px;}
-    .sl-planning-surface .planning-shell > .planning-actions {grid-template-columns:1fr;}
-    .sl-planning-surface .planning-shell > .planning-actions button {min-height:64px;}
     .sl-planning-surface .planning-ai-choice {margin:16px;padding:18px;}
     .sl-planning-surface .planning-studio-actions {position:relative;}
     .sl-planning-surface .planning-field input,.sl-planning-surface .planning-field select,.sl-planning-surface .planning-field textarea {font-size:16px;}
@@ -99,8 +91,7 @@ body[data-react-preview] #toast-container {bottom:calc(112px + env(safe-area-ins
 .sl-nav {display:flex;flex-direction:column;gap:7px;}
 .sl-nav button {display:flex;align-items:center;gap:11px;text-align:left;width:100%;padding:13px 11px;color:var(--sl-sidebar-text);border:0;background:transparent;border-radius:10px;font-size:12px !important;min-height:46px;white-space:nowrap;}
 .sl-nav button:hover {color:#fff;background:var(--sl-sidebar-hover);}
-.sl-nav button.active {color:var(--sl-sidebar-text);background:var(--sl-sidebar-active);font-weight:700;box-shadow:inset 3px 0 var(--sl-sidebar-indicator);}
-.sl-nav button.active {color:var(--sl-sidebar-text);background:var(--sl-sidebar-active);font-weight:700;box-shadow:inset 3px 0 var(--sl-sidebar-indicator);}
+.sl-nav button.active {color:var(--color-choice-selected-text);background:var(--color-choice-selected);font-weight:700;box-shadow:inset 3px 0 var(--sl-sidebar-indicator);}
 .sl-nav-dot {width:5px;height:5px;border-radius:50%;background:var(--sl-sidebar-indicator);margin-left:auto;}
 .sl-nav-bottom {margin-top:auto;padding-top:28px;}
 .sl-nav-tip {background:linear-gradient(135deg,#1d3354,#1a2b48);padding:19px 16px;border:1px solid var(--sl-sidebar-border);border-radius:14px;position:relative;overflow:hidden;}
@@ -130,11 +121,9 @@ body[data-react-preview] #toast-container {bottom:calc(112px + env(safe-area-ins
 .sl-page-heading p {font-size:13px;color:var(--sl-muted);margin-top:10px !important;line-height:1.7;}
 .sl-advanced-link,.sl-back-button {
     display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;
-    padding:9px 14px;border:1px solid var(--color-border-control);border-radius:8px;
-    background:var(--color-action-secondary);color:var(--sl-text);font-size:14px !important;font-weight:650 !important;
+    font-size:14px !important;font-weight:650 !important;
 }
 .sl-advanced-link {flex-shrink:0;}
-.sl-advanced-link:hover,.sl-back-button:enabled:hover {background:var(--color-action-secondary-hover);}
 .sl-stepper {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border-bottom:1px solid var(--sl-border);margin-bottom:25px;}
 .sl-step {display:flex;align-items:center;gap:10px;text-align:left;padding:9px 12px;border:0;border-bottom:2px solid transparent;background:transparent;color:var(--sl-muted);min-height:48px;}
 .sl-step.current {border-bottom-color:var(--color-primary);color:var(--sl-primary);}
@@ -317,24 +306,13 @@ html[data-theme="dark"] .sl-dialog-overlay {background:rgb(0 0 0 / 58%);}
 /* Opaque workspace surfaces and action states. */
 .sl-workspace .sl-summary-details,
 .sl-help-dialog,.sl-planning-surface :is(.planning-dialog,.planning-form-card,.planning-session-card) {background:var(--sl-surface);}
-.sl-planning-surface .planning-step[aria-current="step"],
-.sl-planning-surface .planning-methodology-option.is-selected {background:var(--sl-selected-surface);border-color:var(--sl-selected-border);color:var(--sl-primary);}
 .sl-step.current .sl-step-number {background:var(--color-choice-selected);color:var(--color-choice-selected-text);border-color:var(--color-choice-selected);}
 .sl-step.done .sl-step-number {background:var(--color-action-secondary);color:var(--sl-text);border-color:var(--sl-border);}
-.sl-planning-surface .btn {background:var(--sl-surface) !important;color:var(--sl-text) !important;border:1px solid var(--sl-border) !important;}
-.sl-primary-button,.sl-return-bar button,
-.sl-planning-surface .btn-primary {background:var(--sl-action);color:var(--sl-action-text);border:1px solid var(--sl-action-border);box-shadow:0 3px 10px #0000000a;}
-.sl-planning-surface :is(.btn-primary,[data-planning-action="next"],[data-planning-action="review"]) {background:var(--sl-action) !important;color:var(--sl-action-text) !important;border-color:var(--sl-action-border) !important;}
-.sl-primary-button:hover,.sl-return-bar button:hover,
-.sl-planning-surface .btn-primary:hover {background:var(--sl-action-hover);}
-.sl-planning-surface .planning-shell > .planning-actions button {background:var(--sl-blue) !important;color:var(--sl-primary) !important;}
-.sl-planning-surface .planning-shell > .planning-actions button:nth-child(2) {background:var(--sl-mint) !important;}
-.sl-planning-surface .planning-shell > .planning-actions button:nth-child(3) {background:var(--sl-lilac) !important;}
-.sl-planning-surface .planning-methodology-option {background:var(--sl-surface);color:var(--sl-text);}
+.sl-primary-button,.sl-return-bar button {background:var(--sl-action);color:var(--sl-action-text);border:1px solid var(--sl-action-border);box-shadow:0 3px 10px #0000000a;}
+.sl-primary-button:hover,.sl-return-bar button:hover {background:var(--sl-action-hover);}
 html[data-theme="dark"] .sl-workspace .sl-field :is(input,select,textarea) {color-scheme:dark;background-color:var(--color-background);}
 html[data-theme="dark"] .sl-planning-surface :is(input,select,textarea) {background:var(--color-card);}
-html[data-theme="dark"] .sl-workspace .sl-icon-button:hover,
-html[data-theme="dark"] .sl-planning-surface .btn-ghost {background:var(--sl-surface);color:var(--sl-muted);border-color:var(--sl-border);}
+html[data-theme="dark"] .sl-workspace .sl-icon-button:hover {background:var(--sl-surface);color:var(--sl-muted);border-color:var(--sl-border);}
 html[data-theme="dark"] .sl-workspace :is(input,textarea):focus {border-color:var(--sl-primary);box-shadow:0 0 0 3px var(--color-primary-ring);}
 @keyframes sl-spin {to{transform:rotate(360deg);}}
 @media(min-width:1600px) {.sl-sidebar{width:246px;padding-inline:23px;}.sl-main{padding-top:42px;}.sl-content-grid{grid-template-columns:minmax(0,1fr) 310px;gap:28px;}.sl-card-heading,.sl-form-body{padding:30px;}.sl-field input,.sl-field select,.sl-field textarea{font-size:14px !important;}.sl-field>label{font-size:13px;}}

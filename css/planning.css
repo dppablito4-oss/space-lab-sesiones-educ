@@ -16,7 +16,6 @@
 .planning-shell p { margin-block: 10px; }
 .planning-shell ul, .planning-shell ol { padding-left: 24px; }
 .planning-steps { display: flex; flex-wrap: wrap; gap: 6px; margin-block: 16px; }
-.planning-steps [aria-current] { background: var(--color-primary-dim); border-color: var(--color-primary); color: var(--text-primary); font-weight: 700; }
 .planning-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .planning-field { display: flex; flex-direction: column; gap: 8px; margin-block: 12px; min-width: 0; }
 .planning-field input, .planning-field select, .planning-field textarea {
@@ -43,12 +42,13 @@
 .planning-steps { display: grid; gap: 5px; margin: 0; }
 .planning-step { width: 100%; min-width: 0; min-height: 48px; display: grid; grid-template-columns: 30px minmax(0, 1fr) 18px; align-items: center; gap: 8px; padding: 8px; border: 1px solid transparent; border-radius: 10px; color: var(--text-secondary); background: transparent; text-align: left; font: inherit; cursor: pointer; }
 .planning-step:hover { background: var(--color-card); color: var(--text-primary); }
-.planning-step[aria-current="step"] { border-color: var(--color-primary); background: var(--color-primary-dim); color: var(--text-primary); }
+.planning-step[aria-current="step"] { border-color: var(--color-border-focus); background: var(--color-choice-selected); color: var(--color-choice-selected-text); font-weight: 700; }
 .planning-step[data-state="complete"] .planning-step-state { color: var(--color-success, #16825d); }
 .planning-step[data-state="error"] { color: var(--color-danger, #c4314b); }
 .planning-step-number { font-size: .72rem; font-weight: 800; letter-spacing: .06em; opacity: .75; }
 .planning-step-label { overflow-wrap: anywhere; font-size: .88rem; font-weight: 650; }
 .planning-step-state { justify-self: end; font-size: .8rem; }
+.planning-step[aria-current="step"] .planning-step-state { color: currentColor; }
 .planning-progress { display: grid; gap: 7px; margin: 24px 8px 14px; color: var(--text-secondary); font-size: .78rem; }
 .planning-progress > div { display: flex; justify-content: space-between; gap: 8px; }
 .planning-progress strong { color: var(--text-primary); }
@@ -81,9 +81,10 @@
 .planning-empty-icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; color: var(--color-primary); background: var(--color-primary-dim); font-size: 1.5rem; }
 .planning-methodology-select { max-width: 440px; }
 .planning-methodology-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 18px; }
-.planning-methodology-option { min-height: 72px; display: flex; align-items: center; gap: 12px; padding: 14px; border: 1px solid var(--border); border-radius: 12px; color: var(--text-primary); background: var(--color-background); text-align: left; font: inherit; cursor: pointer; }
-.planning-methodology-option:hover, .planning-methodology-option.is-selected { border-color: var(--color-primary); background: var(--color-primary-dim); }
-.planning-methodology-mark { color: var(--color-primary); font-size: 1.1rem; }
+.planning-methodology-option { min-height: 64px; display: flex; align-items: center; gap: 12px; padding: 14px; border: 1px solid var(--color-border-control); border-radius: 8px; color: var(--text-primary); background: var(--color-elevated); text-align: left; font: inherit; cursor: pointer; }
+.planning-methodology-option:hover { background: var(--color-action-secondary); }
+.planning-methodology-option.is-selected { border-color: var(--color-border-focus); background: var(--color-choice-selected); color: var(--color-choice-selected-text); }
+.planning-methodology-mark { font-size: 1.1rem; }
 .planning-product-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .planning-empty-inline { padding-top: 8px; }
 .planning-sequence-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px; border: 1px solid var(--border); border-radius: 14px; background: var(--color-card); }
@@ -112,7 +113,7 @@
 .planning-preview-header [data-planning-action="preview"] { display: none; }
 .planning-preview-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 18px 0; padding: 4px; border-radius: 10px; background: var(--color-card); }
 .planning-preview-tabs button { min-height: 36px; border: 0; border-radius: 7px; color: var(--text-secondary); background: transparent; font: inherit; font-size: .82rem; cursor: pointer; }
-.planning-preview-tabs button[aria-selected="true"] { color: var(--text-primary); background: var(--color-background); box-shadow: 0 1px 4px rgb(0 0 0 / 10%); font-weight: 700; }
+.planning-preview-tabs button[aria-selected="true"] { color: var(--color-choice-selected-text); background: var(--color-choice-selected); font-weight: 700; }
 .planning-preview-body { overflow-wrap: anywhere; }
 .planning-summary-preview, .planning-document-preview { min-height: 430px; padding: 22px; border: 1px solid var(--border); border-radius: 6px; color: var(--text-primary); background: var(--color-card); box-shadow: 0 12px 30px rgb(0 0 0 / 8%); }
 .planning-document-kicker { color: var(--color-primary); font-size: .68rem; font-weight: 850; letter-spacing: .12em; }
@@ -124,7 +125,7 @@
 .planning-summary-preview dd { margin: 0; color: var(--text-secondary); font-size: .88rem; line-height: 1.5; }
 .planning-document-preview h4 { margin: 20px 0 6px; font-size: .88rem; }
 .planning-document-preview p, .planning-document-preview li { color: var(--text-secondary); font-size: .82rem; line-height: 1.55; }
-.planning-studio-actions { position: sticky; z-index: 25; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 13px 24px; border-top: 1px solid var(--border); background: color-mix(in srgb, var(--color-background) 94%, transparent); backdrop-filter: blur(12px); }
+.planning-studio-actions { position: sticky; z-index: 25; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 13px 24px; border-top: 1px solid var(--border); background: var(--color-card); }
 .planning-save-state { display: flex; align-items: center; gap: 8px; color: var(--text-secondary); font-size: .82rem; }
 .planning-save-state > span:first-child { color: var(--color-primary); font-size: .62rem; }
 .planning-footer-buttons { display: flex; align-items: center; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }

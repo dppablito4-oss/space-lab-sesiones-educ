@@ -31,8 +31,8 @@ export function Landing() {
                 <nav className="landing-nav-links" aria-label="Secciones de la portada"><SectionLinks/></nav>
                 <div className="landing-nav-actions">
                     <ThemeToggle/>
-                    <button type="button" className="btn btn-ghost landing-login" data-action="open-login">Iniciar sesión</button>
-                    <button type="button" className="btn btn-primary landing-editor" data-action="enter-app">Ir al editor</button>
+                    <button type="button" className="btn btn-secondary landing-login" data-action="open-login">Iniciar sesión</button>
+                    <button type="button" className="btn btn-secondary landing-editor" data-action="enter-app">Ir al editor</button>
                     <details className="command-menu landing-mobile-menu">
                         <summary className="btn btn-ghost" aria-label="Menú de la portada"><Menu size={20} aria-hidden="true"/></summary>
                         <nav className="command-menu-panel" aria-label="Secciones de la portada"><SectionLinks/>
@@ -51,7 +51,7 @@ export function Landing() {
                     <p className="landing-lede">Prepara clases para Inicial, Primaria y Secundaria. Trabaja con el CNEB, ajusta tu sesión en una hoja A4 y llévala a Word o PDF.</p>
                     <div className="landing-actions">
                         <button type="button" className="btn btn-primary" data-action="enter-app">Crear mi sesión <ArrowRight size={18} aria-hidden="true"/></button>
-                        <a href="#como-funciona" className="landing-outline">Ver cómo funciona</a>
+                        <a href="#como-funciona" className="btn-alternate">Ver cómo funciona</a>
                     </div>
                 </div>
 
@@ -94,7 +94,7 @@ export function Landing() {
                 <div>
                     <p>Instala el motor en Windows para exportar sesiones en formato .docx, con sus tablas, encabezados y logos. Para obtener un PDF, puedes imprimir desde el editor.</p>
                     <div className="landing-actions">
-                        <a href="descargas_landing.html" className="landing-outline"><Download size={17} aria-hidden="true"/> Descargar motor local (.exe)</a>
+                        <a href="descargas_landing.html" className="btn-alternate"><Download size={17} aria-hidden="true"/> Descargar motor local (.exe)</a>
                         <a href="conexion.html" className="landing-text-link">Ver estado de conexión</a>
                     </div>
                 </div>
@@ -128,9 +128,9 @@ export function Landing() {
                     <div>
                         <p>Escríbenos si necesitas ayuda con el editor, tu cuenta o el motor local.</p>
                         <div className="landing-actions">
-                            <a href="https://wa.me/51918165428" target="_blank" rel="noopener noreferrer" className="landing-outline"><MessageCircle size={17} aria-hidden="true"/> WhatsApp</a>
-                            <a href="mailto:pabloclsa87@gmail.com" className="landing-outline"><Mail size={17} aria-hidden="true"/> Correo</a>
-                            <a href="https://space.sypablitodp.site" target="_blank" rel="noopener noreferrer" className="landing-outline"><Globe size={17} aria-hidden="true"/> Web personal</a>
+                            <a href="https://wa.me/51918165428" target="_blank" rel="noopener noreferrer" className="btn-secondary"><MessageCircle size={17} aria-hidden="true"/> WhatsApp</a>
+                            <a href="mailto:pabloclsa87@gmail.com" className="btn-secondary"><Mail size={17} aria-hidden="true"/> Correo</a>
+                            <a href="https://space.sypablitodp.site" target="_blank" rel="noopener noreferrer" className="landing-text-link"><Globe size={17} aria-hidden="true"/> Web personal</a>
                         </div>
                     </div>
                 </div>

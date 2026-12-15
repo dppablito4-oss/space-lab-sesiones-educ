@@ -21,8 +21,10 @@ Docentes peruanos (Inicial, Primaria y Secundaria) preparando sesiones de aprend
 | `--color-border` | `#D8D3C8` | `rgba(232, 234, 237, 0.14)` | Bordes minerales de 1px |
 | `--color-primary` | `#0F5C4A` | `#32C86A` | Acción primaria (verde botánico / verde funcional) |
 | `--color-primary-hover` | `#0A4235` | `#52DA81` | Hover primario |
-| `--color-primary-dim` | `#E3F1EC` | `#25282D` | Fondos tintados y estados activos |
-| `--color-accent-warm` | `#8A4B08` | `#F0B45A` | Acento editorial cálido (badges CNEB, avisos) |
+| `--color-choice-selected` | `#305343` | `#235B40` | Opción, paso o sección activa |
+| `--color-action-secondary` | `#E1E3DC` | `#343A42` | Botones de apoyo |
+| `--color-alternate` | `#A34B2F` | `#E49770` | Terracota para rutas alternativas como continuar un borrador o ver la instalación |
+| `--color-accent-warm` | `#8A4B08` | `#F0B45A` | Advertencias |
 | `--color-success` | `#115E38` | `#52DE87` | Confirmaciones y estado conectado |
 | `--color-destructive` | `#9E1C14` | `#F87979` | Errores y acciones destructivas |
 

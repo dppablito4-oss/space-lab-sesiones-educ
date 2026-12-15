@@ -39,6 +39,9 @@ html[data-theme="light"] {
   --color-action-secondary-hover: #D1D6CD;
   --color-choice-selected: #305343;
   --color-choice-selected-text: #FFFFFF;
+  --color-alternate: #A34B2F;
+  --color-alternate-hover: #873A24;
+  --color-alternate-foreground: #FFFFFF;
 
   --color-accent-warm: #8A4B08;
   --color-accent-warm-bg: #FEF3E2;
@@ -159,6 +162,9 @@ html[data-theme="dark"] {
   --color-action-secondary-hover: #424A53;
   --color-choice-selected: #235B40;
   --color-choice-selected-text: #F5FBF7;
+  --color-alternate: #E49770;
+  --color-alternate-hover: #F3AE88;
+  --color-alternate-foreground: #27150F;
 
   --color-accent-warm: #F0B45A;
   --color-accent-warm-bg: #211A10;

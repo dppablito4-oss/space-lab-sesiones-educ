@@ -102,6 +102,47 @@ button[type="submit"].primary:hover {
     transform: translateY(0);
 }
 
+/* Supporting actions use a neutral fill. Alternate paths use terracotta. */
+:is(.btn-secondary, .btn-alternate) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 1px solid var(--action-border) !important;
+    border-radius: 8px !important;
+    background: var(--action-fill) !important;
+    color: var(--action-ink) !important;
+    font-weight: 650;
+    text-decoration: none;
+    box-shadow: none !important;
+}
+.btn-secondary {
+    --action-fill: var(--color-action-secondary);
+    --action-hover: var(--color-action-secondary-hover);
+    --action-border: var(--color-border-control);
+    --action-ink: var(--color-foreground);
+}
+.btn-alternate {
+    --action-fill: var(--color-alternate);
+    --action-hover: var(--color-alternate-hover);
+    --action-border: var(--color-alternate);
+    --action-ink: var(--color-alternate-foreground);
+}
+:is(.btn-secondary, .btn-alternate):not(:disabled):hover {
+    background: var(--action-hover) !important;
+    color: var(--action-ink) !important;
+}
+:is(.btn-primary, .btn-secondary, .btn-alternate):disabled {
+    opacity: 1;
+    background: var(--color-card-surface) !important;
+    color: var(--color-subtle-foreground) !important;
+    border-color: var(--color-border) !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+
 /* Readable link underline offset */
 a {
     text-underline-offset: 3px;

@@ -101,7 +101,6 @@
     .home-tool-action, .home-plan-link { background:transparent; border:0; box-shadow:none; }
     .home-tool-action:hover, .home-plan-link:hover { color:var(--color-accent-hover); text-decoration:underline; text-underline-offset:4px; }
     .home-tool-card-active:hover { border-color:var(--color-border-focus); box-shadow:var(--shadow-sm); }
-    .home-secondary-button { text-decoration:underline; text-underline-offset:4px; }
 
     /* Compact export menu uses the same real Word/PDF actions. */
     #export-command-menu>summary.btn {

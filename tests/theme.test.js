@@ -112,6 +112,12 @@ for (const [name, tokens] of [['claro', lightTokens], ['oscuro', darkTokens]]) {
         `El botón secundario del tema ${name} necesita contraste AA`);
     assert.ok(contrast(tokens['color-choice-selected-text'], tokens['color-choice-selected']) >= 4.5,
         `La selección activa del tema ${name} necesita contraste AA`);
+    for (const surface of ['color-alternate', 'color-alternate-hover']) {
+        assert.ok(contrast(tokens['color-alternate-foreground'], tokens[surface]) >= 4.5,
+            `El botón terracota del tema ${name} necesita contraste AA en ${surface}`);
+    }
+    assert.ok(contrast(tokens['color-alternate'], tokens['color-background']) >= 4.5,
+        `El texto terracota del tema ${name} necesita contraste AA sobre el fondo`);
     assert.ok(contrast(tokens['color-border-control'], tokens['color-card-surface']) >= 3.2,
         `Los bordes de controles del tema ${name} deben distinguirse del panel`);
     const expectedWarningContrast = name === 'claro' ? 6.1 : 9.2;

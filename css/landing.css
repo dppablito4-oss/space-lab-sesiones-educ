@@ -22,16 +22,12 @@
 .landing-mobile-menu .command-menu-panel { width: min(260px, 85vw); }
 .landing-mobile-menu a { padding-inline: 10px; }
 .landing-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: center; min-height: calc(100svh - 74px); padding-block: clamp(34px, 6vw, 82px); }
-.landing-curriculum { font-size: .94rem; color: var(--color-accent-warm); font-weight: 700; }
+.landing-curriculum { font-size: .94rem; color: var(--color-alternate); font-weight: 700; }
 .landing-intro h1 { font-size: clamp(2.75rem, 5.15vw, 5.25rem); font-weight: 750; letter-spacing: -.046em; line-height: 1.03; margin-block: 12px 20px; text-wrap: balance; }
 .landing-lede, .landing-section-grid p { font-size: 1.12rem; line-height: 1.55; color: var(--color-muted-foreground); max-width: 55ch; }
 .landing-actions { gap: 12px; flex-wrap: wrap; margin-top: 24px; }
-.landing-view :is(.btn-primary, .landing-outline, .landing-text-link) { min-height: 44px; }
-.landing-view .btn-primary { gap: 9px; padding: 10px 16px; font-size: 1rem; box-shadow: none; }
-.landing-outline, .landing-text-link { display: inline-flex; gap: 8px; align-items: center; justify-content: center; color: var(--color-foreground); padding: 9px 14px; font-weight: 650; font-size: 1rem; border-radius: 6px; text-decoration: none; }
-.landing-outline { border: 1px solid var(--color-border-control); }
-.landing-outline:hover { background: var(--color-card-surface); }
-.landing-text-link { color: var(--color-primary); text-decoration: underline; }
+.landing-view .btn-primary { min-height: 44px; gap: 9px; padding: 10px 16px; font-size: 1rem; border-radius: 8px !important; }
+.landing-text-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--color-primary); font-size: 1rem; font-weight: 650; text-decoration: underline; }
 
 .landing-document-desk { background: var(--sl-canvas-desk); border: 1px solid var(--color-border); border-radius: 12px; padding: 0 clamp(12px, 2.35vw, 38px) clamp(12px, 2.35vw, 38px); }
 .landing-document-bar { color: var(--color-muted-foreground); display: flex; align-items: center; gap: 9px; min-height: 44px; font-size: .94rem; font-weight: 650; }
@@ -54,16 +50,17 @@
 .landing-steps { list-style: none; counter-reset: lesson-step; }
 .landing-steps li { display: flex; gap: 16px; align-items: flex-start; padding-block: 14px; border-bottom: 1px solid var(--color-border); counter-increment: lesson-step; }
 .landing-steps li:first-child { padding-top: 0; }
-.landing-steps li::before { content: counter(lesson-step); color: var(--color-primary-dim-text); background: var(--color-primary-dim); width: 34px; height: 34px; display: grid; place-items: center; border-radius: 6px; flex: none; font-weight: 700; }
+.landing-steps li::before { content: counter(lesson-step); color: var(--color-choice-selected-text); background: var(--color-choice-selected); width: 34px; height: 34px; display: grid; place-items: center; border-radius: 6px; flex: none; font-weight: 700; }
 .landing-steps h3 { font-size: 1.2rem; }
 .landing-models { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 20px; margin-top: 18px; }
 .landing-models li { font-size: 1.12rem; padding-block: 12px; border-bottom: 1px solid var(--color-border); font-weight: 650; }
-.landing-questions details { border-bottom: 1px solid var(--color-border); }
-.landing-questions summary { display: flex; justify-content: space-between; align-items: center; gap: 14px; min-height: 50px; cursor: pointer; list-style: none; font-size: 1.06rem; font-weight: 700; }
+.landing-questions details { margin-bottom: 9px; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-card); }
+.landing-questions summary { display: flex; justify-content: space-between; align-items: center; gap: 14px; min-height: 50px; padding: 10px 14px; cursor: pointer; list-style: none; font-size: 1.06rem; font-weight: 700; border-radius: 8px; background: var(--color-elevated); }
+.landing-questions summary:hover, .landing-questions details[open] summary { background: var(--color-card-surface); }
 .landing-questions summary::-webkit-details-marker { display: none; }
 .landing-questions summary svg { flex: none; color: var(--color-primary); }
 .landing-questions details[open] summary svg { transform: rotate(180deg); }
-.landing-questions details p { margin-bottom: 16px; }
+.landing-questions details p { padding: 12px 14px 16px; }
 .landing-footer { display: flex; gap: 12px 24px; justify-content: space-between; align-items: center; flex-wrap: wrap; padding-block: 18px; color: var(--color-muted-foreground); }
 .landing-footer nav { display: flex; gap: 4px 18px; flex-wrap: wrap; }
 .landing-footer a { display: inline-flex; align-items: center; min-height: 44px; color: var(--color-primary); font-weight: 650; }
