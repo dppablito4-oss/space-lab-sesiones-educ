@@ -1,0 +1,132 @@
+/* ==========================================================================
+   Space Lab — Taller Editorial Curricular (Impeccable Visual World Layer)
+   Applies cohesive typography, color hierarchy, and browser surfaces across
+   index.html, admin.html, descargas_landing.html, and conexion.html without
+   altering the printable A4 MINEDU session sheet (.session-sheet / print.css).
+   ========================================================================== */
+
+:root {
+    --sl-font-display: 'Bricolage Grotesque', 'Source Sans 3', system-ui, sans-serif;
+    --sl-font-body: 'Source Sans 3', system-ui, -apple-system, sans-serif;
+    --sl-font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    --sl-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Browser surfaces from the palette */
+html {
+    scrollbar-color: var(--color-border-hover, #ABA497) var(--color-background, #F7F5F0);
+    scrollbar-width: thin;
+}
+
+body {
+    font-family: var(--sl-font-body) !important;
+    background-color: var(--color-background, #F7F5F0);
+    color: var(--color-foreground, #181A17);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    caret-color: var(--color-primary, #0F5C4A);
+}
+
+::selection {
+    background: var(--color-primary-dim, #E4F2EE);
+    color: var(--color-foreground, #181A17);
+}
+
+:focus-visible {
+    outline: 2px solid var(--color-border-focus, #0F5C4A) !important;
+    outline-offset: 2px !important;
+}
+
+/* Editorial typography hierarchy (skip printable A4 session sheet) */
+h1, h2, h3, h4,
+.landing-title,
+.hero-title,
+.section-title,
+.home-greeting,
+.topbar-brand-title {
+    font-family: var(--sl-font-display) !important;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+}
+
+code, pre, kbd, .mono, .version, .terminal-body {
+    font-family: var(--sl-font-mono) !important;
+}
+
+/* Tabular numerals for credits, stats, tables, and counters */
+table, .stat-value, .credit-count, #header-user-credits, .ai-credit-indicator, .version {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Eliminate gradient text clichés in favor of solid ink & weight */
+.gradient-text,
+.hero-title span,
+.landing-hero-title span {
+    background: none !important;
+    -webkit-background-clip: initial !important;
+    background-clip: initial !important;
+    -webkit-text-fill-color: currentColor !important;
+    color: var(--color-primary, #0F5C4A);
+}
+
+/* Crisp mineral surfaces instead of decorative glass blur */
+.app-header,
+.top-nav,
+.landing-nav,
+.card,
+.workspace-card,
+.panel-card,
+.ai-model-card {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border-color: var(--color-border, #DDD8CE);
+}
+
+/* Tactile primary actions with exponential ease-out */
+.btn-primary,
+#btn-generate,
+.btn-download,
+button[type="submit"].primary {
+    background: var(--color-primary, #0F5C4A) !important;
+    color: var(--color-primary-foreground, #FFFFFF) !important;
+    border: 1px solid transparent !important;
+    box-shadow: var(--shadow-xs, 0 1px 2px rgba(24, 26, 23, 0.08)) !important;
+    transition: background-color 180ms var(--sl-ease), transform 180ms var(--sl-ease), box-shadow 180ms var(--sl-ease);
+}
+
+.btn-primary:hover,
+#btn-generate:hover,
+.btn-download:hover,
+button[type="submit"].primary:hover {
+    background: var(--color-primary-hover, #0B4638) !important;
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-sm, 0 4px 12px rgba(24, 26, 23, 0.12)) !important;
+}
+
+.btn-primary:active,
+#btn-generate:active,
+.btn-download:active {
+    transform: translateY(0);
+}
+
+/* Readable link underline offset */
+a {
+    text-underline-offset: 3px;
+}
+
+/* Preserve official A4 MINEDU session document styling untouched */
+.session-sheet,
+.session-sheet * {
+    font-family: inherit;
+    letter-spacing: normal;
+    text-wrap: initial;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
