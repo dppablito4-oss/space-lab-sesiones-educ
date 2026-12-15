@@ -1,4 +1,4 @@
-﻿import importlib.util
+import importlib.util
 import re
 import tempfile
 from collections import Counter

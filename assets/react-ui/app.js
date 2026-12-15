@@ -15948,557 +15948,552 @@ function Zs() {
 	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [/* @__PURE__ */ (0, T.jsxs)("div", {
 		id: "home-view",
 		className: "home-view hidden",
-		children: [
-			/* @__PURE__ */ (0, T.jsxs)("header", {
-				className: "home-header",
-				children: [/* @__PURE__ */ (0, T.jsx)("strong", {
-					className: "home-context",
-					children: "Mi espacio"
-				}), /* @__PURE__ */ (0, T.jsxs)("div", {
-					className: "home-account",
-					children: [/* @__PURE__ */ (0, T.jsx)(Ks, {}), /* @__PURE__ */ (0, T.jsxs)("details", {
-						className: "command-menu home-account-menu",
-						children: [/* @__PURE__ */ (0, T.jsxs)("summary", {
-							className: "btn btn-secondary",
-							"aria-label": "Menú de cuenta",
-							children: [
-								/* @__PURE__ */ (0, T.jsx)("span", {
-									id: "home-account-avatar",
-									className: "home-account-avatar",
-									"aria-hidden": "true",
-									children: "D"
-								}),
-								/* @__PURE__ */ (0, T.jsx)("span", {
-									id: "home-account-name",
-									children: "Docente"
-								}),
-								/* @__PURE__ */ (0, T.jsx)(bi, {
-									size: 16,
+		children: [/* @__PURE__ */ (0, T.jsxs)("header", {
+			className: "home-header",
+			children: [/* @__PURE__ */ (0, T.jsx)("strong", {
+				className: "home-context",
+				children: "Mi espacio"
+			}), /* @__PURE__ */ (0, T.jsxs)("div", {
+				className: "home-account",
+				children: [/* @__PURE__ */ (0, T.jsx)(Ks, {}), /* @__PURE__ */ (0, T.jsxs)("details", {
+					className: "command-menu home-account-menu",
+					children: [/* @__PURE__ */ (0, T.jsxs)("summary", {
+						className: "btn btn-secondary",
+						"aria-label": "Menú de cuenta",
+						children: [
+							/* @__PURE__ */ (0, T.jsx)("span", {
+								id: "home-account-avatar",
+								className: "home-account-avatar",
+								"aria-hidden": "true",
+								children: "D"
+							}),
+							/* @__PURE__ */ (0, T.jsx)("span", {
+								id: "home-account-name",
+								children: "Docente"
+							}),
+							/* @__PURE__ */ (0, T.jsx)(bi, {
+								size: 16,
+								"aria-hidden": "true"
+							})
+						]
+					}), /* @__PURE__ */ (0, T.jsxs)("div", {
+						className: "command-menu-panel",
+						role: "group",
+						"aria-label": "Opciones de cuenta",
+						children: [
+							/* @__PURE__ */ (0, T.jsx)("p", {
+								id: "home-account-plan",
+								className: "command-menu-heading",
+								children: "Plan docente"
+							}),
+							/* @__PURE__ */ (0, T.jsxs)("button", {
+								type: "button",
+								className: "btn btn-ghost",
+								"data-home-action": "open-profile",
+								children: [/* @__PURE__ */ (0, T.jsx)(Ba, {
+									size: 17,
 									"aria-hidden": "true"
-								})
-							]
-						}), /* @__PURE__ */ (0, T.jsxs)("div", {
-							className: "command-menu-panel",
-							role: "group",
-							"aria-label": "Opciones de cuenta",
-							children: [
-								/* @__PURE__ */ (0, T.jsx)("p", {
-									id: "home-account-plan",
-									className: "command-menu-heading",
-									children: "Plan docente"
-								}),
-								/* @__PURE__ */ (0, T.jsxs)("button", {
-									type: "button",
-									className: "btn btn-ghost",
-									"data-home-action": "open-profile",
-									children: [/* @__PURE__ */ (0, T.jsx)(Ba, {
-										size: 17,
-										"aria-hidden": "true"
-									}), " Mi perfil"]
-								}),
-								/* @__PURE__ */ (0, T.jsxs)("button", {
-									type: "button",
-									className: "btn btn-ghost",
-									"data-home-action": "view-plans",
-									children: [/* @__PURE__ */ (0, T.jsx)(Sa, {
-										size: 17,
-										"aria-hidden": "true"
-									}), " Ver planes"]
-								}),
-								/* @__PURE__ */ (0, T.jsxs)("a", {
-									id: "home-admin-link",
-									className: "btn btn-ghost account-admin-link",
-									href: "admin.html",
-									"data-admin-only": "",
-									hidden: !0,
-									children: [/* @__PURE__ */ (0, T.jsx)(va, {
-										size: 17,
-										"aria-hidden": "true"
-									}), " Panel Admin"]
-								}),
-								/* @__PURE__ */ (0, T.jsxs)("a", {
-									className: "btn btn-ghost",
-									href: "mailto:pabloclsa87@gmail.com",
-									children: [/* @__PURE__ */ (0, T.jsx)(Qi, {
-										size: 17,
-										"aria-hidden": "true"
-									}), " Soporte"]
-								}),
-								/* @__PURE__ */ (0, T.jsxs)("button", {
-									type: "button",
-									id: "home-logout",
-									className: "btn btn-ghost",
-									children: [/* @__PURE__ */ (0, T.jsx)(Xi, {
-										size: 17,
-										"aria-hidden": "true"
-									}), " Cerrar sesión"]
-								})
-							]
-						})]
+								}), " Mi perfil"]
+							}),
+							/* @__PURE__ */ (0, T.jsxs)("button", {
+								type: "button",
+								className: "btn btn-ghost",
+								"data-home-action": "view-plans",
+								children: [/* @__PURE__ */ (0, T.jsx)(Sa, {
+									size: 17,
+									"aria-hidden": "true"
+								}), " Ver planes"]
+							}),
+							/* @__PURE__ */ (0, T.jsxs)("a", {
+								id: "home-admin-link",
+								className: "btn btn-ghost account-admin-link",
+								href: "admin.html",
+								"data-admin-only": "",
+								hidden: !0,
+								children: [/* @__PURE__ */ (0, T.jsx)(va, {
+									size: 17,
+									"aria-hidden": "true"
+								}), " Panel Admin"]
+							}),
+							/* @__PURE__ */ (0, T.jsxs)("a", {
+								className: "btn btn-ghost",
+								href: "mailto:pabloclsa87@gmail.com",
+								children: [/* @__PURE__ */ (0, T.jsx)(Qi, {
+									size: 17,
+									"aria-hidden": "true"
+								}), " Soporte"]
+							}),
+							/* @__PURE__ */ (0, T.jsxs)("button", {
+								type: "button",
+								id: "home-logout",
+								className: "btn btn-ghost",
+								children: [/* @__PURE__ */ (0, T.jsx)(Xi, {
+									size: 17,
+									"aria-hidden": "true"
+								}), " Cerrar sesión"]
+							})
+						]
 					})]
 				})]
-			}),
-			/* @__PURE__ */ (0, T.jsxs)("main", {
-				className: "home-main",
-				id: "home-main",
-				children: [
-					/* @__PURE__ */ (0, T.jsx)("section", {
-						className: "home-welcome",
-						"aria-labelledby": "home-welcome-title",
-						children: /* @__PURE__ */ (0, T.jsxs)("div", {
-							className: "home-welcome-copy",
-							children: [
-								/* @__PURE__ */ (0, T.jsx)("h1", {
-									id: "home-welcome-title",
-									children: "Tu planificación"
-								}),
-								/* @__PURE__ */ (0, T.jsx)("p", { children: "Consulta tus sesiones y retoma la planificación de tu próxima clase." }),
-								/* @__PURE__ */ (0, T.jsxs)("div", {
-									className: "home-primary-actions",
-									children: [
-										/* @__PURE__ */ (0, T.jsxs)("button", {
-											type: "button",
-											id: "home-new-session",
-											className: "btn btn-primary home-primary-button",
-											"data-home-action": "new-session",
-											children: [/* @__PURE__ */ (0, T.jsx)(ma, {
-												size: 19,
-												"aria-hidden": "true"
-											}), /* @__PURE__ */ (0, T.jsx)("span", { children: "Crear mi primera sesión" })]
-										}),
-										/* @__PURE__ */ (0, T.jsxs)("button", {
-											type: "button",
-											id: "home-continue-session",
-											className: "btn btn-alternate hidden",
-											"data-home-action": "continue-session",
-											children: ["Continuar último borrador", /* @__PURE__ */ (0, T.jsx)(oi, {
-												size: 17,
-												"aria-hidden": "true"
-											})]
-										}),
-										/* @__PURE__ */ (0, T.jsxs)("button", {
-											type: "button",
-											id: "home-resume-wizard",
-											className: "btn btn-alternate hidden",
-											"data-home-action": "resume-wizard",
-											children: ["Continuar planificación", /* @__PURE__ */ (0, T.jsx)(oi, {
-												size: 17,
-												"aria-hidden": "true"
-											})]
-										})
-									]
-								})
-							]
-						})
-					}),
-					/* @__PURE__ */ (0, T.jsxs)("dl", {
-						className: "home-summary",
-						"aria-label": "Resumen de la cuenta",
+			})]
+		}), /* @__PURE__ */ (0, T.jsxs)("main", {
+			className: "home-main",
+			id: "home-main",
+			children: [
+				/* @__PURE__ */ (0, T.jsx)("section", {
+					className: "home-welcome",
+					"aria-labelledby": "home-welcome-title",
+					children: /* @__PURE__ */ (0, T.jsxs)("div", {
+						className: "home-welcome-copy",
 						children: [
-							/* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsxs)("dt", {
-								className: "home-summary-label",
-								children: [/* @__PURE__ */ (0, T.jsx)(Ai, {
-									size: 16,
-									"aria-hidden": "true"
-								}), /* @__PURE__ */ (0, T.jsx)("span", { children: "Sesiones guardadas" })]
-							}), /* @__PURE__ */ (0, T.jsx)("dd", {
-								id: "home-session-count",
-								children: "0"
-							})] }),
-							/* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsxs)("dt", {
-								className: "home-summary-label",
-								children: [/* @__PURE__ */ (0, T.jsx)(Sa, {
-									size: 16,
-									"aria-hidden": "true"
-								}), /* @__PURE__ */ (0, T.jsx)("span", { children: "Créditos de IA" })]
-							}), /* @__PURE__ */ (0, T.jsx)("dd", {
-								id: "home-credit-count",
-								children: "—"
-							})] }),
-							/* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsxs)("dt", {
-								className: "home-summary-label",
-								children: [/* @__PURE__ */ (0, T.jsx)(ci, {
-									size: 16,
-									"aria-hidden": "true"
-								}), /* @__PURE__ */ (0, T.jsx)("span", { children: "Plan actual" })]
-							}), /* @__PURE__ */ (0, T.jsx)("dd", {
-								id: "home-plan-name",
-								children: "Docente"
-							})] })
-						]
-					}),
-					/* @__PURE__ */ (0, T.jsx)("nav", {
-						className: "home-fallback-nav",
-						"aria-label": "Planificación",
-						children: /* @__PURE__ */ (0, T.jsx)("button", {
-							type: "button",
-							className: "btn btn-secondary",
-							"data-open-planning": "",
-							children: "Unidades y Proyectos de aprendizaje"
-						})
-					}),
-					/* @__PURE__ */ (0, T.jsxs)("section", {
-						id: "home-sessions-section",
-						className: "home-section home-sessions-section",
-						"aria-labelledby": "home-sessions-title",
-						children: [/* @__PURE__ */ (0, T.jsxs)("div", {
-							className: "home-section-heading",
-							children: [/* @__PURE__ */ (0, T.jsx)("h2", {
-								id: "home-sessions-title",
-								children: "Mis sesiones"
-							}), /* @__PURE__ */ (0, T.jsx)("button", {
-								type: "button",
-								id: "home-toggle-all-sessions",
-								className: "btn btn-secondary btn-sm hidden",
-								children: "Ver todas"
-							})]
-						}), /* @__PURE__ */ (0, T.jsx)("div", {
-							id: "home-session-list",
-							className: "home-session-list",
-							"aria-live": "polite",
-							children: /* @__PURE__ */ (0, T.jsx)(Is, {})
-						})]
-					})
-				]
-			}),
-			/* @__PURE__ */ (0, T.jsxs)("dialog", {
-				id: "home-plans-dialog",
-				className: "home-plans-dialog",
-				"aria-labelledby": "home-plans-title",
-				"aria-describedby": "home-plans-description",
-				children: [
-					"\n",
-					/* @__PURE__ */ (0, T.jsxs)("div", {
-						className: "home-plans-shell",
-						children: [
-							"\n",
-							/* @__PURE__ */ (0, T.jsxs)("header", {
-								className: "home-plans-header",
+							/* @__PURE__ */ (0, T.jsx)("h1", {
+								id: "home-welcome-title",
+								children: "Tu planificación"
+							}),
+							/* @__PURE__ */ (0, T.jsx)("p", { children: "Consulta tus sesiones y retoma la planificación de tu próxima clase." }),
+							/* @__PURE__ */ (0, T.jsxs)("div", {
+								className: "home-primary-actions",
 								children: [
-									"\n",
-									/* @__PURE__ */ (0, T.jsxs)("div", { children: [
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("span", {
-											className: "home-eyebrow",
-											children: "Comparación de planes"
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("h2", {
-											id: "home-plans-title",
-											children: "Conoce qué incluye cada plan"
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("p", {
-											id: "home-plans-description",
-											children: "Conoce las diferencias antes de decidir. Los cambios de plan y los pagos todavía no están habilitados."
-										}),
-										"\n"
-									] }),
-									"\n",
 									/* @__PURE__ */ (0, T.jsxs)("button", {
 										type: "button",
-										className: "home-plans-close",
-										"data-home-action": "close-plans",
-										"aria-label": "Cerrar comparación de planes",
-										children: [
-											"\n",
-											/* @__PURE__ */ (0, T.jsx)("svg", {
-												className: "ui-icon",
-												"aria-hidden": "true",
-												children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-close" })
-											}),
-											"\n"
-										]
+										id: "home-new-session",
+										className: "btn btn-primary home-primary-button",
+										"data-home-action": "new-session",
+										children: [/* @__PURE__ */ (0, T.jsx)(ma, {
+											size: 19,
+											"aria-hidden": "true"
+										}), /* @__PURE__ */ (0, T.jsx)("span", { children: "Crear mi primera sesión" })]
 									}),
-									"\n"
+									/* @__PURE__ */ (0, T.jsxs)("button", {
+										type: "button",
+										id: "home-continue-session",
+										className: "btn btn-alternate hidden",
+										"data-home-action": "continue-session",
+										children: ["Continuar último borrador", /* @__PURE__ */ (0, T.jsx)(oi, {
+											size: 17,
+											"aria-hidden": "true"
+										})]
+									}),
+									/* @__PURE__ */ (0, T.jsxs)("button", {
+										type: "button",
+										id: "home-resume-wizard",
+										className: "btn btn-alternate hidden",
+										"data-home-action": "resume-wizard",
+										children: ["Continuar planificación", /* @__PURE__ */ (0, T.jsx)(oi, {
+											size: 17,
+											"aria-hidden": "true"
+										})]
+									})
 								]
-							}),
+							})
+						]
+					})
+				}),
+				/* @__PURE__ */ (0, T.jsxs)("dl", {
+					className: "home-summary",
+					"aria-label": "Resumen de la cuenta",
+					children: [
+						/* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsxs)("dt", {
+							className: "home-summary-label",
+							children: [/* @__PURE__ */ (0, T.jsx)(Ai, {
+								size: 16,
+								"aria-hidden": "true"
+							}), /* @__PURE__ */ (0, T.jsx)("span", { children: "Sesiones guardadas" })]
+						}), /* @__PURE__ */ (0, T.jsx)("dd", {
+							id: "home-session-count",
+							children: "0"
+						})] }),
+						/* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsxs)("dt", {
+							className: "home-summary-label",
+							children: [/* @__PURE__ */ (0, T.jsx)(Sa, {
+								size: 16,
+								"aria-hidden": "true"
+							}), /* @__PURE__ */ (0, T.jsx)("span", { children: "Créditos de IA" })]
+						}), /* @__PURE__ */ (0, T.jsx)("dd", {
+							id: "home-credit-count",
+							children: "—"
+						})] }),
+						/* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsxs)("dt", {
+							className: "home-summary-label",
+							children: [/* @__PURE__ */ (0, T.jsx)(ci, {
+								size: 16,
+								"aria-hidden": "true"
+							}), /* @__PURE__ */ (0, T.jsx)("span", { children: "Plan actual" })]
+						}), /* @__PURE__ */ (0, T.jsx)("dd", {
+							id: "home-plan-name",
+							children: "Docente"
+						})] })
+					]
+				}),
+				/* @__PURE__ */ (0, T.jsx)("nav", {
+					className: "home-fallback-nav",
+					"aria-label": "Planificación",
+					children: /* @__PURE__ */ (0, T.jsx)("button", {
+						type: "button",
+						className: "btn btn-secondary",
+						"data-open-planning": "",
+						children: "Unidades y Proyectos de aprendizaje"
+					})
+				}),
+				/* @__PURE__ */ (0, T.jsxs)("section", {
+					id: "home-sessions-section",
+					className: "home-section home-sessions-section",
+					"aria-labelledby": "home-sessions-title",
+					children: [/* @__PURE__ */ (0, T.jsxs)("div", {
+						className: "home-section-heading",
+						children: [/* @__PURE__ */ (0, T.jsx)("h2", {
+							id: "home-sessions-title",
+							children: "Mis sesiones"
+						}), /* @__PURE__ */ (0, T.jsx)("button", {
+							type: "button",
+							id: "home-toggle-all-sessions",
+							className: "btn btn-secondary btn-sm hidden",
+							children: "Ver todas"
+						})]
+					}), /* @__PURE__ */ (0, T.jsx)("div", {
+						id: "home-session-list",
+						className: "home-session-list",
+						"aria-live": "polite",
+						children: /* @__PURE__ */ (0, T.jsx)(Is, {})
+					})]
+				})
+			]
+		})]
+	}), /* @__PURE__ */ (0, T.jsxs)("dialog", {
+		id: "home-plans-dialog",
+		className: "home-plans-dialog",
+		"aria-labelledby": "home-plans-title",
+		"aria-describedby": "home-plans-description",
+		children: [
+			"\n",
+			/* @__PURE__ */ (0, T.jsxs)("div", {
+				className: "home-plans-shell",
+				children: [
+					"\n",
+					/* @__PURE__ */ (0, T.jsxs)("header", {
+						className: "home-plans-header",
+						children: [
 							"\n",
-							/* @__PURE__ */ (0, T.jsxs)("div", {
-								className: "home-plans-grid",
-								children: [
-									"\n",
-									/* @__PURE__ */ (0, T.jsxs)("article", {
-										className: "home-plan-card",
-										"data-plan-code": "free",
-										children: [
-											"\n",
-											/* @__PURE__ */ (0, T.jsxs)("div", {
-												className: "home-plan-card-heading",
-												children: [
-													"\n",
-													/* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsx)("span", {
-														className: "home-plan-kicker",
-														children: "Para comenzar"
-													}), /* @__PURE__ */ (0, T.jsx)("h3", { children: "Gratuito" })] }),
-													"\n",
-													/* @__PURE__ */ (0, T.jsx)("span", {
-														className: "home-plan-current-badge",
-														hidden: !0,
-														children: "Tu plan actual"
-													}),
-													"\n"
-												]
-											}),
-											"\n",
-											/* @__PURE__ */ (0, T.jsx)("p", {
-												className: "home-plan-description",
-												children: "Lo esencial para crear y guardar tus primeras sesiones."
-											}),
-											"\n",
-											/* @__PURE__ */ (0, T.jsxs)("p", {
-												className: "home-plan-credits",
-												children: [/* @__PURE__ */ (0, T.jsx)("strong", { children: "30" }), /* @__PURE__ */ (0, T.jsx)("span", { children: "créditos de IA por ciclo" })]
-											}),
-											"\n",
-											/* @__PURE__ */ (0, T.jsxs)("ul", {
-												className: "home-plan-benefits",
-												children: [
-													"\n",
-													/* @__PURE__ */ (0, T.jsxs)("li", { children: [/* @__PURE__ */ (0, T.jsx)("svg", {
-														className: "ui-icon",
-														"aria-hidden": "true",
-														children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-check" })
-													}), "Crear sesiones con IA"] }),
-													"\n",
-													/* @__PURE__ */ (0, T.jsxs)("li", { children: [/* @__PURE__ */ (0, T.jsx)("svg", {
-														className: "ui-icon",
-														"aria-hidden": "true",
-														children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-check" })
-													}), "Guardar tus planificaciones"] }),
-													"\n",
-													/* @__PURE__ */ (0, T.jsxs)("li", { children: [/* @__PURE__ */ (0, T.jsx)("svg", {
-														className: "ui-icon",
-														"aria-hidden": "true",
-														children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-check" })
-													}), "Exportar a Word y PDF"] }),
-													"\n"
-												]
-											}),
-											"\n",
-											/* @__PURE__ */ (0, T.jsx)("span", {
-												className: "home-plan-status",
-												children: "En desarrollo"
-											}),
-											"\n"
-										]
-									}),
-									"\n",
-									/* @__PURE__ */ (0, T.jsxs)("article", {
-										className: "home-plan-card",
-										"data-plan-code": "beta_teacher",
-										children: [
-											"\n",
-											/* @__PURE__ */ (0, T.jsxs)("div", {
-												className: "home-plan-card-heading",
-												children: [
-													"\n",
-													/* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsx)("span", {
-														className: "home-plan-kicker",
-														children: "Acceso anticipado"
-													}), /* @__PURE__ */ (0, T.jsx)("h3", { children: "Docente Beta" })] }),
-													"\n",
-													/* @__PURE__ */ (0, T.jsx)("span", {
-														className: "home-plan-current-badge",
-														hidden: !0,
-														children: "Tu plan actual"
-													}),
-													"\n"
-												]
-											}),
-											"\n",
-											/* @__PURE__ */ (0, T.jsx)("p", {
-												className: "home-plan-description",
-												children: "Para docentes que prueban y ayudan a mejorar Space Lab."
-											}),
-											"\n",
-											/* @__PURE__ */ (0, T.jsxs)("p", {
-												className: "home-plan-credits",
-												children: [/* @__PURE__ */ (0, T.jsx)("strong", { children: "100" }), /* @__PURE__ */ (0, T.jsx)("span", { children: "créditos de IA por ciclo" })]
-											}),
-											"\n",
-											/* @__PURE__ */ (0, T.jsxs)("ul", {
-												className: "home-plan-benefits",
-												children: [
-													"\n",
-													/* @__PURE__ */ (0, T.jsxs)("li", { children: [/* @__PURE__ */ (0, T.jsx)("svg", {
-														className: "ui-icon",
-														"aria-hidden": "true",
-														children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-check" })
-													}), "Todo lo incluido en Gratuito"] }),
-													"\n",
-													/* @__PURE__ */ (0, T.jsxs)("li", { children: [/* @__PURE__ */ (0, T.jsx)("svg", {
-														className: "ui-icon",
-														"aria-hidden": "true",
-														children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-check" })
-													}), "Adjuntar fuentes al copiloto"] }),
-													"\n",
-													/* @__PURE__ */ (0, T.jsxs)("li", { children: [/* @__PURE__ */ (0, T.jsx)("svg", {
-														className: "ui-icon",
-														"aria-hidden": "true",
-														children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-check" })
-													}), "Acceso anticipado a novedades"] }),
-													"\n"
-												]
-											}),
-											"\n",
-											/* @__PURE__ */ (0, T.jsx)("span", {
-												className: "home-plan-status",
-												children: "En desarrollo"
-											}),
-											"\n"
-										]
-									}),
-									"\n",
-									/* @__PURE__ */ (0, T.jsxs)("article", {
-										className: "home-plan-card home-plan-card-featured",
-										"data-plan-code": "teacher",
-										children: [
-											"\n",
-											/* @__PURE__ */ (0, T.jsxs)("div", {
-												className: "home-plan-card-heading",
-												children: [
-													"\n",
-													/* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsx)("span", {
-														className: "home-plan-kicker",
-														children: "Para el día a día"
-													}), /* @__PURE__ */ (0, T.jsx)("h3", { children: "Docente Plus" })] }),
-													"\n",
-													/* @__PURE__ */ (0, T.jsx)("span", {
-														className: "home-plan-current-badge",
-														hidden: !0,
-														children: "Tu plan actual"
-													}),
-													"\n"
-												]
-											}),
-											"\n",
-											/* @__PURE__ */ (0, T.jsx)("p", {
-												className: "home-plan-description",
-												children: "Más capacidad y herramientas para una planificación frecuente."
-											}),
-											"\n",
-											/* @__PURE__ */ (0, T.jsxs)("p", {
-												className: "home-plan-credits",
-												children: [/* @__PURE__ */ (0, T.jsx)("strong", { children: "150" }), /* @__PURE__ */ (0, T.jsx)("span", { children: "créditos de IA por ciclo" })]
-											}),
-											"\n",
-											/* @__PURE__ */ (0, T.jsxs)("ul", {
-												className: "home-plan-benefits",
-												children: [
-													"\n",
-													/* @__PURE__ */ (0, T.jsxs)("li", { children: [/* @__PURE__ */ (0, T.jsx)("svg", {
-														className: "ui-icon",
-														"aria-hidden": "true",
-														children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-check" })
-													}), "Todo lo incluido en Gratuito"] }),
-													"\n",
-													/* @__PURE__ */ (0, T.jsxs)("li", { children: [/* @__PURE__ */ (0, T.jsx)("svg", {
-														className: "ui-icon",
-														"aria-hidden": "true",
-														children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-check" })
-													}), "Archivos y calidad equilibrada"] }),
-													"\n",
-													/* @__PURE__ */ (0, T.jsxs)("li", { children: [/* @__PURE__ */ (0, T.jsx)("svg", {
-														className: "ui-icon",
-														"aria-hidden": "true",
-														children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-check" })
-													}), "Plantillas personalizadas"] }),
-													"\n"
-												]
-											}),
-											"\n",
-											/* @__PURE__ */ (0, T.jsx)("span", {
-												className: "home-plan-status",
-												children: "En desarrollo"
-											}),
-											"\n"
-										]
-									}),
-									"\n",
-									/* @__PURE__ */ (0, T.jsxs)("article", {
-										className: "home-plan-card",
-										"data-plan-code": "pro",
-										children: [
-											"\n",
-											/* @__PURE__ */ (0, T.jsxs)("div", {
-												className: "home-plan-card-heading",
-												children: [
-													"\n",
-													/* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsx)("span", {
-														className: "home-plan-kicker",
-														children: "Máxima capacidad"
-													}), /* @__PURE__ */ (0, T.jsx)("h3", { children: "Docente Pro" })] }),
-													"\n",
-													/* @__PURE__ */ (0, T.jsx)("span", {
-														className: "home-plan-current-badge",
-														hidden: !0,
-														children: "Tu plan actual"
-													}),
-													"\n"
-												]
-											}),
-											"\n",
-											/* @__PURE__ */ (0, T.jsx)("p", {
-												className: "home-plan-description",
-												children: "Para un uso intensivo y las capacidades más avanzadas."
-											}),
-											"\n",
-											/* @__PURE__ */ (0, T.jsxs)("p", {
-												className: "home-plan-credits",
-												children: [/* @__PURE__ */ (0, T.jsx)("strong", { children: "400" }), /* @__PURE__ */ (0, T.jsx)("span", { children: "créditos de IA por ciclo" })]
-											}),
-											"\n",
-											/* @__PURE__ */ (0, T.jsxs)("ul", {
-												className: "home-plan-benefits",
-												children: [
-													"\n",
-													/* @__PURE__ */ (0, T.jsxs)("li", { children: [/* @__PURE__ */ (0, T.jsx)("svg", {
-														className: "ui-icon",
-														"aria-hidden": "true",
-														children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-check" })
-													}), "Todo lo incluido en Plus"] }),
-													"\n",
-													/* @__PURE__ */ (0, T.jsxs)("li", { children: [/* @__PURE__ */ (0, T.jsx)("svg", {
-														className: "ui-icon",
-														"aria-hidden": "true",
-														children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-check" })
-													}), "Calidad máxima de IA"] }),
-													"\n",
-													/* @__PURE__ */ (0, T.jsxs)("li", { children: [/* @__PURE__ */ (0, T.jsx)("svg", {
-														className: "ui-icon",
-														"aria-hidden": "true",
-														children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-check" })
-													}), "Acceso previsto a planificación avanzada"] }),
-													"\n"
-												]
-											}),
-											"\n",
-											/* @__PURE__ */ (0, T.jsx)("span", {
-												className: "home-plan-status",
-												children: "En desarrollo"
-											}),
-											"\n"
-										]
-									}),
-									"\n"
-								]
-							}),
+							/* @__PURE__ */ (0, T.jsxs)("div", { children: [
+								"\n",
+								/* @__PURE__ */ (0, T.jsx)("span", {
+									className: "home-eyebrow",
+									children: "Comparación de planes"
+								}),
+								"\n",
+								/* @__PURE__ */ (0, T.jsx)("h2", {
+									id: "home-plans-title",
+									children: "Conoce qué incluye cada plan"
+								}),
+								"\n",
+								/* @__PURE__ */ (0, T.jsx)("p", {
+									id: "home-plans-description",
+									children: "Conoce las diferencias antes de decidir. Los cambios de plan y los pagos todavía no están habilitados."
+								}),
+								"\n"
+							] }),
 							"\n",
-							/* @__PURE__ */ (0, T.jsxs)("footer", {
-								className: "home-plans-footer",
+							/* @__PURE__ */ (0, T.jsxs)("button", {
+								type: "button",
+								className: "home-plans-close",
+								"data-home-action": "close-plans",
+								"aria-label": "Cerrar comparación de planes",
 								children: [
 									"\n",
 									/* @__PURE__ */ (0, T.jsx)("svg", {
 										className: "ui-icon",
 										"aria-hidden": "true",
-										children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-shield" })
+										children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-close" })
 									}),
-									"\n",
-									/* @__PURE__ */ (0, T.jsxs)("p", { children: [/* @__PURE__ */ (0, T.jsx)("strong", { children: "Vista informativa." }), " No se realizará ningún cobro ni cambio de plan desde esta pantalla."] }),
 									"\n"
 								]
 							}),
+							"\n"
+						]
+					}),
+					"\n",
+					/* @__PURE__ */ (0, T.jsxs)("div", {
+						className: "home-plans-grid",
+						children: [
+							"\n",
+							/* @__PURE__ */ (0, T.jsxs)("article", {
+								className: "home-plan-card",
+								"data-plan-code": "free",
+								children: [
+									"\n",
+									/* @__PURE__ */ (0, T.jsxs)("div", {
+										className: "home-plan-card-heading",
+										children: [
+											"\n",
+											/* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsx)("span", {
+												className: "home-plan-kicker",
+												children: "Para comenzar"
+											}), /* @__PURE__ */ (0, T.jsx)("h3", { children: "Gratuito" })] }),
+											"\n",
+											/* @__PURE__ */ (0, T.jsx)("span", {
+												className: "home-plan-current-badge",
+												hidden: !0,
+												children: "Tu plan actual"
+											}),
+											"\n"
+										]
+									}),
+									"\n",
+									/* @__PURE__ */ (0, T.jsx)("p", {
+										className: "home-plan-description",
+										children: "Lo esencial para crear y guardar tus primeras sesiones."
+									}),
+									"\n",
+									/* @__PURE__ */ (0, T.jsxs)("p", {
+										className: "home-plan-credits",
+										children: [/* @__PURE__ */ (0, T.jsx)("strong", { children: "30" }), /* @__PURE__ */ (0, T.jsx)("span", { children: "créditos de IA por ciclo" })]
+									}),
+									"\n",
+									/* @__PURE__ */ (0, T.jsxs)("ul", {
+										className: "home-plan-benefits",
+										children: [
+											"\n",
+											/* @__PURE__ */ (0, T.jsxs)("li", { children: [/* @__PURE__ */ (0, T.jsx)("svg", {
+												className: "ui-icon",
+												"aria-hidden": "true",
+												children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-check" })
+											}), "Crear sesiones con IA"] }),
+											"\n",
+											/* @__PURE__ */ (0, T.jsxs)("li", { children: [/* @__PURE__ */ (0, T.jsx)("svg", {
+												className: "ui-icon",
+												"aria-hidden": "true",
+												children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-check" })
+											}), "Guardar tus planificaciones"] }),
+											"\n",
+											/* @__PURE__ */ (0, T.jsxs)("li", { children: [/* @__PURE__ */ (0, T.jsx)("svg", {
+												className: "ui-icon",
+												"aria-hidden": "true",
+												children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-check" })
+											}), "Exportar a Word y PDF"] }),
+											"\n"
+										]
+									}),
+									"\n",
+									/* @__PURE__ */ (0, T.jsx)("span", {
+										className: "home-plan-status",
+										children: "En desarrollo"
+									}),
+									"\n"
+								]
+							}),
+							"\n",
+							/* @__PURE__ */ (0, T.jsxs)("article", {
+								className: "home-plan-card",
+								"data-plan-code": "beta_teacher",
+								children: [
+									"\n",
+									/* @__PURE__ */ (0, T.jsxs)("div", {
+										className: "home-plan-card-heading",
+										children: [
+											"\n",
+											/* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsx)("span", {
+												className: "home-plan-kicker",
+												children: "Acceso anticipado"
+											}), /* @__PURE__ */ (0, T.jsx)("h3", { children: "Docente Beta" })] }),
+											"\n",
+											/* @__PURE__ */ (0, T.jsx)("span", {
+												className: "home-plan-current-badge",
+												hidden: !0,
+												children: "Tu plan actual"
+											}),
+											"\n"
+										]
+									}),
+									"\n",
+									/* @__PURE__ */ (0, T.jsx)("p", {
+										className: "home-plan-description",
+										children: "Para docentes que prueban y ayudan a mejorar Space Lab."
+									}),
+									"\n",
+									/* @__PURE__ */ (0, T.jsxs)("p", {
+										className: "home-plan-credits",
+										children: [/* @__PURE__ */ (0, T.jsx)("strong", { children: "100" }), /* @__PURE__ */ (0, T.jsx)("span", { children: "créditos de IA por ciclo" })]
+									}),
+									"\n",
+									/* @__PURE__ */ (0, T.jsxs)("ul", {
+										className: "home-plan-benefits",
+										children: [
+											"\n",
+											/* @__PURE__ */ (0, T.jsxs)("li", { children: [/* @__PURE__ */ (0, T.jsx)("svg", {
+												className: "ui-icon",
+												"aria-hidden": "true",
+												children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-check" })
+											}), "Todo lo incluido en Gratuito"] }),
+											"\n",
+											/* @__PURE__ */ (0, T.jsxs)("li", { children: [/* @__PURE__ */ (0, T.jsx)("svg", {
+												className: "ui-icon",
+												"aria-hidden": "true",
+												children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-check" })
+											}), "Adjuntar fuentes al copiloto"] }),
+											"\n",
+											/* @__PURE__ */ (0, T.jsxs)("li", { children: [/* @__PURE__ */ (0, T.jsx)("svg", {
+												className: "ui-icon",
+												"aria-hidden": "true",
+												children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-check" })
+											}), "Acceso anticipado a novedades"] }),
+											"\n"
+										]
+									}),
+									"\n",
+									/* @__PURE__ */ (0, T.jsx)("span", {
+										className: "home-plan-status",
+										children: "En desarrollo"
+									}),
+									"\n"
+								]
+							}),
+							"\n",
+							/* @__PURE__ */ (0, T.jsxs)("article", {
+								className: "home-plan-card home-plan-card-featured",
+								"data-plan-code": "teacher",
+								children: [
+									"\n",
+									/* @__PURE__ */ (0, T.jsxs)("div", {
+										className: "home-plan-card-heading",
+										children: [
+											"\n",
+											/* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsx)("span", {
+												className: "home-plan-kicker",
+												children: "Para el día a día"
+											}), /* @__PURE__ */ (0, T.jsx)("h3", { children: "Docente Plus" })] }),
+											"\n",
+											/* @__PURE__ */ (0, T.jsx)("span", {
+												className: "home-plan-current-badge",
+												hidden: !0,
+												children: "Tu plan actual"
+											}),
+											"\n"
+										]
+									}),
+									"\n",
+									/* @__PURE__ */ (0, T.jsx)("p", {
+										className: "home-plan-description",
+										children: "Más capacidad y herramientas para una planificación frecuente."
+									}),
+									"\n",
+									/* @__PURE__ */ (0, T.jsxs)("p", {
+										className: "home-plan-credits",
+										children: [/* @__PURE__ */ (0, T.jsx)("strong", { children: "150" }), /* @__PURE__ */ (0, T.jsx)("span", { children: "créditos de IA por ciclo" })]
+									}),
+									"\n",
+									/* @__PURE__ */ (0, T.jsxs)("ul", {
+										className: "home-plan-benefits",
+										children: [
+											"\n",
+											/* @__PURE__ */ (0, T.jsxs)("li", { children: [/* @__PURE__ */ (0, T.jsx)("svg", {
+												className: "ui-icon",
+												"aria-hidden": "true",
+												children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-check" })
+											}), "Todo lo incluido en Gratuito"] }),
+											"\n",
+											/* @__PURE__ */ (0, T.jsxs)("li", { children: [/* @__PURE__ */ (0, T.jsx)("svg", {
+												className: "ui-icon",
+												"aria-hidden": "true",
+												children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-check" })
+											}), "Archivos y calidad equilibrada"] }),
+											"\n",
+											/* @__PURE__ */ (0, T.jsxs)("li", { children: [/* @__PURE__ */ (0, T.jsx)("svg", {
+												className: "ui-icon",
+												"aria-hidden": "true",
+												children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-check" })
+											}), "Plantillas personalizadas"] }),
+											"\n"
+										]
+									}),
+									"\n",
+									/* @__PURE__ */ (0, T.jsx)("span", {
+										className: "home-plan-status",
+										children: "En desarrollo"
+									}),
+									"\n"
+								]
+							}),
+							"\n",
+							/* @__PURE__ */ (0, T.jsxs)("article", {
+								className: "home-plan-card",
+								"data-plan-code": "pro",
+								children: [
+									"\n",
+									/* @__PURE__ */ (0, T.jsxs)("div", {
+										className: "home-plan-card-heading",
+										children: [
+											"\n",
+											/* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsx)("span", {
+												className: "home-plan-kicker",
+												children: "Máxima capacidad"
+											}), /* @__PURE__ */ (0, T.jsx)("h3", { children: "Docente Pro" })] }),
+											"\n",
+											/* @__PURE__ */ (0, T.jsx)("span", {
+												className: "home-plan-current-badge",
+												hidden: !0,
+												children: "Tu plan actual"
+											}),
+											"\n"
+										]
+									}),
+									"\n",
+									/* @__PURE__ */ (0, T.jsx)("p", {
+										className: "home-plan-description",
+										children: "Para un uso intensivo y las capacidades más avanzadas."
+									}),
+									"\n",
+									/* @__PURE__ */ (0, T.jsxs)("p", {
+										className: "home-plan-credits",
+										children: [/* @__PURE__ */ (0, T.jsx)("strong", { children: "400" }), /* @__PURE__ */ (0, T.jsx)("span", { children: "créditos de IA por ciclo" })]
+									}),
+									"\n",
+									/* @__PURE__ */ (0, T.jsxs)("ul", {
+										className: "home-plan-benefits",
+										children: [
+											"\n",
+											/* @__PURE__ */ (0, T.jsxs)("li", { children: [/* @__PURE__ */ (0, T.jsx)("svg", {
+												className: "ui-icon",
+												"aria-hidden": "true",
+												children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-check" })
+											}), "Todo lo incluido en Plus"] }),
+											"\n",
+											/* @__PURE__ */ (0, T.jsxs)("li", { children: [/* @__PURE__ */ (0, T.jsx)("svg", {
+												className: "ui-icon",
+												"aria-hidden": "true",
+												children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-check" })
+											}), "Calidad máxima de IA"] }),
+											"\n",
+											/* @__PURE__ */ (0, T.jsxs)("li", { children: [/* @__PURE__ */ (0, T.jsx)("svg", {
+												className: "ui-icon",
+												"aria-hidden": "true",
+												children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-check" })
+											}), "Acceso previsto a planificación avanzada"] }),
+											"\n"
+										]
+									}),
+									"\n",
+									/* @__PURE__ */ (0, T.jsx)("span", {
+										className: "home-plan-status",
+										children: "En desarrollo"
+									}),
+									"\n"
+								]
+							}),
+							"\n"
+						]
+					}),
+					"\n",
+					/* @__PURE__ */ (0, T.jsxs)("footer", {
+						className: "home-plans-footer",
+						children: [
+							"\n",
+							/* @__PURE__ */ (0, T.jsx)("svg", {
+								className: "ui-icon",
+								"aria-hidden": "true",
+								children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-shield" })
+							}),
+							"\n",
+							/* @__PURE__ */ (0, T.jsxs)("p", { children: [/* @__PURE__ */ (0, T.jsx)("strong", { children: "Vista informativa." }), " No se realizará ningún cobro ni cambio de plan desde esta pantalla."] }),
 							"\n"
 						]
 					}),
@@ -16507,7 +16502,7 @@ function Zs() {
 			}),
 			"\n"
 		]
-	}), "\n"] });
+	})] });
 }
 // react-ui/src/surfaces/PlanningHost.tsx
 function Qs() {

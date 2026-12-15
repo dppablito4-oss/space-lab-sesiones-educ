@@ -215,7 +215,10 @@ window.SpaceLabProfileModal = (() => {
             if (!window.SupabaseClient?.updateUserProfile) {
                 throw new Error('La actualización de perfil no está disponible en este momento.');
             }
-            await window.SupabaseClient.updateUserProfile(payload);
+            const saved = await window.SupabaseClient.updateUserProfile(payload);
+            if (saved === false) {
+                throw new Error('No se pudo guardar el perfil. Verifica tu sesión e inténtalo nuevamente.');
+            }
             window.AuthUi?.applyProfileUpdate?.(payload);
 
             const fieldMap = {
@@ -227,8 +230,10 @@ window.SpaceLabProfileModal = (() => {
             };
             Object.entries(fieldMap).forEach(([key, id]) => {
                 const input = document.getElementById(id);
-                if (input && payload[key] && (!input.value.trim() || key === 'docente')) {
+                if (input && payload[key] && !input.value.trim()) {
                     input.value = payload[key];
+                    input.dispatchEvent(new Event('input', { bubbles: true }));
+                    input.dispatchEvent(new Event('change', { bubbles: true }));
                 }
             });
 

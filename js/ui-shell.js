@@ -3,17 +3,17 @@
     'use strict';
 
     function initCommandMenus() {
-        const menus = [...document.querySelectorAll('details.command-menu')];
         const closeMenus = (except = null) => {
-            menus.forEach(menu => {
+            document.querySelectorAll('details.command-menu[open]').forEach(menu => {
                 if (menu !== except) menu.open = false;
             });
         };
-        menus.forEach(menu => {
-            menu.addEventListener('toggle', () => {
-                if (menu.open) closeMenus(menu);
-            });
-        });
+        document.addEventListener('toggle', event => {
+            const menu = event.target;
+            if (menu instanceof HTMLDetailsElement && menu.matches('details.command-menu') && menu.open) {
+                closeMenus(menu);
+            }
+        }, true);
 
         document.addEventListener('click', event => {
             const menu = event.target.closest('details.command-menu');

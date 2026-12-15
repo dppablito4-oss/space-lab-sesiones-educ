@@ -53,6 +53,7 @@ export function Home() {
             <div id="home-session-list" className="home-session-list" aria-live="polite"><SessionCards/></div>
         </section>
     </main>
+</div>
 <dialog id="home-plans-dialog" className="home-plans-dialog" aria-labelledby="home-plans-title" aria-describedby="home-plans-description">
 {"\n"}
 <div className="home-plans-shell">
@@ -387,8 +388,5 @@ export function Home() {
 </div>
 {"\n"}
 </dialog>
-{"\n"}
-</div>
-{"\n"}
     </>;
 }

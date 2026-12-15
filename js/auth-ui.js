@@ -52,9 +52,11 @@ window.AuthUi = (() => {
     }
 
     function emitAuthState() {
-        window.dispatchEvent(new CustomEvent('spacelab:auth-state', {
-            detail: getAccountState()
-        }));
+        if (typeof window.dispatchEvent === 'function' && typeof CustomEvent === 'function') {
+            window.dispatchEvent(new CustomEvent('spacelab:auth-state', {
+                detail: getAccountState()
+            }));
+        }
     }
 
     function getAccountState() {
@@ -86,9 +88,11 @@ window.AuthUi = (() => {
         if (headerAvatar) headerAvatar.textContent = currentInitials;
         if (headerName) headerName.textContent = formattedName;
 
-        window.dispatchEvent(new CustomEvent('spacelab:profile-updated', {
-            detail: { user: currentUser, profile: currentProfile, displayName: currentDisplayName, initials: currentInitials }
-        }));
+        if (typeof window.dispatchEvent === 'function' && typeof CustomEvent === 'function') {
+            window.dispatchEvent(new CustomEvent('spacelab:profile-updated', {
+                detail: { user: currentUser, profile: currentProfile, displayName: currentDisplayName, initials: currentInitials }
+            }));
+        }
         emitAuthState();
     }
 
@@ -551,15 +555,20 @@ window.AuthUi = (() => {
         
         bindGlobalAccountActions();
         if (user) {
+            const accountChanged = currentUser?.id !== user.id;
             currentUser = user;
+            if (accountChanged) {
+                currentRole = 'user';
+                currentProfile = null;
+                currentIsAdmin = false;
+            }
             // Renderizar inmediatamente la identidad con la información local sin esperar la red
             const earlyFormattedName = formatDisplayName(user, currentProfile);
             currentDisplayName = earlyFormattedName;
             currentInitials = getInitials(earlyFormattedName);
-            const earlyDisplayName = escapeHTML(earlyFormattedName);
-            const earlyInitials = currentInitials;
-            const safeEmail = escapeHTML(user.email || '');
+            const emailTitle = user.email || '';
             syncAccountDomVisibility(true, currentIsAdmin);
+            if (accountChanged) emitAuthState();
 
             const headerBadge = document.getElementById('header-user-badge');
             const headerAvatar = document.getElementById('header-user-avatar');
@@ -567,10 +576,10 @@ window.AuthUi = (() => {
             const homeNavButton = document.getElementById('btn-home-nav');
             if (headerBadge) {
                 headerBadge.hidden = false;
-                if (headerAvatar) headerAvatar.textContent = earlyInitials;
+                if (headerAvatar) headerAvatar.textContent = currentInitials;
                 if (headerName) {
-                    headerName.textContent = earlyDisplayName;
-                    headerName.title = safeEmail;
+                    headerName.textContent = earlyFormattedName;
+                    headerName.title = emailTitle;
                 }
             }
             if (homeNavButton) homeNavButton.hidden = false;
@@ -583,23 +592,21 @@ window.AuthUi = (() => {
             if (requestId !== sessionStateRequest) return;
             const isAdmin = role === 'superadmin' || role === 'admin';
             currentRole = role || 'user';
-            currentProfile = profile || currentProfile;
+            currentProfile = profile || null;
             currentIsAdmin = isAdmin;
             const formattedName = formatDisplayName(user, profile);
             currentDisplayName = formattedName;
             currentInitials = getInitials(formattedName);
-            const displayName = escapeHTML(formattedName);
-            const initials = currentInitials;
             syncAccountDomVisibility(true, isAdmin);
             emitAuthState();
 
             // Actualizar Badge en la parte superior izquierda con el perfil final
             if (headerBadge) {
                 headerBadge.hidden = false;
-                if (headerAvatar) headerAvatar.textContent = initials;
+                if (headerAvatar) headerAvatar.textContent = currentInitials;
                 if (headerName) {
-                    headerName.textContent = displayName;
-                    headerName.title = safeEmail;
+                    headerName.textContent = formattedName;
+                    headerName.title = emailTitle;
                 }
             }
             if (homeNavButton) homeNavButton.hidden = false;

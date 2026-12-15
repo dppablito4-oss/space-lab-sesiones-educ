@@ -13,6 +13,14 @@ window.SpaceLabAiCreditUi = (() => {
         pro: 'Docente Pro'
     };
 
+    function emitCreditsRendered(balance, planDisplay, planCode) {
+        if (typeof window.dispatchEvent === 'function' && typeof CustomEvent === 'function') {
+            window.dispatchEvent(new CustomEvent('spacelab:credits-rendered', {
+                detail: { balance, planDisplay, planCode }
+            }));
+        }
+    }
+
     function render(wallet, planCode) {
         const indicator = document.getElementById('ai-credit-indicator');
         const headerCredits = document.getElementById('header-user-credits');
@@ -32,6 +40,7 @@ window.SpaceLabAiCreditUi = (() => {
             if (headerCredits) {
                 headerCredits.innerHTML = '-- créditos IA';
             }
+            emitCreditsRendered(null, planDisplay, currentPlanCode);
             return;
         }
 
@@ -47,7 +56,7 @@ window.SpaceLabAiCreditUi = (() => {
             headerCredits.innerHTML = `<strong>${balance}</strong> créditos IA disponibles`;
             headerCredits.parentElement.title = `Plan ${planDisplay} · ${balance} créditos disponibles`;
         }
-        window.dispatchEvent(new CustomEvent('spacelab:credits-rendered', { detail: { balance, planDisplay } }));
+        emitCreditsRendered(balance, planDisplay, currentPlanCode);
     }
 
     async function refresh() {

@@ -306,10 +306,15 @@ window.SpaceLabHome = (() => {
             renderSessions(getSessions());
         });
         byId('home-plans-dialog')?.addEventListener('click', event => {
-            if (event.target === event.currentTarget) closePlansDialog();
+            if (event.target === event.currentTarget || event.target.closest('[data-home-action="close-plans"]')) {
+                closePlansDialog();
+            }
         });
         byId('home-logout')?.addEventListener('click', handleLogout);
         window.addEventListener('spacelab:aicredits', event => renderWallet(event.detail));
+        window.addEventListener('spacelab:credits-rendered', event => {
+            if (event.detail?.planCode) renderCommercialPlan(event.detail.planCode);
+        });
         window.addEventListener('spacelab:profile-updated', event => {
             if (event.detail?.user) renderIdentity(event.detail.user, event.detail.profile);
         });

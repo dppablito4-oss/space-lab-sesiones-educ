@@ -165,46 +165,38 @@ a {
     font-family: var(--sl-font-mono, 'JetBrains Mono', monospace) !important;
 }
 
-/* Custom SVG Icon Integration */
-.sl-svg-icon {
-    display: inline-block;
-    flex-shrink: 0;
-    object-fit: contain;
-    vertical-align: middle;
-}
-.sl-create-button .sl-svg-icon { filter: brightness(0) invert(1); }
-html[data-theme="dark"] .sl-create-button .sl-svg-icon { filter: brightness(0); }
-
 /* ── PR #22 Polish: viewport stability, semantic tokens, UX & composable motion ── */
 
-/* 1. Viewport stability (100dvh instead of 100vh across mobile browsers) */
-.home-view,
-.ac-sidebar {
-    height: 100dvh;
+/* 1. Viewport stability (100dvh instead of 100vh across mobile browsers, screen only) */
+@media screen {
+    .home-view,
+    .ac-sidebar {
+        height: 100dvh;
+    }
+    .ac-layout {
+        min-height: 100dvh;
+    }
+    .home-plans-dialog {
+        max-height: calc(100dvh - 40px);
+    }
+    .home-plans-shell {
+        max-height: calc(100dvh - 42px);
+    }
+    .app-wrapper {
+        height: 100dvh;
+    }
+    .main-container {
+        height: calc(100dvh - var(--header-h));
+    }
 }
-.ac-layout {
-    min-height: 100dvh;
-}
-.home-plans-dialog {
-    max-height: calc(100dvh - 40px);
-}
-.home-plans-shell {
-    max-height: calc(100dvh - 42px);
-}
-@media (max-width: 760px) {
+@media screen and (max-width: 760px) {
     .home-plans-dialog { max-height: calc(100dvh - 20px); }
     .home-plans-shell { max-height: calc(100dvh - 22px); }
-}
-.app-wrapper {
-    height: 100dvh !important;
-}
-.main-container {
-    height: calc(100dvh - var(--header-h));
 }
 
 /* 2. Actionable empty state & clean hero spacing in Mi espacio */
 @media (min-width: 801px) {
-    body[data-workspace-nav] #home-view:has(.home-empty-sessions) .home-primary-button {
+    body[data-workspace-nav] #home-view:has(.home-empty-sessions):not(:has(#home-resume-wizard:not(.hidden), #home-continue-session:not(.hidden))) .home-primary-button {
         display: inline-flex;
     }
     body[data-workspace-nav] #home-view:not(:has(.home-empty-sessions)) .home-primary-actions:not(:has(> .btn:not(.hidden):not(.home-primary-button))) {
@@ -265,13 +257,15 @@ body[data-react-preview="wizard"] #chatbot-container {
 }
 
 /* 5. Composable, targeted transitions instead of transition: all */
-body .btn,
-body .btn-primary,
-body .btn-secondary,
-body .btn-alternate,
-body .btn-ghost,
-body .sidebar-tab {
-    transition: background-color 180ms var(--sl-ease), border-color 180ms var(--sl-ease), color 180ms var(--sl-ease), box-shadow 180ms var(--sl-ease), transform 180ms var(--sl-ease), opacity 180ms var(--sl-ease) !important;
+@media (prefers-reduced-motion: no-preference) {
+    body .btn,
+    body .btn-primary,
+    body .btn-secondary,
+    body .btn-alternate,
+    body .btn-ghost,
+    body .sidebar-tab {
+        transition: background-color 180ms var(--sl-ease), border-color 180ms var(--sl-ease), color 180ms var(--sl-ease), box-shadow 180ms var(--sl-ease), transform 180ms var(--sl-ease), opacity 180ms var(--sl-ease) !important;
+    }
 }
 
 
@@ -286,7 +280,7 @@ body .sidebar-tab {
     gap: 8px;
 }
 .home-summary-label svg {
-    color: var(--sl-accent);
+    color: var(--color-primary);
     flex-shrink: 0;
 }
 
@@ -298,9 +292,9 @@ body .sidebar-tab {
     gap: 6px;
     padding: 6px 12px;
     border-radius: 999px;
-    border: 1px solid color-mix(in srgb, var(--sl-accent) 28%, var(--sl-border));
-    background: color-mix(in srgb, var(--sl-accent) 10%, var(--sl-surface));
-    color: var(--sl-ink);
+    border: 1px solid color-mix(in srgb, var(--color-primary) 28%, var(--color-border));
+    background: color-mix(in srgb, var(--color-primary) 10%, var(--color-card));
+    color: var(--color-foreground);
     font-variant-numeric: tabular-nums;
     cursor: pointer;
     white-space: nowrap;
@@ -308,13 +302,13 @@ body .sidebar-tab {
 }
 .sl-credits-chip svg,
 .editor-commands .ai-credit-indicator svg {
-    color: var(--sl-accent);
+    color: var(--color-primary);
     flex-shrink: 0;
 }
 .sl-credits-chip:hover,
 .editor-commands .ai-credit-indicator:hover {
-    background: color-mix(in srgb, var(--sl-accent) 18%, var(--sl-surface));
-    border-color: var(--sl-accent);
+    background: color-mix(in srgb, var(--color-primary) 18%, var(--color-card));
+    border-color: var(--color-primary);
 }
 .editor-commands .ai-credit-indicator[hidden] {
     display: none;
@@ -337,11 +331,11 @@ body .sidebar-tab {
     min-width: 220px;
 }
 .account-admin-link {
-    color: var(--sl-accent);
+    color: var(--color-primary);
     font-weight: 600;
 }
 .account-admin-link svg {
-    color: var(--sl-accent);
+    color: var(--color-primary);
 }
 .sl-nav a.workspace-admin-link {
     display: flex;
@@ -350,26 +344,34 @@ body .sidebar-tab {
     width: 100%;
     padding: 10px 12px;
     border-radius: 10px;
-    color: var(--sl-accent);
+    color: var(--sl-sidebar-indicator);
     text-decoration: none;
     font-weight: 600;
     transition: background-color 150ms ease, color 150ms ease;
 }
+.sl-nav a.workspace-admin-link svg {
+    flex-shrink: 0;
+}
+.workspace-sidebar.is-collapsed .sl-nav a.workspace-admin-link {
+    justify-content: center;
+    padding-inline: 0;
+}
 .sl-nav a.workspace-admin-link:hover {
-    background: color-mix(in srgb, var(--sl-accent) 12%, transparent);
+    background: var(--sl-sidebar-hover);
+    color: var(--sl-sidebar-text);
 }
 .sl-nav a.workspace-admin-link:focus-visible {
-    outline: 2px solid var(--sl-accent);
+    outline: 2px solid var(--sl-sidebar-indicator);
     outline-offset: 2px;
 }
 
 /* 4. Modal "Mi perfil" (tokens del sistema, 100dvh seguro) */
 .profile-dialog {
     padding: 0;
-    border: 1px solid var(--sl-border);
+    border: 1px solid var(--color-border);
     border-radius: 16px;
-    background: var(--sl-surface);
-    color: var(--sl-ink);
+    background: var(--color-card);
+    color: var(--color-foreground);
     width: min(540px, calc(100vw - 24px));
     max-height: min(88dvh, 760px);
     overflow: hidden;
@@ -403,8 +405,8 @@ body .sidebar-tab {
     width: 44px;
     height: 44px;
     border-radius: 999px;
-    background: var(--sl-accent);
-    color: var(--sl-on-accent, #ffffff);
+    background: var(--color-primary);
+    color: var(--color-primary-foreground);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -413,11 +415,11 @@ body .sidebar-tab {
 }
 .profile-dialog-identity h2 {
     margin: 0;
-    color: var(--sl-ink);
+    color: var(--color-foreground);
 }
 .profile-dialog-email {
     margin: 2px 0 0;
-    color: var(--sl-ink-muted);
+    color: var(--color-muted-foreground);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -434,14 +436,14 @@ body .sidebar-tab {
     gap: 6px;
     padding: 4px 10px;
     border-radius: 999px;
-    background: var(--sl-surface-muted);
-    border: 1px solid var(--sl-border);
-    color: var(--sl-ink-secondary, var(--sl-ink));
+    background: var(--color-card-surface);
+    border: 1px solid var(--color-border);
+    color: var(--color-muted-foreground);
 }
 .profile-meta-admin {
-    border-color: color-mix(in srgb, var(--sl-accent) 40%, var(--sl-border));
-    background: color-mix(in srgb, var(--sl-accent) 12%, var(--sl-surface));
-    color: var(--sl-accent);
+    border-color: color-mix(in srgb, var(--color-primary) 40%, var(--color-border));
+    background: color-mix(in srgb, var(--color-primary) 12%, var(--color-card));
+    color: var(--color-primary);
     font-weight: 600;
 }
 .profile-dialog-form {
@@ -456,26 +458,26 @@ body .sidebar-tab {
 }
 .profile-field label {
     font-weight: 600;
-    color: var(--sl-ink);
+    color: var(--color-foreground);
 }
 .profile-field small {
-    color: var(--sl-ink-muted);
+    color: var(--color-muted-foreground);
 }
 .profile-field input,
 .profile-field select {
     width: 100%;
     padding: 10px 12px;
     border-radius: 10px;
-    border: 1px solid var(--sl-border);
-    background: var(--sl-bg);
-    color: var(--sl-ink);
+    border: 1px solid var(--color-border);
+    background: var(--color-background);
+    color: var(--color-foreground);
     transition: border-color 150ms ease, box-shadow 150ms ease;
 }
 .profile-field input:focus-visible,
 .profile-field select:focus-visible {
     outline: none;
-    border-color: var(--sl-accent);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--sl-accent) 22%, transparent);
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 22%, transparent);
 }
 .profile-field-grid {
     display: grid;
@@ -486,16 +488,16 @@ body .sidebar-tab {
     margin: 0;
     padding: 10px 12px;
     border-radius: 10px;
-    border: 1px solid color-mix(in srgb, var(--sl-danger, #c62828) 38%, transparent);
-    background: color-mix(in srgb, var(--sl-danger, #c62828) 10%, transparent);
-    color: var(--sl-danger, #c62828);
+    border: 1px solid color-mix(in srgb, var(--color-destructive) 38%, transparent);
+    background: color-mix(in srgb, var(--color-destructive) 10%, transparent);
+    color: var(--color-destructive);
 }
 .profile-dialog-actions {
     display: flex;
     justify-content: flex-end;
     gap: 10px;
     padding-top: 6px;
-    border-top: 1px solid var(--sl-border);
+    border-top: 1px solid var(--color-border);
 }
 @media (max-width: 600px) {
     .profile-field-grid {
