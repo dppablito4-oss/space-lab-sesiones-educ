@@ -31,7 +31,7 @@ body {
 }
 
 /* Editorial typography hierarchy (skip printable A4 session sheet) */
-:is(h1, h2, h3, h4):not(.session-sheet *),
+:is(h1, h2, h3, h4):not(.session-sheet *, #session-context-title),
 .landing-title,
 .hero-title,
 .section-title,
@@ -174,3 +174,102 @@ a {
 }
 .sl-create-button .sl-svg-icon { filter: brightness(0) invert(1); }
 html[data-theme="dark"] .sl-create-button .sl-svg-icon { filter: brightness(0); }
+
+/* ── PR #22 Polish: viewport stability, semantic tokens, UX & composable motion ── */
+
+/* 1. Viewport stability (100dvh instead of 100vh across mobile browsers) */
+.home-view,
+.ac-sidebar {
+    height: 100dvh;
+}
+.ac-layout {
+    min-height: 100dvh;
+}
+.home-plans-dialog {
+    max-height: calc(100dvh - 40px);
+}
+.home-plans-shell {
+    max-height: calc(100dvh - 42px);
+}
+@media (max-width: 760px) {
+    .home-plans-dialog { max-height: calc(100dvh - 20px); }
+    .home-plans-shell { max-height: calc(100dvh - 22px); }
+}
+.app-wrapper {
+    height: 100dvh !important;
+}
+.main-container {
+    height: calc(100dvh - var(--header-h));
+}
+
+/* 2. Actionable empty state & clean hero spacing in Mi espacio */
+@media (min-width: 801px) {
+    body[data-workspace-nav] #home-view:has(.home-empty-sessions) .home-primary-button {
+        display: inline-flex;
+    }
+    body[data-workspace-nav] #home-view:not(:has(.home-empty-sessions)) .home-primary-actions:not(:has(> .btn:not(.hidden):not(.home-primary-button))) {
+        display: none;
+    }
+}
+
+/* 3. Single-line editor title truncation & floating control clearance */
+#app-view .editor-context #session-context-title {
+    max-width: none;
+    white-space: nowrap;
+    text-wrap: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+body[data-react-preview="wizard"] #chatbot-container {
+    bottom: calc(96px + env(safe-area-inset-bottom));
+}
+#zoom-indicator {
+    right: 72px;
+}
+
+/* 4. Semantic token alignment for residual legacy blue accents in React UI */
+.sl-nav-tip {
+    background: var(--sl-sidebar-hover);
+    border-color: var(--sl-sidebar-border);
+}
+.sl-tip-symbol {
+    color: var(--sl-sidebar-indicator);
+}
+.sl-tip-line {
+    background: var(--sl-sidebar-indicator);
+}
+.sl-nav-tip strong {
+    color: var(--sl-sidebar-text);
+}
+.sl-nav-tip p,
+.sl-sidebar-footer {
+    color: var(--sl-sidebar-muted);
+}
+.sl-status-dot {
+    background: var(--color-success);
+}
+#react-preview-root .sl-preview-pattern > svg {
+    color: var(--color-primary);
+    border-color: var(--color-border);
+    box-shadow: var(--shadow-sm);
+}
+.sl-preview-pattern > span {
+    border-color: var(--color-border);
+}
+.sl-preview-pattern > span:nth-child(3) {
+    background: var(--color-primary);
+    box-shadow: 145px 39px var(--color-accent-warm);
+}
+.sl-dialog-overlay {
+    background: color-mix(in srgb, var(--color-foreground) 48%, transparent);
+}
+
+/* 5. Composable, targeted transitions instead of transition: all */
+body .btn,
+body .btn-primary,
+body .btn-secondary,
+body .btn-alternate,
+body .btn-ghost,
+body .sidebar-tab {
+    transition: background-color 180ms var(--sl-ease), border-color 180ms var(--sl-ease), color 180ms var(--sl-ease), box-shadow 180ms var(--sl-ease), transform 180ms var(--sl-ease), opacity 180ms var(--sl-ease) !important;
+}
