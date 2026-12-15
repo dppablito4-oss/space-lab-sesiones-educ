@@ -138,3 +138,14 @@ a {
     border-color: var(--color-border, #DDD8CE) !important;
     font-family: var(--sl-font-mono, 'JetBrains Mono', monospace) !important;
 }
+
+/* Custom SVG Icon Integration */
+.sl-svg-icon {
+    display: inline-block;
+    flex-shrink: 0;
+    object-fit: contain;
+    vertical-align: middle;
+}
+.sl-create-button .sl-svg-icon {
+    filter: brightness(0) invert(1);
+}

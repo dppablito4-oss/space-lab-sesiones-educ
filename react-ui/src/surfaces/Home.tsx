@@ -1,4 +1,4 @@
-import {ArrowRight, ArrowUpRight, BookOpen, Check, CircleHelp, FileText, LogOut, Monitor, Plus, ShieldCheck, Sparkles, WandSparkles} from 'lucide-react';
+import {ArrowRight, ArrowUpRight, Check, LogOut} from 'lucide-react';
 import {SessionCards} from '../live';
 
 export function Home() {
@@ -11,8 +11,8 @@ export function Home() {
         </button>
         <nav className="home-nav" aria-label="Navegación del espacio"><a href="#/home" className="home-nav-link active">Mi espacio</a><a href="#/sessions" className="home-nav-link">Mis sesiones</a></nav>
         <div className="home-account">
-            <a className="home-support" href="mailto:pabloclsa87@gmail.com" aria-label="Contactar con soporte"><CircleHelp size={18}/><span>Soporte</span></a>
-            <label className="theme-picker" title="Tema de la aplicación"><Monitor size={16} aria-hidden="true"/><span className="sr-only">Tema de la aplicación</span><select data-theme-selector="" aria-label="Tema de la aplicación"><option value="system">Sistema</option><option value="light">Claro</option><option value="dark">Oscuro</option></select></label>
+            <a className="home-support" href="mailto:pabloclsa87@gmail.com" aria-label="Contactar con soporte"><img className="sl-svg-icon" src="assets/icons/soporte.svg" width={18} height={18} alt="" aria-hidden="true"/><span>Soporte</span></a>
+            <label className="theme-picker" title="Tema de la aplicación"><img className="sl-svg-icon" src="assets/icons/tema-modo.svg" width={16} height={16} alt="" aria-hidden="true"/><span className="sr-only">Tema de la aplicación</span><select data-theme-selector="" aria-label="Tema de la aplicación"><option value="system">Sistema</option><option value="light">Claro</option><option value="dark">Oscuro</option></select></label>
             <div className="home-account-copy"><strong id="home-account-name">Docente</strong><span id="home-account-plan">Plan docente</span></div>
             <span id="home-account-avatar" className="home-account-avatar" aria-hidden="true">D</span>
             <button type="button" id="home-logout" className="btn btn-ghost btn-sm" aria-label="Cerrar sesión"><LogOut size={17}/><span>Salir</span></button>
@@ -25,21 +25,21 @@ export function Home() {
                 <h1 id="home-welcome-title">Bienvenido a tu espacio docente</h1>
                 <p>Una idea para tu aula. Un espacio para darle forma.<br/>Crea, organiza y continúa tus próximas clases.</p>
                 <div className="home-primary-actions">
-                    <button type="button" className="btn btn-primary home-primary-button" data-home-action="new-session"><Plus size={19}/>Crear nueva sesión<ArrowUpRight size={17}/></button>
-                    <button type="button" id="home-continue-session" className="btn btn-ghost home-secondary-button hidden" data-home-action="continue-session"><BookOpen size={17}/>Continuar último borrador<ArrowRight size={16}/></button>
+                    <button type="button" className="btn btn-primary home-primary-button" data-home-action="new-session"><img className="sl-svg-icon" src="assets/icons/nueva-sesion.svg" width={19} height={19} alt="" aria-hidden="true"/>Crear nueva sesión<ArrowUpRight size={17}/></button>
+                    <button type="button" id="home-continue-session" className="btn btn-ghost home-secondary-button hidden" data-home-action="continue-session"><img className="sl-svg-icon" src="assets/icons/continuar-borrador.svg" width={17} height={17} alt="" aria-hidden="true"/>Continuar último borrador<ArrowRight size={16}/></button>
                 </div>
                 <span className="home-welcome-note"><Check size={14}/>Tus ideas, tus decisiones. La IA te acompaña.</span>
             </div>
             <aside className="home-guide" aria-label="Guía para comenzar">
-                <div className="home-guide-art" aria-hidden="true"><span className="home-orbit orbit-one"/><span className="home-orbit orbit-two"/><span className="home-guide-spark"><WandSparkles size={32}/></span><span className="home-orbit-star"><Sparkles size={18}/></span></div>
-                <div className="home-guide-heading"><span className="home-guide-icon"><Sparkles size={18}/></span><div><span>DE LA IDEA AL AULA</span><strong>Tu próxima clase, paso a paso</strong></div></div>
+                <div className="home-guide-art" aria-hidden="true"><span className="home-orbit orbit-one"/><span className="home-orbit orbit-two"/><span className="home-guide-spark"><img className="sl-svg-icon" src="assets/icons/generar-ia.svg" width={32} height={32} alt="" aria-hidden="true"/></span><span className="home-orbit-star"><img className="sl-svg-icon" src="assets/icons/generar-ia.svg" width={18} height={18} alt="" aria-hidden="true"/></span></div>
+                <div className="home-guide-heading"><span className="home-guide-icon"><img className="sl-svg-icon" src="assets/icons/generar-ia.svg" width={18} height={18} alt="" aria-hidden="true"/></span><div><span>DE LA IDEA AL AULA</span><strong>Tu próxima clase, paso a paso</strong></div></div>
                 <ol className="home-guide-steps"><li><span>1</span><p><strong>Completa los datos</strong>Indica nivel, área y propósito.</p></li><li><span>2</span><p><strong>Genera con IA</strong>Obtén una propuesta alineada al CNEB.</p></li><li><span>3</span><p><strong>Revisa y exporta</strong>Edita libremente y descarga tu documento.</p></li></ol>
             </aside>
         </section>
         <section className="home-summary" aria-label="Resumen de la cuenta">
-            <article className="home-summary-card"><span className="home-summary-icon"><FileText size={21}/></span><div><strong id="home-session-count">0</strong><span>Sesiones guardadas</span></div><span className="home-stat-caption">Tu trabajo, a mano</span></article>
-            <article className="home-summary-card"><span className="home-summary-icon accent-purple"><Sparkles size={21}/></span><div><strong id="home-credit-count">--</strong><span>Créditos de IA</span></div><span className="home-stat-caption">Para tus próximas ideas</span></article>
-            <article className="home-summary-card home-plan-summary"><span className="home-summary-icon accent-green"><ShieldCheck size={21}/></span><div className="home-plan-summary-copy"><strong id="home-plan-name">Docente</strong><span>Plan actual</span></div><button type="button" className="home-plan-link" data-home-action="view-plans">Ver planes<ArrowRight size={15}/></button></article>
+            <article className="home-summary-card"><span className="home-summary-icon"><img className="sl-svg-icon" src="assets/icons/mi-biblioteca.svg" width={21} height={21} alt="" aria-hidden="true"/></span><div><strong id="home-session-count">0</strong><span>Sesiones guardadas</span></div><span className="home-stat-caption">Tu trabajo, a mano</span></article>
+            <article className="home-summary-card"><span className="home-summary-icon accent-purple"><img className="sl-svg-icon" src="assets/icons/creditos-ia.svg" width={21} height={21} alt="" aria-hidden="true"/></span><div><strong id="home-credit-count">--</strong><span>Créditos de IA</span></div><span className="home-stat-caption">Para tus próximas ideas</span></article>
+            <article className="home-summary-card home-plan-summary"><span className="home-summary-icon accent-green"><img className="sl-svg-icon" src="assets/icons/plan-docente.svg" width={21} height={21} alt="" aria-hidden="true"/></span><div className="home-plan-summary-copy"><strong id="home-plan-name">Docente</strong><span>Plan actual</span></div><button type="button" className="home-plan-link" data-home-action="view-plans">Ver planes<ArrowRight size={15}/></button></article>
         </section>
 <section className="home-section" aria-labelledby="home-tools-title">
 {"\n"}
@@ -64,11 +64,7 @@ export function Home() {
 <article className="home-tool-card home-tool-card-active">
 {"\n"}
 <span className="home-tool-icon">
-<svg className="ui-icon" aria-hidden="true">
-<use href="#icon-file">
-
-</use>
-</svg>
+<img className="sl-svg-icon" src="assets/icons/crear-sesion.svg" width={22} height={22} alt="" aria-hidden="true"/>
 </span>
 {"\n"}
 <div className="home-tool-copy">
@@ -98,8 +94,7 @@ export function Home() {
 </button>
 {"\n"}
 </article>
-{"\n"}
-<article className="home-tool-card home-tool-card-active" aria-label="Planificación articulada">
+<article className="home-tool-card">
 {"\n"}
 <span className="home-tool-icon">
 <svg className="ui-icon" aria-hidden="true">
