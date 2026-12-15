@@ -44,6 +44,7 @@ PUBLIC_ASSET_FILES = (
 PUBLIC_ASSET_DIRS = (
     "assets/react-ui",
     "assets/react-admin",
+    "assets/icons",
 )
 
 FORBIDDEN_PATHS = (

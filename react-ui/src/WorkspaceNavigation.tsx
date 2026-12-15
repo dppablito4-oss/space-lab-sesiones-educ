@@ -1,7 +1,11 @@
 import {useLayoutEffect, useState} from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
-import {Home, Sparkles, Layers3, FolderOpen, Plus, PanelLeftClose, PanelLeftOpen, Menu, X} from 'lucide-react';
+import {PanelLeftClose, PanelLeftOpen, Menu, X} from 'lucide-react';
 import type {Bridge, Snapshot} from './bridge';
+
+function NavSvgIcon({name,size=19}:{name:string;size?:number}) {
+    return <img className="sl-svg-icon" src={`assets/icons/${name}.svg`} width={size} height={size} alt="" aria-hidden="true"/>;
+}
 
 /** A single navigation instance survives transitions between the domain surfaces. */
 export function WorkspaceNavigation({bridge,state}:{bridge:Bridge;state:Snapshot}) {
@@ -23,19 +27,19 @@ export function WorkspaceNavigation({bridge,state}:{bridge:Bridge;state:Snapshot
         action();
     }
     const items=[
-        {id:'home',label:'Mi espacio',Icon:Home,action:()=>bridge.showLegacy('home')},
-        {id:'create',label:'Crear sesión',Icon:Sparkles,action:()=>bridge.prepare()},
-        {id:'planning',label:'Unidades y experiencias',Icon:Layers3,action:()=>bridge.openPlanning()},
-        {id:'library',label:'Mi biblioteca',Icon:FolderOpen,action:()=>bridge.showLegacy('library')}
+        {id:'home',label:'Mi espacio',icon:'mi-espacio',action:()=>bridge.showLegacy('home')},
+        {id:'create',label:'Crear sesión',icon:'crear-sesion',action:()=>bridge.prepare()},
+        {id:'planning',label:'Unidades y experiencias',icon:'unidades-experiencias',action:()=>bridge.openPlanning()},
+        {id:'library',label:'Mi biblioteca',icon:'mi-biblioteca',action:()=>bridge.showLegacy('library')}
     ];
     const contents=<>
         <div className="sl-brand"><span className="sl-brand-symbol"><img className="sl-brand-logo" src="assets/favicon.svg" alt="" width="40" height="40"/></span><span className="workspace-nav-copy">Space<span className="sl-brand-light">Lab</span><small>EL ESPACIO DE TUS IDEAS</small></span></div>
         <button type="button" className="sl-create-button" title="Nueva sesión" onClick={()=>void navigate(async()=>{
             if(await bridge.newSession()) bridge.setField('duracion','90 min');
-        })}><Plus size={19}/><span className="workspace-nav-copy">Nueva sesión</span></button>
+        })}><NavSvgIcon name="nueva-sesion" size={19}/><span className="workspace-nav-copy">Nueva sesión</span></button>
         <span className="sl-nav-label workspace-nav-copy">TU ESPACIO DOCENTE</span>
-        <nav aria-label="Navegación principal" className="sl-nav">{items.map(({id,label,Icon,action})=><button key={id} type="button" title={label} aria-label={label} className={active===id?'active':undefined} aria-current={active===id?'page':undefined} onClick={()=>void navigate(action)}><Icon size={19}/><span className="workspace-nav-copy">{label}</span>{active===id&&<span className="sl-nav-dot"/>}</button>)}</nav>
-        <div className="sl-nav-bottom workspace-nav-copy"><div className="sl-nav-tip"><span className="sl-tip-symbol"><Sparkles size={20}/></span><strong>Más tiempo para enseñar.</strong><p>Dale forma a tus ideas y crea experiencias para tu aula.</p><span className="sl-tip-line"/></div><span className="sl-sidebar-footer"><span className="sl-status-dot"/>Hecho para docentes</span></div>
+        <nav aria-label="Navegación principal" className="sl-nav">{items.map(({id,label,icon,action})=><button key={id} type="button" title={label} aria-label={label} className={active===id?'active':undefined} aria-current={active===id?'page':undefined} onClick={()=>void navigate(action)}><NavSvgIcon name={icon} size={19}/><span className="workspace-nav-copy">{label}</span>{active===id&&<span className="sl-nav-dot"/>}</button>)}</nav>
+        <div className="sl-nav-bottom workspace-nav-copy"><div className="sl-nav-tip"><span className="sl-tip-symbol"><NavSvgIcon name="generar-ia" size={20}/></span><strong>Más tiempo para enseñar.</strong><p>Dale forma a tus ideas y crea experiencias para tu aula.</p><span className="sl-tip-line"/></div><span className="sl-sidebar-footer"><span className="sl-status-dot"/>Hecho para docentes</span></div>
     </>;
     return <div className="workspace-navigation" hidden={!visible}>
         <aside className={`sl-sidebar workspace-sidebar${collapsed?' is-collapsed':''}`} aria-label="Tu espacio docente">
