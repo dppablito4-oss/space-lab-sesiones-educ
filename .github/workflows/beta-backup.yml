@@ -20,7 +20,7 @@ jobs:
       BETA_BACKUP_RECIPIENT: ${{ vars.BETA_BACKUP_RECIPIENT }}
       BETA_BACKUP_PRIVATE_KEY: ${{ secrets.BETA_BACKUP_PRIVATE_KEY }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
