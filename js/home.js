@@ -239,6 +239,16 @@ window.SpaceLabHome = (() => {
                     requestId,
                     homeView,
                     'el plan'
+                ),
+                hydrateSummary(
+                    client.getUserRole?.(user.id),
+                    role => {
+                        const adminLink = byId('home-admin-link');
+                        if (adminLink) adminLink.hidden = !(role === 'admin' || role === 'superadmin');
+                    },
+                    requestId,
+                    homeView,
+                    'el rol'
                 )
             ]);
         } catch (error) {
@@ -275,7 +285,14 @@ window.SpaceLabHome = (() => {
                 if (action === 'new-session') window.LandingRouter?.openNewSession?.();
                 if (action === 'resume-wizard') window.SpaceLabReactBridge?.prepare();
                 if (action === 'continue-session') window.LandingRouter?.showApp?.(true);
-                if (action === 'view-plans') openPlansDialog();
+                if (action === 'view-plans') {
+                    actionButton.closest('details.command-menu')?.removeAttribute('open');
+                    openPlansDialog();
+                }
+                if (action === 'open-profile') {
+                    actionButton.closest('details.command-menu')?.removeAttribute('open');
+                    window.AuthUi?.openProfileModal?.();
+                }
                 if (action === 'close-plans') closePlansDialog();
                 return;
             }
@@ -293,6 +310,15 @@ window.SpaceLabHome = (() => {
         });
         byId('home-logout')?.addEventListener('click', handleLogout);
         window.addEventListener('spacelab:aicredits', event => renderWallet(event.detail));
+        window.addEventListener('spacelab:profile-updated', event => {
+            if (event.detail?.user) renderIdentity(event.detail.user, event.detail.profile);
+        });
+        window.addEventListener('spacelab:auth-state', event => {
+            const detail = event.detail || {};
+            const adminLink = byId('home-admin-link');
+            if (adminLink) adminLink.hidden = !detail.isAdmin;
+            if (detail.user && detail.profile) renderIdentity(detail.user, detail.profile);
+        });
         window.addEventListener('spacelab:account-changed', () => {
             refreshRequest += 1;
             renderWallet(null);
@@ -317,6 +343,8 @@ window.SpaceLabHome = (() => {
                 byId('home-account-avatar').textContent = 'D';
                 const accountPlan = byId('home-account-plan');
                 if (accountPlan) accountPlan.textContent = 'Plan docente';
+                const adminLink = byId('home-admin-link');
+                if (adminLink) adminLink.hidden = true;
                 renderWallet(null);
             }
         });
@@ -328,5 +356,5 @@ window.SpaceLabHome = (() => {
         bindEvents();
     }
 
-    return { init, refresh };
+    return { init, refresh, openPlansDialog, closePlansDialog };
 })();

@@ -1,4 +1,4 @@
-import {ArrowRight, ChevronDown, LogOut, Mail, Plus} from 'lucide-react';
+import {ArrowRight, Award, ChevronDown, FileText, LogOut, Mail, Plus, Shield, Sparkles, User} from 'lucide-react';
 import {SessionCards} from '../live';
 import {ThemeToggle} from './ThemeToggle';
 
@@ -16,7 +16,9 @@ export function Home() {
                 </summary>
                 <div className="command-menu-panel" role="group" aria-label="Opciones de cuenta">
                     <p id="home-account-plan" className="command-menu-heading">Plan docente</p>
-                    <button type="button" className="btn btn-ghost" data-home-action="view-plans">Ver planes</button>
+                    <button type="button" className="btn btn-ghost" data-home-action="open-profile"><User size={17} aria-hidden="true"/> Mi perfil</button>
+                    <button type="button" className="btn btn-ghost" data-home-action="view-plans"><Sparkles size={17} aria-hidden="true"/> Ver planes</button>
+                    <a id="home-admin-link" className="btn btn-ghost account-admin-link" href="admin.html" data-admin-only="" hidden><Shield size={17} aria-hidden="true"/> Panel Admin</a>
                     <a className="btn btn-ghost" href="mailto:pabloclsa87@gmail.com"><Mail size={17} aria-hidden="true"/> Soporte</a>
                     <button type="button" id="home-logout" className="btn btn-ghost"><LogOut size={17} aria-hidden="true"/> Cerrar sesión</button>
                 </div>
@@ -36,9 +38,9 @@ export function Home() {
             </div>
         </section>
         <dl className="home-summary" aria-label="Resumen de la cuenta">
-            <div><dt>Sesiones guardadas</dt><dd id="home-session-count">0</dd></div>
-            <div><dt>Créditos de IA</dt><dd id="home-credit-count">—</dd></div>
-            <div><dt>Plan actual</dt><dd id="home-plan-name">Docente</dd></div>
+            <div><dt className="home-summary-label"><FileText size={16} aria-hidden="true"/><span>Sesiones guardadas</span></dt><dd id="home-session-count">0</dd></div>
+            <div><dt className="home-summary-label"><Sparkles size={16} aria-hidden="true"/><span>Créditos de IA</span></dt><dd id="home-credit-count">—</dd></div>
+            <div><dt className="home-summary-label"><Award size={16} aria-hidden="true"/><span>Plan actual</span></dt><dd id="home-plan-name">Docente</dd></div>
         </dl>
         <nav className="home-fallback-nav" aria-label="Planificación">
             <button type="button" className="btn btn-secondary" data-open-planning="">Unidades y Proyectos de aprendizaje</button>

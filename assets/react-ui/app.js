@@ -3006,35 +3006,35 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		}
 		return null;
 	}
-	var Jo = 0, F = null, I = null, L = null, Yo = !1, Xo = !1, Zo = !1, Qo = 0, $o = 0, es = null, ts = 0;
-	function R() {
+	var Jo = 0, F = null, I = null, Yo = null, Xo = !1, Zo = !1, Qo = !1, $o = 0, es = 0, ts = null, ns = 0;
+	function L() {
 		throw Error(i(321));
 	}
-	function ns(e, t) {
+	function rs(e, t) {
 		if (t === null) return !1;
 		for (var n = 0; n < t.length && n < e.length; n++) if (!Yr(e[n], t[n])) return !1;
 		return !0;
 	}
-	function rs(e, t, n, r, i, a) {
-		return Jo = a, F = t, t.memoizedState = null, t.updateQueue = null, t.lanes = 0, D.H = e === null || e.memoizedState === null ? vc : yc, Zo = !1, a = n(r, i), Zo = !1, Xo && (a = as(t, n, r, i)), is(e), a;
+	function is(e, t, n, r, i, a) {
+		return Jo = a, F = t, t.memoizedState = null, t.updateQueue = null, t.lanes = 0, D.H = e === null || e.memoizedState === null ? vc : yc, Qo = !1, a = n(r, i), Qo = !1, Zo && (a = as(t, n, r, i)), R(e), a;
 	}
-	function is(e) {
+	function R(e) {
 		D.H = _c;
 		var t = I !== null && I.next !== null;
-		if (Jo = 0, L = I = F = null, Yo = !1, $o = 0, es = null, t) throw Error(i(300));
+		if (Jo = 0, Yo = I = F = null, Xo = !1, es = 0, ts = null, t) throw Error(i(300));
 		e === null || Ic || (e = e.dependencies, e !== null && ka(e) && (Ic = !0));
 	}
 	function as(e, t, n, r) {
 		F = e;
 		var a = 0;
 		do {
-			if (Xo && (es = null), $o = 0, Xo = !1, 25 <= a) throw Error(i(301));
-			if (a += 1, L = I = null, e.updateQueue != null) {
+			if (Zo && (ts = null), es = 0, Zo = !1, 25 <= a) throw Error(i(301));
+			if (a += 1, Yo = I = null, e.updateQueue != null) {
 				var o = e.updateQueue;
 				o.lastEffect = null, o.events = null, o.stores = null, o.memoCache != null && (o.memoCache.index = 0);
 			}
 			D.H = bc, o = t(n, r);
-		} while (Xo);
+		} while (Zo);
 		return o;
 	}
 	function os() {
@@ -3042,21 +3042,21 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		return t = typeof t.then == "function" ? fs(t) : t, e = e.useState()[0], (I === null ? null : I.memoizedState) !== e && (F.flags |= 1024), t;
 	}
 	function ss() {
-		var e = Qo !== 0;
-		return Qo = 0, e;
+		var e = $o !== 0;
+		return $o = 0, e;
 	}
 	function cs(e, t, n) {
 		t.updateQueue = e.updateQueue, t.flags &= -2053, e.lanes &= ~n;
 	}
 	function ls(e) {
-		if (Yo) {
+		if (Xo) {
 			for (e = e.memoizedState; e !== null;) {
 				var t = e.queue;
 				t !== null && (t.pending = null), e = e.next;
 			}
-			Yo = !1;
+			Xo = !1;
 		}
-		Jo = 0, L = I = F = null, Xo = !1, $o = Qo = 0, es = null;
+		Jo = 0, Yo = I = F = null, Zo = !1, es = $o = 0, ts = null;
 	}
 	function us() {
 		var e = {
@@ -3066,15 +3066,15 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			queue: null,
 			next: null
 		};
-		return L === null ? F.memoizedState = L = e : L = L.next = e, L;
+		return Yo === null ? F.memoizedState = Yo = e : Yo = Yo.next = e, Yo;
 	}
 	function z() {
 		if (I === null) {
 			var e = F.alternate;
 			e = e === null ? null : e.memoizedState;
 		} else e = I.next;
-		var t = L === null ? F.memoizedState : L.next;
-		if (t !== null) L = t, I = e;
+		var t = Yo === null ? F.memoizedState : Yo.next;
+		if (t !== null) Yo = t, I = e;
 		else {
 			if (e === null) throw F.alternate === null ? Error(i(467)) : Error(i(310));
 			I = e, e = {
@@ -3083,9 +3083,9 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 				baseQueue: I.baseQueue,
 				queue: I.queue,
 				next: null
-			}, L === null ? F.memoizedState = L = e : L = L.next = e;
+			}, Yo === null ? F.memoizedState = Yo = e : Yo = Yo.next = e;
 		}
-		return L;
+		return Yo;
 	}
 	function ds() {
 		return {
@@ -3096,8 +3096,8 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		};
 	}
 	function fs(e) {
-		var t = $o;
-		return $o += 1, es === null && (es = []), e = oo(es, e, t), t = F, (L === null ? t.memoizedState : L.next) === null && (t = t.alternate, D.H = t === null || t.memoizedState === null ? vc : yc), e;
+		var t = es;
+		return es += 1, ts === null && (ts = []), e = oo(ts, e, t), t = F, (Yo === null ? t.memoizedState : Yo.next) === null && (t = t.alternate, D.H = t === null || t.memoizedState === null ? vc : yc), e;
 	}
 	function ps(e) {
 		if (typeof e == "object" && e) {
@@ -3171,7 +3171,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 						eagerState: u.eagerState,
 						next: null
 					}, l === null ? (c = l = f, s = o) : l = l.next = f, F.lanes |= p, sd |= p;
-					f = u.action, Zo && n(o, f), o = u.hasEagerState ? u.eagerState : n(o, f);
+					f = u.action, Qo && n(o, f), o = u.hasEagerState ? u.eagerState : n(o, f);
 				} else p = {
 					lane: f,
 					revertLane: u.revertLane,
@@ -3210,7 +3210,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			n = n();
 		} else n = t();
 		var s = !Yr((I || a).memoizedState, n);
-		if (s && (a.memoizedState = n, Ic = !0), a = a.queue, Us(Ss.bind(null, r, a, e), [e]), e = a.getSnapshot !== t || s || L !== null && !!(L.memoizedState.tag & 1), zs(e ? 9 : 8, { destroy: void 0 }, xs.bind(null, r, a, n, t), null), e) {
+		if (s && (a.memoizedState = n, Ic = !0), a = a.queue, Ws(Ss.bind(null, r, a, e), [e]), e = a.getSnapshot !== t || s || Yo !== null && !!(Yo.memoizedState.tag & 1), zs(e ? 9 : 8, { destroy: void 0 }, xs.bind(null, r, a, n, t), null), e) {
 			if (r.flags |= 2048, G === null) throw Error(i(349));
 			o || Jo & 127 || bs(r, t, n);
 		}
@@ -3248,7 +3248,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		var t = us();
 		if (typeof e == "function") {
 			var n = e;
-			if (e = n(), Zo) {
+			if (e = n(), Qo) {
 				ot(!0);
 				try {
 					n();
@@ -3421,23 +3421,23 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 	function Bs() {
 		return z().memoizedState;
 	}
-	function B(e, t, n, r) {
+	function Vs(e, t, n, r) {
 		var i = us();
 		F.flags |= e, i.memoizedState = zs(1 | t, { destroy: void 0 }, n, r === void 0 ? null : r);
 	}
-	function Vs(e, t, n, r) {
+	function Hs(e, t, n, r) {
 		var i = z();
 		r = r === void 0 ? null : r;
 		var a = i.memoizedState.inst;
-		I !== null && r !== null && ns(r, I.memoizedState.deps) ? i.memoizedState = zs(t, a, n, r) : (F.flags |= e, i.memoizedState = zs(1 | t, a, n, r));
-	}
-	function Hs(e, t) {
-		B(8390656, 8, e, t);
+		I !== null && r !== null && rs(r, I.memoizedState.deps) ? i.memoizedState = zs(t, a, n, r) : (F.flags |= e, i.memoizedState = zs(1 | t, a, n, r));
 	}
 	function Us(e, t) {
-		Vs(2048, 8, e, t);
+		Vs(8390656, 8, e, t);
 	}
-	function Ws(e) {
+	function Ws(e, t) {
+		Hs(2048, 8, e, t);
+	}
+	function Gs(e) {
 		F.flags |= 4;
 		var t = F.updateQueue;
 		if (t === null) t = ds(), F.updateQueue = t, t.events = [e];
@@ -3446,9 +3446,9 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			n === null ? t.events = [e] : n.push(e);
 		}
 	}
-	function Gs(e) {
+	function Ks(e) {
 		var t = z().memoizedState;
-		return Ws({
+		return Gs({
 			ref: t,
 			nextImpl: e
 		}), function() {
@@ -3456,13 +3456,13 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			return t.impl.apply(void 0, arguments);
 		};
 	}
-	function Ks(e, t) {
-		return Vs(4, 2, e, t);
-	}
 	function qs(e, t) {
-		return Vs(4, 4, e, t);
+		return Hs(4, 2, e, t);
 	}
 	function Js(e, t) {
+		return Hs(4, 4, e, t);
+	}
+	function Ys(e, t) {
 		if (typeof t == "function") {
 			e = e();
 			var n = t(e);
@@ -3474,22 +3474,22 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			t.current = null;
 		};
 	}
-	function Ys(e, t, n) {
-		n = n == null ? null : n.concat([e]), Vs(4, 4, Js.bind(null, t, e), n);
+	function Xs(e, t, n) {
+		n = n == null ? null : n.concat([e]), Hs(4, 4, Ys.bind(null, t, e), n);
 	}
-	function Xs() {}
-	function Zs(e, t) {
-		var n = z();
-		t = t === void 0 ? null : t;
-		var r = n.memoizedState;
-		return t !== null && ns(t, r[1]) ? r[0] : (n.memoizedState = [e, t], e);
-	}
+	function Zs() {}
 	function Qs(e, t) {
 		var n = z();
 		t = t === void 0 ? null : t;
 		var r = n.memoizedState;
-		if (t !== null && ns(t, r[1])) return r[0];
-		if (r = e(), Zo) {
+		return t !== null && rs(t, r[1]) ? r[0] : (n.memoizedState = [e, t], e);
+	}
+	function B(e, t) {
+		var n = z();
+		t = t === void 0 ? null : t;
+		var r = n.memoizedState;
+		if (t !== null && rs(t, r[1])) return r[0];
+		if (r = e(), Qo) {
 			ot(!0);
 			try {
 				e();
@@ -3643,7 +3643,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		return e === F || t !== null && t === F;
 	}
 	function hc(e, t) {
-		Xo = Yo = !0;
+		Zo = Xo = !0;
 		var n = e.pending;
 		n === null ? t.next = t : (t.next = n.next, n.next = t), e.pending = t;
 	}
@@ -3656,28 +3656,28 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 	var _c = {
 		readContext: ja,
 		use: ps,
-		useCallback: R,
-		useContext: R,
-		useEffect: R,
-		useImperativeHandle: R,
-		useLayoutEffect: R,
-		useInsertionEffect: R,
-		useMemo: R,
-		useReducer: R,
-		useRef: R,
-		useState: R,
-		useDebugValue: R,
-		useDeferredValue: R,
-		useTransition: R,
-		useSyncExternalStore: R,
-		useId: R,
-		useHostTransitionStatus: R,
-		useFormState: R,
-		useActionState: R,
-		useOptimistic: R,
-		useMemoCache: R,
-		useCacheRefresh: R,
-		useEffectEvent: R
+		useCallback: L,
+		useContext: L,
+		useEffect: L,
+		useImperativeHandle: L,
+		useLayoutEffect: L,
+		useInsertionEffect: L,
+		useMemo: L,
+		useReducer: L,
+		useRef: L,
+		useState: L,
+		useDebugValue: L,
+		useDeferredValue: L,
+		useTransition: L,
+		useSyncExternalStore: L,
+		useId: L,
+		useHostTransitionStatus: L,
+		useFormState: L,
+		useActionState: L,
+		useOptimistic: L,
+		useMemoCache: L,
+		useCacheRefresh: L,
+		useEffectEvent: L
 	}, vc = {
 		readContext: ja,
 		use: ps,
@@ -3685,21 +3685,21 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			return us().memoizedState = [e, t === void 0 ? null : t], e;
 		},
 		useContext: ja,
-		useEffect: Hs,
+		useEffect: Us,
 		useImperativeHandle: function(e, t, n) {
-			n = n == null ? null : n.concat([e]), B(4194308, 4, Js.bind(null, t, e), n);
+			n = n == null ? null : n.concat([e]), Vs(4194308, 4, Ys.bind(null, t, e), n);
 		},
 		useLayoutEffect: function(e, t) {
-			return B(4194308, 4, e, t);
+			return Vs(4194308, 4, e, t);
 		},
 		useInsertionEffect: function(e, t) {
-			B(4, 2, e, t);
+			Vs(4, 2, e, t);
 		},
 		useMemo: function(e, t) {
 			var n = us();
 			t = t === void 0 ? null : t;
 			var r = e();
-			if (Zo) {
+			if (Qo) {
 				ot(!0);
 				try {
 					e();
@@ -3713,7 +3713,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			var r = us();
 			if (n !== void 0) {
 				var i = n(t);
-				if (Zo) {
+				if (Qo) {
 					ot(!0);
 					try {
 						n(t);
@@ -3739,7 +3739,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			var t = e.queue, n = dc.bind(null, F, t);
 			return t.dispatch = n, [e.memoizedState, n];
 		},
-		useDebugValue: Xs,
+		useDebugValue: Zs,
 		useDeferredValue: function(e, t) {
 			return $s(us(), e, t);
 		},
@@ -3761,14 +3761,14 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 				value: n,
 				getSnapshot: t
 			};
-			return a.queue = o, Hs(Ss.bind(null, r, o, e), [e]), r.flags |= 2048, zs(9, { destroy: void 0 }, xs.bind(null, r, o, n, t), null), n;
+			return a.queue = o, Us(Ss.bind(null, r, o, e), [e]), r.flags |= 2048, zs(9, { destroy: void 0 }, xs.bind(null, r, o, n, t), null), n;
 		},
 		useId: function() {
 			var e = us(), t = G.identifierPrefix;
 			if (P) {
 				var n = ia, r = ra;
-				n = (r & ~(1 << 32 - st(r) - 1)).toString(32) + n, t = "_" + t + "R_" + n, n = Qo++, 0 < n && (t += "H" + n.toString(32)), t += "_";
-			} else n = ts++, t = "_" + t + "r_" + n.toString(32) + "_";
+				n = (r & ~(1 << 32 - st(r) - 1)).toString(32) + n, t = "_" + t + "R_" + n, n = $o++, 0 < n && (t += "H" + n.toString(32)), t += "_";
+			} else n = ns++, t = "_" + t + "r_" + n.toString(32) + "_";
 			return e.memoizedState = t;
 		},
 		useHostTransitionStatus: oc,
@@ -3800,19 +3800,19 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 	}, yc = {
 		readContext: ja,
 		use: ps,
-		useCallback: Zs,
+		useCallback: Qs,
 		useContext: ja,
-		useEffect: Us,
-		useImperativeHandle: Ys,
-		useInsertionEffect: Ks,
-		useLayoutEffect: qs,
-		useMemo: Qs,
+		useEffect: Ws,
+		useImperativeHandle: Xs,
+		useInsertionEffect: qs,
+		useLayoutEffect: Js,
+		useMemo: B,
 		useReducer: gs,
 		useRef: Bs,
 		useState: function() {
 			return gs(hs);
 		},
-		useDebugValue: Xs,
+		useDebugValue: Zs,
 		useDeferredValue: function(e, t) {
 			return ec(z(), I.memoizedState, e, t);
 		},
@@ -3830,23 +3830,23 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		},
 		useMemoCache: ms,
 		useCacheRefresh: cc,
-		useEffectEvent: Gs
+		useEffectEvent: Ks
 	}, bc = {
 		readContext: ja,
 		use: ps,
-		useCallback: Zs,
+		useCallback: Qs,
 		useContext: ja,
-		useEffect: Us,
-		useImperativeHandle: Ys,
-		useInsertionEffect: Ks,
-		useLayoutEffect: qs,
-		useMemo: Qs,
+		useEffect: Ws,
+		useImperativeHandle: Xs,
+		useInsertionEffect: qs,
+		useLayoutEffect: Js,
+		useMemo: B,
 		useReducer: vs,
 		useRef: Bs,
 		useState: function() {
 			return vs(hs);
 		},
-		useDebugValue: Xs,
+		useDebugValue: Zs,
 		useDeferredValue: function(e, t) {
 			var n = z();
 			return I === null ? $s(n, e, t) : ec(n, I.memoizedState, e, t);
@@ -3866,7 +3866,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		},
 		useMemoCache: ms,
 		useCacheRefresh: cc,
-		useEffectEvent: Gs
+		useEffectEvent: Ks
 	};
 	function xc(e, t, n, r) {
 		t = e.memoizedState, n = n(r, t), n = n == null ? t : C({}, t, n), e.memoizedState = n, e.lanes === 0 && (e.updateQueue.baseState = n);
@@ -4001,7 +4001,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			var o = {};
 			for (var s in r) s !== "ref" && (o[s] = r[s]);
 		} else o = r;
-		return Aa(t), r = rs(e, t, n, o, a, i), s = ss(), e !== null && !Ic ? (cs(e, t, i), fl(e, t, i)) : (P && s && sa(t), t.flags |= 1, Lc(e, t, r, i), t.child);
+		return Aa(t), r = is(e, t, n, o, a, i), s = ss(), e !== null && !Ic ? (cs(e, t, i), fl(e, t, i)) : (P && s && sa(t), t.flags |= 1, Lc(e, t, r, i), t.child);
 	}
 	function zc(e, t, n, r, i) {
 		if (e === null) {
@@ -4125,10 +4125,10 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		}
 	}
 	function Jc(e, t, n, r, i) {
-		return Aa(t), n = rs(e, t, n, r, void 0, i), r = ss(), e !== null && !Ic ? (cs(e, t, i), fl(e, t, i)) : (P && r && sa(t), t.flags |= 1, Lc(e, t, n, i), t.child);
+		return Aa(t), n = is(e, t, n, r, void 0, i), r = ss(), e !== null && !Ic ? (cs(e, t, i), fl(e, t, i)) : (P && r && sa(t), t.flags |= 1, Lc(e, t, n, i), t.child);
 	}
 	function Yc(e, t, n, r, i, a) {
-		return Aa(t), t.updateQueue = null, n = as(t, r, n, i), is(e), r = ss(), e !== null && !Ic ? (cs(e, t, a), fl(e, t, a)) : (P && r && sa(t), t.flags |= 1, Lc(e, t, n, a), t.child);
+		return Aa(t), t.updateQueue = null, n = as(t, r, n, i), R(e), r = ss(), e !== null && !Ic ? (cs(e, t, a), fl(e, t, a)) : (P && r && sa(t), t.flags |= 1, Lc(e, t, n, a), t.child);
 	}
 	function Xc(e, t, n, r, i) {
 		if (Aa(t), t.stateNode === null) {
@@ -4450,7 +4450,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 				return t;
 			case 26: return qc(e, t), e === null ? (n = Nm(t.type, null, t.pendingProps, null)) ? t.memoizedState = n : P || (t.stateNode = fp(t.type, t.pendingProps, je.current, t)) : t.memoizedState = Nm(t.type, e.memoizedProps, t.pendingProps, e.memoizedState), null;
 			case 27: return Fe(t), e === null && P && (r = t.stateNode = hm(t.type, t.pendingProps, je.current), ua = t, fa = !0, a = N, Sp(t.type) ? (um = a, N = lm(r.firstChild)) : N = a), Lc(e, t, t.pendingProps.children, n), qc(e, t), e === null && (t.flags |= 4194304), t.child;
-			case 5: return e === null && P && ((a = r = N) && (r = rm(r, t.type, t.pendingProps, fa), r === null ? a = !1 : (t.stateNode = r, ua = t, N = lm(r.firstChild), fa = !1, a = !0)), a || ma(t)), Fe(t), a = t.type, o = t.pendingProps, s = e === null ? null : e.memoizedProps, r = o.children, pp(a, o) ? r = null : s !== null && pp(a, s) && (t.flags |= 32), t.memoizedState !== null && (a = rs(e, t, os, null, null, n), sh._currentValue = a), qc(e, t), Lc(e, t, r, n), t.child;
+			case 5: return e === null && P && ((a = r = N) && (r = rm(r, t.type, t.pendingProps, fa), r === null ? a = !1 : (t.stateNode = r, ua = t, N = lm(r.firstChild), fa = !1, a = !0)), a || ma(t)), Fe(t), a = t.type, o = t.pendingProps, s = e === null ? null : e.memoizedProps, r = o.children, pp(a, o) ? r = null : s !== null && pp(a, s) && (t.flags |= 32), t.memoizedState !== null && (a = is(e, t, os, null, null, n), sh._currentValue = a), qc(e, t), Lc(e, t, r, n), t.child;
 			case 6: return e === null && P && ((e = n = N) && (n = im(n, t.pendingProps, fa), n === null ? e = !1 : (t.stateNode = n, ua = t, N = null, e = !0)), e || ma(t)), null;
 			case 13: return tl(e, t, n);
 			case 4: return Ne(t, t.stateNode.containerInfo), r = t.pendingProps, e === null ? t.child = vo(t, null, r, n) : Lc(e, t, r, n), t.child;
@@ -10785,6 +10785,20 @@ var ii = M(ri), ai = {
 };
 ai.node;
 var oi = M(ai), si = {
+	name: "award",
+	size: 24,
+	node: [["path", {
+		d: "m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526",
+		key: "1yiouv"
+	}], ["circle", {
+		cx: "12",
+		cy: "8",
+		r: "6",
+		key: "1vp47v"
+	}]]
+};
+si.node;
+var ci = M(si), li = {
 	name: "book-open-check",
 	size: 24,
 	node: [
@@ -10802,8 +10816,8 @@ var oi = M(ai), si = {
 		}]
 	]
 };
-si.node;
-var ci = M(si), li = {
+li.node;
+var ui = M(li), di = {
 	name: "book-open",
 	size: 24,
 	node: [["path", {
@@ -10814,8 +10828,8 @@ var ci = M(si), li = {
 		key: "1fyvmf"
 	}]]
 };
-li.node;
-var ui = M(li), di = {
+di.node;
+var fi = M(di), pi = {
 	name: "building-complex",
 	size: 24,
 	node: [
@@ -10842,8 +10856,8 @@ var ui = M(li), di = {
 	],
 	aliases: ["building-2"]
 };
-di.node;
-var fi = M(di), pi = {
+pi.node;
+var mi = M(pi), hi = {
 	name: "check",
 	size: 24,
 	node: [["path", {
@@ -10851,8 +10865,8 @@ var fi = M(di), pi = {
 		key: "1gmf2c"
 	}]]
 };
-pi.node;
-var mi = M(pi), hi = {
+hi.node;
+var gi = M(hi), _i = {
 	name: "check-check",
 	size: 24,
 	node: [["path", {
@@ -10863,8 +10877,8 @@ var mi = M(pi), hi = {
 		key: "ke71qq"
 	}]]
 };
-hi.node;
-var gi = M(hi), _i = {
+_i.node;
+var vi = M(_i), yi = {
 	name: "chevron-down",
 	size: 24,
 	node: [["path", {
@@ -10872,8 +10886,8 @@ var gi = M(hi), _i = {
 		key: "qrunsl"
 	}]]
 };
-_i.node;
-var vi = M(_i), yi = {
+yi.node;
+var bi = M(yi), xi = {
 	name: "chevron-right",
 	size: 24,
 	node: [["path", {
@@ -10881,8 +10895,8 @@ var vi = M(_i), yi = {
 		key: "mthhwq"
 	}]]
 };
-yi.node;
-var bi = M(yi), xi = {
+xi.node;
+var Si = M(xi), Ci = {
 	name: "circle-question-mark",
 	size: 24,
 	node: [
@@ -10903,8 +10917,8 @@ var bi = M(yi), xi = {
 	],
 	aliases: ["help-circle", "circle-help"]
 };
-xi.node;
-var Si = M(xi), Ci = {
+Ci.node;
+var wi = M(Ci), Ti = {
 	name: "clock-3",
 	size: 24,
 	node: [["circle", {
@@ -10917,8 +10931,8 @@ var Si = M(xi), Ci = {
 		key: "135r8i"
 	}]]
 };
-Ci.node;
-var wi = M(Ci), Ti = {
+Ti.node;
+var Ei = M(Ti), Di = {
 	name: "download",
 	size: 24,
 	node: [
@@ -10936,8 +10950,8 @@ var wi = M(Ci), Ti = {
 		}]
 	]
 };
-Ti.node;
-var Ei = M(Ti), Di = {
+Di.node;
+var Oi = M(Di), ki = {
 	name: "file-text",
 	size: 24,
 	node: [
@@ -10963,8 +10977,31 @@ var Ei = M(Ti), Di = {
 		}]
 	]
 };
-Di.node;
-var Oi = M(Di), ki = {
+ki.node;
+var Ai = M(ki), ji = {
+	name: "folder-kanban",
+	size: 24,
+	node: [
+		["path", {
+			d: "M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z",
+			key: "1fr9dc"
+		}],
+		["path", {
+			d: "M8 10v4",
+			key: "tgpxqk"
+		}],
+		["path", {
+			d: "M12 10v2",
+			key: "hh53o1"
+		}],
+		["path", {
+			d: "M16 10v6",
+			key: "1d6xys"
+		}]
+	]
+};
+ji.node;
+var Mi = M(ji), Ni = {
 	name: "globe",
 	size: 24,
 	node: [
@@ -10984,8 +11021,8 @@ var Oi = M(Di), ki = {
 		}]
 	]
 };
-ki.node;
-var Ai = M(ki), ji = {
+Ni.node;
+var Pi = M(Ni), Fi = {
 	name: "graduation-cap",
 	size: 24,
 	node: [
@@ -11003,8 +11040,70 @@ var Ai = M(ki), ji = {
 		}]
 	]
 };
-ji.node;
-var Mi = M(ji), Ni = {
+Fi.node;
+var Ii = M(Fi), Li = {
+	name: "layout-grid",
+	size: 24,
+	node: [
+		["rect", {
+			width: "7",
+			height: "7",
+			x: "3",
+			y: "3",
+			rx: "1",
+			key: "1g98yp"
+		}],
+		["rect", {
+			width: "7",
+			height: "7",
+			x: "14",
+			y: "3",
+			rx: "1",
+			key: "6d4xhi"
+		}],
+		["rect", {
+			width: "7",
+			height: "7",
+			x: "14",
+			y: "14",
+			rx: "1",
+			key: "nxv5o0"
+		}],
+		["rect", {
+			width: "7",
+			height: "7",
+			x: "3",
+			y: "14",
+			rx: "1",
+			key: "1bb6yr"
+		}]
+	]
+};
+Li.node;
+var Ri = M(Li), zi = {
+	name: "library",
+	size: 24,
+	node: [
+		["path", {
+			d: "m16 6 4 14",
+			key: "ji33uf"
+		}],
+		["path", {
+			d: "M12 6v14",
+			key: "1n7gus"
+		}],
+		["path", {
+			d: "M8 8v12",
+			key: "1gg7y9"
+		}],
+		["path", {
+			d: "M4 4v16",
+			key: "6qkkli"
+		}]
+	]
+};
+zi.node;
+var Bi = M(zi), Vi = {
 	name: "lightbulb",
 	size: 24,
 	node: [
@@ -11022,8 +11121,8 @@ var Mi = M(ji), Ni = {
 		}]
 	]
 };
-Ni.node;
-var Pi = M(Ni), Fi = {
+Vi.node;
+var Hi = M(Vi), Ui = {
 	name: "list-ordered",
 	size: 24,
 	node: [
@@ -11053,8 +11152,8 @@ var Pi = M(Ni), Fi = {
 		}]
 	]
 };
-Fi.node;
-var Ii = M(Fi), Li = {
+Ui.node;
+var Wi = M(Ui), Gi = {
 	name: "loader-circle",
 	size: 24,
 	node: [["path", {
@@ -11063,8 +11162,8 @@ var Ii = M(Fi), Li = {
 	}]],
 	aliases: ["loader-2"]
 };
-Li.node;
-var Ri = M(Li), zi = {
+Gi.node;
+var Ki = M(Gi), qi = {
 	name: "log-in",
 	size: 24,
 	node: [
@@ -11082,8 +11181,8 @@ var Ri = M(Li), zi = {
 		}]
 	]
 };
-zi.node;
-var Bi = M(zi), Vi = {
+qi.node;
+var Ji = M(qi), Yi = {
 	name: "log-out",
 	size: 24,
 	node: [
@@ -11101,8 +11200,8 @@ var Bi = M(zi), Vi = {
 		}]
 	]
 };
-Vi.node;
-var Hi = M(Vi), Ui = {
+Yi.node;
+var Xi = M(Yi), Zi = {
 	name: "mail",
 	size: 24,
 	node: [["path", {
@@ -11117,8 +11216,8 @@ var Hi = M(Vi), Ui = {
 		key: "izxlao"
 	}]]
 };
-Ui.node;
-var Wi = M(Ui), Gi = {
+Zi.node;
+var Qi = M(Zi), $i = {
 	name: "menu",
 	size: 24,
 	node: [
@@ -11136,8 +11235,8 @@ var Wi = M(Ui), Gi = {
 		}]
 	]
 };
-Gi.node;
-var Ki = M(Gi), qi = {
+$i.node;
+var ea = M($i), ta = {
 	name: "message-circle",
 	size: 24,
 	node: [["path", {
@@ -11145,8 +11244,8 @@ var Ki = M(Gi), qi = {
 		key: "1sd12s"
 	}]]
 };
-qi.node;
-var Ji = M(qi), Yi = {
+ta.node;
+var na = M(ta), ra = {
 	name: "moon",
 	size: 24,
 	node: [["path", {
@@ -11154,8 +11253,8 @@ var Ji = M(qi), Yi = {
 		key: "kfwtm"
 	}]]
 };
-Yi.node;
-var Xi = M(Yi), Zi = {
+ra.node;
+var ia = M(ra), aa = {
 	name: "palette",
 	size: 24,
 	node: [
@@ -11193,8 +11292,8 @@ var Xi = M(Yi), Zi = {
 		}]
 	]
 };
-Zi.node;
-var Qi = M(Zi), $i = {
+aa.node;
+var oa = M(aa), sa = {
 	name: "panel-left-close",
 	size: 24,
 	node: [
@@ -11217,8 +11316,8 @@ var Qi = M(Zi), $i = {
 	],
 	aliases: ["sidebar-close"]
 };
-$i.node;
-var ea = M($i), ta = {
+sa.node;
+var ca = M(sa), la = {
 	name: "panel-left-open",
 	size: 24,
 	node: [
@@ -11241,8 +11340,8 @@ var ea = M($i), ta = {
 	],
 	aliases: ["sidebar-open"]
 };
-ta.node;
-var na = M(ta), ra = {
+la.node;
+var ua = M(la), N = {
 	name: "paperclip",
 	size: 24,
 	node: [["path", {
@@ -11250,8 +11349,8 @@ var na = M(ta), ra = {
 		key: "1miecu"
 	}]]
 };
-ra.node;
-var ia = M(ra), aa = {
+N.node;
+var P = M(N), da = {
 	name: "pencil-line",
 	size: 24,
 	node: [
@@ -11269,8 +11368,8 @@ var ia = M(ra), aa = {
 		}]
 	]
 };
-aa.node;
-var oa = M(aa), sa = {
+da.node;
+var fa = M(da), pa = {
 	name: "plus",
 	size: 24,
 	node: [["path", {
@@ -11281,8 +11380,8 @@ var oa = M(aa), sa = {
 		key: "s699le"
 	}]]
 };
-sa.node;
-var ca = M(sa), la = {
+pa.node;
+var ma = M(pa), ha = {
 	name: "settings-2",
 	size: 24,
 	node: [
@@ -11308,8 +11407,17 @@ var ca = M(sa), la = {
 		}]
 	]
 };
-la.node;
-var ua = M(la), N = {
+ha.node;
+var ga = M(ha), _a = {
+	name: "shield",
+	size: 24,
+	node: [["path", {
+		d: "M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z",
+		key: "oel41y"
+	}]]
+};
+_a.node;
+var va = M(_a), ya = {
 	name: "sliders-horizontal",
 	size: 24,
 	node: [
@@ -11351,8 +11459,8 @@ var ua = M(la), N = {
 		}]
 	]
 };
-N.node;
-var P = M(N), da = {
+ya.node;
+var ba = M(ya), xa = {
 	name: "sparkles",
 	size: 24,
 	node: [
@@ -11377,8 +11485,8 @@ var P = M(N), da = {
 	],
 	aliases: ["stars"]
 };
-da.node;
-var fa = M(da), pa = {
+xa.node;
+var Sa = M(xa), Ca = {
 	name: "sprout",
 	size: 24,
 	node: [
@@ -11396,8 +11504,8 @@ var fa = M(da), pa = {
 		}]
 	]
 };
-pa.node;
-var ma = M(pa), ha = {
+Ca.node;
+var wa = M(Ca), Ta = {
 	name: "sun",
 	size: 24,
 	node: [
@@ -11441,8 +11549,8 @@ var ma = M(pa), ha = {
 		}]
 	]
 };
-ha.node;
-var ga = M(ha), _a = {
+Ta.node;
+var Ea = M(Ta), Da = {
 	name: "text-align-center",
 	size: 24,
 	node: [
@@ -11461,8 +11569,8 @@ var ga = M(ha), _a = {
 	],
 	aliases: ["align-center"]
 };
-_a.node;
-var va = M(_a), ya = {
+Da.node;
+var Oa = M(Da), ka = {
 	name: "text-align-end",
 	size: 24,
 	node: [
@@ -11481,8 +11589,8 @@ var va = M(_a), ya = {
 	],
 	aliases: ["align-right"]
 };
-ya.node;
-var ba = M(ya), xa = {
+ka.node;
+var Aa = M(ka), ja = {
 	name: "text-align-justify",
 	size: 24,
 	node: [
@@ -11501,8 +11609,8 @@ var ba = M(ya), xa = {
 	],
 	aliases: ["align-justify"]
 };
-xa.node;
-var Sa = M(xa), Ca = {
+ja.node;
+var Ma = M(ja), Na = {
 	name: "text-align-start",
 	size: 24,
 	node: [
@@ -11521,8 +11629,8 @@ var Sa = M(xa), Ca = {
 	],
 	aliases: ["text", "align-left"]
 };
-Ca.node;
-var wa = M(Ca), Ta = {
+Na.node;
+var Pa = M(Na), Fa = {
 	name: "trash",
 	size: 24,
 	node: [
@@ -11549,8 +11657,8 @@ var wa = M(Ca), Ta = {
 	],
 	aliases: ["trash-2"]
 };
-Ta.node;
-var Ea = M(Ta), Da = {
+Fa.node;
+var Ia = M(Fa), La = {
 	name: "triangle-alert",
 	size: 24,
 	node: [
@@ -11569,8 +11677,22 @@ var Ea = M(Ta), Da = {
 	],
 	aliases: ["alert-triangle"]
 };
-Da.node;
-var Oa = M(Da), ka = {
+La.node;
+var Ra = M(La), za = {
+	name: "user",
+	size: 24,
+	node: [["path", {
+		d: "M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2",
+		key: "975kel"
+	}], ["circle", {
+		cx: "12",
+		cy: "7",
+		r: "4",
+		key: "17ys0d"
+	}]]
+};
+za.node;
+var Ba = M(za), Va = {
 	name: "users",
 	size: 24,
 	node: [
@@ -11594,8 +11716,8 @@ var Oa = M(Da), ka = {
 		}]
 	]
 };
-ka.node;
-var Aa = M(ka), ja = {
+Va.node;
+var Ha = M(Va), Ua = {
 	name: "x",
 	size: 24,
 	node: [["path", {
@@ -11606,20 +11728,28 @@ var Aa = M(ka), ja = {
 		key: "d8bk6v"
 	}]]
 };
-ja.node;
-var Ma = M(ja);
+Ua.node;
+var Wa = M(Ua);
 // react-ui/src/WorkspaceNavigation.tsx
-function Na({ name: e, size: t = 19 }) {
-	return /* @__PURE__ */ (0, T.jsx)("img", {
-		className: "sl-svg-icon",
-		src: `assets/icons/${e}.svg`,
-		width: t,
-		height: t,
-		alt: "",
+function Ga({ name: e, size: t = 19 }) {
+	return e === "nueva-sesion" ? /* @__PURE__ */ (0, T.jsx)(ma, {
+		size: t,
+		"aria-hidden": "true"
+	}) : e === "mi-espacio" ? /* @__PURE__ */ (0, T.jsx)(Ri, {
+		size: t,
+		"aria-hidden": "true"
+	}) : e === "unidades-experiencias" ? /* @__PURE__ */ (0, T.jsx)(Mi, {
+		size: t,
+		"aria-hidden": "true"
+	}) : e === "mi-biblioteca" ? /* @__PURE__ */ (0, T.jsx)(Bi, {
+		size: t,
+		"aria-hidden": "true"
+	}) : /* @__PURE__ */ (0, T.jsx)(Ri, {
+		size: t,
 		"aria-hidden": "true"
 	});
 }
-function Pa({ bridge: e, state: t }) {
+function Ka({ bridge: e, state: t }) {
 	let [n, r] = (0, _.useState)(!1), [i, a] = (0, _.useState)(!1), o = (0, _.useRef)(null), [s, c] = (0, _.useState)(null), l = t.view === "legacy" && ["advanced", "document"].includes(t.legacyDestination), u = t.view !== "legacy" || t.legacyDestination !== "landing", d = t.view === "planning" ? "planning" : t.view === "wizard" ? "create" : t.legacyDestination === "library" || location.hash === "#/sessions" ? "library" : t.legacyDestination === "home" ? "home" : "document";
 	(0, _.useLayoutEffect)(() => (u ? document.body.dataset.workspaceNav = i ? "collapsed" : "expanded" : delete document.body.dataset.workspaceNav, () => {
 		delete document.body.dataset.workspaceNav;
@@ -11664,7 +11794,7 @@ function Pa({ bridge: e, state: t }) {
 			onClick: () => void f(async () => {
 				await e.newSession() && e.setField("duracion", "90 min");
 			}),
-			children: [/* @__PURE__ */ (0, T.jsx)(Na, {
+			children: [/* @__PURE__ */ (0, T.jsx)(Ga, {
 				name: "nueva-sesion",
 				size: 19
 			}), /* @__PURE__ */ (0, T.jsx)("span", {
@@ -11672,10 +11802,10 @@ function Pa({ bridge: e, state: t }) {
 				children: "Nueva sesión"
 			})]
 		}),
-		/* @__PURE__ */ (0, T.jsx)("nav", {
+		/* @__PURE__ */ (0, T.jsxs)("nav", {
 			"aria-label": "Navegación principal",
 			className: "sl-nav",
-			children: [
+			children: [[
 				{
 					id: "home",
 					label: "Mi espacio",
@@ -11702,7 +11832,7 @@ function Pa({ bridge: e, state: t }) {
 				"aria-current": d === e ? "page" : void 0,
 				onClick: () => void f(r),
 				children: [
-					/* @__PURE__ */ (0, T.jsx)(Na, {
+					/* @__PURE__ */ (0, T.jsx)(Ga, {
 						name: n,
 						size: 19
 					}),
@@ -11712,7 +11842,19 @@ function Pa({ bridge: e, state: t }) {
 					}),
 					d === e && /* @__PURE__ */ (0, T.jsx)("span", { className: "sl-nav-dot" })
 				]
-			}, e))
+			}, e)), t.account.isAdmin && /* @__PURE__ */ (0, T.jsxs)("a", {
+				href: "admin.html",
+				className: "workspace-admin-link",
+				title: "Panel Admin",
+				"aria-label": "Panel Admin",
+				children: [/* @__PURE__ */ (0, T.jsx)(va, {
+					size: 19,
+					"aria-hidden": "true"
+				}), /* @__PURE__ */ (0, T.jsx)("span", {
+					className: "workspace-nav-copy",
+					children: "Panel Admin"
+				})]
+			})]
 		})
 	] }), m = /* @__PURE__ */ (0, T.jsxs)("button", {
 		type: "button",
@@ -11749,7 +11891,7 @@ function Pa({ bridge: e, state: t }) {
 					"aria-label": i ? "Expandir barra lateral" : "Contraer barra lateral",
 					"aria-expanded": !i,
 					onClick: () => a((e) => !e),
-					children: [i ? /* @__PURE__ */ (0, T.jsx)(na, { size: 18 }) : /* @__PURE__ */ (0, T.jsx)(ea, { size: 18 }), /* @__PURE__ */ (0, T.jsx)("span", {
+					children: [i ? /* @__PURE__ */ (0, T.jsx)(ua, { size: 18 }) : /* @__PURE__ */ (0, T.jsx)(ca, { size: 18 }), /* @__PURE__ */ (0, T.jsx)("span", {
 						className: "workspace-nav-copy",
 						children: "Contraer menú"
 					})]
@@ -11764,7 +11906,7 @@ function Pa({ bridge: e, state: t }) {
 					className: "workspace-mobile-trigger sl-icon-button",
 					type: "button",
 					"aria-label": "Abrir navegación",
-					children: /* @__PURE__ */ (0, T.jsx)(Ki, { size: 22 })
+					children: /* @__PURE__ */ (0, T.jsx)(ea, { size: 22 })
 				})
 			}), /* @__PURE__ */ (0, T.jsxs)(Or, {
 				container: document.getElementById("react-preview-root"),
@@ -11785,7 +11927,7 @@ function Pa({ bridge: e, state: t }) {
 						/* @__PURE__ */ (0, T.jsx)(Vr, {
 							className: "sl-drawer-close",
 							"aria-label": "Cerrar navegación",
-							children: /* @__PURE__ */ (0, T.jsx)(Ma, { size: 22 })
+							children: /* @__PURE__ */ (0, T.jsx)(Wa, { size: 22 })
 						}),
 						p,
 						l && /* @__PURE__ */ (0, T.jsxs)("div", {
@@ -11802,16 +11944,16 @@ function Pa({ bridge: e, state: t }) {
 	});
 }
 // node_modules/@radix-ui/react-collection/dist/index.mjs
-var Fa = Object.defineProperty, Ia = (e, t) => Fa(e, "name", {
+var qa = Object.defineProperty, Ja = (e, t) => qa(e, "name", {
 	value: t,
 	configurable: !0
 });
 // @__NO_SIDE_EFFECTS__
-function La(e) {
+function Ya(e) {
 	let t = e + "CollectionProvider", [n, r] = /* @__PURE__ */ ue(t), [i, a] = n(t, {
 		collectionRef: { current: null },
 		itemMap: /* @__PURE__ */ new Map()
-	}), o = /* @__PURE__ */ Ia((e) => {
+	}), o = /* @__PURE__ */ Ja((e) => {
 		let { scope: t, children: n } = e, r = _.useRef(null), a = _.useRef(/* @__PURE__ */ new Map()).current;
 		return /* @__PURE__ */ (0, T.jsx)(i, {
 			scope: t,
@@ -11850,7 +11992,7 @@ function La(e) {
 			return Array.from(n.itemMap.values()).sort((e, n) => t.indexOf(e.ref.current) - t.indexOf(n.ref.current));
 		}, [n.collectionRef, n.itemMap]);
 	}
-	return Ia(m, "useCollection"), [
+	return Ja(m, "useCollection"), [
 		{
 			Provider: o,
 			Slot: l,
@@ -11860,20 +12002,20 @@ function La(e) {
 		r
 	];
 }
-Ia(La, "createCollection");
-var Ra = /* @__PURE__ */ new WeakMap(), za = class e extends Map {
+Ja(Ya, "createCollection");
+var Xa = /* @__PURE__ */ new WeakMap(), Za = class e extends Map {
 	static {
-		Ia(this, "OrderedDict");
+		Ja(this, "OrderedDict");
 	}
 	#e;
 	constructor(e) {
-		super(e), this.#e = [...super.keys()], Ra.set(this, !0);
+		super(e), this.#e = [...super.keys()], Xa.set(this, !0);
 	}
 	set(e, t) {
-		return Ra.get(this) && !this.has(e) && this.#e.push(e), super.set(e, t), this;
+		return Xa.get(this) && !this.has(e) && this.#e.push(e), super.set(e, t), this;
 	}
 	insert(e, t, n) {
-		let r = this.has(t), i = r ? this.size : this.size + 1, a = Ha(e), o = a >= 0 ? Math.min(a, i - 1) : Math.max(i + a, 0);
+		let r = this.has(t), i = r ? this.size : this.size + 1, a = eo(e), o = a >= 0 ? Math.min(a, i - 1) : Math.max(i + a, 0);
 		if (r ? this.#e.indexOf(t) === o : o === this.size) return this.set(t, n), this;
 		let s = this.#e.filter((e) => e !== t);
 		s.splice(o, 0, t);
@@ -11924,18 +12066,18 @@ var Ra = /* @__PURE__ */ new WeakMap(), za = class e extends Map {
 		return t !== void 0 && this.delete(t);
 	}
 	at(e) {
-		let t = Ba(this.#e, e);
+		let t = Qa(this.#e, e);
 		if (t !== void 0) return this.get(t);
 	}
 	entryAt(e) {
-		let t = Ba(this.#e, e);
+		let t = Qa(this.#e, e);
 		if (t !== void 0) return [t, this.get(t)];
 	}
 	indexOf(e) {
 		return this.#e.indexOf(e);
 	}
 	keyAt(e) {
-		return Ba(this.#e, e);
+		return Qa(this.#e, e);
 	}
 	from(e, t) {
 		let n = this.indexOf(e);
@@ -12071,33 +12213,33 @@ var Ra = /* @__PURE__ */ new WeakMap(), za = class e extends Map {
 		return !1;
 	}
 };
-function Ba(e, t) {
+function Qa(e, t) {
 	if ("at" in Array.prototype) return Array.prototype.at.call(e, t);
-	let n = Va(e, t);
+	let n = $a(e, t);
 	return n === -1 ? void 0 : e[n];
 }
-Ia(Ba, "at");
-function Va(e, t) {
-	let n = e.length, r = Ha(t), i = r >= 0 ? r : n + r;
+Ja(Qa, "at");
+function $a(e, t) {
+	let n = e.length, r = eo(t), i = r >= 0 ? r : n + r;
 	return i < 0 || i >= n ? -1 : i;
 }
-Ia(Va, "toSafeIndex");
-function Ha(e) {
+Ja($a, "toSafeIndex");
+function eo(e) {
 	return e !== e || e === 0 ? 0 : Math.trunc(e);
 }
-Ia(Ha, "toSafeInteger");
+Ja(eo, "toSafeInteger");
 // @__NO_SIDE_EFFECTS__
-function Ua(e) {
+function to(e) {
 	let t = e + "CollectionProvider", [n, r] = /* @__PURE__ */ ue(t), [i, a] = n(t);
 	i.displayName = e + "CollectionStableContextProvider";
 	let [o, s] = n(t);
 	o.displayName = e + "CollectionStatefulContextProvider";
-	let c = /* @__PURE__ */ Ia(({ state: e, ...t }) => e ? /* @__PURE__ */ (0, T.jsx)(u, {
+	let c = /* @__PURE__ */ Ja(({ state: e, ...t }) => e ? /* @__PURE__ */ (0, T.jsx)(u, {
 		...t,
 		state: e
 	}) : /* @__PURE__ */ (0, T.jsx)(l, { ...t }), "CollectionProvider");
 	c.displayName = t;
-	let l = /* @__PURE__ */ Ia((e) => {
+	let l = /* @__PURE__ */ Ja((e) => {
 		let t = v();
 		return /* @__PURE__ */ (0, T.jsx)(u, {
 			...e,
@@ -12105,16 +12247,16 @@ function Ua(e) {
 		});
 	}, "CollectionInit");
 	l.displayName = e + "CollectionInit";
-	let u = /* @__PURE__ */ Ia((e) => {
-		let { scope: t, children: n, state: r } = e, a = _.useRef(null), [s, c] = _.useState(null), l = w(a, c), [u, d] = r, f = _.useRef(new za()), p = _.useCallback(() => {
+	let u = /* @__PURE__ */ Ja((e) => {
+		let { scope: t, children: n, state: r } = e, a = _.useRef(null), [s, c] = _.useState(null), l = w(a, c), [u, d] = r, f = _.useRef(new Za()), p = _.useCallback(() => {
 			let e = f.current;
-			return Ka(e) || e.sort(qa), e;
+			return io(e) || e.sort(ao), e;
 		}, []);
 		return _.useEffect(() => {
 			if (!s) return;
-			let e = Ja(() => {
+			let e = oo(() => {
 				d((e) => {
-					let t = e.toSorted(qa);
+					let t = e.toSorted(ao);
 					return t.some(([t], n) => e.keyAt(n) !== t) ? t : e;
 				});
 			});
@@ -12150,7 +12292,7 @@ function Ua(e) {
 	p.displayName = d;
 	let m = e + "CollectionItemSlot", h = /* @__PURE__ */ je(m), g = _.forwardRef((e, t) => {
 		let { scope: n, children: r, ...i } = e, o = _.useRef(null), { setCollection: s, registryRef: c } = a(m, n), l = _.useRef(i);
-		Wa(l.current, i) || (l.current = i);
+		no(l.current, i) || (l.current = i);
 		let u = l.current, d = w(t, _.useCallback((e) => {
 			let t = c.current;
 			e ? t.set(e, {
@@ -12172,17 +12314,17 @@ function Ua(e) {
 				element: e,
 				itemData: u
 			} : null, s((n) => {
-				let r = new za(n);
+				let r = new Za(n);
 				return t && t.element !== e && r.delete(t.element), e && r.set(e, {
 					...u,
 					element: e
-				}), r.sort(qa);
+				}), r.sort(ao);
 			}));
 		}), _.useEffect(() => () => {
 			let e = f.current;
 			f.current = null, e && s((t) => {
 				if (!t.has(e.element)) return t;
-				let n = new za(t);
+				let n = new Za(t);
 				return n.delete(e.element), n;
 			});
 		}, [s]), /* @__PURE__ */ (0, T.jsx)(h, {
@@ -12193,19 +12335,19 @@ function Ua(e) {
 	});
 	g.displayName = m;
 	function v() {
-		return _.useState(new za());
+		return _.useState(new Za());
 	}
-	Ia(v, "useInitCollection");
+	Ja(v, "useInitCollection");
 	function y(t) {
 		let { collection: n } = s(e + "CollectionConsumer", t);
 		return n;
 	}
-	Ia(y, "useCollection");
+	Ja(y, "useCollection");
 	function b(t) {
 		let { getCollection: n } = a(e + "CollectionConsumer", t);
 		return n;
 	}
-	return Ia(b, "useGetCollection"), [{
+	return Ja(b, "useGetCollection"), [{
 		Provider: c,
 		Slot: p,
 		ItemSlot: g
@@ -12216,8 +12358,8 @@ function Ua(e) {
 		useInitCollection: v
 	}];
 }
-Ia(Ua, "createCollection");
-function Wa(e, t) {
+Ja(to, "createCollection");
+function no(e, t) {
 	if (e === t) return !0;
 	if (typeof e != "object" || typeof t != "object" || e == null || t == null) return !1;
 	let n = Object.keys(e), r = Object.keys(t);
@@ -12225,12 +12367,12 @@ function Wa(e, t) {
 	for (let r of n) if (!Object.prototype.hasOwnProperty.call(t, r) || e[r] !== t[r]) return !1;
 	return !0;
 }
-Ia(Wa, "shallowEqual");
-function Ga(e, t) {
+Ja(no, "shallowEqual");
+function ro(e, t) {
 	return !!(t.compareDocumentPosition(e) & Node.DOCUMENT_POSITION_PRECEDING);
 }
-Ia(Ga, "isElementPreceding");
-function Ka(e) {
+Ja(ro, "isElementPreceding");
+function io(e) {
 	let t;
 	for (let n of e.keys()) {
 		if (t) {
@@ -12241,12 +12383,12 @@ function Ka(e) {
 	}
 	return !0;
 }
-Ia(Ka, "isInDocumentOrder");
-function qa(e, t) {
-	return !e[1].element || !t[1].element ? 0 : Ga(e[1].element, t[1].element) ? -1 : 1;
+Ja(io, "isInDocumentOrder");
+function ao(e, t) {
+	return !e[1].element || !t[1].element ? 0 : ro(e[1].element, t[1].element) ? -1 : 1;
 }
-Ia(qa, "sortByDocumentPosition");
-function Ja(e) {
+Ja(ao, "sortByDocumentPosition");
+function oo(e) {
 	return new MutationObserver((t) => {
 		for (let n of t) if (n.type === "childList") {
 			e();
@@ -12254,56 +12396,56 @@ function Ja(e) {
 		}
 	});
 }
-Ia(Ja, "getChildListObserver");
+Ja(oo, "getChildListObserver");
 // node_modules/@radix-ui/react-collapsible/dist/index.mjs
-var Ya = Object.defineProperty, Xa = (e, t) => Ya(e, "name", {
+var so = Object.defineProperty, co = (e, t) => so(e, "name", {
 	value: t,
 	configurable: !0
-}), Za = "Collapsible", [Qa, $a] = /* @__PURE__ */ ue(Za), [eo, to] = Qa(Za), no = /* @__PURE__ */ _.forwardRef(/* @__PURE__ */ Xa(function(e, t) {
+}), lo = "Collapsible", [uo, fo] = /* @__PURE__ */ ue(lo), [po, mo] = uo(lo), ho = /* @__PURE__ */ _.forwardRef(/* @__PURE__ */ co(function(e, t) {
 	let { __scopeCollapsible: n, open: r, defaultOpen: i, disabled: a, onOpenChange: o, ...s } = e, [c, l] = we({
 		prop: r,
 		defaultProp: i ?? !1,
 		onChange: o,
-		caller: Za
+		caller: lo
 	});
-	return /* @__PURE__ */ (0, T.jsx)(eo, {
+	return /* @__PURE__ */ (0, T.jsx)(po, {
 		scope: n,
 		disabled: a,
 		contentId: _e(),
 		open: c,
 		onOpenToggle: _.useCallback(() => l((e) => !e), [l]),
 		children: /* @__PURE__ */ (0, T.jsx)(Je.div, {
-			"data-state": co(c),
+			"data-state": xo(c),
 			"data-disabled": a ? "" : void 0,
 			...s,
 			ref: t
 		})
 	});
-}, "Collapsible")), ro = "CollapsibleTrigger", io = /* @__PURE__ */ _.forwardRef(/* @__PURE__ */ Xa(function(e, t) {
-	let { __scopeCollapsible: n, ...r } = e, i = to(ro, n);
+}, "Collapsible")), go = "CollapsibleTrigger", _o = /* @__PURE__ */ _.forwardRef(/* @__PURE__ */ co(function(e, t) {
+	let { __scopeCollapsible: n, ...r } = e, i = mo(go, n);
 	return /* @__PURE__ */ (0, T.jsx)(Je.button, {
 		type: "button",
 		"aria-controls": i.open ? i.contentId : void 0,
 		"aria-expanded": i.open || !1,
-		"data-state": co(i.open),
+		"data-state": xo(i.open),
 		"data-disabled": i.disabled ? "" : void 0,
 		disabled: i.disabled,
 		...r,
 		ref: t,
 		onClick: x(e.onClick, i.onOpenToggle)
 	});
-}, "CollapsibleTrigger")), ao = "CollapsibleContent", oo = /* @__PURE__ */ _.forwardRef(/* @__PURE__ */ Xa(function(e, t) {
-	let { forceMount: n, ...r } = e, i = to(ao, e.__scopeCollapsible);
+}, "CollapsibleTrigger")), vo = "CollapsibleContent", yo = /* @__PURE__ */ _.forwardRef(/* @__PURE__ */ co(function(e, t) {
+	let { forceMount: n, ...r } = e, i = mo(vo, e.__scopeCollapsible);
 	return /* @__PURE__ */ (0, T.jsx)(zt, {
 		present: n || i.open,
-		children: ({ present: e }) => /* @__PURE__ */ (0, T.jsx)(so, {
+		children: ({ present: e }) => /* @__PURE__ */ (0, T.jsx)(bo, {
 			...r,
 			ref: t,
 			present: e
 		})
 	});
-}, "CollapsibleContent")), so = /* @__PURE__ */ _.forwardRef(/* @__PURE__ */ Xa(function(e, t) {
-	let { __scopeCollapsible: n, present: r, children: i, ...a } = e, o = to(ao, n), [s, c] = _.useState(r), l = _.useRef(null), u = w(t, l), d = _.useRef(0), f = d.current, p = _.useRef(0), m = p.current, h = o.open || s, g = _.useRef(h), v = _.useRef(void 0);
+}, "CollapsibleContent")), bo = /* @__PURE__ */ _.forwardRef(/* @__PURE__ */ co(function(e, t) {
+	let { __scopeCollapsible: n, present: r, children: i, ...a } = e, o = mo(vo, n), [s, c] = _.useState(r), l = _.useRef(null), u = w(t, l), d = _.useRef(0), f = d.current, p = _.useRef(0), m = p.current, h = o.open || s, g = _.useRef(h), v = _.useRef(void 0);
 	return _.useEffect(() => {
 		let e = requestAnimationFrame(() => g.current = !1);
 		return () => cancelAnimationFrame(e);
@@ -12318,7 +12460,7 @@ var Ya = Object.defineProperty, Xa = (e, t) => Ya(e, "name", {
 			d.current = t.height, p.current = t.width, g.current || (e.style.transitionDuration = v.current.transitionDuration, e.style.animationName = v.current.animationName), c(r);
 		}
 	}, [o.open, r]), /* @__PURE__ */ (0, T.jsx)(Je.div, {
-		"data-state": co(o.open),
+		"data-state": xo(o.open),
 		"data-disabled": o.disabled ? "" : void 0,
 		id: o.contentId,
 		hidden: !h,
@@ -12332,106 +12474,106 @@ var Ya = Object.defineProperty, Xa = (e, t) => Ya(e, "name", {
 		children: h && i
 	});
 }, "CollapsibleContentImpl"));
-function co(e) {
+function xo(e) {
 	return e ? "open" : "closed";
 }
-Xa(co, "getState");
+co(xo, "getState");
 // node_modules/@radix-ui/react-direction/dist/index.mjs
-var lo = Object.defineProperty, uo = (e, t) => lo(e, "name", {
+var So = Object.defineProperty, Co = (e, t) => So(e, "name", {
 	value: t,
 	configurable: !0
-}), fo = {
+}), wo = {
 	LTR: "ltr",
 	RTL: "rtl"
-}, po = _.createContext(void 0);
-function mo(e) {
-	let t = _.useContext(po);
-	return e || t || fo.LTR;
+}, To = _.createContext(void 0);
+function Eo(e) {
+	let t = _.useContext(To);
+	return e || t || wo.LTR;
 }
-uo(mo, "useDirection");
+Co(Eo, "useDirection");
 // node_modules/@radix-ui/react-accordion/dist/index.mjs
-var ho = Object.defineProperty, go = (e, t) => ho(e, "name", {
+var Do = Object.defineProperty, Oo = (e, t) => Do(e, "name", {
 	value: t,
 	configurable: !0
-}), _o = {
+}), ko = {
 	Single: "single",
 	Multiple: "multiple"
-}, vo = {
+}, Ao = {
 	Vertical: "vertical",
 	Horizontal: "horizontal"
-}, yo = {
+}, jo = {
 	LTR: "ltr",
 	RTL: "rtl"
-}, bo = "Accordion", xo = [
+}, Mo = "Accordion", No = [
 	"Home",
 	"End",
 	"ArrowDown",
 	"ArrowUp",
 	"ArrowLeft",
 	"ArrowRight"
-], [So, { useGetCollection: Co, createCollectionScope: wo }] = /* @__PURE__ */ Ua(bo), [To, Eo] = /* @__PURE__ */ ue(bo, [wo, $a]), Do = $a(), Oo = /* @__PURE__ */ _.forwardRef(/* @__PURE__ */ go(function(e, t) {
+], [Po, { useGetCollection: Fo, createCollectionScope: Io }] = /* @__PURE__ */ to(Mo), [Lo, Ro] = /* @__PURE__ */ ue(Mo, [Io, fo]), zo = fo(), Bo = /* @__PURE__ */ _.forwardRef(/* @__PURE__ */ Oo(function(e, t) {
 	let { type: n, ...r } = e, i = r, a = r;
-	return /* @__PURE__ */ (0, T.jsx)(So.Provider, {
+	return /* @__PURE__ */ (0, T.jsx)(Po.Provider, {
 		scope: e.__scopeAccordion,
-		children: n === _o.Multiple ? /* @__PURE__ */ (0, T.jsx)(Po, {
+		children: n === ko.Multiple ? /* @__PURE__ */ (0, T.jsx)(Ko, {
 			...a,
 			ref: t
-		}) : /* @__PURE__ */ (0, T.jsx)(No, {
+		}) : /* @__PURE__ */ (0, T.jsx)(Go, {
 			...i,
 			ref: t
 		})
 	});
-}, "Accordion")), [ko, Ao] = To(bo), [jo, Mo] = To(bo, { collapsible: !1 }), No = /* @__PURE__ */ _.forwardRef(/* @__PURE__ */ go(function(e, t) {
-	let { value: n, defaultValue: r, onValueChange: i = /* @__PURE__ */ go(() => {}, "onValueChange"), collapsible: a = !1, ...o } = e, [s, c] = we({
+}, "Accordion")), [Vo, Ho] = Lo(Mo), [Uo, Wo] = Lo(Mo, { collapsible: !1 }), Go = /* @__PURE__ */ _.forwardRef(/* @__PURE__ */ Oo(function(e, t) {
+	let { value: n, defaultValue: r, onValueChange: i = /* @__PURE__ */ Oo(() => {}, "onValueChange"), collapsible: a = !1, ...o } = e, [s, c] = we({
 		prop: n,
 		defaultProp: r ?? "",
 		onChange: i,
-		caller: bo
+		caller: Mo
 	});
-	return /* @__PURE__ */ (0, T.jsx)(ko, {
+	return /* @__PURE__ */ (0, T.jsx)(Vo, {
 		scope: e.__scopeAccordion,
 		value: _.useMemo(() => s ? [s] : [], [s]),
 		onItemOpen: c,
 		onItemClose: _.useCallback(() => a && c(""), [a, c]),
-		children: /* @__PURE__ */ (0, T.jsx)(jo, {
+		children: /* @__PURE__ */ (0, T.jsx)(Uo, {
 			scope: e.__scopeAccordion,
 			collapsible: a,
-			children: /* @__PURE__ */ (0, T.jsx)(Lo, {
+			children: /* @__PURE__ */ (0, T.jsx)(F, {
 				...o,
 				ref: t
 			})
 		})
 	});
-}, "AccordionImplSingle")), Po = /* @__PURE__ */ _.forwardRef(/* @__PURE__ */ go(function(e, t) {
-	let { value: n, defaultValue: r, onValueChange: i = /* @__PURE__ */ go(() => {}, "onValueChange"), ...a } = e, [o, s] = we({
+}, "AccordionImplSingle")), Ko = /* @__PURE__ */ _.forwardRef(/* @__PURE__ */ Oo(function(e, t) {
+	let { value: n, defaultValue: r, onValueChange: i = /* @__PURE__ */ Oo(() => {}, "onValueChange"), ...a } = e, [o, s] = we({
 		prop: n,
 		defaultProp: r ?? [],
 		onChange: i,
-		caller: bo
+		caller: Mo
 	}), c = _.useCallback((e) => s((t = []) => [...t, e]), [s]), l = _.useCallback((e) => s((t = []) => t.filter((t) => t !== e)), [s]);
-	return /* @__PURE__ */ (0, T.jsx)(ko, {
+	return /* @__PURE__ */ (0, T.jsx)(Vo, {
 		scope: e.__scopeAccordion,
 		value: o,
 		onItemOpen: c,
 		onItemClose: l,
-		children: /* @__PURE__ */ (0, T.jsx)(jo, {
+		children: /* @__PURE__ */ (0, T.jsx)(Uo, {
 			scope: e.__scopeAccordion,
 			collapsible: !0,
-			children: /* @__PURE__ */ (0, T.jsx)(Lo, {
+			children: /* @__PURE__ */ (0, T.jsx)(F, {
 				...a,
 				ref: t
 			})
 		})
 	});
-}, "AccordionImplMultiple")), [Fo, Io] = To(bo), Lo = /* @__PURE__ */ _.forwardRef(/* @__PURE__ */ go(function(e, t) {
-	let { __scopeAccordion: n, disabled: r, dir: i, orientation: a = vo.Vertical, ...o } = e, s = w(_.useRef(null), t), c = Co(n), l = mo(i) === yo.LTR, u = x(e.onKeyDown, (e) => {
-		if (!xo.includes(e.key)) return;
+}, "AccordionImplMultiple")), [qo, Jo] = Lo(Mo), F = /* @__PURE__ */ _.forwardRef(/* @__PURE__ */ Oo(function(e, t) {
+	let { __scopeAccordion: n, disabled: r, dir: i, orientation: a = Ao.Vertical, ...o } = e, s = w(_.useRef(null), t), c = Fo(n), l = Eo(i) === jo.LTR, u = x(e.onKeyDown, (e) => {
+		if (!No.includes(e.key)) return;
 		let t = c(), n = e.target, r = t.filter(([, e]) => !e.element.disabled), i = r.findIndex(([, e]) => e.element === n), o = r.size;
 		if (i === -1) return;
 		e.preventDefault();
-		let s = i, u = o - 1, d = /* @__PURE__ */ go(() => {
+		let s = i, u = o - 1, d = /* @__PURE__ */ Oo(() => {
 			s = i + 1, s > u && (s = 0);
-		}, "moveNext"), f = /* @__PURE__ */ go(() => {
+		}, "moveNext"), f = /* @__PURE__ */ Oo(() => {
 			s = i - 1, s < 0 && (s = u);
 		}, "movePrev");
 		switch (e.key) {
@@ -12442,25 +12584,25 @@ var ho = Object.defineProperty, go = (e, t) => ho(e, "name", {
 				s = u;
 				break;
 			case "ArrowRight":
-				a === vo.Horizontal && (l ? d() : f());
+				a === Ao.Horizontal && (l ? d() : f());
 				break;
 			case "ArrowDown":
-				a === vo.Vertical && d();
+				a === Ao.Vertical && d();
 				break;
 			case "ArrowLeft":
-				a === vo.Horizontal && (l ? f() : d());
+				a === Ao.Horizontal && (l ? f() : d());
 				break;
-			case "ArrowUp": a === vo.Vertical && f();
+			case "ArrowUp": a === Ao.Vertical && f();
 		}
 		let p = s % o;
 		r.at(p)?.element.focus();
 	});
-	return /* @__PURE__ */ (0, T.jsx)(Fo, {
+	return /* @__PURE__ */ (0, T.jsx)(qo, {
 		scope: n,
 		disabled: r,
 		direction: i,
 		orientation: a,
-		children: /* @__PURE__ */ (0, T.jsx)(So.Slot, {
+		children: /* @__PURE__ */ (0, T.jsx)(Po.Slot, {
 			scope: n,
 			children: /* @__PURE__ */ (0, T.jsx)(Je.div, {
 				...o,
@@ -12470,16 +12612,16 @@ var ho = Object.defineProperty, go = (e, t) => ho(e, "name", {
 			})
 		})
 	});
-}, "AccordionImpl")), Ro = "AccordionItem", [zo, Bo] = To(Ro), Vo = /* @__PURE__ */ _.forwardRef(/* @__PURE__ */ go(function(e, t) {
-	let { __scopeAccordion: n, value: r, ...i } = e, a = Io(Ro, n), o = Ao(Ro, n), s = Do(n), c = _e(), l = r && o.value.includes(r) || !1, u = a.disabled || e.disabled;
-	return /* @__PURE__ */ (0, T.jsx)(zo, {
+}, "AccordionImpl")), I = "AccordionItem", [Yo, Xo] = Lo(I), Zo = /* @__PURE__ */ _.forwardRef(/* @__PURE__ */ Oo(function(e, t) {
+	let { __scopeAccordion: n, value: r, ...i } = e, a = Jo(I, n), o = Ho(I, n), s = zo(n), c = _e(), l = r && o.value.includes(r) || !1, u = a.disabled || e.disabled;
+	return /* @__PURE__ */ (0, T.jsx)(Yo, {
 		scope: n,
 		open: l,
 		disabled: u,
 		triggerId: c,
-		children: /* @__PURE__ */ (0, T.jsx)(no, {
+		children: /* @__PURE__ */ (0, T.jsx)(ho, {
 			"data-orientation": a.orientation,
-			"data-state": Jo(l),
+			"data-state": rs(l),
 			...s,
 			...i,
 			ref: t,
@@ -12490,20 +12632,20 @@ var ho = Object.defineProperty, go = (e, t) => ho(e, "name", {
 			}
 		})
 	});
-}, "AccordionItem")), Ho = "AccordionHeader", Uo = /* @__PURE__ */ _.forwardRef(/* @__PURE__ */ go(function(e, t) {
-	let { __scopeAccordion: n, ...r } = e, i = Io(bo, n), a = Bo(Ho, n);
+}, "AccordionItem")), Qo = "AccordionHeader", $o = /* @__PURE__ */ _.forwardRef(/* @__PURE__ */ Oo(function(e, t) {
+	let { __scopeAccordion: n, ...r } = e, i = Jo(Mo, n), a = Xo(Qo, n);
 	return /* @__PURE__ */ (0, T.jsx)(Je.h3, {
 		"data-orientation": i.orientation,
-		"data-state": Jo(a.open),
+		"data-state": rs(a.open),
 		"data-disabled": a.disabled ? "" : void 0,
 		...r,
 		ref: t
 	});
-}, "AccordionHeader")), Wo = "AccordionTrigger", Go = /* @__PURE__ */ _.forwardRef(/* @__PURE__ */ go(function(e, t) {
-	let { __scopeAccordion: n, ...r } = e, i = Io(bo, n), a = Bo(Wo, n), o = Mo(Wo, n), s = Do(n);
-	return /* @__PURE__ */ (0, T.jsx)(So.ItemSlot, {
+}, "AccordionHeader")), es = "AccordionTrigger", ts = /* @__PURE__ */ _.forwardRef(/* @__PURE__ */ Oo(function(e, t) {
+	let { __scopeAccordion: n, ...r } = e, i = Jo(Mo, n), a = Xo(es, n), o = Wo(es, n), s = zo(n);
+	return /* @__PURE__ */ (0, T.jsx)(Po.ItemSlot, {
 		scope: n,
-		children: /* @__PURE__ */ (0, T.jsx)(io, {
+		children: /* @__PURE__ */ (0, T.jsx)(_o, {
 			"aria-disabled": a.open && !o.collapsible || void 0,
 			"data-orientation": i.orientation,
 			id: a.triggerId,
@@ -12512,9 +12654,9 @@ var ho = Object.defineProperty, go = (e, t) => ho(e, "name", {
 			ref: t
 		})
 	});
-}, "AccordionTrigger")), Ko = "AccordionContent", qo = /* @__PURE__ */ _.forwardRef(/* @__PURE__ */ go(function(e, t) {
-	let { __scopeAccordion: n, ...r } = e, i = Io(bo, n), a = Bo(Ko, n), o = Do(n);
-	return /* @__PURE__ */ (0, T.jsx)(oo, {
+}, "AccordionTrigger")), ns = "AccordionContent", L = /* @__PURE__ */ _.forwardRef(/* @__PURE__ */ Oo(function(e, t) {
+	let { __scopeAccordion: n, ...r } = e, i = Jo(Mo, n), a = Xo(ns, n), o = zo(n);
+	return /* @__PURE__ */ (0, T.jsx)(yo, {
 		role: "region",
 		"aria-labelledby": a.triggerId,
 		"data-orientation": i.orientation,
@@ -12528,36 +12670,36 @@ var ho = Object.defineProperty, go = (e, t) => ho(e, "name", {
 		}
 	});
 }, "AccordionContent"));
-function Jo(e) {
+function rs(e) {
 	return e ? "open" : "closed";
 }
-go(Jo, "getState");
+Oo(rs, "getState");
 // react-ui/src/components.tsx
-function F({ title: e, children: t, icon: n, note: r }) {
-	return /* @__PURE__ */ (0, T.jsx)(Oo, {
+function is({ title: e, children: t, icon: n, note: r }) {
+	return /* @__PURE__ */ (0, T.jsx)(Bo, {
 		className: "sl-disclosure",
 		type: "single",
 		collapsible: !0,
-		children: /* @__PURE__ */ (0, T.jsxs)(Vo, {
+		children: /* @__PURE__ */ (0, T.jsxs)(Zo, {
 			value: "content",
-			children: [/* @__PURE__ */ (0, T.jsx)(Uo, { children: /* @__PURE__ */ (0, T.jsxs)(Go, {
+			children: [/* @__PURE__ */ (0, T.jsx)($o, { children: /* @__PURE__ */ (0, T.jsxs)(ts, {
 				className: "sl-disclosure-trigger",
 				children: [
 					n && /* @__PURE__ */ (0, T.jsx)(n, { size: 18 }),
 					/* @__PURE__ */ (0, T.jsxs)("span", { children: [e, r && /* @__PURE__ */ (0, T.jsx)("small", { children: r })] }),
-					/* @__PURE__ */ (0, T.jsx)(vi, {
+					/* @__PURE__ */ (0, T.jsx)(bi, {
 						size: 17,
 						className: "sl-chevron"
 					})
 				]
-			}) }), /* @__PURE__ */ (0, T.jsx)(qo, {
+			}) }), /* @__PURE__ */ (0, T.jsx)(L, {
 				className: "sl-disclosure-content",
 				children: /* @__PURE__ */ (0, T.jsx)("div", { children: t })
 			})]
 		})
 	});
 }
-function I({ name: e, label: t, state: n, bridge: r, placeholder: i, error: a, hint: o, rows: s, options: c, wide: l }) {
+function R({ name: e, label: t, state: n, bridge: r, placeholder: i, error: a, hint: o, rows: s, options: c, wide: l }) {
 	let u = `react-${e}`, d = {
 		id: u,
 		value: n.fields[e],
@@ -12581,7 +12723,7 @@ function I({ name: e, label: t, state: n, bridge: r, placeholder: i, error: a, h
 						disabled: e.disabled,
 						children: e.label
 					}, e.value))
-				}), /* @__PURE__ */ (0, T.jsx)(vi, {
+				}), /* @__PURE__ */ (0, T.jsx)(bi, {
 					size: 17,
 					"aria-hidden": "true"
 				})]
@@ -12603,7 +12745,7 @@ function I({ name: e, label: t, state: n, bridge: r, placeholder: i, error: a, h
 		]
 	});
 }
-function L({ title: e, description: t, icon: n }) {
+function as({ title: e, description: t, icon: n }) {
 	return /* @__PURE__ */ (0, T.jsxs)("div", {
 		className: "sl-card-heading",
 		children: [/* @__PURE__ */ (0, T.jsx)("span", {
@@ -12620,29 +12762,29 @@ function L({ title: e, description: t, icon: n }) {
 	});
 }
 // react-ui/src/DataStep.tsx
-var Yo = [
+var os = [
 	{
 		value: "INICIAL",
 		label: "Inicial",
-		Icon: ma
+		Icon: wa
 	},
 	{
 		value: "PRIMARIA",
 		label: "Primaria",
-		Icon: ui
+		Icon: fi
 	},
 	{
 		value: "SECUNDARIA",
 		label: "Secundaria",
-		Icon: Mi
+		Icon: Ii
 	}
-], Xo = [
+], ss = [
 	45,
 	60,
 	90,
 	120
 ];
-function Zo({ state: e, bridge: t, errors: n }) {
+function cs({ state: e, bridge: t, errors: n }) {
 	let r = e.grades.includes(e.fields.grado), i = Number(e.fields.duracion.match(/^\s*(\d+)\s*(?:min(?:utos)?\.?)?\s*$/i)?.[1]), a = [{
 		value: "",
 		label: e.fields.nivel === "INICIAL" ? "Selecciona la edad" : "Selecciona el grado"
@@ -12656,8 +12798,8 @@ function Zo({ state: e, bridge: t, errors: n }) {
 	}), /* @__PURE__ */ (0, T.jsxs)("section", {
 		className: "sl-card sl-main-card",
 		"aria-labelledby": "react-step-heading",
-		children: [/* @__PURE__ */ (0, T.jsx)(L, {
-			icon: Mi,
+		children: [/* @__PURE__ */ (0, T.jsx)(as, {
+			icon: Ii,
 			title: "Cuéntanos sobre tu clase",
 			description: "Elige el grupo, el área y la duración de la clase."
 		}), /* @__PURE__ */ (0, T.jsxs)("div", {
@@ -12667,7 +12809,7 @@ function Zo({ state: e, bridge: t, errors: n }) {
 					className: "sl-choice-field",
 					children: [/* @__PURE__ */ (0, T.jsx)("legend", { children: "Nivel educativo" }), /* @__PURE__ */ (0, T.jsx)("div", {
 						className: "sl-levels",
-						children: Yo.map(({ value: n, label: r, Icon: i }) => /* @__PURE__ */ (0, T.jsxs)("label", {
+						children: os.map(({ value: n, label: r, Icon: i }) => /* @__PURE__ */ (0, T.jsxs)("label", {
 							className: "sl-choice sl-level",
 							children: [
 								/* @__PURE__ */ (0, T.jsx)("input", {
@@ -12689,7 +12831,7 @@ function Zo({ state: e, bridge: t, errors: n }) {
 				/* @__PURE__ */ (0, T.jsxs)("div", {
 					className: "sl-field-grid",
 					children: [
-						/* @__PURE__ */ (0, T.jsx)(I, {
+						/* @__PURE__ */ (0, T.jsx)(R, {
 							name: "grado",
 							label: e.fields.nivel === "INICIAL" ? "Edad de tus estudiantes" : "Grado de tus estudiantes",
 							state: e,
@@ -12697,7 +12839,7 @@ function Zo({ state: e, bridge: t, errors: n }) {
 							options: a,
 							error: n.grado
 						}),
-						/* @__PURE__ */ (0, T.jsx)(I, {
+						/* @__PURE__ */ (0, T.jsx)(R, {
 							name: "area",
 							label: "Área curricular",
 							state: e,
@@ -12708,7 +12850,7 @@ function Zo({ state: e, bridge: t, errors: n }) {
 							}),
 							error: n.area
 						}),
-						/* @__PURE__ */ (0, T.jsx)(I, {
+						/* @__PURE__ */ (0, T.jsx)(R, {
 							name: "titulo",
 							label: "¿Qué aprenderán hoy?",
 							state: e,
@@ -12722,12 +12864,12 @@ function Zo({ state: e, bridge: t, errors: n }) {
 							className: "sl-duration sl-wide",
 							children: [/* @__PURE__ */ (0, T.jsxs)("fieldset", {
 								className: "sl-choice-field",
-								children: [/* @__PURE__ */ (0, T.jsxs)("legend", { children: [/* @__PURE__ */ (0, T.jsx)(wi, {
+								children: [/* @__PURE__ */ (0, T.jsxs)("legend", { children: [/* @__PURE__ */ (0, T.jsx)(Ei, {
 									size: 17,
 									"aria-hidden": "true"
 								}), " Duraciones habituales"] }), /* @__PURE__ */ (0, T.jsx)("div", {
 									className: "sl-duration-options",
-									children: Xo.map((e) => /* @__PURE__ */ (0, T.jsxs)("label", {
+									children: ss.map((e) => /* @__PURE__ */ (0, T.jsxs)("label", {
 										className: "sl-choice",
 										children: [/* @__PURE__ */ (0, T.jsx)("input", {
 											type: "radio",
@@ -12738,7 +12880,7 @@ function Zo({ state: e, bridge: t, errors: n }) {
 										}), /* @__PURE__ */ (0, T.jsxs)("span", { children: [e, " min"] })]
 									}, e))
 								})]
-							}), /* @__PURE__ */ (0, T.jsx)(I, {
+							}), /* @__PURE__ */ (0, T.jsx)(R, {
 								name: "duracion",
 								label: "Duración en minutos",
 								state: e,
@@ -12749,40 +12891,40 @@ function Zo({ state: e, bridge: t, errors: n }) {
 						})
 					]
 				}),
-				/* @__PURE__ */ (0, T.jsxs)(F, {
-					icon: fi,
+				/* @__PURE__ */ (0, T.jsxs)(is, {
+					icon: mi,
 					title: "Tu institución y tu aula",
 					note: "Opcional · puedes completarlo después",
 					children: [/* @__PURE__ */ (0, T.jsxs)("div", {
 						className: "sl-field-grid",
 						children: [
-							/* @__PURE__ */ (0, T.jsx)(I, {
+							/* @__PURE__ */ (0, T.jsx)(R, {
 								name: "institucion",
 								label: "Institución educativa",
 								state: e,
 								bridge: t,
 								wide: !0
 							}),
-							/* @__PURE__ */ (0, T.jsx)(I, {
+							/* @__PURE__ */ (0, T.jsx)(R, {
 								name: "docente",
 								label: "Docente",
 								state: e,
 								bridge: t
 							}),
-							/* @__PURE__ */ (0, T.jsx)(I, {
+							/* @__PURE__ */ (0, T.jsx)(R, {
 								name: "seccion",
 								label: "Sección",
 								state: e,
 								bridge: t,
 								placeholder: "Ej. A"
 							}),
-							/* @__PURE__ */ (0, T.jsx)(I, {
+							/* @__PURE__ */ (0, T.jsx)(R, {
 								name: "director",
 								label: "Director/a",
 								state: e,
 								bridge: t
 							}),
-							/* @__PURE__ */ (0, T.jsx)(I, {
+							/* @__PURE__ */ (0, T.jsx)(R, {
 								name: "ugel",
 								label: "UGEL",
 								state: e,
@@ -12799,15 +12941,15 @@ function Zo({ state: e, bridge: t, errors: n }) {
 	});
 }
 // react-ui/src/bridge.ts
-var Qo = (e) => e.split(/[;\n]+/).map((e) => e.trim().replace(/^[•*]\s*/, "")).filter(Boolean), $o = (e) => e.trim().replace(/[.。]+$/u, "").replace(/\s+/g, " ").toLocaleLowerCase("es"), es = (e, t) => Qo(e).some((e) => $o(e) === $o(t));
+var ls = (e) => e.split(/[;\n]+/).map((e) => e.trim().replace(/^[•*]\s*/, "")).filter(Boolean), us = (e) => e.trim().replace(/[.。]+$/u, "").replace(/\s+/g, " ").toLocaleLowerCase("es"), z = (e, t) => ls(e).some((e) => us(e) === us(t));
 // react-ui/src/LearningStep.tsx
-function ts({ state: e, bridge: t }) {
-	let n = e.profiles.filter((t) => es(e.fields.competencia, t.competency.officialName));
+function ds({ state: e, bridge: t }) {
+	let n = e.profiles.filter((t) => z(e.fields.competencia, t.competency.officialName));
 	return /* @__PURE__ */ (0, T.jsxs)("section", {
 		className: "sl-card sl-main-card",
 		"aria-labelledby": "react-step-heading",
-		children: [/* @__PURE__ */ (0, T.jsx)(L, {
-			icon: ci,
+		children: [/* @__PURE__ */ (0, T.jsx)(as, {
+			icon: ui,
 			title: "Define los aprendizajes",
 			description: "Elige qué trabajarán tus estudiantes y aporta tus ideas para la clase."
 		}), /* @__PURE__ */ (0, T.jsxs)("div", {
@@ -12815,7 +12957,7 @@ function ts({ state: e, bridge: t }) {
 			children: [
 				/* @__PURE__ */ (0, T.jsxs)("div", {
 					className: e.profiles.length ? "sl-inline-info" : "sl-inline-info caution",
-					children: [/* @__PURE__ */ (0, T.jsx)(Oa, { size: 19 }), /* @__PURE__ */ (0, T.jsx)("p", { children: e.profiles.length ? "Referencias curriculares de perfiles piloto. Revisa su correspondencia con tu programa curricular." : e.curriculumStatus || "Comprobando la cobertura curricular…" })]
+					children: [/* @__PURE__ */ (0, T.jsx)(Ra, { size: 19 }), /* @__PURE__ */ (0, T.jsx)("p", { children: e.profiles.length ? "Referencias curriculares de perfiles piloto. Revisa su correspondencia con tu programa curricular." : e.curriculumStatus || "Comprobando la cobertura curricular…" })]
 				}),
 				/* @__PURE__ */ (0, T.jsxs)("div", {
 					className: "sl-section-label",
@@ -12827,7 +12969,7 @@ function ts({ state: e, bridge: t }) {
 				/* @__PURE__ */ (0, T.jsx)("div", {
 					className: "sl-competencies",
 					children: e.profiles.map((n, r) => {
-						let i = es(e.fields.competencia, n.competency.officialName);
+						let i = z(e.fields.competencia, n.competency.officialName);
 						return /* @__PURE__ */ (0, T.jsxs)("div", {
 							className: `sl-competency${i ? " selected" : ""}`,
 							children: [/* @__PURE__ */ (0, T.jsxs)("label", {
@@ -12841,24 +12983,24 @@ function ts({ state: e, bridge: t }) {
 								className: "sl-capacities",
 								children: n.capacities.map((n, i) => /* @__PURE__ */ (0, T.jsxs)("label", { children: [/* @__PURE__ */ (0, T.jsx)("input", {
 									type: "checkbox",
-									checked: es(e.fields.capacidad, n.officialName),
+									checked: z(e.fields.capacidad, n.officialName),
 									onChange: () => t.toggleCapacity(r, i)
 								}), /* @__PURE__ */ (0, T.jsx)("span", { children: n.officialName })] }, n.officialName))
 							})]
 						}, n.id);
 					})
 				}),
-				/* @__PURE__ */ (0, T.jsxs)(F, {
-					icon: oa,
+				/* @__PURE__ */ (0, T.jsxs)(is, {
+					icon: fa,
 					title: e.profiles.length ? "Ajustar o aportar aprendizajes manualmente" : "Añadir aprendizajes de tu programa curricular",
-					children: [/* @__PURE__ */ (0, T.jsx)(I, {
+					children: [/* @__PURE__ */ (0, T.jsx)(R, {
 						name: "competencia",
 						label: "Competencias",
 						state: e,
 						bridge: t,
 						rows: 3,
 						hint: "Una por línea o separadas por punto y coma."
-					}), /* @__PURE__ */ (0, T.jsx)(I, {
+					}), /* @__PURE__ */ (0, T.jsx)(R, {
 						name: "capacidad",
 						label: "Capacidades",
 						state: e,
@@ -12866,7 +13008,7 @@ function ts({ state: e, bridge: t }) {
 						rows: 3
 					})]
 				}),
-				/* @__PURE__ */ (0, T.jsx)(I, {
+				/* @__PURE__ */ (0, T.jsx)(R, {
 					name: "desempeno",
 					label: "Desempeño precisado",
 					state: e,
@@ -12875,8 +13017,8 @@ function ts({ state: e, bridge: t }) {
 					placeholder: "¿Qué desempeño observable esperas en esta sesión?",
 					hint: "Aporta el desempeño de tu programa curricular y contextualízalo para tu aula."
 				}),
-				n.length > 0 && /* @__PURE__ */ (0, T.jsx)(F, {
-					icon: ci,
+				n.length > 0 && /* @__PURE__ */ (0, T.jsx)(is, {
+					icon: ui,
 					title: "Consultar desempeños de referencia",
 					children: n.map((t) => /* @__PURE__ */ (0, T.jsxs)("div", {
 						className: "sl-reference",
@@ -12892,9 +13034,9 @@ function ts({ state: e, bridge: t }) {
 					children: [
 						/* @__PURE__ */ (0, T.jsxs)("div", {
 							className: "sl-ideas-heading",
-							children: [/* @__PURE__ */ (0, T.jsx)("span", { children: /* @__PURE__ */ (0, T.jsx)(Pi, { size: 21 }) }), /* @__PURE__ */ (0, T.jsx)("h3", { children: "Propuestas para la clase" })]
+							children: [/* @__PURE__ */ (0, T.jsx)("span", { children: /* @__PURE__ */ (0, T.jsx)(Hi, { size: 21 }) }), /* @__PURE__ */ (0, T.jsx)("h3", { children: "Propuestas para la clase" })]
 						}),
-						/* @__PURE__ */ (0, T.jsx)(I, {
+						/* @__PURE__ */ (0, T.jsx)(R, {
 							name: "activities",
 							label: "Actividades que te gustaría incluir",
 							state: e,
@@ -12902,7 +13044,7 @@ function ts({ state: e, bridge: t }) {
 							rows: 3,
 							placeholder: "Ej. Explorar precios del mercado y comparar cantidades en equipos"
 						}),
-						/* @__PURE__ */ (0, T.jsx)(I, {
+						/* @__PURE__ */ (0, T.jsx)(R, {
 							name: "criteria",
 							label: "Criterios de evaluación",
 							state: e,
@@ -12910,7 +13052,7 @@ function ts({ state: e, bridge: t }) {
 							rows: 3,
 							placeholder: "¿Cómo reconocerás que están aprendiendo? Un criterio por línea."
 						}),
-						/* @__PURE__ */ (0, T.jsx)(I, {
+						/* @__PURE__ */ (0, T.jsx)(R, {
 							name: "evidence",
 							label: "Evidencia de aprendizaje",
 							state: e,
@@ -12929,13 +13071,13 @@ function ts({ state: e, bridge: t }) {
 	});
 }
 // react-ui/src/ReviewStep.tsx
-function R({ state: e, bridge: t }) {
+function fs({ state: e, bridge: t }) {
 	let n = e.fields;
 	return /* @__PURE__ */ (0, T.jsxs)("section", {
 		className: "sl-card sl-main-card",
 		"aria-labelledby": "react-step-heading",
-		children: [/* @__PURE__ */ (0, T.jsx)(L, {
-			icon: gi,
+		children: [/* @__PURE__ */ (0, T.jsx)(as, {
+			icon: vi,
 			title: "Tu sesión está tomando forma",
 			description: "Revisa el contexto y ajusta lo que necesites antes de generar."
 		}), /* @__PURE__ */ (0, T.jsxs)("div", {
@@ -12945,7 +13087,7 @@ function R({ state: e, bridge: t }) {
 					className: "sl-review-title",
 					children: [/* @__PURE__ */ (0, T.jsx)("span", {
 						className: "sl-review-check",
-						children: /* @__PURE__ */ (0, T.jsx)(mi, { size: 22 })
+						children: /* @__PURE__ */ (0, T.jsx)(gi, { size: 22 })
 					}), /* @__PURE__ */ (0, T.jsxs)("div", { children: [
 						/* @__PURE__ */ (0, T.jsx)("small", { children: "SESIÓN DE APRENDIZAJE" }),
 						/* @__PURE__ */ (0, T.jsx)("h3", { children: n.titulo }),
@@ -12967,8 +13109,8 @@ function R({ state: e, bridge: t }) {
 						["Evidencia", n.evidence]
 					].map(([e, t]) => /* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsx)("h4", { children: e }), /* @__PURE__ */ (0, T.jsx)("p", { children: t || "Por definir y revisar con el resultado" })] }, e))
 				}),
-				e.warnings.length > 0 && /* @__PURE__ */ (0, T.jsx)(F, {
-					icon: Oa,
+				e.warnings.length > 0 && /* @__PURE__ */ (0, T.jsx)(is, {
+					icon: Ra,
 					title: "Aspectos para revisar",
 					note: `${e.warnings.length} observaciones · no bloquean por sí solas la generación`,
 					children: /* @__PURE__ */ (0, T.jsx)("ul", {
@@ -12980,20 +13122,20 @@ function R({ state: e, bridge: t }) {
 					className: "sl-section-label",
 					children: /* @__PURE__ */ (0, T.jsx)("h3", { children: "Opciones de la sesión" })
 				}),
-				/* @__PURE__ */ (0, T.jsxs)(F, {
-					icon: ua,
+				/* @__PURE__ */ (0, T.jsxs)(is, {
+					icon: ga,
 					title: "IA y metodología",
 					note: "Calidad de generación y enfoque didáctico",
 					children: [
 						/* @__PURE__ */ (0, T.jsxs)("div", {
 							className: "sl-field-grid",
-							children: [/* @__PURE__ */ (0, T.jsx)(I, {
+							children: [/* @__PURE__ */ (0, T.jsx)(R, {
 								name: "quality",
 								label: "Modo de calidad",
 								state: e,
 								bridge: t,
 								options: e.qualities
-							}), /* @__PURE__ */ (0, T.jsx)(I, {
+							}), /* @__PURE__ */ (0, T.jsx)(R, {
 								name: "methodology",
 								label: "Metodología",
 								state: e,
@@ -13013,27 +13155,27 @@ function R({ state: e, bridge: t }) {
 						})
 					]
 				}),
-				/* @__PURE__ */ (0, T.jsxs)(F, {
-					icon: ia,
+				/* @__PURE__ */ (0, T.jsxs)(is, {
+					icon: P,
 					title: "Material de referencia",
 					note: e.sourceFile || "Un archivo para dar contexto a la IA",
 					children: [e.sourceFile ? /* @__PURE__ */ (0, T.jsxs)("div", {
 						className: "sl-attached-file",
 						children: [
-							/* @__PURE__ */ (0, T.jsx)(Oi, { size: 22 }),
+							/* @__PURE__ */ (0, T.jsx)(Ai, { size: 22 }),
 							/* @__PURE__ */ (0, T.jsx)("span", { children: e.sourceFile }),
 							/* @__PURE__ */ (0, T.jsx)("button", {
 								type: "button",
 								className: "sl-icon-button",
 								"aria-label": "Quitar archivo",
 								onClick: () => t.removeAttachment(),
-								children: /* @__PURE__ */ (0, T.jsx)(Ea, { size: 18 })
+								children: /* @__PURE__ */ (0, T.jsx)(Ia, { size: 18 })
 							})
 						]
 					}) : /* @__PURE__ */ (0, T.jsxs)("label", {
 						className: "sl-upload",
 						children: [
-							/* @__PURE__ */ (0, T.jsx)(ia, { size: 25 }),
+							/* @__PURE__ */ (0, T.jsx)(P, { size: 25 }),
 							/* @__PURE__ */ (0, T.jsx)("strong", { children: "Añade una referencia para tu clase" }),
 							/* @__PURE__ */ (0, T.jsx)("span", { children: "Un material que ayude a contextualizar el aprendizaje." }),
 							/* @__PURE__ */ (0, T.jsx)("input", {
@@ -13045,7 +13187,7 @@ function R({ state: e, bridge: t }) {
 								}
 							})
 						]
-					}), /* @__PURE__ */ (0, T.jsx)(I, {
+					}), /* @__PURE__ */ (0, T.jsx)(R, {
 						name: "sourceInstruction",
 						label: "¿Cómo usamos esta referencia?",
 						state: e,
@@ -13054,19 +13196,19 @@ function R({ state: e, bridge: t }) {
 						placeholder: "Ej. Toma la situación de la primera página como punto de partida"
 					})]
 				}),
-				/* @__PURE__ */ (0, T.jsxs)(F, {
-					icon: Qi,
+				/* @__PURE__ */ (0, T.jsxs)(is, {
+					icon: oa,
 					title: "Documento y presentación",
 					note: "Plantilla y estilo de exportación",
 					children: [/* @__PURE__ */ (0, T.jsxs)("div", {
 						className: "sl-field-grid",
-						children: [/* @__PURE__ */ (0, T.jsx)(I, {
+						children: [/* @__PURE__ */ (0, T.jsx)(R, {
 							name: "template",
 							label: "Tipo de sesión",
 							state: e,
 							bridge: t,
 							options: e.templates
-						}), /* @__PURE__ */ (0, T.jsx)(I, {
+						}), /* @__PURE__ */ (0, T.jsx)(R, {
 							name: "designPreset",
 							label: "Estilo del documento",
 							state: e,
@@ -13080,11 +13222,11 @@ function R({ state: e, bridge: t }) {
 						children: "Abrir todas las opciones del editor"
 					})]
 				}),
-				/* @__PURE__ */ (0, T.jsx)(F, {
-					icon: Aa,
+				/* @__PURE__ */ (0, T.jsx)(is, {
+					icon: Ha,
 					title: "Estudiantes",
-					note: Qo(n.alumnos).length ? `${Qo(n.alumnos).length} registrados` : "Opcional · puedes generar sin una lista",
-					children: /* @__PURE__ */ (0, T.jsx)(I, {
+					note: ls(n.alumnos).length ? `${ls(n.alumnos).length} registrados` : "Opcional · puedes generar sin una lista",
+					children: /* @__PURE__ */ (0, T.jsx)(R, {
 						name: "alumnos",
 						label: "Lista de estudiantes",
 						state: e,
@@ -13095,7 +13237,7 @@ function R({ state: e, bridge: t }) {
 				}),
 				/* @__PURE__ */ (0, T.jsxs)("div", {
 					className: "sl-generation-note",
-					children: [/* @__PURE__ */ (0, T.jsx)(fa, { size: 20 }), /* @__PURE__ */ (0, T.jsx)("p", { children: "La IA elaborará una propuesta para tu revisión. Mantén esta pestaña abierta durante la generación y comprueba el resultado antes de usarlo en clase." })]
+					children: [/* @__PURE__ */ (0, T.jsx)(Sa, { size: 20 }), /* @__PURE__ */ (0, T.jsx)("p", { children: "La IA elaborará una propuesta para tu revisión. Mantén esta pestaña abierta durante la generación y comprueba el resultado antes de usarlo en clase." })]
 				}),
 				e.hasDocument && /* @__PURE__ */ (0, T.jsx)("p", {
 					className: "sl-small-note",
@@ -13106,8 +13248,8 @@ function R({ state: e, bridge: t }) {
 	});
 }
 // react-ui/src/SessionSummary.tsx
-function ns({ state: e }) {
-	let { titulo: t, grado: n, duracion: r, area: i, competencia: a } = e.fields, o = Qo(a);
+function ps({ state: e }) {
+	let { titulo: t, grado: n, duracion: r, area: i, competencia: a } = e.fields, o = ls(a);
 	return /* @__PURE__ */ (0, T.jsx)("aside", {
 		className: "sl-summary",
 		"aria-labelledby": "sl-summary-title",
@@ -13116,7 +13258,7 @@ function ns({ state: e }) {
 			children: [
 				/* @__PURE__ */ (0, T.jsxs)("h2", {
 					id: "sl-summary-title",
-					children: [/* @__PURE__ */ (0, T.jsx)(Oi, {
+					children: [/* @__PURE__ */ (0, T.jsx)(Ai, {
 						size: 19,
 						"aria-hidden": "true"
 					}), " Resumen de la sesión"]
@@ -13139,12 +13281,12 @@ function ns({ state: e }) {
 	});
 }
 // react-ui/src/App.tsx
-var rs = [
+var ms = [
 	"Datos",
 	"Aprendizajes",
 	"Revisión"
 ];
-function is({ bridge: e }) {
+function hs({ bridge: e }) {
 	let t = (0, _.useSyncExternalStore)(e.subscribe, e.getSnapshot), [n, r] = (0, _.useState)(0), [i, a] = (0, _.useState)({}), [o, s] = (0, _.useState)(""), c = (0, _.useRef)(null);
 	(0, _.useEffect)(() => {
 		if (![
@@ -13182,7 +13324,7 @@ function is({ bridge: e }) {
 		await e.generate(), e.getSnapshot().generated === t && s("La sesión todavía no se generó. Revisa el aviso, tu cuenta y las opciones seleccionadas.");
 	}
 	let f = t.view === "planning", p = t.view === "legacy";
-	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [/* @__PURE__ */ (0, T.jsx)(Pa, {
+	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [/* @__PURE__ */ (0, T.jsx)(Ka, {
 		bridge: e,
 		state: t
 	}), !p && /* @__PURE__ */ (0, T.jsxs)("div", {
@@ -13202,7 +13344,7 @@ function is({ bridge: e }) {
 					/* @__PURE__ */ (0, T.jsxs)("span", {
 						className: "sl-mobile-brand",
 						children: [
-							/* @__PURE__ */ (0, T.jsx)(os, {}),
+							/* @__PURE__ */ (0, T.jsx)(_s, {}),
 							"Space",
 							/* @__PURE__ */ (0, T.jsx)("span", { children: "Lab" })
 						]
@@ -13211,34 +13353,129 @@ function is({ bridge: e }) {
 						className: "sl-breadcrumb",
 						children: [
 							/* @__PURE__ */ (0, T.jsx)("span", { children: "Planificador" }),
-							/* @__PURE__ */ (0, T.jsx)(bi, { size: 14 }),
+							/* @__PURE__ */ (0, T.jsx)(Si, { size: 14 }),
 							/* @__PURE__ */ (0, T.jsx)("strong", { children: f ? "Unidades y experiencias" : t.linked ? "Sesión vinculada" : "Nueva sesión" })
 						]
 					}),
 					/* @__PURE__ */ (0, T.jsxs)("div", {
 						className: "sl-topbar-actions",
 						children: [
+							t.account.signedIn && /* @__PURE__ */ (0, T.jsxs)("button", {
+								type: "button",
+								className: "sl-credits-chip",
+								onClick: () => e.openPlans(),
+								title: "Ver créditos de IA y planes",
+								children: [/* @__PURE__ */ (0, T.jsx)(Sa, {
+									size: 15,
+									"aria-hidden": "true"
+								}), /* @__PURE__ */ (0, T.jsx)("span", { children: t.account.credits || "-- créditos" })]
+							}),
 							/* @__PURE__ */ (0, T.jsx)("button", {
 								type: "button",
 								className: "sl-icon-button",
 								"aria-label": t.theme === "dark" ? "Usar tema claro" : "Usar tema oscuro",
 								onClick: () => e.toggleTheme(),
-								children: t.theme === "dark" ? /* @__PURE__ */ (0, T.jsx)(ga, { size: 19 }) : /* @__PURE__ */ (0, T.jsx)(Xi, { size: 19 })
+								children: t.theme === "dark" ? /* @__PURE__ */ (0, T.jsx)(Ea, { size: 19 }) : /* @__PURE__ */ (0, T.jsx)(ia, { size: 19 })
 							}),
-							/* @__PURE__ */ (0, T.jsx)(ss, {}),
-							/* @__PURE__ */ (0, T.jsxs)("button", {
+							/* @__PURE__ */ (0, T.jsx)(vs, {}),
+							t.account.signedIn ? /* @__PURE__ */ (0, T.jsxs)("details", {
+								className: "command-menu sl-account-menu",
+								children: [/* @__PURE__ */ (0, T.jsxs)("summary", {
+									className: "sl-account",
+									"aria-label": "Menú de cuenta",
+									children: [
+										/* @__PURE__ */ (0, T.jsx)("span", {
+											className: "sl-avatar",
+											"aria-hidden": "true",
+											children: t.account.initials || t.account.name.slice(0, 2).toUpperCase()
+										}),
+										/* @__PURE__ */ (0, T.jsx)("span", { children: t.account.name }),
+										/* @__PURE__ */ (0, T.jsx)(bi, {
+											size: 15,
+											"aria-hidden": "true"
+										})
+									]
+								}), /* @__PURE__ */ (0, T.jsxs)("div", {
+									className: "command-menu-panel",
+									role: "group",
+									"aria-label": "Opciones de cuenta",
+									children: [
+										/* @__PURE__ */ (0, T.jsx)("p", {
+											className: "command-menu-heading",
+											children: t.account.plan || "Plan docente"
+										}),
+										/* @__PURE__ */ (0, T.jsxs)("button", {
+											type: "button",
+											className: "btn btn-ghost",
+											onClick: (t) => {
+												t.currentTarget.closest("details")?.removeAttribute("open"), e.openProfile();
+											},
+											children: [/* @__PURE__ */ (0, T.jsx)(Ba, {
+												size: 17,
+												"aria-hidden": "true"
+											}), " Mi perfil"]
+										}),
+										/* @__PURE__ */ (0, T.jsxs)("button", {
+											type: "button",
+											className: "btn btn-ghost",
+											onClick: (t) => {
+												t.currentTarget.closest("details")?.removeAttribute("open"), e.showLegacy("home");
+											},
+											children: [/* @__PURE__ */ (0, T.jsx)(Ri, {
+												size: 17,
+												"aria-hidden": "true"
+											}), " Mi espacio"]
+										}),
+										/* @__PURE__ */ (0, T.jsxs)("button", {
+											type: "button",
+											className: "btn btn-ghost",
+											onClick: (t) => {
+												t.currentTarget.closest("details")?.removeAttribute("open"), e.openPlans();
+											},
+											children: [/* @__PURE__ */ (0, T.jsx)(Sa, {
+												size: 17,
+												"aria-hidden": "true"
+											}), " Ver planes"]
+										}),
+										t.account.isAdmin && /* @__PURE__ */ (0, T.jsxs)("a", {
+											className: "btn btn-ghost account-admin-link",
+											href: "admin.html",
+											children: [/* @__PURE__ */ (0, T.jsx)(va, {
+												size: 17,
+												"aria-hidden": "true"
+											}), " Panel Admin"]
+										}),
+										/* @__PURE__ */ (0, T.jsxs)("a", {
+											className: "btn btn-ghost",
+											href: "mailto:pabloclsa87@gmail.com",
+											children: [/* @__PURE__ */ (0, T.jsx)(Qi, {
+												size: 17,
+												"aria-hidden": "true"
+											}), " Soporte"]
+										}),
+										/* @__PURE__ */ (0, T.jsxs)("button", {
+											type: "button",
+											className: "btn btn-ghost",
+											onClick: (t) => {
+												t.currentTarget.closest("details")?.removeAttribute("open"), e.signOut();
+											},
+											children: [/* @__PURE__ */ (0, T.jsx)(Xi, {
+												size: 17,
+												"aria-hidden": "true"
+											}), " Cerrar sesión"]
+										})
+									]
+								})]
+							}) : /* @__PURE__ */ (0, T.jsxs)("button", {
 								type: "button",
 								className: "sl-account",
-								onClick: () => t.account.signedIn ? e.showLegacy("home") : e.signIn(),
-								children: [t.account.signedIn ? /* @__PURE__ */ (0, T.jsx)("span", {
-									className: "sl-avatar",
-									children: t.account.name.slice(0, 2).toUpperCase()
-								}) : /* @__PURE__ */ (0, T.jsx)(Bi, { size: 18 }), /* @__PURE__ */ (0, T.jsx)("span", { children: t.account.name })]
+								onClick: () => e.signIn(),
+								children: [/* @__PURE__ */ (0, T.jsx)(Ji, { size: 18 }), /* @__PURE__ */ (0, T.jsx)("span", { children: t.account.name })]
 							})
 						]
 					})
 				]
-			}), f ? /* @__PURE__ */ (0, T.jsx)(as, {}) : /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [/* @__PURE__ */ (0, T.jsx)("main", {
+			}), f ? /* @__PURE__ */ (0, T.jsx)(gs, {}) : /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [/* @__PURE__ */ (0, T.jsx)("main", {
 				className: "sl-main",
 				ref: c,
 				children: /* @__PURE__ */ (0, T.jsxs)("div", {
@@ -13250,20 +13487,20 @@ function is({ bridge: e }) {
 								className: "sl-advanced-link btn-alternate",
 								type: "button",
 								onClick: () => e.showLegacy("advanced"),
-								children: [/* @__PURE__ */ (0, T.jsx)(P, { size: 17 }), /* @__PURE__ */ (0, T.jsx)("span", { children: "Modo avanzado" })]
+								children: [/* @__PURE__ */ (0, T.jsx)(ba, { size: 17 }), /* @__PURE__ */ (0, T.jsx)("span", { children: "Modo avanzado" })]
 							})]
 						}),
 						/* @__PURE__ */ (0, T.jsx)("nav", {
 							className: "sl-stepper",
 							"aria-label": "Pasos del generador",
-							children: rs.map((e, t) => /* @__PURE__ */ (0, T.jsxs)("button", {
+							children: ms.map((e, t) => /* @__PURE__ */ (0, T.jsxs)("button", {
 								type: "button",
 								className: `sl-step ${n === t ? "current" : t < n ? "done" : ""}`,
 								"aria-current": n === t ? "step" : void 0,
 								onClick: () => u(t),
 								children: [/* @__PURE__ */ (0, T.jsx)("span", {
 									className: "sl-step-number",
-									children: t < n ? /* @__PURE__ */ (0, T.jsx)(mi, { size: 18 }) : t + 1
+									children: t < n ? /* @__PURE__ */ (0, T.jsx)(gi, { size: 18 }) : t + 1
 								}), /* @__PURE__ */ (0, T.jsx)("strong", { children: e })]
 							}, e))
 						}),
@@ -13276,21 +13513,21 @@ function is({ bridge: e }) {
 							className: "sl-content-grid",
 							children: [/* @__PURE__ */ (0, T.jsxs)("div", {
 								className: "sl-step-content",
-								children: [n === 0 ? /* @__PURE__ */ (0, T.jsx)(Zo, {
+								children: [n === 0 ? /* @__PURE__ */ (0, T.jsx)(cs, {
 									state: t,
 									bridge: e,
 									errors: i
-								}) : n === 1 ? /* @__PURE__ */ (0, T.jsx)(ts, {
+								}) : n === 1 ? /* @__PURE__ */ (0, T.jsx)(ds, {
 									state: t,
 									bridge: e
-								}) : /* @__PURE__ */ (0, T.jsx)(R, {
+								}) : /* @__PURE__ */ (0, T.jsx)(fs, {
 									state: t,
 									bridge: e
 								}), /* @__PURE__ */ (0, T.jsxs)("div", {
 									className: "sl-trust-line",
-									children: [/* @__PURE__ */ (0, T.jsx)(Oi, { size: 15 }), /* @__PURE__ */ (0, T.jsx)("span", { children: t.hasDocument ? "Tus cambios se guardan con el documento." : "Podrás guardar y exportar tu sesión cuando esté generada." })]
+									children: [/* @__PURE__ */ (0, T.jsx)(Ai, { size: 15 }), /* @__PURE__ */ (0, T.jsx)("span", { children: t.hasDocument ? "Tus cambios se guardan con el documento." : "Podrás guardar y exportar tu sesión cuando esté generada." })]
 								})]
-							}), /* @__PURE__ */ (0, T.jsx)(ns, { state: t })]
+							}), /* @__PURE__ */ (0, T.jsx)(ps, { state: t })]
 						})
 					]
 				})
@@ -13310,24 +13547,24 @@ function is({ bridge: e }) {
 							"PASO ",
 							n + 1,
 							" DE 3"
-						] }), /* @__PURE__ */ (0, T.jsx)("strong", { children: t.busy ? "Preparando tu sesión…" : rs[n] })]
+						] }), /* @__PURE__ */ (0, T.jsx)("strong", { children: t.busy ? "Preparando tu sesión…" : ms[n] })]
 					}),
 					/* @__PURE__ */ (0, T.jsx)("button", {
 						type: "button",
 						className: "sl-primary-button",
 						disabled: t.busy,
 						onClick: () => n === 2 ? void d() : u(n + 1),
-						children: t.busy ? /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [/* @__PURE__ */ (0, T.jsx)(Ri, {
+						children: t.busy ? /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [/* @__PURE__ */ (0, T.jsx)(Ki, {
 							size: 19,
 							className: "sl-spin"
-						}), "Generando…"] }) : n === 2 ? /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [/* @__PURE__ */ (0, T.jsx)(fa, { size: 19 }), "Generar mi sesión"] }) : /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: ["Continuar", /* @__PURE__ */ (0, T.jsx)(oi, { size: 19 })] })
+						}), "Generando…"] }) : n === 2 ? /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [/* @__PURE__ */ (0, T.jsx)(Sa, { size: 19 }), "Generar mi sesión"] }) : /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: ["Continuar", /* @__PURE__ */ (0, T.jsx)(oi, { size: 19 })] })
 					})
 				] })
 			})] })]
 		})]
 	})] });
 }
-function as() {
+function gs() {
 	let e = (0, _.useRef)(null);
 	return (0, _.useLayoutEffect)(() => {
 		let t = document.getElementById("planning-dialog");
@@ -13343,7 +13580,7 @@ function as() {
 		ref: e
 	});
 }
-function os() {
+function _s() {
 	return /* @__PURE__ */ (0, T.jsx)("img", {
 		className: "sl-brand-logo",
 		src: "assets/favicon.svg",
@@ -13352,14 +13589,14 @@ function os() {
 		height: 40
 	});
 }
-function ss() {
+function vs() {
 	return /* @__PURE__ */ (0, T.jsxs)(Sr, { children: [/* @__PURE__ */ (0, T.jsx)(wr, {
 		asChild: !0,
 		children: /* @__PURE__ */ (0, T.jsx)("button", {
 			className: "sl-icon-button",
 			type: "button",
 			"aria-label": "Ayuda del generador",
-			children: /* @__PURE__ */ (0, T.jsx)(Si, { size: 20 })
+			children: /* @__PURE__ */ (0, T.jsx)(wi, { size: 20 })
 		})
 	}), /* @__PURE__ */ (0, T.jsxs)(Or, {
 		container: document.getElementById("react-preview-root"),
@@ -13369,11 +13606,11 @@ function ss() {
 				/* @__PURE__ */ (0, T.jsx)(Vr, {
 					className: "sl-drawer-close",
 					"aria-label": "Cerrar ayuda",
-					children: /* @__PURE__ */ (0, T.jsx)(Ma, { size: 21 })
+					children: /* @__PURE__ */ (0, T.jsx)(Wa, { size: 21 })
 				}),
 				/* @__PURE__ */ (0, T.jsx)("span", {
 					className: "sl-help-symbol",
-					children: /* @__PURE__ */ (0, T.jsx)(fa, { size: 29 })
+					children: /* @__PURE__ */ (0, T.jsx)(Sa, { size: 29 })
 				}),
 				/* @__PURE__ */ (0, T.jsx)(Rr, { children: "Ayuda del generador" }),
 				/* @__PURE__ */ (0, T.jsx)(zr, { children: "El generador te acompaña en tres pasos. Tú mantienes las decisiones pedagógicas." }),
@@ -13386,7 +13623,7 @@ function ss() {
 				/* @__PURE__ */ (0, T.jsxs)("a", {
 					className: "sl-help-support",
 					href: "mailto:pabloclsa87@gmail.com",
-					children: [/* @__PURE__ */ (0, T.jsx)(Wi, {
+					children: [/* @__PURE__ */ (0, T.jsx)(Qi, {
 						size: 18,
 						"aria-hidden": "true"
 					}), " Contactar con soporte"]
@@ -13396,7 +13633,7 @@ function ss() {
 	})] });
 }
 // react-ui/src/surfaces/Icons.tsx
-function cs() {
+function ys() {
 	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [
 		" ",
 		/* @__PURE__ */ (0, T.jsxs)("svg", {
@@ -13743,7 +13980,7 @@ function cs() {
 	] });
 }
 // react-ui/src/regions.tsx
-var ls = /* @__PURE__ */ new Map(), us = /* @__PURE__ */ new Set([
+var bs = /* @__PURE__ */ new Map(), xs = /* @__PURE__ */ new Set([
 	"script",
 	"iframe",
 	"object",
@@ -13752,7 +13989,7 @@ var ls = /* @__PURE__ */ new Map(), us = /* @__PURE__ */ new Set([
 	"link",
 	"meta",
 	"style"
-]), z = /* @__PURE__ */ new Set([
+]), Ss = /* @__PURE__ */ new Set([
 	"disabled",
 	"hidden",
 	"required",
@@ -13761,7 +13998,7 @@ var ls = /* @__PURE__ */ new Map(), us = /* @__PURE__ */ new Set([
 	"readonly",
 	"autofocus",
 	"checked"
-]), ds = {
+]), Cs = {
 	class: "className",
 	for: "htmlFor",
 	tabindex: "tabIndex",
@@ -13777,10 +14014,10 @@ var ls = /* @__PURE__ */ new Map(), us = /* @__PURE__ */ new Set([
 	"stroke-width": "strokeWidth",
 	"stroke-linecap": "strokeLinecap",
 	"stroke-linejoin": "strokeLinejoin"
-}, fs = (e) => e.replace(/-([a-z])/g, (e, t) => t.toUpperCase());
-function ps(e, t) {
+}, ws = (e) => e.replace(/-([a-z])/g, (e, t) => t.toUpperCase());
+function Ts(e, t) {
 	if (e.nodeType === Node.TEXT_NODE) return e.textContent;
-	if (!(e instanceof Element) || us.has(e.localName)) return null;
+	if (!(e instanceof Element) || xs.has(e.localName)) return null;
 	let n = e.localName, r = { key: t };
 	for (let { name: t, value: i } of Array.from(e.attributes)) if (!(t.startsWith("on") || [
 		"srcdoc",
@@ -13807,13 +14044,13 @@ function ps(e, t) {
 				continue;
 			}
 		}
-		t === "value" && ["input", "textarea"].includes(n) ? r.defaultValue = i : t === "checked" ? r.defaultChecked = !0 : r[ds[t] || t] = z.has(t) ? !0 : i;
+		t === "value" && ["input", "textarea"].includes(n) ? r.defaultValue = i : t === "checked" ? r.defaultChecked = !0 : r[Cs[t] || t] = Ss.has(t) ? !0 : i;
 	}
 	if (e instanceof HTMLElement) {
 		let t = {};
 		for (let n of Array.from(e.style)) {
 			let r = e.style.getPropertyValue(n);
-			/(?:url\s*\(|expression\s*\(|javascript\s*:)/i.test(r) || (t[n.startsWith("--") ? n : fs(n)] = r);
+			/(?:url\s*\(|expression\s*\(|javascript\s*:)/i.test(r) || (t[n.startsWith("--") ? n : ws(n)] = r);
 		}
 		r.style = t;
 	}
@@ -13830,33 +14067,33 @@ function ps(e, t) {
 		"col",
 		"source",
 		"wbr"
-	].includes(n) ? (0, _.createElement)(n, r) : (0, _.createElement)(n, r, ...Array.from(e.childNodes, ps));
+	].includes(n) ? (0, _.createElement)(n, r) : (0, _.createElement)(n, r, ...Array.from(e.childNodes, Ts));
 }
-function ms(e, t) {
-	for (let [t, n] of ls) t !== e && e.contains(t) && (n.root.unmount(), ls.delete(t));
-	let n = ls.get(e);
+function Es(e, t) {
+	for (let [t, n] of bs) t !== e && e.contains(t) && (n.root.unmount(), bs.delete(t));
+	let n = bs.get(e);
 	n || (n = {
 		root: (0, v.createRoot)(e),
 		revision: 0
-	}, ls.set(e, n));
+	}, bs.set(e, n));
 	let r = document.createElement("template");
 	r.innerHTML = String(t);
-	let i = Array.from(r.content.childNodes, ps), a = n;
+	let i = Array.from(r.content.childNodes, Ts), a = n;
 	return (0, k.flushSync)(() => a.root.render((0, _.createElement)(_.Fragment, { key: ++a.revision }, ...i))), t;
 }
-function hs() {
+function Ds() {
 	let e = new MutationObserver(() => {
-		for (let [e, t] of ls) e.isConnected || (t.root.unmount(), ls.delete(e));
+		for (let [e, t] of bs) e.isConnected || (t.root.unmount(), bs.delete(e));
 	});
 	return e.observe(document.body, {
 		childList: !0,
 		subtree: !0
 	}), () => {
-		e.disconnect(), ls.forEach((e) => e.root.unmount()), ls.clear();
+		e.disconnect(), bs.forEach((e) => e.root.unmount()), bs.clear();
 	};
 }
 // react-ui/src/live.tsx
-function gs(e) {
+function Os(e) {
 	let t = e, n = /* @__PURE__ */ new Set();
 	return {
 		get: () => t,
@@ -13867,28 +14104,28 @@ function gs(e) {
 		}
 	};
 }
-var _s = gs([]), vs = gs({
+var ks = Os([]), As = Os({
 	signedIn: !1,
 	isAdmin: !1
-}), ys = gs([]), bs = /* @__PURE__ */ new Map(), xs = 0, Ss = (e) => {
-	clearTimeout(bs.get(e)), bs.delete(e), ys.set(ys.get().filter((t) => t.id !== e));
+}), js = Os([]), Ms = /* @__PURE__ */ new Map(), Ns = 0, Ps = (e) => {
+	clearTimeout(Ms.get(e)), Ms.delete(e), js.set(js.get().filter((t) => t.id !== e));
 };
-function Cs({ name: e }) {
+function Fs({ name: e }) {
 	return /* @__PURE__ */ (0, T.jsx)("svg", {
 		className: "ui-icon",
 		"aria-hidden": "true",
 		children: /* @__PURE__ */ (0, T.jsx)("use", { href: `#icon-${e}` })
 	});
 }
-function ws() {
-	let e = (0, _.useSyncExternalStore)(_s.subscribe, _s.get, _s.server);
+function Is() {
+	let e = (0, _.useSyncExternalStore)(ks.subscribe, ks.get, ks.server);
 	return e.length ? /* @__PURE__ */ (0, T.jsx)(T.Fragment, { children: e.map((e) => /* @__PURE__ */ (0, T.jsxs)("article", {
 		className: "home-session-item",
 		children: [/* @__PURE__ */ (0, T.jsxs)("div", {
 			className: "home-session-main",
 			children: [/* @__PURE__ */ (0, T.jsx)("span", {
 				className: "home-session-symbol",
-				children: /* @__PURE__ */ (0, T.jsx)(Cs, { name: "file" })
+				children: /* @__PURE__ */ (0, T.jsx)(Fs, { name: "file" })
 			}), /* @__PURE__ */ (0, T.jsxs)("div", {
 				className: "home-session-copy",
 				children: [/* @__PURE__ */ (0, T.jsx)("strong", { children: e.title }), /* @__PURE__ */ (0, T.jsx)("span", { children: e.description })]
@@ -13903,26 +14140,26 @@ function ws() {
 				type: "button",
 				className: "btn btn-secondary btn-sm home-open-session",
 				"data-session-id": e.id,
-				children: ["Abrir ", /* @__PURE__ */ (0, T.jsx)(Cs, { name: "arrow-right" })]
+				children: ["Abrir ", /* @__PURE__ */ (0, T.jsx)(Fs, { name: "arrow-right" })]
 			})]
 		})]
 	}, e.id)) }) : /* @__PURE__ */ (0, T.jsxs)("div", {
 		className: "home-empty-sessions",
 		children: [
-			/* @__PURE__ */ (0, T.jsx)("span", { children: /* @__PURE__ */ (0, T.jsx)(Cs, { name: "folder" }) }),
+			/* @__PURE__ */ (0, T.jsx)("span", { children: /* @__PURE__ */ (0, T.jsx)(Fs, { name: "folder" }) }),
 			/* @__PURE__ */ (0, T.jsx)("h3", { children: "Aún no tienes sesiones guardadas" }),
 			/* @__PURE__ */ (0, T.jsx)("p", { children: "Las sesiones que guardes desde el editor aparecerán aquí." })
 		]
 	});
 }
-function Ts() {
-	let e = (0, _.useSyncExternalStore)(vs.subscribe, vs.get, vs.server);
+function Ls() {
+	let e = (0, _.useSyncExternalStore)(As.subscribe, As.get, As.server);
 	return e.signedIn ? /* @__PURE__ */ (0, T.jsxs)("div", {
 		className: "user-menu-container",
 		children: [e.isAdmin && /* @__PURE__ */ (0, T.jsxs)("a", {
 			href: "admin.html",
 			className: "btn btn-accent btn-sm",
-			children: [/* @__PURE__ */ (0, T.jsx)(Cs, { name: "shield" }), /* @__PURE__ */ (0, T.jsx)("span", {
+			children: [/* @__PURE__ */ (0, T.jsx)(Fs, { name: "shield" }), /* @__PURE__ */ (0, T.jsx)("span", {
 				className: "auth-label",
 				children: "Admin"
 			})]
@@ -13931,7 +14168,7 @@ function Ts() {
 			className: "btn btn-ghost btn-sm",
 			title: "Cerrar sesión",
 			onClick: e.onLogout,
-			children: [/* @__PURE__ */ (0, T.jsx)(Cs, { name: "logout" }), /* @__PURE__ */ (0, T.jsx)("span", {
+			children: [/* @__PURE__ */ (0, T.jsx)(Fs, { name: "logout" }), /* @__PURE__ */ (0, T.jsx)("span", {
 				className: "auth-label",
 				children: "Salir"
 			})]
@@ -13941,16 +14178,16 @@ function Ts() {
 		className: "btn btn-ghost btn-sm",
 		"aria-label": "Iniciar sesión",
 		onClick: e.onLogin,
-		children: [/* @__PURE__ */ (0, T.jsx)(Cs, { name: "user" }), /* @__PURE__ */ (0, T.jsx)("span", {
+		children: [/* @__PURE__ */ (0, T.jsx)(Fs, { name: "user" }), /* @__PURE__ */ (0, T.jsx)("span", {
 			className: "auth-label",
 			children: "Iniciar sesión"
 		})]
 	});
 }
-function Es() {
-	let e = (0, _.useSyncExternalStore)(ys.subscribe, ys.get, ys.server);
+function Rs() {
+	let e = (0, _.useSyncExternalStore)(js.subscribe, js.get, js.server);
 	(0, _.useEffect)(() => () => {
-		bs.forEach(clearTimeout), bs.clear();
+		Ms.forEach(clearTimeout), Ms.clear();
 	}, []);
 	let t = {
 		success: "check",
@@ -13961,11 +14198,11 @@ function Es() {
 	return /* @__PURE__ */ (0, T.jsx)(T.Fragment, { children: e.map((e) => /* @__PURE__ */ (0, T.jsxs)("div", {
 		className: `toast toast-${e.type}`,
 		role: e.type === "error" ? "alert" : "status",
-		onClick: () => Ss(e.id),
+		onClick: () => Ps(e.id),
 		children: [
 			/* @__PURE__ */ (0, T.jsx)("span", {
 				className: "toast-icon",
-				children: /* @__PURE__ */ (0, T.jsx)(Cs, { name: t[e.type] || "sparkles" })
+				children: /* @__PURE__ */ (0, T.jsx)(Fs, { name: t[e.type] || "sparkles" })
 			}),
 			/* @__PURE__ */ (0, T.jsx)("span", {
 				className: "toast-msg",
@@ -13975,29 +14212,29 @@ function Es() {
 				type: "button",
 				className: "btn btn-ghost btn-sm",
 				"aria-label": "Cerrar aviso",
-				onClick: () => Ss(e.id),
+				onClick: () => Ps(e.id),
 				children: "×"
 			})
 		]
 	}, e.id)) });
 }
-function Ds() {
+function zs() {
 	window.SpaceLabReactUI = {
-		region: ms,
-		sessions: (e) => _s.set(e),
-		auth: (e) => vs.set(e),
+		region: Es,
+		sessions: (e) => ks.set(e),
+		auth: (e) => As.set(e),
 		toast(e, t = "info", n = 3500) {
-			let r = ++xs;
-			ys.get().length >= 5 && Ss(ys.get()[0].id), ys.set([...ys.get(), {
+			let r = ++Ns;
+			js.get().length >= 5 && Ps(js.get()[0].id), js.set([...js.get(), {
 				id: r,
 				message: String(e ?? ""),
 				type: t
-			}]), bs.set(r, setTimeout(() => Ss(r), Math.max(0, n)));
+			}]), Ms.set(r, setTimeout(() => Ps(r), Math.max(0, n)));
 		}
 	};
 }
 // react-ui/src/surfaces/AuthDialog.tsx
-function Os() {
+function Bs() {
 	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [
 		" ",
 		"\n",
@@ -14350,7 +14587,7 @@ function Os() {
 	] });
 }
 // react-ui/src/surfaces/ConfirmDialogSurface.tsx
-function ks() {
+function Vs() {
 	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [
 		" ",
 		"\n",
@@ -14418,7 +14655,7 @@ function ks() {
 	] });
 }
 // react-ui/src/surfaces/EngineRequired.tsx
-function As() {
+function Hs() {
 	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [
 		" ",
 		"\n",
@@ -14534,7 +14771,7 @@ function As() {
 	] });
 }
 // react-ui/src/surfaces/PdfGuide.tsx
-function js() {
+function Us() {
 	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [
 		" ",
 		"\n",
@@ -14796,7 +15033,7 @@ function js() {
 	] });
 }
 // react-ui/src/surfaces/TermsDialog.tsx
-function Ms() {
+function Ws() {
 	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [
 		" ",
 		"\n",
@@ -15309,21 +15546,21 @@ function Ms() {
 	] });
 }
 // react-ui/src/surfaces/GlobalOverlays.tsx
-function Ns() {
+function Gs() {
 	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [
 		" ",
 		"\n",
 		/* @__PURE__ */ (0, T.jsx)("div", {
 			id: "toast-container",
 			className: "toast-container",
-			children: /* @__PURE__ */ (0, T.jsx)(Es, {})
+			children: /* @__PURE__ */ (0, T.jsx)(Rs, {})
 		}),
 		"\n",
-		/* @__PURE__ */ (0, T.jsx)(ks, {}),
+		/* @__PURE__ */ (0, T.jsx)(Vs, {}),
 		"\n",
-		/* @__PURE__ */ (0, T.jsx)(Os, {}),
+		/* @__PURE__ */ (0, T.jsx)(Bs, {}),
 		"\n",
-		/* @__PURE__ */ (0, T.jsx)(Ms, {}),
+		/* @__PURE__ */ (0, T.jsx)(Ws, {}),
 		"\n",
 		"\n",
 		/* @__PURE__ */ (0, T.jsxs)("div", {
@@ -15362,9 +15599,9 @@ function Ns() {
 			]
 		}),
 		"\n",
-		/* @__PURE__ */ (0, T.jsx)(js, {}),
+		/* @__PURE__ */ (0, T.jsx)(Us, {}),
 		"\n",
-		/* @__PURE__ */ (0, T.jsx)(As, {}),
+		/* @__PURE__ */ (0, T.jsx)(Hs, {}),
 		"\n",
 		"\n",
 		/* @__PURE__ */ (0, T.jsx)("canvas", {
@@ -15377,17 +15614,17 @@ function Ns() {
 	] });
 }
 // react-ui/src/surfaces/ThemeToggle.tsx
-function Ps() {
+function Ks() {
 	return /* @__PURE__ */ (0, T.jsxs)("button", {
 		className: "btn btn-ghost theme-toggle",
 		type: "button",
 		"data-theme-toggle": "",
 		"aria-label": "Cambiar tema",
-		children: [/* @__PURE__ */ (0, T.jsx)(Xi, {
+		children: [/* @__PURE__ */ (0, T.jsx)(ia, {
 			className: "theme-toggle-moon",
 			size: 19,
 			"aria-hidden": "true"
-		}), /* @__PURE__ */ (0, T.jsx)(ga, {
+		}), /* @__PURE__ */ (0, T.jsx)(Ea, {
 			className: "theme-toggle-sun",
 			size: 19,
 			"aria-hidden": "true"
@@ -15395,24 +15632,24 @@ function Ps() {
 	});
 }
 // react-ui/src/surfaces/Landing.tsx
-var Fs = [
+var qs = [
 	["#como-funciona", "Cómo funciona"],
 	["#motor-local", "Motor local"],
 	["#modelos-ia", "Modelos IA"],
 	["#preguntas-frecuentes", "FAQ"]
-], Is = [
+], Js = [
 	["¿Necesito instalar el motor local?", "Puedes preparar, editar, guardar e imprimir sesiones desde el navegador. El motor local para Windows habilita la exportación a Word editable."],
 	["¿Qué partes de la sesión puedo editar?", "Puedes ajustar los datos de la clase, el propósito, los criterios de evaluación y las actividades. También puedes cambiar el diseño del documento y añadir el logo de tu institución."],
 	["¿Cómo se guarda mi trabajo?", "Las sesiones se guardan en este dispositivo. Con una cuenta, también puedes sincronizar tu biblioteca en la nube."],
 	["¿Cuándo uso créditos de IA?", "La generación con IA usa créditos de tu cuenta. Consulta tu saldo y tu plan en Mi espacio."]
 ];
-function Ls() {
-	return /* @__PURE__ */ (0, T.jsx)("ul", { children: Fs.map(([e, t]) => /* @__PURE__ */ (0, T.jsx)("li", { children: /* @__PURE__ */ (0, T.jsx)("a", {
+function Ys() {
+	return /* @__PURE__ */ (0, T.jsx)("ul", { children: qs.map(([e, t]) => /* @__PURE__ */ (0, T.jsx)("li", { children: /* @__PURE__ */ (0, T.jsx)("a", {
 		href: e,
 		children: t
 	}) }, e)) });
 }
-function Rs() {
+function Xs() {
 	return /* @__PURE__ */ (0, T.jsxs)("div", {
 		id: "landing-view",
 		className: "landing-view",
@@ -15441,12 +15678,12 @@ function Rs() {
 						/* @__PURE__ */ (0, T.jsx)("nav", {
 							className: "landing-nav-links",
 							"aria-label": "Secciones de la portada",
-							children: /* @__PURE__ */ (0, T.jsx)(Ls, {})
+							children: /* @__PURE__ */ (0, T.jsx)(Ys, {})
 						}),
 						/* @__PURE__ */ (0, T.jsxs)("div", {
 							className: "landing-nav-actions",
 							children: [
-								/* @__PURE__ */ (0, T.jsx)(Ps, {}),
+								/* @__PURE__ */ (0, T.jsx)(Ks, {}),
 								/* @__PURE__ */ (0, T.jsx)("button", {
 									type: "button",
 									className: "btn btn-secondary landing-login",
@@ -15464,14 +15701,14 @@ function Rs() {
 									children: [/* @__PURE__ */ (0, T.jsx)("summary", {
 										className: "btn btn-ghost",
 										"aria-label": "Menú de la portada",
-										children: /* @__PURE__ */ (0, T.jsx)(Ki, {
+										children: /* @__PURE__ */ (0, T.jsx)(ea, {
 											size: 20,
 											"aria-hidden": "true"
 										})
 									}), /* @__PURE__ */ (0, T.jsxs)("nav", {
 										className: "command-menu-panel",
 										"aria-label": "Secciones de la portada",
-										children: [/* @__PURE__ */ (0, T.jsx)(Ls, {}), /* @__PURE__ */ (0, T.jsx)("button", {
+										children: [/* @__PURE__ */ (0, T.jsx)(Ys, {}), /* @__PURE__ */ (0, T.jsx)("button", {
 											type: "button",
 											className: "btn btn-ghost",
 											"data-action": "open-login",
@@ -15529,7 +15766,7 @@ function Rs() {
 							children: [/* @__PURE__ */ (0, T.jsxs)("div", {
 								className: "landing-document-bar",
 								children: [
-									/* @__PURE__ */ (0, T.jsx)(Oi, {
+									/* @__PURE__ */ (0, T.jsx)(Ai, {
 										size: 17,
 										"aria-hidden": "true"
 									}),
@@ -15590,7 +15827,7 @@ function Rs() {
 							children: [/* @__PURE__ */ (0, T.jsxs)("a", {
 								href: "descargas_landing.html",
 								className: "btn-alternate",
-								children: [/* @__PURE__ */ (0, T.jsx)(Ei, {
+								children: [/* @__PURE__ */ (0, T.jsx)(Oi, {
 									size: 17,
 									"aria-hidden": "true"
 								}), " Descargar motor local (.exe)"]
@@ -15630,7 +15867,7 @@ function Rs() {
 							children: "Preguntas frecuentes"
 						}), /* @__PURE__ */ (0, T.jsx)("div", {
 							className: "landing-questions",
-							children: Is.map(([e, t]) => /* @__PURE__ */ (0, T.jsxs)("details", { children: [/* @__PURE__ */ (0, T.jsxs)("summary", { children: [e, /* @__PURE__ */ (0, T.jsx)(vi, {
+							children: Js.map(([e, t]) => /* @__PURE__ */ (0, T.jsxs)("details", { children: [/* @__PURE__ */ (0, T.jsxs)("summary", { children: [e, /* @__PURE__ */ (0, T.jsx)(bi, {
 								size: 18,
 								"aria-hidden": "true"
 							})] }), /* @__PURE__ */ (0, T.jsx)("p", { children: t })] }, e))
@@ -15653,7 +15890,7 @@ function Rs() {
 										target: "_blank",
 										rel: "noopener noreferrer",
 										className: "btn-secondary",
-										children: [/* @__PURE__ */ (0, T.jsx)(Ji, {
+										children: [/* @__PURE__ */ (0, T.jsx)(na, {
 											size: 17,
 											"aria-hidden": "true"
 										}), " WhatsApp"]
@@ -15661,7 +15898,7 @@ function Rs() {
 									/* @__PURE__ */ (0, T.jsxs)("a", {
 										href: "mailto:pabloclsa87@gmail.com",
 										className: "btn-secondary",
-										children: [/* @__PURE__ */ (0, T.jsx)(Wi, {
+										children: [/* @__PURE__ */ (0, T.jsx)(Qi, {
 											size: 17,
 											"aria-hidden": "true"
 										}), " Correo"]
@@ -15671,7 +15908,7 @@ function Rs() {
 										target: "_blank",
 										rel: "noopener noreferrer",
 										className: "landing-text-link",
-										children: [/* @__PURE__ */ (0, T.jsx)(Ai, {
+										children: [/* @__PURE__ */ (0, T.jsx)(Pi, {
 											size: 17,
 											"aria-hidden": "true"
 										}), " Web personal"]
@@ -15707,7 +15944,7 @@ function Rs() {
 	});
 }
 // react-ui/src/surfaces/Home.tsx
-function zs() {
+function Zs() {
 	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [/* @__PURE__ */ (0, T.jsxs)("div", {
 		id: "home-view",
 		className: "home-view hidden",
@@ -15719,7 +15956,7 @@ function zs() {
 					children: "Mi espacio"
 				}), /* @__PURE__ */ (0, T.jsxs)("div", {
 					className: "home-account",
-					children: [/* @__PURE__ */ (0, T.jsx)(Ps, {}), /* @__PURE__ */ (0, T.jsxs)("details", {
+					children: [/* @__PURE__ */ (0, T.jsx)(Ks, {}), /* @__PURE__ */ (0, T.jsxs)("details", {
 						className: "command-menu home-account-menu",
 						children: [/* @__PURE__ */ (0, T.jsxs)("summary", {
 							className: "btn btn-secondary",
@@ -15735,7 +15972,7 @@ function zs() {
 									id: "home-account-name",
 									children: "Docente"
 								}),
-								/* @__PURE__ */ (0, T.jsx)(vi, {
+								/* @__PURE__ */ (0, T.jsx)(bi, {
 									size: 16,
 									"aria-hidden": "true"
 								})
@@ -15750,16 +15987,39 @@ function zs() {
 									className: "command-menu-heading",
 									children: "Plan docente"
 								}),
-								/* @__PURE__ */ (0, T.jsx)("button", {
+								/* @__PURE__ */ (0, T.jsxs)("button", {
+									type: "button",
+									className: "btn btn-ghost",
+									"data-home-action": "open-profile",
+									children: [/* @__PURE__ */ (0, T.jsx)(Ba, {
+										size: 17,
+										"aria-hidden": "true"
+									}), " Mi perfil"]
+								}),
+								/* @__PURE__ */ (0, T.jsxs)("button", {
 									type: "button",
 									className: "btn btn-ghost",
 									"data-home-action": "view-plans",
-									children: "Ver planes"
+									children: [/* @__PURE__ */ (0, T.jsx)(Sa, {
+										size: 17,
+										"aria-hidden": "true"
+									}), " Ver planes"]
+								}),
+								/* @__PURE__ */ (0, T.jsxs)("a", {
+									id: "home-admin-link",
+									className: "btn btn-ghost account-admin-link",
+									href: "admin.html",
+									"data-admin-only": "",
+									hidden: !0,
+									children: [/* @__PURE__ */ (0, T.jsx)(va, {
+										size: 17,
+										"aria-hidden": "true"
+									}), " Panel Admin"]
 								}),
 								/* @__PURE__ */ (0, T.jsxs)("a", {
 									className: "btn btn-ghost",
 									href: "mailto:pabloclsa87@gmail.com",
-									children: [/* @__PURE__ */ (0, T.jsx)(Wi, {
+									children: [/* @__PURE__ */ (0, T.jsx)(Qi, {
 										size: 17,
 										"aria-hidden": "true"
 									}), " Soporte"]
@@ -15768,7 +16028,7 @@ function zs() {
 									type: "button",
 									id: "home-logout",
 									className: "btn btn-ghost",
-									children: [/* @__PURE__ */ (0, T.jsx)(Hi, {
+									children: [/* @__PURE__ */ (0, T.jsx)(Xi, {
 										size: 17,
 										"aria-hidden": "true"
 									}), " Cerrar sesión"]
@@ -15801,7 +16061,7 @@ function zs() {
 											id: "home-new-session",
 											className: "btn btn-primary home-primary-button",
 											"data-home-action": "new-session",
-											children: [/* @__PURE__ */ (0, T.jsx)(ca, {
+											children: [/* @__PURE__ */ (0, T.jsx)(ma, {
 												size: 19,
 												"aria-hidden": "true"
 											}), /* @__PURE__ */ (0, T.jsx)("span", { children: "Crear mi primera sesión" })]
@@ -15835,15 +16095,33 @@ function zs() {
 						className: "home-summary",
 						"aria-label": "Resumen de la cuenta",
 						children: [
-							/* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsx)("dt", { children: "Sesiones guardadas" }), /* @__PURE__ */ (0, T.jsx)("dd", {
+							/* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsxs)("dt", {
+								className: "home-summary-label",
+								children: [/* @__PURE__ */ (0, T.jsx)(Ai, {
+									size: 16,
+									"aria-hidden": "true"
+								}), /* @__PURE__ */ (0, T.jsx)("span", { children: "Sesiones guardadas" })]
+							}), /* @__PURE__ */ (0, T.jsx)("dd", {
 								id: "home-session-count",
 								children: "0"
 							})] }),
-							/* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsx)("dt", { children: "Créditos de IA" }), /* @__PURE__ */ (0, T.jsx)("dd", {
+							/* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsxs)("dt", {
+								className: "home-summary-label",
+								children: [/* @__PURE__ */ (0, T.jsx)(Sa, {
+									size: 16,
+									"aria-hidden": "true"
+								}), /* @__PURE__ */ (0, T.jsx)("span", { children: "Créditos de IA" })]
+							}), /* @__PURE__ */ (0, T.jsx)("dd", {
 								id: "home-credit-count",
 								children: "—"
 							})] }),
-							/* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsx)("dt", { children: "Plan actual" }), /* @__PURE__ */ (0, T.jsx)("dd", {
+							/* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsxs)("dt", {
+								className: "home-summary-label",
+								children: [/* @__PURE__ */ (0, T.jsx)(ci, {
+									size: 16,
+									"aria-hidden": "true"
+								}), /* @__PURE__ */ (0, T.jsx)("span", { children: "Plan actual" })]
+							}), /* @__PURE__ */ (0, T.jsx)("dd", {
 								id: "home-plan-name",
 								children: "Docente"
 							})] })
@@ -15878,7 +16156,7 @@ function zs() {
 							id: "home-session-list",
 							className: "home-session-list",
 							"aria-live": "polite",
-							children: /* @__PURE__ */ (0, T.jsx)(ws, {})
+							children: /* @__PURE__ */ (0, T.jsx)(Is, {})
 						})]
 					})
 				]
@@ -16232,7 +16510,7 @@ function zs() {
 	}), "\n"] });
 }
 // react-ui/src/surfaces/PlanningHost.tsx
-function Bs() {
+function Qs() {
 	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [
 		" ",
 		/* @__PURE__ */ (0, T.jsx)("dialog", {
@@ -16251,12 +16529,12 @@ function B({ name: e }) {
 		children: /* @__PURE__ */ (0, T.jsx)("use", { href: `#icon-${e}` })
 	});
 }
-function Vs({ label: e, children: t }) {
+function $s({ label: e, children: t }) {
 	return /* @__PURE__ */ (0, T.jsxs)("details", {
 		className: "command-menu toolbar-menu",
 		children: [/* @__PURE__ */ (0, T.jsxs)("summary", {
 			className: "btn btn-ghost toolbar-btn",
-			children: [e, /* @__PURE__ */ (0, T.jsx)(vi, {
+			children: [e, /* @__PURE__ */ (0, T.jsx)(bi, {
 				className: "command-menu-chevron",
 				size: 14,
 				"aria-hidden": "true"
@@ -16269,29 +16547,29 @@ function Vs({ label: e, children: t }) {
 		})]
 	});
 }
-var Hs = [
+var ec = [
 	{
 		id: "left",
 		label: "Alinear a la izquierda",
-		Icon: wa
+		Icon: Pa
 	},
 	{
 		id: "center",
 		label: "Centrar",
-		Icon: va
+		Icon: Oa
 	},
 	{
 		id: "right",
 		label: "Alinear a la derecha",
-		Icon: ba
+		Icon: Aa
 	},
 	{
 		id: "justify",
 		label: "Justificar",
-		Icon: Sa
+		Icon: Ma
 	}
 ];
-function Us() {
+function tc() {
 	return /* @__PURE__ */ (0, T.jsxs)("div", {
 		className: "preview-toolbar no-print",
 		"aria-label": "Herramientas del documento",
@@ -16345,7 +16623,7 @@ function Us() {
 						"aria-pressed": "false",
 						children: "U"
 					}),
-					/* @__PURE__ */ (0, T.jsxs)(Vs, {
+					/* @__PURE__ */ (0, T.jsxs)($s, {
 						label: "Formato",
 						children: [
 							/* @__PURE__ */ (0, T.jsxs)("div", {
@@ -16365,7 +16643,7 @@ function Us() {
 										type: "button",
 										id: "btn-format-list-number",
 										className: "btn btn-ghost",
-										children: [/* @__PURE__ */ (0, T.jsx)(Ii, {
+										children: [/* @__PURE__ */ (0, T.jsx)(Wi, {
 											size: 17,
 											"aria-hidden": "true"
 										}), " Lista numerada"]
@@ -16377,7 +16655,7 @@ function Us() {
 								children: [/* @__PURE__ */ (0, T.jsx)("p", {
 									className: "command-menu-heading",
 									children: "Alineación"
-								}), Hs.map(({ id: e, label: t, Icon: n }) => /* @__PURE__ */ (0, T.jsxs)("button", {
+								}), ec.map(({ id: e, label: t, Icon: n }) => /* @__PURE__ */ (0, T.jsxs)("button", {
 									type: "button",
 									id: `btn-format-align-${e}`,
 									className: "btn btn-ghost",
@@ -16442,7 +16720,7 @@ function Us() {
 				className: "toolbar-group",
 				role: "group",
 				"aria-label": "Herramientas de tabla",
-				children: /* @__PURE__ */ (0, T.jsxs)(Vs, {
+				children: /* @__PURE__ */ (0, T.jsxs)($s, {
 					label: "Tabla",
 					children: [/* @__PURE__ */ (0, T.jsxs)("button", {
 						type: "button",
@@ -16463,7 +16741,7 @@ function Us() {
 				className: "toolbar-group toolbar-ai",
 				role: "group",
 				"aria-label": "Copiloto IA",
-				children: /* @__PURE__ */ (0, T.jsxs)(Vs, {
+				children: /* @__PURE__ */ (0, T.jsxs)($s, {
 					label: "Copiloto IA",
 					children: [
 						/* @__PURE__ */ (0, T.jsxs)("button", {
@@ -16491,7 +16769,7 @@ function Us() {
 	});
 }
 // react-ui/src/surfaces/EditorHeader.tsx
-function Ws() {
+function nc() {
 	return /* @__PURE__ */ (0, T.jsxs)("header", {
 		className: "app-header editor-header",
 		children: [
@@ -16686,6 +16964,19 @@ function Ws() {
 							]
 						})]
 					}),
+					/* @__PURE__ */ (0, T.jsxs)("button", {
+						type: "button",
+						id: "ai-credit-indicator",
+						className: "btn btn-ghost ai-credit-indicator",
+						"data-action": "open-plans",
+						role: "status",
+						hidden: !0,
+						title: "Ver créditos de IA y planes",
+						children: [/* @__PURE__ */ (0, T.jsx)(B, { name: "sparkles" }), /* @__PURE__ */ (0, T.jsx)("span", {
+							id: "ai-credit-indicator-text",
+							children: "-- créditos"
+						})]
+					}),
 					/* @__PURE__ */ (0, T.jsxs)("details", {
 						className: "command-menu editor-account-menu",
 						children: [/* @__PURE__ */ (0, T.jsxs)("summary", {
@@ -16728,12 +17019,21 @@ function Ws() {
 										]
 									})]
 								}),
-								/* @__PURE__ */ (0, T.jsx)("span", {
-									id: "ai-credit-indicator",
-									className: "ai-credit-indicator",
-									role: "status",
+								/* @__PURE__ */ (0, T.jsxs)("button", {
+									type: "button",
+									id: "btn-editor-profile",
+									className: "btn btn-ghost",
+									"data-action": "open-profile",
 									hidden: !0,
-									children: "IA · -- créditos"
+									children: [/* @__PURE__ */ (0, T.jsx)(B, { name: "user" }), " Mi perfil"]
+								}),
+								/* @__PURE__ */ (0, T.jsxs)("button", {
+									type: "button",
+									id: "btn-editor-plans",
+									className: "btn btn-ghost",
+									"data-action": "open-plans",
+									hidden: !0,
+									children: [/* @__PURE__ */ (0, T.jsx)(B, { name: "sparkles" }), " Ver planes"]
 								}),
 								/* @__PURE__ */ (0, T.jsxs)("label", {
 									className: "theme-picker",
@@ -16765,7 +17065,7 @@ function Ws() {
 								/* @__PURE__ */ (0, T.jsx)("div", {
 									id: "auth-header-container",
 									className: "auth-header-container",
-									children: /* @__PURE__ */ (0, T.jsx)(Ts, {})
+									children: /* @__PURE__ */ (0, T.jsx)(Ls, {})
 								})
 							]
 						})]
@@ -16786,7 +17086,7 @@ function Ws() {
 	});
 }
 // react-ui/src/surfaces/QuickSession.tsx
-function Gs() {
+function rc() {
 	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [
 		" ",
 		/* @__PURE__ */ (0, T.jsxs)("div", {
@@ -17011,7 +17311,7 @@ function Gs() {
 	] });
 }
 // react-ui/src/surfaces/SessionPreview.tsx
-function Ks() {
+function ic() {
 	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [
 		" ",
 		"\n",
@@ -17091,7 +17391,7 @@ function Ks() {
 						}),
 						"\n",
 						"\n",
-						/* @__PURE__ */ (0, T.jsx)(Us, {}),
+						/* @__PURE__ */ (0, T.jsx)(tc, {}),
 						/* @__PURE__ */ (0, T.jsxs)("div", {
 							id: "time-balance-warning",
 							className: "time-balance-banner no-print hidden",
@@ -17121,7 +17421,7 @@ function Ks() {
 	] });
 }
 // react-ui/src/surfaces/SessionEditor.tsx
-function qs() {
+function ac() {
 	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [
 		" ",
 		"\n",
@@ -17131,7 +17431,7 @@ function qs() {
 			children: [
 				"\n",
 				"\n",
-				/* @__PURE__ */ (0, T.jsx)(Ws, {}),
+				/* @__PURE__ */ (0, T.jsx)(nc, {}),
 				/* @__PURE__ */ (0, T.jsxs)("main", {
 					className: "app-main",
 					children: [
@@ -17445,7 +17745,7 @@ function qs() {
 											autoComplete: "off",
 											children: [
 												"\n",
-												/* @__PURE__ */ (0, T.jsx)(Gs, {}),
+												/* @__PURE__ */ (0, T.jsx)(rc, {}),
 												"\n",
 												"\n",
 												/* @__PURE__ */ (0, T.jsxs)("div", {
@@ -19671,7 +19971,7 @@ function qs() {
 							]
 						}),
 						"\n",
-						/* @__PURE__ */ (0, T.jsx)(Ks, {}),
+						/* @__PURE__ */ (0, T.jsx)(ic, {}),
 						/* @__PURE__ */ (0, T.jsxs)("div", {
 							id: "design-a4-popover",
 							popover: "auto",
@@ -19713,7 +20013,7 @@ function qs() {
 	] });
 }
 // react-ui/src/surfaces/LogoGallery.tsx
-function Js() {
+function oc() {
 	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [
 		" ",
 		"\n",
@@ -19896,7 +20196,7 @@ function Js() {
 	] });
 }
 // react-ui/src/surfaces/RefineText.tsx
-function Ys() {
+function sc() {
 	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [
 		" ",
 		"\n",
@@ -20135,7 +20435,7 @@ function Ys() {
 	] });
 }
 // react-ui/src/surfaces/SessionLibraryDialog.tsx
-function Xs() {
+function cc() {
 	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [
 		" ",
 		"\n",
@@ -20194,7 +20494,7 @@ function Xs() {
 	] });
 }
 // react-ui/src/surfaces/EditorOverlays.tsx
-function Zs() {
+function lc() {
 	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [
 		" ",
 		"\n",
@@ -20324,7 +20624,7 @@ function Zs() {
 			]
 		}),
 		"\n",
-		/* @__PURE__ */ (0, T.jsx)(Xs, {}),
+		/* @__PURE__ */ (0, T.jsx)(cc, {}),
 		"\n",
 		"\n",
 		/* @__PURE__ */ (0, T.jsxs)("div", {
@@ -20697,9 +20997,9 @@ function Zs() {
 			]
 		}),
 		"\n",
-		/* @__PURE__ */ (0, T.jsx)(Ys, {}),
+		/* @__PURE__ */ (0, T.jsx)(sc, {}),
 		"\n",
-		/* @__PURE__ */ (0, T.jsx)(Js, {}),
+		/* @__PURE__ */ (0, T.jsx)(oc, {}),
 		"\n",
 		"\n",
 		/* @__PURE__ */ (0, T.jsxs)("div", {
@@ -20822,7 +21122,7 @@ function Zs() {
 	] });
 }
 // react-ui/src/FrontendShell.tsx
-var Qs = (0, _.memo)(function() {
+var uc = (0, _.memo)(function() {
 	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [
 		/* @__PURE__ */ (0, T.jsx)("div", { id: "react-preview-root" }),
 		/* @__PURE__ */ (0, T.jsx)("a", {
@@ -20830,20 +21130,20 @@ var Qs = (0, _.memo)(function() {
 			href: "#session-form",
 			children: "Ir al formulario de sesión"
 		}),
-		/* @__PURE__ */ (0, T.jsx)(cs, {}),
-		/* @__PURE__ */ (0, T.jsx)(Ns, {}),
-		/* @__PURE__ */ (0, T.jsx)(Rs, {}),
-		/* @__PURE__ */ (0, T.jsx)(zs, {}),
-		/* @__PURE__ */ (0, T.jsx)(Bs, {}),
-		/* @__PURE__ */ (0, T.jsx)(qs, {}),
-		/* @__PURE__ */ (0, T.jsx)(Zs, {})
+		/* @__PURE__ */ (0, T.jsx)(ys, {}),
+		/* @__PURE__ */ (0, T.jsx)(Gs, {}),
+		/* @__PURE__ */ (0, T.jsx)(Xs, {}),
+		/* @__PURE__ */ (0, T.jsx)(Zs, {}),
+		/* @__PURE__ */ (0, T.jsx)(Qs, {}),
+		/* @__PURE__ */ (0, T.jsx)(ac, {}),
+		/* @__PURE__ */ (0, T.jsx)(lc, {})
 	] });
 });
-function $s({ onReady: e }) {
-	return (0, _.useEffect)(() => e?.(), [e]), /* @__PURE__ */ (0, T.jsx)(Qs, {});
+function dc({ onReady: e }) {
+	return (0, _.useEffect)(() => e?.(), [e]), /* @__PURE__ */ (0, T.jsx)(uc, {});
 }
 // react-ui/src/surfaces/EngineHeader.tsx
-function ec() {
+function fc() {
 	return /* @__PURE__ */ (0, T.jsxs)("header", {
 		className: "engine-header",
 		children: [/* @__PURE__ */ (0, T.jsxs)("a", {
@@ -20879,9 +21179,9 @@ function ec() {
 	});
 }
 // react-ui/src/surfaces/Downloads.tsx
-var tc = "v1.4.5", nc = "46F3CABDE6A5B58C8F59D5E15E811E33C7D66917DA84D9BA5A53BCD34620BDAB";
-function rc() {
-	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [/* @__PURE__ */ (0, T.jsx)(ec, {}), /* @__PURE__ */ (0, T.jsxs)("main", {
+var pc = "v1.4.5", mc = "46F3CABDE6A5B58C8F59D5E15E811E33C7D66917DA84D9BA5A53BCD34620BDAB";
+function hc() {
+	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [/* @__PURE__ */ (0, T.jsx)(fc, {}), /* @__PURE__ */ (0, T.jsxs)("main", {
 		className: "engine-main",
 		"aria-labelledby": "download-title",
 		children: [
@@ -20890,7 +21190,7 @@ function rc() {
 				children: [
 					/* @__PURE__ */ (0, T.jsxs)("p", {
 						className: "version",
-						children: ["Windows · ", tc]
+						children: ["Windows · ", pc]
 					}),
 					/* @__PURE__ */ (0, T.jsx)("h1", {
 						id: "download-title",
@@ -20900,9 +21200,9 @@ function rc() {
 					/* @__PURE__ */ (0, T.jsxs)("div", {
 						className: "engine-actions",
 						children: [/* @__PURE__ */ (0, T.jsxs)("a", {
-							href: `https://github.com/dppablito4-oss/space-lab-sesiones-educ/releases/download/${tc}/pablitopyhost.exe`,
+							href: `https://github.com/dppablito4-oss/space-lab-sesiones-educ/releases/download/${pc}/pablitopyhost.exe`,
 							className: "btn-download",
-							children: [/* @__PURE__ */ (0, T.jsx)(Ei, {
+							children: [/* @__PURE__ */ (0, T.jsx)(Oi, {
 								size: 19,
 								"aria-hidden": "true"
 							}), " Descargar para Windows"]
@@ -20962,7 +21262,7 @@ function rc() {
 					/* @__PURE__ */ (0, T.jsxs)("dl", {
 						className: "engine-facts",
 						children: [
-							/* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsx)("dt", { children: "Hash SHA-256" }), /* @__PURE__ */ (0, T.jsx)("dd", { children: /* @__PURE__ */ (0, T.jsx)("code", { children: nc }) })] }),
+							/* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsx)("dt", { children: "Hash SHA-256" }), /* @__PURE__ */ (0, T.jsx)("dd", { children: /* @__PURE__ */ (0, T.jsx)("code", { children: mc }) })] }),
 							/* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsx)("dt", { children: "Publicación" }), /* @__PURE__ */ (0, T.jsx)("dd", { children: "24 de octubre de 2026, 02:24 UTC" })] }),
 							/* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsx)("dt", { children: "Tamaño" }), /* @__PURE__ */ (0, T.jsx)("dd", { children: "106.536.121 bytes" })] })
 						]
@@ -20970,7 +21270,7 @@ function rc() {
 					/* @__PURE__ */ (0, T.jsxs)("div", {
 						className: "engine-links",
 						children: [/* @__PURE__ */ (0, T.jsx)("a", {
-							href: `https://github.com/dppablito4-oss/space-lab-sesiones-educ/tree/${tc}/backend`,
+							href: `https://github.com/dppablito4-oss/space-lab-sesiones-educ/tree/${pc}/backend`,
 							children: "Código fuente en GitHub"
 						}), /* @__PURE__ */ (0, T.jsx)("a", {
 							href: "https://github.com/dppablito4-oss/space-lab-sesiones-educ/blob/main/docs/reports/AUDITORIA_SEGURIDAD_MOTOR_LOCAL.md",
@@ -20983,7 +21283,7 @@ function rc() {
 	})] });
 }
 // react-ui/src/ConnectionPage.tsx
-function ic() {
+function gc() {
 	let [e, t] = (0, _.useState)("ready"), [n, r] = (0, _.useState)(""), i = (0, _.useRef)(""), a = (0, _.useRef)(null);
 	(0, _.useEffect)(() => (i.current = new URLSearchParams(window.location.search).get("token") || "", i.current || (t("error"), r("Falta el token de enlace seguro. Asegúrate de abrir la URL enviada por el ejecutable.")), () => a.current?.abort()), []), (0, _.useEffect)(() => {
 		if (e !== "connected") return;
@@ -21012,7 +21312,7 @@ function ic() {
 			t("error"), r(e instanceof Error && e.message === "TOKEN_EXPIRED" ? "El token de enlace está vencido. Abre de nuevo el enlace de vinculación en pablitopyhost.exe." : "No se pudo establecer la conexión segura. Mantén abierto pablitopyhost.exe y permite a este sitio conectarse al motor local antes de reintentar.");
 		}
 	}
-	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [/* @__PURE__ */ (0, T.jsx)(ec, {}), /* @__PURE__ */ (0, T.jsx)("main", {
+	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [/* @__PURE__ */ (0, T.jsx)(fc, {}), /* @__PURE__ */ (0, T.jsx)("main", {
 		className: "engine-main",
 		"aria-labelledby": "title",
 		children: /* @__PURE__ */ (0, T.jsxs)("section", {
@@ -21063,7 +21363,7 @@ function ic() {
 	})] });
 }
 // react-ui/src/runtime.ts
-async function ac() {
+async function _c() {
 	let e = window.SpaceLabFrontend;
 	if (!window.SpaceLabControllerBoot) throw Error("No se cargó el arranque de la aplicación.");
 	await window.SpaceLabControllerBoot.start(), document.querySelectorAll("[data-theme-selector],#theme-preference").forEach((e) => {
@@ -21071,7 +21371,7 @@ async function ac() {
 		t && (e.value = t.getPreference(), e.addEventListener("change", () => t.setPreference(e.value)));
 	}), e.ready = !0, window.dispatchEvent(new CustomEvent("spacelab:frontend-ready"));
 }
-function oc() {
+function vc() {
 	let e = window.matchMedia("(prefers-reduced-motion: reduce)"), t, n = (n) => {
 		if (e.matches) return;
 		let r = n.detail?.view, i = r === "app" ? document.querySelector("#app-view .preview-area") : r === "home" ? document.getElementById("home-main") : r ? document.getElementById(`${r}-view`) : document.querySelector(".sl-main");
@@ -21091,7 +21391,7 @@ function oc() {
 	};
 }
 // react-ui/src/main.tsx
-function sc() {
+function yc() {
 	let e = document.getElementById("react-preview-root");
 	if (!e || new URLSearchParams(location.search).get("ui") === "legacy") return;
 	[
@@ -21102,21 +21402,21 @@ function sc() {
 	let t = performance.now();
 	function n() {
 		let r = window.SpaceLabReactBridge;
-		r ? (e.dataset.ready = "true", (0, v.createRoot)(e).render(/* @__PURE__ */ (0, T.jsx)(is, { bridge: r }))) : performance.now() - t > 15e3 ? (e.replaceChildren(), delete document.body.dataset.reactPreview) : window.setTimeout(n, 50);
+		r ? (e.dataset.ready = "true", (0, v.createRoot)(e).render(/* @__PURE__ */ (0, T.jsx)(hs, { bridge: r }))) : performance.now() - t > 15e3 ? (e.replaceChildren(), delete document.body.dataset.reactPreview) : window.setTimeout(n, 50);
 	}
 	n();
 }
-var cc = document.getElementById("frontend-root"), lc = document.getElementById("standalone-root");
-window.SpaceLabFrontend?.mode === "recovery" || (lc ? (0, v.hydrateRoot)(lc, lc.dataset.page === "Downloads" ? /* @__PURE__ */ (0, T.jsx)(rc, {}) : /* @__PURE__ */ (0, T.jsx)(ic, {})) : cc ? (window.SpaceLabFrontend = {
+var bc = document.getElementById("frontend-root"), xc = document.getElementById("standalone-root");
+window.SpaceLabFrontend?.mode === "recovery" || (xc ? (0, v.hydrateRoot)(xc, xc.dataset.page === "Downloads" ? /* @__PURE__ */ (0, T.jsx)(hc, {}) : /* @__PURE__ */ (0, T.jsx)(gc, {})) : bc ? (window.SpaceLabFrontend = {
 	hydrated: !1,
 	ready: !1,
 	failures: []
-}, (0, v.hydrateRoot)(cc, /* @__PURE__ */ (0, T.jsx)($s, { onReady: () => {
-	window.SpaceLabFrontend.hydrated = !0, Ds();
-	let e = oc(), t = hs();
-	return ac().then(sc), () => {
+}, (0, v.hydrateRoot)(bc, /* @__PURE__ */ (0, T.jsx)(dc, { onReady: () => {
+	window.SpaceLabFrontend.hydrated = !0, zs();
+	let e = vc(), t = Ds();
+	return _c().then(yc), () => {
 		e(), t();
 	};
 } }), { onRecoverableError(e) {
 	window.SpaceLabFrontend.failures.push("hydration"), console.error("Frontend hydration failed", e);
-} })) : sc());
+} })) : yc());

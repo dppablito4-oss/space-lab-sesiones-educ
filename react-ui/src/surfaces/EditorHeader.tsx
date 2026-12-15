@@ -41,6 +41,9 @@ export function EditorHeader() {
                     <button type="button" id="btn-export-json" className="btn btn-ghost"><ToolbarIcon name="download"/><span className="btn-label">Respaldo JSON</span></button>
                 </div>
             </details>
+            <button type="button" id="ai-credit-indicator" className="btn btn-ghost ai-credit-indicator" data-action="open-plans" role="status" hidden title="Ver créditos de IA y planes">
+                <ToolbarIcon name="sparkles"/><span id="ai-credit-indicator-text">-- créditos</span>
+            </button>
             <details className="command-menu editor-account-menu">
                 <summary className="btn btn-ghost" aria-label="Cuenta y tema"><ToolbarIcon name="user"/><ToolbarIcon name="chevron-down"/></summary>
                 <div className="command-menu-panel" role="group" aria-label="Cuenta y tema">
@@ -52,7 +55,8 @@ export function EditorHeader() {
                             <span className="user-credits-text" id="header-user-credits">-- créditos IA</span>
                         </div>
                     </div>
-                    <span id="ai-credit-indicator" className="ai-credit-indicator" role="status" hidden>IA · -- créditos</span>
+                    <button type="button" id="btn-editor-profile" className="btn btn-ghost" data-action="open-profile" hidden><ToolbarIcon name="user"/> Mi perfil</button>
+                    <button type="button" id="btn-editor-plans" className="btn btn-ghost" data-action="open-plans" hidden><ToolbarIcon name="sparkles"/> Ver planes</button>
                     <label className="theme-picker" htmlFor="theme-preference"><span>Apariencia</span>
                         <select id="theme-preference" aria-label="Tema de la aplicación">
                             <option value="system">Sistema</option><option value="light">Claro</option><option value="dark">Oscuro</option>

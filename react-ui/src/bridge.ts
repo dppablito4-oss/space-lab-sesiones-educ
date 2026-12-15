@@ -9,7 +9,7 @@ export interface Snapshot {
     fields:Record<Field,string>; profiles:Profile[]; warnings:string[]; grades:string[];
     qualities:Choice[]; methodologies:Choice[]; templates:Choice[]; areas:Choice[]; presets:Choice[];
     curriculumStatus:string; sourceFile:string; busy:boolean; generated:number; hasDocument:boolean; linked:boolean;
-    account:{signedIn:boolean; name:string; credits:string}; theme:string; view:string; legacyDestination:string;
+    account:{signedIn:boolean; isAdmin:boolean; name:string; initials:string; plan:string; credits:string; email:string}; theme:string; view:string; legacyDestination:string;
 }
 export interface Bridge {
     isReady:()=>boolean;
@@ -29,6 +29,9 @@ export interface Bridge {
     setAttachment:(file:File)=>void;
     removeAttachment:()=>void;
     signIn:()=>void;
+    signOut:()=>void;
+    openProfile:()=>void;
+    openPlans:()=>void;
     toggleTheme:()=>void;
 }
 declare global {interface Window {SpaceLabReactBridge?:Bridge}}

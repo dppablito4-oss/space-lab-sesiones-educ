@@ -1,6 +1,6 @@
 import {useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore} from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
-import {ArrowLeft, ArrowRight, Check, ChevronRight, CircleHelp, FileText, LoaderCircle, LogIn, Mail, Moon, SlidersHorizontal, Sparkles, Sun, X} from 'lucide-react';
+import {ArrowLeft, ArrowRight, Check, ChevronDown, ChevronRight, CircleHelp, FileText, LayoutGrid, LoaderCircle, LogIn, LogOut, Mail, Moon, Shield, SlidersHorizontal, Sparkles, Sun, User, X} from 'lucide-react';
 import type {Bridge, Field} from './bridge';
 import {WorkspaceNavigation} from './WorkspaceNavigation';
 import {DataStep} from './DataStep';
@@ -60,9 +60,30 @@ export function App({bridge}:{bridge:Bridge}) {
             <header className="sl-topbar">
                 <span className="sl-mobile-brand"><BrandLogo/>Space<span>Lab</span></span>
                 <div className="sl-breadcrumb"><span>Planificador</span><ChevronRight size={14}/><strong>{planning ? 'Unidades y experiencias' : state.linked ? 'Sesión vinculada' : 'Nueva sesión'}</strong></div>
-                <div className="sl-topbar-actions"><button type="button" className="sl-icon-button" aria-label={state.theme==='dark' ? 'Usar tema claro' : 'Usar tema oscuro'} onClick={()=>bridge.toggleTheme()}>{state.theme==='dark' ? <Sun size={19}/> : <Moon size={19}/>}</button>
+                <div className="sl-topbar-actions">
+                    {state.account.signedIn && <button type="button" className="sl-credits-chip" onClick={()=>bridge.openPlans()} title="Ver créditos de IA y planes"><Sparkles size={15} aria-hidden="true"/><span>{state.account.credits || '-- créditos'}</span></button>}
+                    <button type="button" className="sl-icon-button" aria-label={state.theme==='dark' ? 'Usar tema claro' : 'Usar tema oscuro'} onClick={()=>bridge.toggleTheme()}>{state.theme==='dark' ? <Sun size={19}/> : <Moon size={19}/>}</button>
                     <Help/>
-                    <button type="button" className="sl-account" onClick={()=>state.account.signedIn ? bridge.showLegacy('home') : bridge.signIn()}>{state.account.signedIn ? <span className="sl-avatar">{state.account.name.slice(0,2).toUpperCase()}</span> : <LogIn size={18}/>}<span>{state.account.name}</span></button>
+                    {state.account.signedIn ? (
+                        <details className="command-menu sl-account-menu">
+                            <summary className="sl-account" aria-label="Menú de cuenta">
+                                <span className="sl-avatar" aria-hidden="true">{state.account.initials || state.account.name.slice(0,2).toUpperCase()}</span>
+                                <span>{state.account.name}</span>
+                                <ChevronDown size={15} aria-hidden="true"/>
+                            </summary>
+                            <div className="command-menu-panel" role="group" aria-label="Opciones de cuenta">
+                                <p className="command-menu-heading">{state.account.plan || 'Plan docente'}</p>
+                                <button type="button" className="btn btn-ghost" onClick={e=>{e.currentTarget.closest('details')?.removeAttribute('open');bridge.openProfile();}}><User size={17} aria-hidden="true"/> Mi perfil</button>
+                                <button type="button" className="btn btn-ghost" onClick={e=>{e.currentTarget.closest('details')?.removeAttribute('open');bridge.showLegacy('home');}}><LayoutGrid size={17} aria-hidden="true"/> Mi espacio</button>
+                                <button type="button" className="btn btn-ghost" onClick={e=>{e.currentTarget.closest('details')?.removeAttribute('open');bridge.openPlans();}}><Sparkles size={17} aria-hidden="true"/> Ver planes</button>
+                                {state.account.isAdmin && <a className="btn btn-ghost account-admin-link" href="admin.html"><Shield size={17} aria-hidden="true"/> Panel Admin</a>}
+                                <a className="btn btn-ghost" href="mailto:pabloclsa87@gmail.com"><Mail size={17} aria-hidden="true"/> Soporte</a>
+                                <button type="button" className="btn btn-ghost" onClick={e=>{e.currentTarget.closest('details')?.removeAttribute('open');bridge.signOut();}}><LogOut size={17} aria-hidden="true"/> Cerrar sesión</button>
+                            </div>
+                        </details>
+                    ) : (
+                        <button type="button" className="sl-account" onClick={()=>bridge.signIn()}><LogIn size={18}/><span>{state.account.name}</span></button>
+                    )}
                 </div>
             </header>
             {planning ? <PlanningSurface/> : <><main className="sl-main" ref={scroll}>

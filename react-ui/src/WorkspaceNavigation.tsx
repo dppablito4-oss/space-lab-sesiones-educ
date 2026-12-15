@@ -1,10 +1,14 @@
 import {useLayoutEffect, useRef, useState} from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
-import {ArrowLeft, PanelLeftClose, PanelLeftOpen, Menu, X} from 'lucide-react';
+import {ArrowLeft, FolderKanban, LayoutGrid, Library, Menu, PanelLeftClose, PanelLeftOpen, Plus, Shield, X} from 'lucide-react';
 import type {Bridge, Snapshot} from './bridge';
 
-function NavSvgIcon({name,size=19}:{name:string;size?:number}) {
-    return <img className="sl-svg-icon" src={`assets/icons/${name}.svg`} width={size} height={size} alt="" aria-hidden="true"/>;
+function NavIcon({name,size=19}:{name:string;size?:number}) {
+    if (name === 'nueva-sesion') return <Plus size={size} aria-hidden="true"/>;
+    if (name === 'mi-espacio') return <LayoutGrid size={size} aria-hidden="true"/>;
+    if (name === 'unidades-experiencias') return <FolderKanban size={size} aria-hidden="true"/>;
+    if (name === 'mi-biblioteca') return <Library size={size} aria-hidden="true"/>;
+    return <LayoutGrid size={size} aria-hidden="true"/>;
 }
 
 /** A single navigation instance survives transitions between the domain surfaces. */
@@ -54,8 +58,8 @@ export function WorkspaceNavigation({bridge,state}:{bridge:Bridge;state:Snapshot
         <div className="sl-brand"><span className="sl-brand-symbol"><img className="sl-brand-logo" src="assets/favicon.svg" alt="" width="40" height="40"/></span><span className="workspace-nav-copy">Space Lab<small>Sesiones educativas</small></span></div>
         <button type="button" className="sl-create-button" title="Nueva sesión" aria-label="Nueva sesión" aria-current={active==='create' ? 'page' : undefined} onClick={()=>void navigate(async()=>{
             if(await bridge.newSession()) bridge.setField('duracion','90 min');
-        })}><NavSvgIcon name="nueva-sesion" size={19}/><span className="workspace-nav-copy">Nueva sesión</span></button>
-        <nav aria-label="Navegación principal" className="sl-nav">{items.map(({id,label,icon,action})=><button key={id} type="button" title={label} aria-label={label} className={active===id?'active':undefined} aria-current={active===id?'page':undefined} onClick={()=>void navigate(action)}><NavSvgIcon name={icon} size={19}/><span className="workspace-nav-copy">{label}</span>{active===id&&<span className="sl-nav-dot"/>}</button>)}</nav>
+        })}><NavIcon name="nueva-sesion" size={19}/><span className="workspace-nav-copy">Nueva sesión</span></button>
+        <nav aria-label="Navegación principal" className="sl-nav">{items.map(({id,label,icon,action})=><button key={id} type="button" title={label} aria-label={label} className={active===id?'active':undefined} aria-current={active===id?'page':undefined} onClick={()=>void navigate(action)}><NavIcon name={icon} size={19}/><span className="workspace-nav-copy">{label}</span>{active===id&&<span className="sl-nav-dot"/>}</button>)}{state.account.isAdmin && <a href="admin.html" className="workspace-admin-link" title="Panel Admin" aria-label="Panel Admin"><Shield size={19} aria-hidden="true"/><span className="workspace-nav-copy">Panel Admin</span></a>}</nav>
     </>;
     const assistant=<button type="button" className="workspace-assistant-link" aria-label="Volver al asistente" title="Volver al asistente" onClick={()=>void navigate(()=>bridge.prepare())}>
         <ArrowLeft size={18} aria-hidden="true"/><span className="workspace-nav-copy">Volver al asistente</span>
