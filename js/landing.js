@@ -78,7 +78,9 @@ window.LandingRouter = (() => {
                     const targetEl = document.getElementById(targetId);
                     if (targetEl) {
                         e.preventDefault();
-                        targetEl.scrollIntoView({ behavior: 'smooth' });
+                        if (targetEl.id === 'landing-main') targetEl.focus({preventScroll: true});
+                        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                        targetEl.scrollIntoView({behavior: reducedMotion ? 'instant' : 'smooth'});
                     }
                 }
             });
@@ -114,8 +116,10 @@ window.LandingRouter = (() => {
             return;
         }
 
-        if (hash === '#/landing') {
+        const landingAnchor = /^#[a-z]/i.test(hash) && document.getElementById(hash.slice(1));
+        if (hash === '#/landing' || (landingAnchor && landingView.contains(landingAnchor))) {
             showLanding(false);
+            if (landingAnchor) landingAnchor.scrollIntoView();
             return;
         }
 

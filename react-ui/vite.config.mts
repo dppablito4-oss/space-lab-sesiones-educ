@@ -44,7 +44,8 @@ function legacyHost(): Plugin {
                 if (['backend','supabase','artifacts','tests','scripts','tools'].includes(folder) || folder.startsWith('.')) {res.statusCode=404;res.end();return;}
                 if (!isLegacy && !isManifest && !publicFolders.includes(folder)) return next();
                 const segments = path.replaceAll('\\', '/').split('/').filter(Boolean);
-                if (segments.some(part => part.startsWith('.') || /token/i.test(part))) { res.statusCode=404; res.end(); return; }
+                const isThemeStylesheet = path === '/css/tokens.css';
+                if (!isThemeStylesheet && segments.some(part => part.startsWith('.') || /token/i.test(part))) { res.statusCode=404; res.end(); return; }
                 const file = isLegacy ? resolve(workspace, 'index.html') : isManifest ? resolve(workspace,'app-version.json') : resolve(workspace, '.' + path);
                 const base = resolve(workspace, folder) + sep;
                 if ((!isLegacy && !isManifest && !file.startsWith(base)) || !existsSync(file) || !statSync(file).isFile()) { res.statusCode=404; res.end(); return; }

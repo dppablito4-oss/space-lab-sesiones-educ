@@ -108,6 +108,13 @@ window.SpaceLabHome = (() => {
 
     function renderCurrentSession() {
         const current = window.StorageManager?.getCurrentSession?.();
+        const fields = window.SpaceLabReactBridge?.getSnapshot()?.fields;
+        const pending = !current && ['titulo', 'area', 'competencia', 'activities', 'criteria', 'evidence']
+            .some(field => fields?.[field]?.trim());
+        const resume = byId('home-resume-wizard');
+        resume?.classList.toggle('hidden', !pending);
+        const newLabel = byId('home-new-session')?.querySelector('span');
+        if (newLabel) newLabel.textContent = current || pending || getSessions().length ? 'Nueva sesión' : 'Crear mi primera sesión';
         const continueButton = byId('home-continue-session');
         if (!continueButton) return;
         continueButton.classList.toggle('hidden', !current);
@@ -122,7 +129,7 @@ window.SpaceLabHome = (() => {
     function renderIdentity(user, profile = null) {
         const name = displayName(user, profile);
         const firstName = name.split(/\s+/)[0];
-        byId('home-welcome-title').textContent = `Hola, ${firstName}. ¿Qué planificamos hoy?`;
+        byId('home-welcome-title').textContent = `Hola, ${firstName}`;
         byId('home-account-name').textContent = name;
         byId('home-account-name').title = user?.email || '';
         byId('home-account-avatar').textContent = initials(name);
@@ -188,10 +195,6 @@ window.SpaceLabHome = (() => {
         const homeView = byId('home-view');
         if (!homeView || homeView.classList.contains('hidden')) return;
 
-        const sessionsRoute = window.location.hash === '#/sessions';
-        homeView.querySelectorAll('.home-nav-link').forEach(link => {
-            link.classList.toggle('active', sessionsRoute ? link.getAttribute('href') === '#/sessions' : link.getAttribute('href') === '#/home');
-        });
         renderSessions(getSessions());
         renderCurrentSession();
 
@@ -270,6 +273,7 @@ window.SpaceLabHome = (() => {
             if (actionButton) {
                 const action = actionButton.dataset.homeAction;
                 if (action === 'new-session') window.LandingRouter?.openNewSession?.();
+                if (action === 'resume-wizard') window.SpaceLabReactBridge?.prepare();
                 if (action === 'continue-session') window.LandingRouter?.showApp?.(true);
                 if (action === 'view-plans') openPlansDialog();
                 if (action === 'close-plans') closePlansDialog();
@@ -307,7 +311,7 @@ window.SpaceLabHome = (() => {
                     refresh({ user: session.user });
                 }
             } else if (event === 'SIGNED_OUT') {
-                byId('home-welcome-title').textContent = 'Bienvenido a tu espacio docente';
+                byId('home-welcome-title').textContent = 'Tu planificación';
                 byId('home-account-name').textContent = 'Docente';
                 byId('home-account-name').title = '';
                 byId('home-account-avatar').textContent = 'D';

@@ -124,12 +124,6 @@
         designLineHeight: $('#select-design-line-height'),
         designHeaderBg: $('#select-design-header-bg'),
         // Ribbon customizer controls
-        ribbonColor: $('#ribbon-theme-color'),
-        ribbonFontFamily: $('#ribbon-font-family'),
-        ribbonFontSize: $('#ribbon-font-size'),
-        ribbonPadding: $('#ribbon-padding'),
-        ribbonLineHeight: $('#ribbon-line-height'),
-        ribbonHeaderBg: $('#ribbon-header-bg'),
         btnRibbonAddLogo: $('#btn-ribbon-add-logo'),
         // Ribbon Text formatting manual controls
         btnFormatUndo: $('#btn-format-undo'),
@@ -151,8 +145,6 @@
         sourceFileGuidance: $('#source-file-guidance'),
         inputSourceInstruction: $('#input-source-instruction'),
         // Other
-        editModeBadge: $('#edit-mode-badge'),
-        savedList: $('#saved-list'),
         loadModal: $('#load-modal'),
         loadList: $('#load-list'),
         saveIndicator: $('#save-indicator'),
@@ -295,7 +287,6 @@
         }
         window.appOpenPlanning = (planningContainerId, options) => window.PlanningView?.open(planningContainerId, options);
         window.appReloadSessions = ({preserveEditor = false} = {}) => {
-            renderSavedList();
             if (!preserveEditor) {
                 loadLastSession();
                 loadProfileDefaults();
@@ -328,16 +319,12 @@
             DOM.loadModal?.classList.add('hidden');
             DOM.inputSourceInstruction && (DOM.inputSourceInstruction.value = '');
             window.Loader?.hide?.();
-            renderSavedList();
             loadLastSession();
             window.dispatchEvent(new CustomEvent('spacelab:session-cleared'));
         });
 
         // Load last session if exists
         loadLastSession();
-
-        // Render saved sessions list
-        renderSavedList();
 
         // Load curriculum database
         loadCurriculum();
@@ -354,7 +341,6 @@
         // Sync local and cloud sessions in the background
         if (window.StorageManager && typeof Storage.syncSessions === 'function') {
             Storage.syncSessions().then(() => {
-                renderSavedList();
                 window.SpaceLabHome?.refresh?.();
             }).catch(e => console.warn('[Sync] Sync failed at startup:', e));
         }
@@ -440,8 +426,9 @@
         });
 
         // Action buttons
-        DOM.btnToggleEdit.addEventListener('click', toggleEditMode);
-        DOM.btnPreview.addEventListener('click', togglePreviewMode);
+        document.getElementById('btn-return-generator')?.addEventListener('click', () => window.SpaceLabReactBridge?.prepare());
+        DOM.btnToggleEdit.addEventListener('click', () => setPreviewMode(false));
+        DOM.btnPreview.addEventListener('click', () => setPreviewMode(true));
         DOM.btnExportPdf.addEventListener('click', () => {
             if (AppState.backendOnline) {
                 exportarAPDFBackend();
@@ -458,10 +445,6 @@
         const btnExportWord = document.getElementById('btn-export-word');
         if (btnExportWord) {
             btnExportWord.addEventListener('click', handleExportWord);
-        }
-        const btnExportWordPreview = document.getElementById('btn-export-word-preview');
-        if (btnExportWordPreview) {
-            btnExportWordPreview.addEventListener('click', handleExportWord);
         }
 
         const btnAiRubrica = document.getElementById('btn-ai-rubrica');
@@ -528,7 +511,14 @@
         DOM.btnSave.addEventListener('click', handleSave);
         if (DOM.btnSaveAs) DOM.btnSaveAs.addEventListener('click', handleSaveAs);
         DOM.btnLoad.addEventListener('click', handleShowLoadModal);
-        DOM.btnNew.addEventListener('click', handleNew);
+        DOM.btnNew.addEventListener('click', async () => {
+            const confirmed = await ConfirmDialog.show({
+                title: '¿Limpiar el formulario?',
+                message: 'Se quitarán los datos y cambios sin guardar de la sesión actual.',
+                confirmText: 'Limpiar formulario'
+            });
+            if (confirmed) await forceNewSession();
+        });
         DOM.btnCleanFormat.addEventListener('click', handleCleanFormat);
         if (DOM.btnCloseSession) DOM.btnCloseSession.addEventListener('click', handleCloseSession);
         if (DOM.btnReturnPlanning) DOM.btnReturnPlanning.addEventListener('click', returnToLinkedPlanning);
@@ -579,7 +569,7 @@
         DOM.btnCloseSidebar.addEventListener('click', () => closeSidebar());
         document.addEventListener('click', (event) => {
             if (!AppState.sidebarOpen) return;
-            if (event.target.closest('#react-preview-root')) return;
+            if (event.target.closest('#react-preview-root, .editor-header')) return;
             if (event.target.closest('[role="dialog"], [aria-modal="true"], .modal-overlay, .confirm-overlay')) return;
             if (DOM.sidebar.contains(event.target) || DOM.workflowRail.contains(event.target) || DOM.btnMenuMobile.contains(event.target)) return;
             event.preventDefault();
@@ -615,22 +605,34 @@
             if (sel.rangeCount > 0) {
                 const range = sel.getRangeAt(0);
                 if (DOM.sessionSheet.contains(range.commonAncestorContainer)) {
-                    lastSelectionRange = range;
+                    lastSelectionRange = range.cloneRange();
                 }
             }
         }
 
         function restoreSelection() {
-            if (lastSelectionRange) {
-                const sel = window.getSelection();
-                sel.removeAllRanges();
-                sel.addRange(lastSelectionRange);
-            }
+            if (!lastSelectionRange || !DOM.sessionSheet.contains(lastSelectionRange.commonAncestorContainer)) return false;
+            const sel = window.getSelection();
+            if (!sel) return false;
+            sel.removeAllRanges();
+            sel.addRange(lastSelectionRange);
+            return true;
         }
 
         DOM.sessionSheet.addEventListener('mouseup', saveSelection);
         DOM.sessionSheet.addEventListener('keyup', saveSelection);
         DOM.sessionSheet.addEventListener('focusout', saveSelection);
+
+        for (const event of ['spacelab:session-loaded', 'spacelab:session-cleared', 'spacelab:session-generated']) {
+            window.addEventListener(event, () => {
+                lastSelectionRange = null;
+                AppState.activeTableCell = null;
+                setPreviewMode(false);
+                for (const id of ['bold', 'italic', 'underline']) {
+                    document.getElementById(`btn-format-${id}`)?.setAttribute('aria-pressed', 'false');
+                }
+            });
+        }
 
         // Keep track of active table cell for row insertions/deletions
         DOM.sessionSheet.addEventListener('focusin', (e) => {
@@ -661,20 +663,6 @@
             saveCurrentState();
         }
 
-        function updateStylesFromRibbon() {
-            applyDesignStyles(DocumentPresentation.normalize({
-                preset: DOM.designPreset?.value,
-                themeColor: DOM.ribbonColor.value,
-                accentColor: DOM.designAccentColor?.value,
-                fontFamily: DOM.ribbonFontFamily.value,
-                fontSize: DOM.ribbonFontSize.value,
-                padding: DOM.ribbonPadding.value,
-                lineHeight: DOM.ribbonLineHeight.value,
-                headerBg: DOM.ribbonHeaderBg.value
-            }));
-            saveCurrentState();
-        }
-
         // Design customizer controls events (Sidebar)
         DOM.designColor.addEventListener('input', updateStylesFromSidebar);
         if (DOM.designAccentColor) DOM.designAccentColor.addEventListener('input', updateStylesFromSidebar);
@@ -694,78 +682,27 @@
         DOM.designLineHeight.addEventListener('change', updateStylesFromSidebar);
         DOM.designHeaderBg.addEventListener('change', updateStylesFromSidebar);
 
-        // Design customizer controls events (Ribbon)
-        if (DOM.ribbonColor) DOM.ribbonColor.addEventListener('input', updateStylesFromRibbon);
-        if (DOM.ribbonFontFamily) DOM.ribbonFontFamily.addEventListener('change', updateStylesFromRibbon);
-        if (DOM.ribbonFontSize) DOM.ribbonFontSize.addEventListener('change', updateStylesFromRibbon);
-        if (DOM.ribbonPadding) DOM.ribbonPadding.addEventListener('change', updateStylesFromRibbon);
-        if (DOM.ribbonLineHeight) DOM.ribbonLineHeight.addEventListener('change', updateStylesFromRibbon);
-        if (DOM.ribbonHeaderBg) DOM.ribbonHeaderBg.addEventListener('change', updateStylesFromRibbon);
-
-        // Text formatting command triggers (Word Style)
-        const formatBtnBold = document.getElementById('btn-format-bold');
-        if (formatBtnBold) {
-            formatBtnBold.addEventListener('click', (e) => {
-                e.preventDefault();
-                document.execCommand('bold', false, null);
-            });
+        const formatCommands = [
+            ['bold', 'bold'], ['italic', 'italic'], ['underline', 'underline'],
+            ['list-bullet', 'insertUnorderedList'], ['list-number', 'insertOrderedList'],
+            ['align-left', 'justifyLeft'], ['align-center', 'justifyCenter'],
+            ['align-right', 'justifyRight'], ['align-justify', 'justifyFull']
+        ];
+        function updateFormatStates() {
+            const selection = window.getSelection();
+            if (!selection?.anchorNode || !DOM.sessionSheet.contains(selection.anchorNode)) return;
+            for (const [id, command] of formatCommands.slice(0, 3)) {
+                document.getElementById(`btn-format-${id}`)?.setAttribute('aria-pressed', String(document.queryCommandState(command)));
+            }
         }
-        const formatBtnItalic = document.getElementById('btn-format-italic');
-        if (formatBtnItalic) {
-            formatBtnItalic.addEventListener('click', (e) => {
-                e.preventDefault();
-                document.execCommand('italic', false, null);
-            });
-        }
-        const formatBtnUnderline = document.getElementById('btn-format-underline');
-        if (formatBtnUnderline) {
-            formatBtnUnderline.addEventListener('click', (e) => {
-                e.preventDefault();
-                document.execCommand('underline', false, null);
-            });
-        }
-        const formatBtnListBullet = document.getElementById('btn-format-list-bullet');
-        if (formatBtnListBullet) {
-            formatBtnListBullet.addEventListener('click', (e) => {
-                e.preventDefault();
-                document.execCommand('insertUnorderedList', false, null);
-            });
-        }
-        const formatBtnListNumber = document.getElementById('btn-format-list-number');
-        if (formatBtnListNumber) {
-            formatBtnListNumber.addEventListener('click', (e) => {
-                e.preventDefault();
-                document.execCommand('insertOrderedList', false, null);
-            });
-        }
-
-        // Alignments manual editing
-        const formatBtnAlignLeft = document.getElementById('btn-format-align-left');
-        if (formatBtnAlignLeft) {
-            formatBtnAlignLeft.addEventListener('click', (e) => {
-                e.preventDefault();
-                document.execCommand('justifyLeft', false, null);
-            });
-        }
-        const formatBtnAlignCenter = document.getElementById('btn-format-align-center');
-        if (formatBtnAlignCenter) {
-            formatBtnAlignCenter.addEventListener('click', (e) => {
-                e.preventDefault();
-                document.execCommand('justifyCenter', false, null);
-            });
-        }
-        const formatBtnAlignRight = document.getElementById('btn-format-align-right');
-        if (formatBtnAlignRight) {
-            formatBtnAlignRight.addEventListener('click', (e) => {
-                e.preventDefault();
-                document.execCommand('justifyRight', false, null);
-            });
-        }
-        const formatBtnAlignJustify = document.getElementById('btn-format-align-justify');
-        if (formatBtnAlignJustify) {
-            formatBtnAlignJustify.addEventListener('click', (e) => {
-                e.preventDefault();
-                document.execCommand('justifyFull', false, null);
+        document.addEventListener('selectionchange', updateFormatStates);
+        for (const [id, command] of formatCommands) {
+            document.getElementById(`btn-format-${id}`)?.addEventListener('click', () => {
+                if (!AppState.editMode || !restoreSelection()) return;
+                document.execCommand(command, false, null);
+                saveSelection();
+                updateFormatStates();
+                saveCurrentState();
             });
         }
 
@@ -795,21 +732,21 @@
         if (DOM.btnTableRowDelete) {
             DOM.btnTableRowDelete.addEventListener('click', (e) => {
                 e.preventDefault();
-                handleDeleteRow();
+                void handleDeleteRow();
             });
         }
 
         // Color formatting using last saved selection
         if (DOM.btnFormatForeColor) {
             DOM.btnFormatForeColor.addEventListener('change', (e) => {
-                restoreSelection();
+                if (!AppState.editMode || !restoreSelection()) return;
                 document.execCommand('foreColor', false, e.target.value);
                 saveCurrentState();
             });
         }
         if (DOM.btnFormatBackColor) {
             DOM.btnFormatBackColor.addEventListener('change', (e) => {
-                restoreSelection();
+                if (!AppState.editMode || !restoreSelection()) return;
                 document.execCommand('hiliteColor', false, e.target.value);
                 saveCurrentState();
             });
@@ -882,9 +819,17 @@
                     AppState.zoomScale = Math.max(AppState.zoomScale - scaleChange, 0.5); // min 50%
                 }
 
-                applyZoom();
+                applyZoom(true);
             }
         }, { passive: false });
+
+        const sheetViewport = DOM.sessionSheet.closest('.sheet-scroll');
+        if (sheetViewport && typeof ResizeObserver !== 'undefined') {
+            const viewportObserver = new ResizeObserver(() => {
+                if (AppState.previewMode) applyZoom();
+            });
+            viewportObserver.observe(sheetViewport);
+        }
 
         // Keyboard shortcuts
         document.addEventListener('keydown', handleKeyboard);
@@ -1194,54 +1139,23 @@
         });
     }
 
-    function toggleEditMode() {
-        AppState.editMode = !AppState.editMode;
-
-        enforceEditMode();
-
-        // Update UI
-        const btnLabel = DOM.btnToggleEdit.querySelector('.btn-label');
-        const btnIconUse = DOM.btnToggleEdit.querySelector('use');
-
-        if (AppState.editMode) {
-            btnLabel.textContent = 'Editar';
-            if (btnIconUse) btnIconUse.setAttribute('href', '#icon-edit');
-            renderUi(DOM.editModeBadge, '<svg class="ui-icon" aria-hidden="true"><use href="#icon-edit"></use></svg>Modo edición');
-            DOM.editModeBadge.classList.remove('read-only');
-        } else {
-            btnLabel.textContent = 'Lectura';
-            if (btnIconUse) btnIconUse.setAttribute('href', '#icon-eye');
-            renderUi(DOM.editModeBadge, '<svg class="ui-icon" aria-hidden="true"><use href="#icon-eye"></use></svg>Modo lectura');
-            DOM.editModeBadge.classList.add('read-only');
-        }
-
-        Toast.info(AppState.editMode ? 'Modo edición activado' : 'Modo lectura activado');
-    }
-
-    // ═══════════════════════════════════════
-    // PREVIEW & PRINT
-    // ═══════════════════════════════════════
-
-    function togglePreviewMode() {
-        if (!AppState.currentSession) {
-            Toast.warning('Genera una sesión primero');
+    function setPreviewMode(enabled) {
+        if (enabled && !AppState.currentSession) {
+            Toast.warning('Genera una sesión para abrir la vista previa');
             return;
         }
+        if (AppState.previewMode === enabled) return;
 
-        AppState.previewMode = !AppState.previewMode;
+        AppState.previewMode = enabled;
+        AppState.editMode = !enabled;
+        enforceEditMode();
 
-        if (AppState.previewMode) {
-            document.body.classList.add('preview-active');
-            DOM.sidebar.style.display = 'none';
-            DOM.previewArea.style.maxWidth = '900px';
-            DOM.previewArea.style.margin = '0 auto';
-            Toast.info('Vista previa activada. Clic de nuevo para salir.');
-        } else {
-            document.body.classList.remove('preview-active');
-            DOM.sidebar.style.display = '';
-            DOM.previewArea.style.maxWidth = '';
-            DOM.previewArea.style.margin = '';
-        }
+        DOM.btnToggleEdit.setAttribute('aria-pressed', String(!enabled));
+        DOM.btnPreview.setAttribute('aria-pressed', String(enabled));
+        document.body.classList.toggle('preview-active', enabled);
+        if (enabled) closeSidebar(false);
+        DOM.sidebar.style.display = enabled ? 'none' : '';
+        applyZoom();
     }
 
     const {
@@ -1258,8 +1172,7 @@
         handleNew,
         forceNewSession,
         handleCloseSession,
-        hasUnsavedChanges,
-        renderSavedList
+        hasUnsavedChanges
     } = window.SpaceLabSessionController.create({
         state: AppState,
         dom: DOM,
@@ -1506,7 +1419,7 @@
         // Ctrl+E: Toggle edit
         if (e.ctrlKey && key === 'e') {
             e.preventDefault();
-            toggleEditMode();
+            setPreviewMode(!AppState.previewMode);
         }
         // Ctrl+Z: Undo
         if (e.ctrlKey && key === 'z') {
@@ -1537,7 +1450,7 @@
             saveCurrentState();
         }
         // Escape: Close modals/sidebar
-        if (e.key === 'Escape') {
+        if (e.key === 'Escape' && !e.defaultPrevented && !document.querySelector(':popover-open, dialog[open]')) {
             closeSidebar();
             DOM.loadModal.classList.add('hidden');
             const galleryModal = document.getElementById('logos-gallery-modal');
@@ -1548,7 +1461,7 @@
                 menu.classList.add('hidden');
             }
             hideResizeHandle();
-            if (AppState.previewMode) togglePreviewMode();
+            if (AppState.previewMode) setPreviewMode(false);
         }
     }
 
@@ -1808,7 +1721,6 @@
 
             Storage.saveSession(session);
             loadSession(session.id);
-            renderSavedList();
 
             Toast.success('Sesión importada correctamente');
         } catch (err) {
@@ -1978,7 +1890,8 @@
 
     function handleInsertRow() {
         let cell = AppState.activeTableCell;
-        if (!cell) {
+        if (!cell || !DOM.sessionSheet.contains(cell)) {
+            cell = null;
             const activeEl = document.activeElement;
             if (activeEl && DOM.sessionSheet.contains(activeEl)) {
                 cell = activeEl.closest('td, th');
@@ -2042,9 +1955,10 @@
         Toast.success("Fila insertada correctamente");
     }
 
-    function handleDeleteRow() {
+    async function handleDeleteRow() {
         let cell = AppState.activeTableCell;
-        if (!cell) {
+        if (!cell || !DOM.sessionSheet.contains(cell)) {
+            cell = null;
             const activeEl = document.activeElement;
             if (activeEl && DOM.sessionSheet.contains(activeEl)) {
                 cell = activeEl.closest('td, th');
@@ -2094,6 +2008,13 @@
             return;
         }
 
+        const confirmed = await ConfirmDialog.show({
+            title: '¿Eliminar esta fila?',
+            message: 'Se eliminará el contenido de la fila seleccionada.',
+            confirmText: 'Eliminar fila'
+        });
+        if (!confirmed || !DOM.sessionSheet.contains(activeRow)) return;
+
         // Determine next cell focus
         const activeIdx = allBodyRows.indexOf(activeRow);
         let siblingToFocus = null;
@@ -2121,67 +2042,62 @@
 
     let sheetResizeObserver = null;
 
-    function applyZoom() {
+    function getDocumentZoom() {
+        if (!AppState.previewMode) return AppState.zoomScale;
+        const viewport = DOM.sessionSheet.closest('.sheet-scroll');
+        const sheetWidth = DOM.sessionSheet.offsetWidth;
+        const fit = viewport?.clientWidth && sheetWidth ? Math.min(1, viewport.clientWidth / sheetWidth) : 1;
+        return fit * AppState.zoomScale;
+    }
+
+    function applyZoom(showIndicator = false) {
         const sheet = DOM.sessionSheet;
         if (!sheet) return;
+
+        const zoom = getDocumentZoom();
 
         // Firefox compatibility fallback:
         // Firefox does not support css zoom. We check if zoom is supported in style.
         if ('zoom' in sheet.style) {
-            sheet.style.zoom = AppState.zoomScale;
+            sheet.style.zoom = zoom;
             sheet.style.transform = '';
             sheet.style.transformOrigin = '';
             const parent = sheet.parentElement;
-            if (parent) parent.style.height = '';
+            if (parent) parent.style.removeProperty('--sheet-stage-height');
         } else {
             // Firefox and others without zoom support
-            sheet.style.transform = `scale(${AppState.zoomScale})`;
-            sheet.style.transformOrigin = 'top center';
+            sheet.style.transform = `scale(${zoom})`;
+            sheet.style.transformOrigin = 'top left';
             const parent = sheet.parentElement;
             if (parent) {
                 // Adjust height of the parent container so scrollbar and footer elements render properly
-                parent.style.height = `${sheet.scrollHeight * AppState.zoomScale + 40}px`;
+                parent.style.setProperty('--sheet-stage-height', `${sheet.scrollHeight * getDocumentZoom()}px`);
 
                 // Configurar ResizeObserver dinámico para actualizar la altura cuando cambie el contenido del lienzo
                 if (!sheetResizeObserver) {
                     sheetResizeObserver = new ResizeObserver(() => {
-                        parent.style.height = `${sheet.scrollHeight * AppState.zoomScale + 40}px`;
+                        parent.style.setProperty('--sheet-stage-height', `${sheet.scrollHeight * getDocumentZoom()}px`);
                     });
                     sheetResizeObserver.observe(sheet);
                 }
             }
         }
 
-        // Show temporary zoom floating percentage indicator
-        showZoomIndicator();
+        if (showIndicator) showZoomIndicator(zoom);
     }
 
     let zoomIndicatorTimeout = null;
-    function showZoomIndicator() {
+    function showZoomIndicator(zoom) {
         let indicator = document.getElementById('zoom-indicator');
         if (!indicator) {
             indicator = document.createElement('div');
             indicator.id = 'zoom-indicator';
-            indicator.style.position = 'fixed';
-            indicator.style.bottom = '20px';
-            indicator.style.right = '20px';
-            indicator.style.background = 'rgba(12, 12, 29, 0.85)';
-            indicator.style.backdropFilter = 'blur(8px)';
-            indicator.style.border = '1px solid var(--border-accent)';
-            indicator.style.borderRadius = 'var(--radius-sm)';
-            indicator.style.padding = '8px 12px';
-            indicator.style.color = 'var(--text-accent)';
-            indicator.style.fontFamily = 'var(--font-mono)';
-            indicator.style.fontSize = '0.8rem';
-            indicator.style.fontWeight = 'bold';
-            indicator.style.zIndex = '9999';
-            indicator.style.pointerEvents = 'none';
-            indicator.style.boxShadow = 'var(--shadow-md)';
-            indicator.style.transition = 'opacity 0.2s ease';
+            indicator.className = 'no-print';
+            indicator.setAttribute('role', 'status');
             document.body.appendChild(indicator);
         }
 
-        indicator.textContent = `Zoom: ${Math.round(AppState.zoomScale * 100)}%`;
+        indicator.textContent = `Zoom: ${Math.round(zoom * 100)}%`;
         indicator.style.opacity = '1';
 
         clearTimeout(zoomIndicatorTimeout);

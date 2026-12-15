@@ -35,11 +35,9 @@ const ConfirmDialog = (() => {
             if (e.target === overlay) close(_hasDenyButton ? 'cancel' : false);
         });
 
-        // Close on Escape
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && overlay && !overlay.classList.contains('hidden')) {
-                close(_hasDenyButton ? 'cancel' : false);
-            }
+        overlay.addEventListener('cancel', (event) => {
+            event.preventDefault();
+            close(_hasDenyButton ? 'cancel' : false);
         });
 
         initialized = true;
@@ -64,6 +62,7 @@ const ConfirmDialog = (() => {
             return Promise.resolve(confirmed);
         }
 
+        if (_resolve) close(_hasDenyButton ? 'cancel' : false);
         _hasDenyButton = showDenyButton;
 
         titleEl.textContent = title;
@@ -81,6 +80,8 @@ const ConfirmDialog = (() => {
         }
 
         overlay.classList.remove('hidden');
+        overlay.showModal();
+        cancelBtn.focus();
 
         return new Promise((resolve) => {
             _resolve = resolve;
@@ -88,7 +89,10 @@ const ConfirmDialog = (() => {
     }
 
     function close(result) {
-        if (overlay) overlay.classList.add('hidden');
+        if (overlay) {
+            overlay.close();
+            overlay.classList.add('hidden');
+        }
         if (_resolve) {
             _resolve(result);
             _resolve = null;

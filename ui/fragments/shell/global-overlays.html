@@ -2,7 +2,7 @@
  <!-- -->
 <div id="toast-container" class="toast-container"></div>
 <!-- --> <!-- -->
-<div id="confirm-dialog" class="confirm-overlay hidden">
+<dialog id="confirm-dialog" class="confirm-overlay hidden" aria-labelledby="confirm-title" aria-describedby="confirm-message">
 <div class="confirm-card glass-card">
 <div class="confirm-icon"><svg class="ui-icon" aria-hidden="true"><use href="#icon-alert"></use></svg></div>
 <h3 id="confirm-title">¿Estás seguro?</h3>
@@ -13,7 +13,7 @@
 <button id="confirm-accept" class="btn btn-danger">Confirmar</button>
 </div>
 </div>
-</div>
+</dialog>
 <!-- -->
 <!-- --> <!-- -->
 <div id="auth-modal" class="load-modal hidden" style="z-index:9999">

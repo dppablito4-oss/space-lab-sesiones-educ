@@ -42,12 +42,6 @@ window.SpaceLabDesignController = (() => {
             DOM.designHeaderBg.value = d.headerBackground;
         
             // Sync Ribbon inputs
-            if (DOM.ribbonColor) DOM.ribbonColor.value = d.primaryColor;
-            if (DOM.ribbonFontFamily) DOM.ribbonFontFamily.value = cssDesign.fontFamily;
-            if (DOM.ribbonFontSize) DOM.ribbonFontSize.value = cssDesign.fontSize;
-            if (DOM.ribbonPadding) DOM.ribbonPadding.value = cssDesign.padding;
-            if (DOM.ribbonLineHeight) DOM.ribbonLineHeight.value = cssDesign.lineHeight;
-            if (DOM.ribbonHeaderBg) DOM.ribbonHeaderBg.value = d.headerBackground;
         
             sheet.style.setProperty('--theme-border-color', d.primaryColor);
             sheet.style.setProperty('--theme-primary-color', d.primaryColor);

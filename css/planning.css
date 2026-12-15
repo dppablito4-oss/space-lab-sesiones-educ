@@ -147,7 +147,8 @@
     .planning-mobile-heading { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; border-bottom: 1px solid var(--border); color: var(--text-secondary); font-size: .82rem; }
     .planning-studio-layout { display: flex; min-height: auto; flex-direction: column; }
     .planning-stepper { display: block; position: sticky; z-index: 15; top: 67px; padding: 8px 12px; border: 0; border-bottom: 1px solid var(--border); background: var(--color-background); }
-    .planning-stepper-heading, .planning-stepper .planning-progress, .planning-stepper > [data-planning-action="library"] { display: none; }
+    .planning-stepper-heading, .planning-stepper .planning-progress { display: none; }
+    .planning-stepper > [data-planning-action="library"] { min-height: 44px; margin-top: 8px; }
     .planning-stepper .planning-steps { display: grid; grid-template-columns: repeat(7, minmax(40px, 1fr)); gap: 4px; }
     .planning-stepper .planning-step { min-height: 42px; grid-template-columns: 1fr; justify-items: center; padding: 5px 3px; }
     .planning-stepper .planning-step-label, .planning-stepper .planning-step-state { display: none; }

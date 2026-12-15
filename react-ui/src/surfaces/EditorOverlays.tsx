@@ -96,9 +96,9 @@ export function EditorOverlays() {
 {"\n"}
 <div id="logo-editor-popover" className="logo-editor-popover hidden no-print" style={{"position": "absolute", "display": "none"} as CSSProperties}>
 {"\n"}
-<div className="popover-header" style={{"display": "flex", "justifyContent": "space-between", "alignItems": "center", "borderBottom": "1px solid rgba(255,255,255,0.06)", "paddingBottom": "8px"} as CSSProperties}>
+<div className="popover-header" style={{"display": "flex", "justifyContent": "space-between", "alignItems": "center", "borderBottom": "1px solid var(--color-border)", "paddingBottom": "8px"} as CSSProperties}>
 {"\n"}
-<h4 style={{"margin": "0", "fontSize": "0.9rem", "color": "#fff", "fontWeight": "600"} as CSSProperties}>
+<h4 style={{"margin": "0", "fontSize": "0.9rem", "color": "var(--color-foreground)", "fontWeight": "600"} as CSSProperties}>
 <svg className="ui-icon" aria-hidden="true">
 <use href="#icon-image">
 
@@ -107,7 +107,7 @@ export function EditorOverlays() {
 {" Ajustes de Logo"}
 </h4>
 {"\n"}
-<button type="button" id="logo-editor-close" className="popover-close-btn" aria-label="Cerrar" style={{"background": "none", "border": "none", "color": "#a1a1aa", "cursor": "pointer", "padding": "0", "lineHeight": "1"} as CSSProperties}>
+<button type="button" id="logo-editor-close" className="popover-close-btn" aria-label="Cerrar" style={{"background": "none", "border": "none", "color": "var(--color-muted-foreground)", "cursor": "pointer", "padding": "0", "lineHeight": "1"} as CSSProperties}>
 <svg className="ui-icon" aria-hidden="true">
 <use href="#icon-close">
 
@@ -140,7 +140,7 @@ export function EditorOverlays() {
 {" Mover"}
 </button>
 {"\n"}
-<button type="button" id="logo-editor-delete" className="btn btn-danger-ghost btn-sm" style={{"flex": "1", "fontSize": "0.75rem", "padding": "4px 8px !important", "color": "#ef4444", "borderColor": "rgba(239, 68, 68, 0.2)"} as CSSProperties}>
+<button type="button" id="logo-editor-delete" className="btn btn-danger-ghost btn-sm" style={{"flex": "1", "fontSize": "0.75rem", "padding": "4px 8px !important", "color": "var(--color-destructive)", "borderColor": "rgba(239, 68, 68, 0.2)"} as CSSProperties}>
 <svg className="ui-icon" aria-hidden="true">
 <use href="#icon-trash">
 
@@ -154,28 +154,28 @@ export function EditorOverlays() {
 {"\n"}
 <div className="popover-control-group" style={{"display": "flex", "flexDirection": "column", "gap": "4px"} as CSSProperties}>
 {"\n"}
-<div style={{"display": "flex", "justifyContent": "space-between", "fontSize": "0.75rem", "color": "#a1a1aa"} as CSSProperties}>
+<div style={{"display": "flex", "justifyContent": "space-between", "fontSize": "0.75rem", "color": "var(--color-muted-foreground)"} as CSSProperties}>
 {"\n"}
 <span>
 {"Ancho:"}
 </span>
 {"\n"}
-<span id="logo-editor-width-val" style={{"fontWeight": "600", "color": "#00d2ff"} as CSSProperties}>
+<span id="logo-editor-width-val" style={{"fontWeight": "600", "color": "var(--color-primary)"} as CSSProperties}>
 {"65px"}
 </span>
 {"\n"}
 </div>
 {"\n"}
-<input type="range" id="logo-editor-width-slider" min="30" max="200" defaultValue="65" style={{"width": "100%", "height": "4px", "borderRadius": "2px", "accentColor": "#00d2ff", "cursor": "pointer"} as CSSProperties}/>
+<input type="range" id="logo-editor-width-slider" min="30" max="200" defaultValue="65" style={{"width": "100%", "height": "4px", "borderRadius": "2px", "accentColor": "var(--color-primary)", "cursor": "pointer"} as CSSProperties}/>
 {"\n"}
 </div>
 {"\n"}
 {"\n"}
 <div style={{"display": "flex", "alignItems": "center", "gap": "6px", "cursor": "pointer"} as CSSProperties}>
 {"\n"}
-<input type="checkbox" id="logo-editor-aspect-ratio" defaultChecked={true} style={{"width": "14px", "height": "14px", "cursor": "pointer", "accentColor": "#00d2ff"} as CSSProperties}/>
+<input type="checkbox" id="logo-editor-aspect-ratio" defaultChecked={true} style={{"width": "14px", "height": "14px", "cursor": "pointer", "accentColor": "var(--color-primary)"} as CSSProperties}/>
 {"\n"}
-<label htmlFor="logo-editor-aspect-ratio" style={{"fontSize": "0.75rem", "color": "#a1a1aa", "cursor": "pointer", "userSelect": "none"} as CSSProperties}>
+<label htmlFor="logo-editor-aspect-ratio" style={{"fontSize": "0.75rem", "color": "var(--color-muted-foreground)", "cursor": "pointer", "userSelect": "none"} as CSSProperties}>
 {"Mantener proporción (alto auto)"}
 </label>
 {"\n"}
@@ -184,26 +184,26 @@ export function EditorOverlays() {
 {"\n"}
 <div id="logo-editor-height-container" className="popover-control-group hidden" style={{"display": "none", "flexDirection": "column", "gap": "4px"} as CSSProperties}>
 {"\n"}
-<div style={{"display": "flex", "justifyContent": "space-between", "fontSize": "0.75rem", "color": "#a1a1aa"} as CSSProperties}>
+<div style={{"display": "flex", "justifyContent": "space-between", "fontSize": "0.75rem", "color": "var(--color-muted-foreground)"} as CSSProperties}>
 {"\n"}
 <span>
 {"Alto:"}
 </span>
 {"\n"}
-<span id="logo-editor-height-val" style={{"fontWeight": "600", "color": "#00d2ff"} as CSSProperties}>
+<span id="logo-editor-height-val" style={{"fontWeight": "600", "color": "var(--color-primary)"} as CSSProperties}>
 {"65px"}
 </span>
 {"\n"}
 </div>
 {"\n"}
-<input type="range" id="logo-editor-height-slider" min="30" max="200" defaultValue="65" style={{"width": "100%", "height": "4px", "borderRadius": "2px", "accentColor": "#00d2ff", "cursor": "pointer"} as CSSProperties}/>
+<input type="range" id="logo-editor-height-slider" min="30" max="200" defaultValue="65" style={{"width": "100%", "height": "4px", "borderRadius": "2px", "accentColor": "var(--color-primary)", "cursor": "pointer"} as CSSProperties}/>
 {"\n"}
 </div>
 {"\n"}
 {"\n"}
 <div id="logo-editor-fit-container" className="popover-control-group hidden" style={{"display": "none", "flexDirection": "column", "gap": "4px"} as CSSProperties}>
 {"\n"}
-<span style={{"fontSize": "0.75rem", "color": "#a1a1aa"} as CSSProperties}>
+<span style={{"fontSize": "0.75rem", "color": "var(--color-muted-foreground)"} as CSSProperties}>
 {"Ajuste de imagen:"}
 </span>
 {"\n"}
@@ -226,9 +226,9 @@ export function EditorOverlays() {
 </div>
 {"\n"}
 {"\n"}
-<div style={{"borderTop": "1px solid rgba(255,255,255,0.06)", "paddingTop": "10px", "marginTop": "2px"} as CSSProperties}>
+<div style={{"borderTop": "1px solid var(--color-border)", "paddingTop": "10px", "marginTop": "2px"} as CSSProperties}>
 {"\n"}
-<button type="button" id="logo-editor-reset" className="btn btn-accent btn-full" style={{"fontSize": "0.75rem", "padding": "6px 12px", "height": "auto"} as CSSProperties}>
+<button type="button" id="logo-editor-reset" className="btn btn-ghost btn-full" style={{"fontSize": "0.75rem", "padding": "6px 12px", "height": "auto"} as CSSProperties}>
 {"Restablecer valores"}
 </button>
 {"\n"}

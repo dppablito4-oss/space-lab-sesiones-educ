@@ -58,7 +58,9 @@ def run() -> None:
             assert page.locator("html").get_attribute("data-theme") == "light"
             assert page.locator("#theme-preference").input_value() == "light"
 
+            page.locator(".editor-account-menu > summary").click()
             page.locator("#theme-preference").select_option("dark")
+            page.keyboard.press("Escape")
             assert page.locator("html").get_attribute("data-theme") == "dark"
             assert page.evaluate(
                 "localStorage.getItem('spacelab_theme_preference')"
@@ -85,6 +87,7 @@ def run() -> None:
                 }
                 """
             )
+            page.locator('.home-account-menu > summary').click()
             page.locator('[data-home-action="view-plans"]').click()
             plans_dialog = page.locator('#home-plans-dialog')
             assert plans_dialog.is_visible()
@@ -99,8 +102,8 @@ def run() -> None:
             for theme in ("light", "dark"):
                 page.evaluate("theme => window.SpaceLabTheme.setPreference(theme)", theme)
                 page.wait_for_function(
-                    """() => ['.home-tool-card-active', '.home-tool-copy h3',
-                        '.home-tool-copy p', '.home-plan-card', '.home-plan-card h3',
+                    """() => ['.home-empty-sessions', '.home-empty-sessions h3',
+                        '.home-empty-sessions p', '.home-plan-card', '.home-plan-card h3',
                         '.home-plan-description'].every(selector =>
                             [...document.querySelector(selector).getAnimations()].every(
                                 animation => animation.playState === 'finished'))"""
@@ -111,10 +114,10 @@ def run() -> None:
                         const style = selector => getComputedStyle(document.querySelector(selector));
                         return {
                             page: style('.home-view').backgroundColor,
-                            card: style('.home-tool-card-active').backgroundColor,
-                            heading: style('.home-tool-copy h3').color,
-                            secondary: style('.home-tool-copy p').color,
-                            border: style('.home-tool-card-active').borderColor,
+                            card: style('.home-empty-sessions').backgroundColor,
+                            heading: style('.home-empty-sessions h3').color,
+                            secondary: style('.home-empty-sessions p').color,
+                            border: style('.home-empty-sessions').borderColor,
                             planCard: style('.home-plan-card').backgroundColor,
                             planHeading: style('.home-plan-card h3').color,
                             planCopy: style('.home-plan-description').color
@@ -192,7 +195,7 @@ def run() -> None:
             page.locator('[data-curriculum-capacity="1:0"]').check()
             page.wait_for_function('''() => window.getCurrentSession().proposito.capacidades.some(
                 value => value.startsWith('Traduce datos y condiciones'))''')
-            for theme, expected in [('light','rgb(255, 255, 255)'),('dark','rgb(0, 0, 0)')]:
+            for theme, expected in [('light','rgb(247, 245, 240)'),('dark','rgb(15, 20, 18)')]:
                 page.evaluate('theme => window.SpaceLabTheme.setPreference(theme)', theme)
                 page.wait_for_function('expected => getComputedStyle(document.body).backgroundColor === expected', arg=expected)
                 assert page.locator('#sidebar').bounding_box()['width'] > 1000

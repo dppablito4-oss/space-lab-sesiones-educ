@@ -84,9 +84,6 @@ def run():
             page.wait_for_function("getCurrentSession()?.id==='security-export-session'")
 
             def export_click(selector):
-                if selector == '#btn-export-word':
-                    page.locator('#btn-export-word-preview').click()
-                    return
                 menu = page.locator('#export-command-menu')
                 if not menu.evaluate('(element)=>element.open'):
                     menu.locator('summary').click()

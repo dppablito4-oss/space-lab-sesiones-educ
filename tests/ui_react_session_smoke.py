@@ -62,7 +62,7 @@ def verify_planning_and_routes(browser, base_url):
         page.on('dialog', lambda dialog: dialog.dismiss())
         if width < 800:
             page.get_by_role('button', name='Abrir navegación').click()
-        page.get_by_role('button', name='Crear sesión', exact=True).click()
+        page.get_by_role('button', name='Nueva sesión', exact=True).click()
         assert page.locator('.sl-planning-surface').is_visible()
         page.evaluate("window.location.hash='#/home'")
         page.wait_for_function("window.location.hash !== '#/home'")
@@ -184,6 +184,7 @@ def run():
                 assert page.locator('#session-mode-advanced').get_attribute('aria-pressed') == 'true'
                 assert page.locator('#input-session-criteria').input_value() == 'Explica cómo contó las semillas'
                 assert page.locator('#input-source-file').evaluate('el => el.files[0].name') == 'semillas.txt'
+                page.locator('#file-command-menu > summary').click()
                 page.get_by_role('button', name='Volver al generador').click()
                 assert page.locator('.sl-app').is_visible()
                 assert page.locator('#react-step-heading').inner_text() == 'Tu sesión está tomando forma'
@@ -215,7 +216,7 @@ def run():
                 page.evaluate('window.__denyReact=false')
                 page.get_by_role('button', name='Generar mi sesión').click()
                 page.wait_for_function('window.getCurrentSession()?.schemaVersion === "1.0"')
-                page.locator('.sl-return-bar').wait_for()
+                page.locator('#app-view .editor-header').wait_for()
                 sent = page.evaluate('window.__reactCalls.at(-1)')
                 assert sent['nivel'] == 'PRIMARIA' and sent['grado'] == '2°'
                 assert sent['criterio'] == 'Explica cómo contó las semillas'
@@ -244,7 +245,7 @@ def run():
                 assert page.locator('#react-criteria').input_value() == 'Explica cómo contó las semillas y verifica el resultado'
                 assert page.evaluate('window.getCurrentSession() !== null')
                 page.get_by_role('button', name='Ayuda del generador').click()
-                assert page.get_by_role('dialog', name='De tu idea a tu próxima clase.').is_visible()
+                assert page.get_by_role('dialog', name='Ayuda del generador').is_visible()
                 page.keyboard.press('Escape')
                 page.get_by_role('button', name='Usar tema oscuro').click()
                 page.wait_for_function('document.documentElement.dataset.theme === "dark"')

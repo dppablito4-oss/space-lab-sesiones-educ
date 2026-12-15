@@ -208,6 +208,7 @@ def test_repository_composition() -> None:
     duplicate_ids = sorted({element_id for element_id in parser.ids if parser.ids.count(element_id) > 1})
     assert not duplicate_ids, f"Duplicate HTML IDs: {duplicate_ids}"
     assert len(parser.script_sources) == 56, len(parser.script_sources)
+    assert actual.count("katex.min.css") == 1
     assert parser.stylesheet_count == 15, parser.stylesheet_count
     assert parser.ids.count('react-preview-root') == 1
     assert parser.ids.count('frontend-root') == 1

@@ -43,6 +43,11 @@
         selectors.forEach(sel => {
             if (sel && sel.value !== normalized) sel.value = normalized;
         });
+        document.querySelectorAll?.('[data-theme-toggle]').forEach(button => {
+            const name = resolved === 'dark' ? 'Usar tema claro' : 'Usar tema oscuro';
+            button.setAttribute('aria-label', name);
+            button.title = name;
+        });
         window.dispatchEvent(new CustomEvent('spacelab:themechange', {
             detail: { preference: normalized, theme: resolved }
         }));
@@ -50,6 +55,10 @@
 
     function bindThemeControl() {
         if (typeof document.querySelectorAll === 'function') {
+            document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+                button.addEventListener('click', () => applyTheme(resolveTheme(readPreference()) === 'dark' ? 'light' : 'dark', true));
+            });
+            applyTheme(readPreference());
             const list = document.querySelectorAll('#theme-preference, [data-theme-selector]');
             list.forEach(sel => {
                 sel.value = readPreference();

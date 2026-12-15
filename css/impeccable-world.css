@@ -5,13 +5,6 @@
    altering the printable A4 MINEDU session sheet (.session-sheet / print.css).
    ========================================================================== */
 
-:root {
-    --sl-font-display: 'Bricolage Grotesque', 'Source Sans 3', system-ui, sans-serif;
-    --sl-font-body: 'Source Sans 3', system-ui, -apple-system, sans-serif;
-    --sl-font-mono: 'JetBrains Mono', ui-monospace, monospace;
-    --sl-ease: cubic-bezier(0.16, 1, 0.3, 1);
-}
-
 /* Browser surfaces from the palette */
 html {
     scrollbar-color: var(--color-border-hover, #ABA497) var(--color-background, #F7F5F0);
@@ -38,7 +31,7 @@ body {
 }
 
 /* Editorial typography hierarchy (skip printable A4 session sheet) */
-h1, h2, h3, h4,
+:is(h1, h2, h3, h4):not(.session-sheet *),
 .landing-title,
 .hero-title,
 .section-title,
@@ -114,14 +107,6 @@ a {
     text-underline-offset: 3px;
 }
 
-/* Preserve official A4 MINEDU session document styling untouched */
-.session-sheet,
-.session-sheet * {
-    font-family: inherit;
-    letter-spacing: normal;
-    text-wrap: initial;
-}
-
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -146,6 +131,5 @@ a {
     object-fit: contain;
     vertical-align: middle;
 }
-.sl-create-button .sl-svg-icon {
-    filter: brightness(0) invert(1);
-}
+.sl-create-button .sl-svg-icon { filter: brightness(0) invert(1); }
+html[data-theme="dark"] .sl-create-button .sl-svg-icon { filter: brightness(0); }

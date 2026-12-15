@@ -93,7 +93,7 @@ systemListener();
 assert.equal(documentElement.dataset.theme, 'light');
 assert.ok(events.some(event => event.type === 'spacelab:themechange'));
 
-const themeCss = fs.readFileSync('css/app-theme.css', 'utf8');
+const themeCss = fs.readFileSync('css/tokens.css', 'utf8');
 const lightTokens = cssVariables(cssBlock(themeCss, 'html[data-theme="light"]'));
 const darkTokens = cssVariables(cssBlock(themeCss, 'html[data-theme="dark"]'));
 
@@ -106,6 +106,13 @@ for (const [name, tokens] of [['claro', lightTokens], ['oscuro', darkTokens]]) {
     }
     assert.ok(contrast(tokens['color-primary'], tokens['color-background']) >= 4.5,
         `El acento del tema ${name} necesita contraste AA`);
+    assert.ok(contrast(tokens['color-primary-foreground'], tokens['color-primary']) >= 4.5,
+        `El botón primario del tema ${name} necesita contraste AA`);
+    assert.ok(contrast(tokens['color-border-control'], tokens['color-card-surface']) >= 3.2,
+        `Los bordes de controles del tema ${name} deben distinguirse del panel`);
+    const expectedWarningContrast = name === 'claro' ? 6.1 : 9.2;
+    assert.ok(contrast(tokens['color-accent-warm'], tokens['color-accent-warm-bg']) >= expectedWarningContrast,
+        `El aviso de balance de tiempo del tema ${name} necesita contraste suficiente`);
 }
 
 const homeCss = fs.readFileSync('css/home.css', 'utf8');

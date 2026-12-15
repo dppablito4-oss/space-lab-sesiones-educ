@@ -12,6 +12,8 @@ class PreviewHandler(SimpleHTTPRequestHandler):
     def public_path(self) -> bool:
         path = unquote(urlsplit(self.path).path).replace('\\', '/')
         parts = [part for part in path.split('/') if part]
+        if parts == ['css', 'tokens.css']:
+            return True
         if any(part.startswith('.') or 'token' in part.lower() for part in parts) or (
             parts and parts[0].casefold() in PRIVATE_DIRECTORIES
         ):

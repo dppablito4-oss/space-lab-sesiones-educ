@@ -3,7 +3,7 @@ export function ConfirmDialogSurface() {
     return <>
 {" "}
 {"\n"}
-<div id="confirm-dialog" className="confirm-overlay hidden">
+<dialog id="confirm-dialog" className="confirm-overlay hidden" aria-labelledby="confirm-title" aria-describedby="confirm-message">
 {"\n"}
 <div className="confirm-card glass-card">
 {"\n"}
@@ -41,7 +41,7 @@ export function ConfirmDialogSurface() {
 {"\n"}
 </div>
 {"\n"}
-</div>
+</dialog>
 {"\n"}
     </>;
 }
