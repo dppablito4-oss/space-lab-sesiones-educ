@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="app-build" content="121da3a491d08d67">
+    <meta name="app-build" content="e75b620a5d1ab01f">
     <script defer src="js/app-update.js?v=7eef37cfd0a2"></script>
     <script src="js/theme.js?v=506a9fb17f0c"></script>
 
@@ -73,7 +73,7 @@
         }
 
         body {
-            font-family: 'Outfit', sans-serif;
+            font-family: 'Source Sans 3', sans-serif;
             background-color: var(--bg);
             color: var(--text-main);
             min-height: 100vh;
@@ -126,7 +126,7 @@
         }
 
         /* Auroras de fondo / Orbes cósmicos */
-        .glow-orb-1 {
+        .glow-orb-1 { display: none;
             position: absolute;
             top: 10%; left: 15%;
             width: 450px; height: 450px;
@@ -137,7 +137,7 @@
             animation: driftOrb1 20s infinite ease-in-out;
         }
 
-        .glow-orb-2 {
+        .glow-orb-2 { display: none;
             position: absolute;
             bottom: 10%; right: 15%;
             width: 450px; height: 450px;
@@ -169,8 +169,8 @@
         /* Tarjeta de Cristal Glassmorphism con bordes brillantes */
         .card {
             background: var(--card-bg);
-            backdrop-filter: blur(25px);
-            -webkit-backdrop-filter: blur(25px);
+            
+            -webkit-
             border: 1px solid rgba(255, 255, 255, 0.05);
             border-radius: 32px;
             padding: 50px 45px;
@@ -196,15 +196,14 @@
         }
 
         h1 {
-            font-family: 'Space Grotesk', sans-serif;
+            font-family: 'Bricolage Grotesque', sans-serif;
             font-size: 3rem;
             font-weight: 700;
             margin-bottom: 8px;
             letter-spacing: -0.04em;
-            background: linear-gradient(90deg, #22d3ee, #06b6d4, #3b82f6, #6366f1);
+            color: var(--color-foreground, #181A17);
             background-size: 200% auto;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            
             animation: shineText 6s linear infinite;
         }
 
@@ -215,7 +214,7 @@
         .version {
             font-size: 0.85rem;
             color: var(--cyan);
-            font-family: 'Fira Code', monospace;
+            font-family: 'JetBrains Mono', monospace;
             margin-bottom: 25px;
             display: inline-block;
             background: rgba(6, 182, 212, 0.08);
@@ -239,13 +238,13 @@
             align-items: center;
             justify-content: center;
             gap: 12px;
-            font-family: 'Fira Code', monospace;
+            font-family: 'JetBrains Mono', monospace;
             color: #ffffff;
             text-decoration: none;
             font-size: 1.15rem;
             font-weight: 600;
             padding: 18px 36px;
-            background: linear-gradient(135deg, #0891b2 0%, #0284c7 50%, #2563eb 100%);
+            background: var(--color-primary, #0F5C4A);
             background-size: 200% auto;
             border: none;
             border-radius: 16px;
@@ -314,7 +313,7 @@
         .terminal-dot.green { background: #10b981; }
 
         .terminal-title {
-            font-family: 'Fira Code', monospace;
+            font-family: 'JetBrains Mono', monospace;
             font-size: 0.75rem;
             color: #64748b;
             margin-left: 10px;
@@ -322,7 +321,7 @@
 
         .terminal-body {
             padding: 20px;
-            font-family: 'Consolas', 'Fira Code', monospace;
+            font-family: 'JetBrains Mono', monospace;
             font-size: 0.85rem;
             line-height: 1.6;
             color: #cbd5e1;
@@ -351,7 +350,7 @@
         }
 
         .steps-title {
-            font-family: 'Space Grotesk', sans-serif;
+            font-family: 'Bricolage Grotesque', sans-serif;
             font-size: 1.25rem;
             font-weight: 600;
             color: #ffffff;
@@ -385,7 +384,7 @@
         }
 
         .step-num {
-            font-family: 'Fira Code', monospace;
+            font-family: 'JetBrains Mono', monospace;
             background: rgba(6, 182, 212, 0.1);
             color: var(--cyan);
             border: 1px solid rgba(6, 182, 212, 0.25);
@@ -490,9 +489,9 @@
             }
         }
     </style>
-    <link rel="stylesheet" href="css/mobile-app-theme.css?v=bde0f355da60">
+    <link rel="stylesheet" href="css/mobile-app-theme.css?v=8b8650e59418">
     <link rel="stylesheet" href="css/app-theme.css?v=99df42310165">
-    <link rel="stylesheet" href="css/impeccable-world.css?v=641648d420d9">
+    <link rel="stylesheet" href="css/impeccable-world.css?v=acd86f60d7ea">
 </head>
 <body class="downloads-page">
 <div id="standalone-root" data-page="Downloads">
