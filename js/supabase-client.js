@@ -278,6 +278,17 @@ window.SupabaseClient = (() => {
      * Invokes an authenticated Edge Function. Provider keys always remain in
      * Supabase secrets and are never requested from or exposed to the browser.
      */
+    let activeAiRequests = 0;
+    if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+        window.addEventListener('beforeunload', (event) => {
+            if (activeAiRequests > 0) {
+                event.preventDefault();
+                event.returnValue = 'Hay una generación de IA en curso. Si cierras esta pestaña ahora, perderás el resultado generado.';
+                return event.returnValue;
+            }
+        });
+    }
+
     async function invokeFunction(functionName, body) {
         if (!supabase) throw new Error('No se pudo conectar con Supabase.');
         const ownerId = getSessionUserSync()?.id || null;
@@ -287,6 +298,8 @@ window.SupabaseClient = (() => {
         if (!session) throw new Error('Debes iniciar sesión para usar las funciones de IA.');
         if (!ownerId || session.user?.id !== ownerId) throw new Error('La cuenta cambió. Inténtalo nuevamente.');
 
+        const trackAiGeneration = functionName === 'ai-gateway' && body?.action !== 'capabilities';
+        if (trackAiGeneration) activeAiRequests += 1;
         try {
             const { data, error } = await supabase.functions.invoke(functionName, { body });
             if (getSessionUserSync()?.id !== ownerId) throw new Error('La cuenta cambió. Se descartó la respuesta anterior.');
@@ -308,6 +321,7 @@ window.SupabaseClient = (() => {
             }
             return data;
         } finally {
+            if (trackAiGeneration) activeAiRequests = Math.max(0, activeAiRequests - 1);
             refreshAiCreditBalance().catch(() => {});
         }
     }
