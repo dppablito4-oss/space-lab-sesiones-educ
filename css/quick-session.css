@@ -71,3 +71,147 @@ body.session-quick-mode #quick-title-3 { font-size: clamp(1.25rem, 2vw, 1.6rem);
     .quick-navigation .btn { min-height: 44px; }
     #quick-session { min-width: 0; }
 }
+
+/* ============================================================================
+   Edición Índigo Académico & Negro Puro (#000000) — Jerarquía y Secuencia
+   ============================================================================ */
+
+/* 1. Landing: cuadrícula arquitectónica sutil, hoja A4 con profundidad y tarjetas de prueba */
+.landing-view .landing-intro {
+    background-image:
+        linear-gradient(to right, var(--sl-grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--sl-grid-line) 1px, transparent 1px);
+    background-size: 36px 36px;
+}
+
+.landing-view .landing-proof-strip > div {
+    background: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    box-shadow: var(--shadow-xs);
+}
+
+.landing-view .landing-proof-strip dt {
+    color: var(--color-primary);
+}
+
+.landing-view .landing-document-desk {
+    background: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    box-shadow: var(--shadow-lg);
+}
+
+.landing-view .landing-document header {
+    border-bottom: 2px solid #1B3168;
+}
+
+.landing-view .landing-document header p,
+.landing-view .landing-document-meta dt {
+    color: #3E4B63;
+}
+
+.landing-view .landing-document-sequence,
+.landing-view .landing-document-sequence > div {
+    border-color: #CFD6E6;
+}
+
+/* Banda editorial oscura de contraste para Motor Local */
+.landing-view #motor-local.landing-band {
+    background: var(--sl-band-dark);
+    color: var(--sl-band-dark-fg);
+    border-block: 1px solid var(--sl-band-dark-border);
+}
+
+.landing-view #motor-local h2,
+.landing-view #motor-local h3,
+.landing-view #motor-local strong {
+    color: var(--sl-band-dark-fg);
+}
+
+.landing-view #motor-local p,
+.landing-view #motor-local li {
+    color: var(--sl-band-dark-muted);
+}
+
+/* 2. Mi espacio (Home): encabezado editorial oscuro de continuidad y tarjetas jerárquicas */
+#home-view .home-welcome {
+    background: var(--sl-band-dark);
+    color: var(--sl-band-dark-fg);
+    border: 1px solid var(--sl-band-dark-border);
+    border-radius: 16px;
+    padding: clamp(22px, 3vw, 32px);
+    box-shadow: var(--shadow-md);
+}
+
+#home-view .home-welcome h1 {
+    color: var(--sl-band-dark-fg);
+}
+
+#home-view .home-welcome-copy > p {
+    color: var(--sl-band-dark-muted);
+}
+
+#home-view .home-summary > div {
+    background: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    box-shadow: var(--shadow-xs);
+}
+
+/* 3. Modo oscuro en Negro Puro (#000000): módulos elevados, bordes nítidos y controles táctiles */
+html[data-theme="dark"] body,
+html[data-theme="dark"] .landing-view,
+html[data-theme="dark"] #home-view {
+    background-color: #000000;
+}
+
+html[data-theme="dark"] .landing-navbar,
+html[data-theme="dark"] .home-header,
+html[data-theme="dark"] .app-header {
+    background-color: #0B0B0E;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .workspace-card,
+html[data-theme="dark"] .panel-card,
+html[data-theme="dark"] .ai-model-card,
+html[data-theme="dark"] .home-session-card,
+html[data-theme="dark"] .home-plan-card,
+html[data-theme="dark"] dialog {
+    background-color: #0B0B0E;
+    border-color: rgba(255, 255, 255, 0.14);
+}
+
+html[data-theme="dark"] input:not([type="checkbox"]):not([type="radio"]),
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea {
+    background-color: #141419;
+    border-color: rgba(255, 255, 255, 0.18);
+    color: #F8FAFC;
+}
+
+html[data-theme="dark"] input:focus,
+html[data-theme="dark"] select:focus,
+html[data-theme="dark"] textarea:focus {
+    border-color: #6C95FF;
+}
+
+html[data-theme="dark"] .btn-primary,
+html[data-theme="dark"] #btn-generate {
+    box-shadow: 0 6px 18px -6px rgba(108, 149, 255, 0.45) !important;
+}
+
+html[data-theme="dark"] .btn-secondary {
+    background: #141419 !important;
+    border-color: rgba(255, 255, 255, 0.18) !important;
+    color: #F8FAFC !important;
+}
+
+html[data-theme="dark"] .btn-secondary:not(:disabled):hover {
+    background: #1E1E26 !important;
+    border-color: rgba(255, 255, 255, 0.30) !important;
+}
