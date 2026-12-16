@@ -56,7 +56,10 @@ def run():
                     page.get_by_role('button',name='Mi espacio',exact=True).click()
                     page.locator('#home-view').wait_for(state='visible')
                     assert not page.locator('.sl-app').count()
-                    page.locator('[data-home-action="new-session"]').first.click()
+                    if width < 800:
+                        page.locator('#home-new-session').click()
+                    else:
+                        page.get_by_role('button',name='Nueva sesión',exact=True).click()
                     page.locator('.sl-app').wait_for()
                     assert page.locator('#react-step-heading').inner_text()=='Cuéntanos sobre tu clase'
                     if width<800:page.get_by_role('button',name='Abrir navegación').click()
@@ -70,10 +73,12 @@ def run():
                     page.locator('[data-planning-action="save"]').click()
                     page.locator('#planning-notice').filter(has_text='Borrador guardado').wait_for()
                     if width<800:page.get_by_role('button',name='Abrir navegación').click()
-                    page.get_by_role('button',name='Crear sesión',exact=True).click()
+                    page.get_by_role('button',name='Nueva sesión',exact=True).click()
                     page.locator('.sl-main').wait_for()
                     page.get_by_role('button',name='Modo avanzado',exact=True).click()
-                    page.get_by_role('button',name='Volver al generador').click()
+                    if width <= 800:
+                        page.get_by_role('button', name='Abrir navegación').click()
+                    page.get_by_role('button', name='Volver al asistente').click()
                     page.locator('.sl-main').wait_for()
                     assert not errors,errors
                     page.close()

@@ -190,8 +190,7 @@
     margin-top: 28px;
 }
 
-.home-primary-button,
-.home-secondary-button {
+.home-primary-button {
     min-height: 46px;
     padding-inline: 18px;
 }
@@ -997,4 +996,41 @@
     .home-tool-action .ui-icon {
         transition: none;
     }
+}
+
+/* Mi espacio */
+#home-view { background: var(--color-background); color: var(--color-foreground); }
+#home-view .home-header { display: flex; justify-content: space-between; min-height: 64px; padding: 8px clamp(16px, 3vw, 36px); background: var(--color-card); border-color: var(--color-border); }
+.home-context { font-size: 1rem; font-weight: 700; }
+#home-view .home-account { display: flex; align-items: center; gap: 8px; }
+.home-account-menu > summary { display: flex; gap: 8px; max-width: min(50vw, 220px); }
+#home-account-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#home-view .home-account-avatar { display: grid; place-items: center; width: 30px; height: 30px; min-width: 30px; border: 0; border-radius: 6px; background: var(--color-primary-dim); color: var(--color-primary-dim-text); }
+#home-view .home-main { width: min(1024px, 100% - clamp(32px, 7vw, 80px)); padding: clamp(28px, 5vw, 66px) 0 64px; }
+#home-view .home-welcome { display: block; background: none; }
+#home-view .home-welcome h1 { font-size: clamp(2.2rem, 4vw, 3.4rem); line-height: 1.08; color: var(--color-foreground); font-weight: 730; letter-spacing: -.035em; }
+#home-view .home-welcome p { color: var(--color-muted-foreground); font-size: 1.06rem; margin-block: 12px; }
+#home-view .home-primary-actions { gap: 8px; margin-top: 16px; }
+.home-primary-actions .btn { min-height: 44px; }
+body[data-workspace-nav] .home-fallback-nav { display: none; }
+#home-view .home-summary { margin: 28px 0 0; padding: 14px 16px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; background: var(--color-card); border: 1px solid var(--color-border); border-radius: 8px; }
+.home-summary > div:not(:first-child) { border-inline-start: 1px solid var(--color-border); padding-inline-start: clamp(10px, 2vw, 26px); }
+.home-summary dt { color: var(--color-muted-foreground); font-size: .94rem; line-height: 1.2; }
+.home-summary dd { font: 680 clamp(1.12rem, 2.3vw, 1.75rem)/1.3 var(--sl-font-display); margin-top: 6px; overflow-wrap: anywhere; }
+#home-view .home-section { margin-top: 32px; }
+#home-view .home-section-heading h2 { color: var(--color-foreground); font-size: 1.55rem; }
+#home-view .home-session-item { background: var(--color-card); border: 1px solid var(--color-border); border-radius: 8px; }
+#home-view .home-empty-sessions { background: var(--color-card); padding: 28px 20px; border: 1px solid var(--color-border); border-radius: 8px; }
+.home-plan-current-badge { color: var(--color-primary-dim-text); }
+.home-plan-card-featured:not(.is-current) { background: var(--color-card-surface); border-color: var(--color-border); }
+@media (min-width: 801px) {
+    body[data-workspace-nav] #home-view .home-primary-button { display: none; }
+}
+@media (max-width: 800px) {
+    body[data-workspace-nav] #home-view .home-header { padding-inline-start: 62px; }
+    .home-account-menu .btn { min-height: 44px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    #home-view:not(.hidden) .home-welcome-copy { animation: home-heading-enter 220ms var(--sl-ease) both; }
+    @keyframes home-heading-enter { from { opacity: .6; transform: translateY(4px); } }
 }

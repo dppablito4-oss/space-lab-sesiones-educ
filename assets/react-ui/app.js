@@ -2452,7 +2452,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 				return e();
 			});
 		};
-	}, Fa = t.unstable_scheduleCallback, Ia = t.unstable_NormalPriority, F = {
+	}, Fa = t.unstable_scheduleCallback, Ia = t.unstable_NormalPriority, La = {
 		$$typeof: E,
 		Consumer: null,
 		Provider: null,
@@ -2460,19 +2460,19 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		_currentValue2: null,
 		_threadCount: 0
 	};
-	function La() {
+	function Ra() {
 		return {
 			controller: new Pa(),
 			data: /* @__PURE__ */ new Map(),
 			refCount: 0
 		};
 	}
-	function Ra(e) {
+	function za(e) {
 		e.refCount--, e.refCount === 0 && Fa(Ia, function() {
 			e.controller.abort();
 		});
 	}
-	function za(e, t) {
+	function Ba(e, t) {
 		if (e.pendingLanes & 4194048) {
 			var n = e.transitionTypes;
 			for (n === null && (n = e.transitionTypes = []), e = 0; e < t.length; e++) {
@@ -2481,16 +2481,16 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			}
 		}
 	}
-	var Ba = null;
-	function Va(e) {
+	var Va = null;
+	function Ha(e) {
 		var t = e.transitionTypes;
 		return e.transitionTypes = null, t;
 	}
-	var Ha = null, Ua = 0, Wa = 0, Ga = null;
-	function Ka(e, t) {
-		if (Ha === null) {
-			var n = Ha = [];
-			Ua = 0, Wa = Pf(), Ga = {
+	var Ua = null, Wa = 0, Ga = 0, Ka = null;
+	function qa(e, t) {
+		if (Ua === null) {
+			var n = Ua = [];
+			Wa = 0, Ga = Pf(), Ka = {
 				status: "pending",
 				value: void 0,
 				then: function(e) {
@@ -2498,17 +2498,17 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 				}
 			};
 		}
-		return Ua++, t.then(qa, qa), t;
+		return Wa++, t.then(Ja, Ja), t;
 	}
-	function qa() {
-		if (--Ua === 0 && (Ba = null, Ha !== null)) {
-			Ga !== null && (Ga.status = "fulfilled");
-			var e = Ha;
-			Ha = null, Wa = 0, Ga = null;
+	function Ja() {
+		if (--Wa === 0 && (Va = null, Ua !== null)) {
+			Ka !== null && (Ka.status = "fulfilled");
+			var e = Ua;
+			Ua = null, Ga = 0, Ka = null;
 			for (var t = 0; t < e.length; t++) (0, e[t])();
 		}
 	}
-	function Ja(e, t) {
+	function Ya(e, t) {
 		var n = [], r = {
 			status: "pending",
 			value: null,
@@ -2524,44 +2524,44 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			for (r.status = "rejected", r.reason = e, e = 0; e < n.length; e++) (0, n[e])(void 0);
 		}), r;
 	}
-	var Ya = D.S;
+	var Xa = D.S;
 	D.S = function(e, t) {
-		if (gd = Ye(), typeof t == "object" && t && typeof t.then == "function" && Ka(e, t), Ba !== null) for (var n = bf; n !== null;) za(n, Ba), n = n.next;
+		if (gd = Ye(), typeof t == "object" && t && typeof t.then == "function" && qa(e, t), Va !== null) for (var n = bf; n !== null;) Ba(n, Va), n = n.next;
 		if (n = e.types, n !== null) {
-			for (var r = bf; r !== null;) za(r, n), r = r.next;
-			if (Wa !== 0) {
-				r = Ba, r === null && (r = Ba = []);
+			for (var r = bf; r !== null;) Ba(r, n), r = r.next;
+			if (Ga !== 0) {
+				r = Va, r === null && (r = Va = []);
 				for (var i = 0; i < n.length; i++) {
 					var a = n[i];
 					r.indexOf(a) === -1 && r.push(a);
 				}
 			}
 		}
-		Ya !== null && Ya(e, t);
+		Xa !== null && Xa(e, t);
 	};
-	var Xa = De(null);
-	function Za() {
-		var e = Xa.current;
+	var Za = De(null);
+	function Qa() {
+		var e = Za.current;
 		return e === null ? K.pooledCache : e;
 	}
-	function Qa(e, t) {
-		t === null ? k(Xa, Xa.current) : k(Xa, t.pool);
+	function $a(e, t) {
+		t === null ? k(Za, Za.current) : k(Za, t.pool);
 	}
-	function $a() {
-		var e = Za();
+	function eo() {
+		var e = Qa();
 		return e === null ? null : {
-			parent: F._currentValue,
+			parent: La._currentValue,
 			pool: e
 		};
 	}
-	var eo = Error(i(460)), to = Error(i(474)), no = Error(i(542)), ro = { then: function() {} };
-	function io(e) {
+	var to = Error(i(460)), no = Error(i(474)), ro = Error(i(542)), io = { then: function() {} };
+	function ao(e) {
 		return e = e.status, e === "fulfilled" || e === "rejected";
 	}
-	function ao(e, t, n) {
+	function oo(e, t, n) {
 		switch (n = e[n], n === void 0 ? e.push(t) : n !== t && (t.then(En, En), t = n), t.status) {
 			case "fulfilled": return t.value;
-			case "rejected": throw e = t.reason, lo(e), e === void 0 && !("reason" in t) ? Error(i(600)) : e;
+			case "rejected": throw e = t.reason, uo(e), e === void 0 && !("reason" in t) ? Error(i(600)) : e;
 			default:
 				if (typeof t.status == "string") t.then(En, En);
 				else {
@@ -2580,40 +2580,40 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 				}
 				switch (t.status) {
 					case "fulfilled": return t.value;
-					case "rejected": throw e = t.reason, lo(e), e;
+					case "rejected": throw e = t.reason, uo(e), e;
 				}
-				throw so = t, eo;
+				throw co = t, to;
 		}
 	}
-	function oo(e) {
+	function so(e) {
 		try {
 			var t = e._init;
 			return t(e._payload);
 		} catch (e) {
-			throw typeof e == "object" && e && typeof e.then == "function" ? (so = e, eo) : e;
+			throw typeof e == "object" && e && typeof e.then == "function" ? (co = e, to) : e;
 		}
 	}
-	var so = null;
-	function co() {
-		if (so === null) throw Error(i(459));
-		var e = so;
-		return so = null, e;
+	var co = null;
+	function lo() {
+		if (co === null) throw Error(i(459));
+		var e = co;
+		return co = null, e;
 	}
-	function lo(e) {
-		if (e === eo || e === no) throw Error(i(483));
+	function uo(e) {
+		if (e === to || e === ro) throw Error(i(483));
 	}
-	var uo = null, fo = 0;
-	function po(e) {
-		var t = fo;
-		return fo += 1, uo === null && (uo = []), ao(uo, e, t);
-	}
-	function mo(e, t) {
-		t = t.props.ref, e.ref = t === void 0 ? null : t;
+	var fo = null, po = 0;
+	function mo(e) {
+		var t = po;
+		return po += 1, fo === null && (fo = []), oo(fo, e, t);
 	}
 	function ho(e, t) {
+		t = t.props.ref, e.ref = t === void 0 ? null : t;
+	}
+	function go(e, t) {
 		throw t.$$typeof === ie ? Error(i(525)) : (e = Object.prototype.toString.call(t), Error(i(31, e === "[object Object]" ? "object with keys {" + Object.keys(t).join(", ") + "}" : e)));
 	}
-	function go(e) {
+	function _o(e) {
 		function t(t, n) {
 			if (e) {
 				var r = t.deletions;
@@ -2643,7 +2643,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		}
 		function l(e, t, n, r) {
 			var i = n.type;
-			return i === w ? (e = d(e, t, n.props.children, r, n.key), mo(e, n), e) : t !== null && (t.elementType === i || typeof i == "object" && i && i.$$typeof === pe && oo(i) === t.type) ? (t = a(t, n.props), mo(t, n), t.return = e, t) : (t = Ui(n.type, n.key, n.props, null, e.mode, r), mo(t, n), t.return = e, t);
+			return i === w ? (e = d(e, t, n.props.children, r, n.key), ho(e, n), e) : t !== null && (t.elementType === i || typeof i == "object" && i && i.$$typeof === pe && so(i) === t.type) ? (t = a(t, n.props), ho(t, n), t.return = e, t) : (t = Ui(n.type, n.key, n.props, null, e.mode, r), ho(t, n), t.return = e, t);
 		}
 		function u(e, t, n, r) {
 			return t === null || t.tag !== 4 || t.stateNode.containerInfo !== n.containerInfo || t.stateNode.implementation !== n.implementation ? (t = qi(n, e.mode, r), t.return = e, t) : (t = a(t, n.children || []), t.return = e, t);
@@ -2655,14 +2655,14 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			if (typeof t == "string" && t !== "" || typeof t == "number" || typeof t == "bigint") return t = Gi("" + t, e.mode, n), t.return = e, t;
 			if (typeof t == "object" && t) {
 				switch (t.$$typeof) {
-					case ae: return n = Ui(t.type, t.key, t.props, null, e.mode, n), mo(n, t), n.return = e, n;
+					case ae: return n = Ui(t.type, t.key, t.props, null, e.mode, n), ho(n, t), n.return = e, n;
 					case oe: return t = qi(t, e.mode, n), t.return = e, t;
-					case pe: return t = oo(t), f(e, t, n);
+					case pe: return t = so(t), f(e, t, n);
 				}
 				if (Ce(t) || be(t)) return t = Wi(t, e.mode, n, null), t.return = e, t;
-				if (typeof t.then == "function") return f(e, po(t), n);
+				if (typeof t.then == "function") return f(e, mo(t), n);
 				if (t.$$typeof === E) return f(e, Ma(e, t), n);
-				ho(e, t);
+				go(e, t);
 			}
 			return null;
 		}
@@ -2673,12 +2673,12 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 				switch (n.$$typeof) {
 					case ae: return n.key === i ? l(e, t, n, r) : null;
 					case oe: return n.key === i ? u(e, t, n, r) : null;
-					case pe: return n = oo(n), p(e, t, n, r);
+					case pe: return n = so(n), p(e, t, n, r);
 				}
 				if (Ce(n) || be(n)) return i === null ? d(e, t, n, r, null) : null;
-				if (typeof n.then == "function") return p(e, t, po(n), r);
+				if (typeof n.then == "function") return p(e, t, mo(n), r);
 				if (n.$$typeof === E) return p(e, t, Ma(e, n), r);
-				ho(e, n);
+				go(e, n);
 			}
 			return null;
 		}
@@ -2688,12 +2688,12 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 				switch (r.$$typeof) {
 					case ae: return e = e.get(r.key === null ? n : r.key) || null, l(t, e, r, i);
 					case oe: return e = e.get(r.key === null ? n : r.key) || null, u(t, e, r, i);
-					case pe: return r = oo(r), m(e, t, n, r, i);
+					case pe: return r = so(r), m(e, t, n, r, i);
 				}
 				if (Ce(r) || be(r)) return e = e.get(n) || null, d(t, e, r, i, null);
-				if (typeof r.then == "function") return m(e, t, n, po(r), i);
+				if (typeof r.then == "function") return m(e, t, n, mo(r), i);
 				if (r.$$typeof === E) return m(e, t, n, Ma(t, r), i);
-				ho(t, r);
+				go(t, r);
 			}
 			return null;
 		}
@@ -2747,11 +2747,11 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 								if (r.key === l) {
 									if (l = o.type, l === w) {
 										if (r.tag === 7) {
-											n(e, r.sibling), c = a(r, o.props.children), mo(c, o), c.return = e, e = c;
+											n(e, r.sibling), c = a(r, o.props.children), ho(c, o), c.return = e, e = c;
 											break a;
 										}
-									} else if (r.elementType === l || typeof l == "object" && l && l.$$typeof === pe && oo(l) === r.type) {
-										n(e, r.sibling), c = a(r, o.props), mo(c, o), c.return = e, e = c;
+									} else if (r.elementType === l || typeof l == "object" && l && l.$$typeof === pe && so(l) === r.type) {
+										n(e, r.sibling), c = a(r, o.props), ho(c, o), c.return = e, e = c;
 										break a;
 									}
 									n(e, r);
@@ -2759,7 +2759,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 								}
 								t(e, r), r = r.sibling;
 							}
-							o.type === w ? (c = Wi(o.props.children, e.mode, c, o.key), mo(c, o), c.return = e, e = c) : (c = Ui(o.type, o.key, o.props, null, e.mode, c), mo(c, o), c.return = e, e = c);
+							o.type === w ? (c = Wi(o.props.children, e.mode, c, o.key), ho(c, o), c.return = e, e = c) : (c = Ui(o.type, o.key, o.props, null, e.mode, c), ho(c, o), c.return = e, e = c);
 						}
 						return s(e);
 					case oe:
@@ -2778,33 +2778,33 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 							c = qi(o, e.mode, c), c.return = e, e = c;
 						}
 						return s(e);
-					case pe: return o = oo(o), _(e, r, o, c);
+					case pe: return o = so(o), _(e, r, o, c);
 				}
 				if (Ce(o)) return h(e, r, o, c);
 				if (be(o)) {
 					if (l = be(o), typeof l != "function") throw Error(i(150));
 					return o = l.call(o), g(e, r, o, c);
 				}
-				if (typeof o.then == "function") return _(e, r, po(o), c);
+				if (typeof o.then == "function") return _(e, r, mo(o), c);
 				if (o.$$typeof === E) return _(e, r, Ma(e, o), c);
-				ho(e, o);
+				go(e, o);
 			}
 			return typeof o == "string" && o !== "" || typeof o == "number" || typeof o == "bigint" ? (o = "" + o, r !== null && r.tag === 6 ? (n(e, r.sibling), c = a(r, o), c.return = e, e = c) : (n(e, r), c = Gi(o, e.mode, c), c.return = e, e = c), s(e)) : n(e, r);
 		}
 		return function(e, t, n, r) {
 			try {
-				fo = 0;
+				po = 0;
 				var i = _(e, t, n, r);
-				return uo = null, i;
+				return fo = null, i;
 			} catch (t) {
-				if (t === eo || t === no) throw t;
+				if (t === to || t === ro) throw t;
 				var a = zi(29, t, null, e.mode);
 				return a.lanes = r, a.return = e, a;
 			}
 		};
 	}
-	var _o = go(!0), vo = go(!1), yo = !1;
-	function bo(e) {
+	var vo = _o(!0), yo = _o(!1), bo = !1;
+	function xo(e) {
 		e.updateQueue = {
 			baseState: e.memoizedState,
 			firstBaseUpdate: null,
@@ -2817,7 +2817,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			callbacks: null
 		};
 	}
-	function xo(e, t) {
+	function So(e, t) {
 		e = e.updateQueue, t.updateQueue === e && (t.updateQueue = {
 			baseState: e.baseState,
 			firstBaseUpdate: e.firstBaseUpdate,
@@ -2826,7 +2826,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			callbacks: null
 		});
 	}
-	function So(e) {
+	function Co(e) {
 		return {
 			lane: e,
 			tag: 0,
@@ -2835,7 +2835,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			next: null
 		};
 	}
-	function Co(e, t, n) {
+	function wo(e, t, n) {
 		var r = e.updateQueue;
 		if (r === null) return null;
 		if (r = r.shared, G & 2) {
@@ -2844,13 +2844,13 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		}
 		return Mi(e, r, t, n), Ii(e);
 	}
-	function wo(e, t, n) {
+	function To(e, t, n) {
 		if (t = t.updateQueue, t !== null && (t = t.shared, n & 4194048)) {
 			var r = t.lanes;
 			r &= e.pendingLanes, n |= r, t.lanes = n, Ct(e, n);
 		}
 	}
-	function To(e, t) {
+	function Eo(e, t) {
 		var n = e.updateQueue, r = e.alternate;
 		if (r !== null && (r = r.updateQueue, n === r)) {
 			var i = null, a = null;
@@ -2876,17 +2876,17 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			}, e.updateQueue = n;
 		} else e = n.lastBaseUpdate, e === null ? n.firstBaseUpdate = t : e.next = t, n.lastBaseUpdate = t;
 	}
-	var Eo = !1;
-	function Do() {
-		if (Eo) {
-			var e = Ga;
+	var Do = !1;
+	function Oo() {
+		if (Do) {
+			var e = Ka;
 			if (e !== null) throw e;
 		}
 	}
-	function Oo(e, t, n, r) {
-		Eo = !1;
+	function ko(e, t, n, r) {
+		Do = !1;
 		var i = e.updateQueue;
-		yo = !1;
+		bo = !1;
 		var a = i.firstBaseUpdate, o = i.lastBaseUpdate, s = i.shared.pending;
 		if (s !== null) {
 			i.shared.pending = null;
@@ -2901,7 +2901,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			do {
 				var f = s.lane & -536870913, p = f !== s.lane;
 				if (p ? (J & f) === f : (r & f) === f) {
-					f !== 0 && f === Wa && (Eo = !0), u !== null && (u = u.next = {
+					f !== 0 && f === Ga && (Do = !0), u !== null && (u = u.next = {
 						lane: 0,
 						tag: s.tag,
 						payload: s.payload,
@@ -2925,7 +2925,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 								if (m = h.payload, f = typeof m == "function" ? m.call(g, d, f) : m, f == null) break a;
 								d = C({}, d, f);
 								break a;
-							case 2: yo = !0;
+							case 2: bo = !0;
 						}
 					}
 					f = s.callback, f !== null && (e.flags |= 64, p && (e.flags |= 8192), p = i.callbacks, p === null ? i.callbacks = [f] : p.push(f));
@@ -2944,49 +2944,49 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			u === null && (c = d), i.baseState = c, i.firstBaseUpdate = l, i.lastBaseUpdate = u, a === null && (i.shared.lanes = 0), sd |= o, e.lanes = o, e.memoizedState = d;
 		}
 	}
-	function ko(e, t) {
+	function Ao(e, t) {
 		if (typeof e != "function") throw Error(i(191, e));
 		e.call(t);
 	}
-	function Ao(e, t) {
+	function jo(e, t) {
 		var n = e.callbacks;
-		if (n !== null) for (e.callbacks = null, e = 0; e < n.length; e++) ko(n[e], t);
+		if (n !== null) for (e.callbacks = null, e = 0; e < n.length; e++) Ao(n[e], t);
 	}
-	var jo = De(null), Mo = De(0);
-	function No(e, t) {
-		e = ad, k(Mo, e), k(jo, t), ad = e | t.baseLanes;
-	}
-	function Po() {
-		k(Mo, ad), k(jo, jo.current);
+	var Mo = De(null), No = De(0);
+	function Po(e, t) {
+		e = ad, k(No, e), k(Mo, t), ad = e | t.baseLanes;
 	}
 	function Fo() {
-		ad = Mo.current, Oe(jo), Oe(Mo);
+		k(No, ad), k(Mo, Mo.current);
 	}
-	var Io = De(null), Lo = null;
-	function Ro(e) {
-		var t = e.alternate;
-		k(Uo, Uo.current & 1), k(Io, e), Lo === null && (t === null || jo.current !== null || t.memoizedState !== null) && (Lo = e);
+	function Io() {
+		ad = No.current, Oe(Mo), Oe(No);
 	}
+	var Lo = De(null), Ro = null;
 	function zo(e) {
-		k(Uo, Uo.current), k(Io, e), Lo === null && (Lo = e);
+		var t = e.alternate;
+		k(F, F.current & 1), k(Lo, e), Ro === null && (t === null || Mo.current !== null || t.memoizedState !== null) && (Ro = e);
 	}
 	function Bo(e) {
-		e.tag === 22 ? (k(Uo, Uo.current), k(Io, e), Lo === null && (Lo = e)) : Vo();
+		k(F, F.current), k(Lo, e), Ro === null && (Ro = e);
 	}
-	function Vo() {
-		k(Uo, Uo.current), k(Io, Io.current);
+	function Vo(e) {
+		e.tag === 22 ? (k(F, F.current), k(Lo, e), Ro === null && (Ro = e)) : Ho();
 	}
-	function Ho(e) {
-		Oe(Io), Lo === e && (Lo = null), Oe(Uo);
+	function Ho() {
+		k(F, F.current), k(Lo, Lo.current);
 	}
-	var Uo = De(0);
+	function Uo(e) {
+		Oe(Lo), Ro === e && (Ro = null), Oe(F);
+	}
+	var F = De(0);
 	function Wo(e, t) {
-		k(Io, Io.current), k(Uo, t);
+		k(Lo, Lo.current), k(F, t);
 	}
 	function Go(e) {
-		Oe(Uo), Oe(Io), Lo === e && (Lo = null);
+		Oe(F), Oe(Lo), Ro === e && (Ro = null);
 	}
-	function I(e) {
+	function Ko(e) {
 		for (var t = e; t !== null;) {
 			if (t.tag === 13) {
 				var n = t.memoizedState;
@@ -3006,59 +3006,59 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		}
 		return null;
 	}
-	var Ko = 0, L = null, R = null, z = null, qo = !1, Jo = !1, Yo = !1, Xo = 0, Zo = 0, Qo = null, $o = 0;
-	function B() {
+	var qo = 0, I = null, L = null, R = null, Jo = !1, Yo = !1, Xo = !1, Zo = 0, Qo = 0, $o = null, es = 0;
+	function z() {
 		throw Error(i(321));
 	}
-	function es(e, t) {
+	function ts(e, t) {
 		if (t === null) return !1;
 		for (var n = 0; n < t.length && n < e.length; n++) if (!Yr(e[n], t[n])) return !1;
 		return !0;
 	}
-	function ts(e, t, n, r, i, a) {
-		return Ko = a, L = t, t.memoizedState = null, t.updateQueue = null, t.lanes = 0, D.H = e === null || e.memoizedState === null ? _c : vc, Yo = !1, a = n(r, i), Yo = !1, Jo && (a = rs(t, n, r, i)), ns(e), a;
+	function ns(e, t, n, r, i, a) {
+		return qo = a, I = t, t.memoizedState = null, t.updateQueue = null, t.lanes = 0, D.H = e === null || e.memoizedState === null ? _c : vc, Xo = !1, a = n(r, i), Xo = !1, Yo && (a = is(t, n, r, i)), rs(e), a;
 	}
-	function ns(e) {
+	function rs(e) {
 		D.H = gc;
-		var t = R !== null && R.next !== null;
-		if (Ko = 0, z = R = L = null, qo = !1, Zo = 0, Qo = null, t) throw Error(i(300));
+		var t = L !== null && L.next !== null;
+		if (qo = 0, R = L = I = null, Jo = !1, Qo = 0, $o = null, t) throw Error(i(300));
 		e === null || Fc || (e = e.dependencies, e !== null && ka(e) && (Fc = !0));
 	}
-	function rs(e, t, n, r) {
-		L = e;
+	function is(e, t, n, r) {
+		I = e;
 		var a = 0;
 		do {
-			if (Jo && (Qo = null), Zo = 0, Jo = !1, 25 <= a) throw Error(i(301));
-			if (a += 1, z = R = null, e.updateQueue != null) {
+			if (Yo && ($o = null), Qo = 0, Yo = !1, 25 <= a) throw Error(i(301));
+			if (a += 1, R = L = null, e.updateQueue != null) {
 				var o = e.updateQueue;
 				o.lastEffect = null, o.events = null, o.stores = null, o.memoCache != null && (o.memoCache.index = 0);
 			}
 			D.H = yc, o = t(n, r);
-		} while (Jo);
+		} while (Yo);
 		return o;
 	}
-	function is() {
-		var e = D.H, t = e.useState()[0];
-		return t = typeof t.then == "function" ? us(t) : t, e = e.useState()[0], (R === null ? null : R.memoizedState) !== e && (L.flags |= 1024), t;
-	}
 	function as() {
-		var e = Xo !== 0;
-		return Xo = 0, e;
+		var e = D.H, t = e.useState()[0];
+		return t = typeof t.then == "function" ? fs(t) : t, e = e.useState()[0], (L === null ? null : L.memoizedState) !== e && (I.flags |= 1024), t;
 	}
-	function os(e, t, n) {
+	function os() {
+		var e = Zo !== 0;
+		return Zo = 0, e;
+	}
+	function ss(e, t, n) {
 		t.updateQueue = e.updateQueue, t.flags &= -2053, e.lanes &= ~n;
 	}
-	function ss(e) {
-		if (qo) {
+	function cs(e) {
+		if (Jo) {
 			for (e = e.memoizedState; e !== null;) {
 				var t = e.queue;
 				t !== null && (t.pending = null), e = e.next;
 			}
-			qo = !1;
+			Jo = !1;
 		}
-		Ko = 0, z = R = L = null, Jo = !1, Zo = Xo = 0, Qo = null;
+		qo = 0, R = L = I = null, Yo = !1, Qo = Zo = 0, $o = null;
 	}
-	function cs() {
+	function ls() {
 		var e = {
 			memoizedState: null,
 			baseState: null,
@@ -3066,28 +3066,28 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			queue: null,
 			next: null
 		};
-		return z === null ? L.memoizedState = z = e : z = z.next = e, z;
+		return R === null ? I.memoizedState = R = e : R = R.next = e, R;
 	}
-	function V() {
-		if (R === null) {
-			var e = L.alternate;
+	function us() {
+		if (L === null) {
+			var e = I.alternate;
 			e = e === null ? null : e.memoizedState;
-		} else e = R.next;
-		var t = z === null ? L.memoizedState : z.next;
-		if (t !== null) z = t, R = e;
+		} else e = L.next;
+		var t = R === null ? I.memoizedState : R.next;
+		if (t !== null) R = t, L = e;
 		else {
-			if (e === null) throw L.alternate === null ? Error(i(467)) : Error(i(310));
-			R = e, e = {
-				memoizedState: R.memoizedState,
-				baseState: R.baseState,
-				baseQueue: R.baseQueue,
-				queue: R.queue,
+			if (e === null) throw I.alternate === null ? Error(i(467)) : Error(i(310));
+			L = e, e = {
+				memoizedState: L.memoizedState,
+				baseState: L.baseState,
+				baseQueue: L.baseQueue,
+				queue: L.queue,
 				next: null
-			}, z === null ? L.memoizedState = z = e : z = z.next = e;
+			}, R === null ? I.memoizedState = R = e : R = R.next = e;
 		}
-		return z;
+		return R;
 	}
-	function ls() {
+	function ds() {
 		return {
 			lastEffect: null,
 			events: null,
@@ -3095,22 +3095,22 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			memoCache: null
 		};
 	}
-	function us(e) {
-		var t = Zo;
-		return Zo += 1, Qo === null && (Qo = []), e = ao(Qo, e, t), t = L, (z === null ? t.memoizedState : z.next) === null && (t = t.alternate, D.H = t === null || t.memoizedState === null ? _c : vc), e;
+	function fs(e) {
+		var t = Qo;
+		return Qo += 1, $o === null && ($o = []), e = oo($o, e, t), t = I, (R === null ? t.memoizedState : R.next) === null && (t = t.alternate, D.H = t === null || t.memoizedState === null ? _c : vc), e;
 	}
-	function ds(e) {
+	function ps(e) {
 		if (typeof e == "object" && e) {
-			if (typeof e.then == "function") return us(e);
+			if (typeof e.then == "function") return fs(e);
 			if (e.$$typeof === ve) return;
 			if (e.$$typeof === E) return ja(e);
 		}
 		throw Error(i(438, String(e)));
 	}
-	function fs(e) {
-		var t = null, n = L.updateQueue;
+	function ms(e) {
+		var t = null, n = I.updateQueue;
 		if (n !== null && (t = n.memoCache), t == null) {
-			var r = L.alternate;
+			var r = I.alternate;
 			r !== null && (r = r.updateQueue, r !== null && (r = r.memoCache, r != null && (t = {
 				data: r.data.map(function(e) {
 					return e.slice();
@@ -3121,16 +3121,16 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		if (t ??= {
 			data: [],
 			index: 0
-		}, n === null && (n = ls(), L.updateQueue = n), n.memoCache = t, n = t.data[t.index], n === void 0) for (n = t.data[t.index] = Array(e), r = 0; r < e; r++) n[r] = ge;
+		}, n === null && (n = ds(), I.updateQueue = n), n.memoCache = t, n = t.data[t.index], n === void 0) for (n = t.data[t.index] = Array(e), r = 0; r < e; r++) n[r] = ge;
 		return t.index++, n;
 	}
-	function ps(e, t) {
+	function B(e, t) {
 		return typeof t == "function" ? t(e) : t;
 	}
-	function ms(e) {
-		return hs(V(), R, e);
+	function hs(e) {
+		return gs(us(), L, e);
 	}
-	function hs(e, t, n) {
+	function gs(e, t, n) {
 		var r = e.queue;
 		if (r === null) throw Error(i(311));
 		r.lastRenderedReducer = n;
@@ -3148,7 +3148,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			var c = s = null, l = null, u = t, d = !1;
 			do {
 				var f = u.lane & -536870913;
-				if (f === u.lane ? (Ko & f) === f : (J & f) === f) {
+				if (f === u.lane ? (qo & f) === f : (J & f) === f) {
 					var p = u.revertLane;
 					if (p === 0) l !== null && (l = l.next = {
 						lane: 0,
@@ -3158,9 +3158,9 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 						hasEagerState: u.hasEagerState,
 						eagerState: u.eagerState,
 						next: null
-					}), f === Wa && (d = !0);
-					else if ((Ko & p) === p) {
-						u = u.next, p === Wa && (d = !0);
+					}), f === Ga && (d = !0);
+					else if ((qo & p) === p) {
+						u = u.next, p === Ga && (d = !0);
 						continue;
 					} else f = {
 						lane: 0,
@@ -3170,8 +3170,8 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 						hasEagerState: u.hasEagerState,
 						eagerState: u.eagerState,
 						next: null
-					}, l === null ? (c = l = f, s = o) : l = l.next = f, L.lanes |= p, sd |= p;
-					f = u.action, Yo && n(o, f), o = u.hasEagerState ? u.eagerState : n(o, f);
+					}, l === null ? (c = l = f, s = o) : l = l.next = f, I.lanes |= p, sd |= p;
+					f = u.action, Xo && n(o, f), o = u.hasEagerState ? u.eagerState : n(o, f);
 				} else p = {
 					lane: f,
 					revertLane: u.revertLane,
@@ -3180,16 +3180,16 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 					hasEagerState: u.hasEagerState,
 					eagerState: u.eagerState,
 					next: null
-				}, l === null ? (c = l = p, s = o) : l = l.next = p, L.lanes |= f, sd |= f;
+				}, l === null ? (c = l = p, s = o) : l = l.next = p, I.lanes |= f, sd |= f;
 				u = u.next;
 			} while (u !== null && u !== t);
-			if (l === null ? s = o : l.next = c, !Yr(o, e.memoizedState) && (Fc = !0, d && (n = Ga, n !== null))) throw n;
+			if (l === null ? s = o : l.next = c, !Yr(o, e.memoizedState) && (Fc = !0, d && (n = Ka, n !== null))) throw n;
 			e.memoizedState = o, e.baseState = s, e.baseQueue = l, r.lastRenderedState = o;
 		}
 		return a === null && (r.lanes = 0), [e.memoizedState, r.dispatch];
 	}
-	function gs(e) {
-		var t = V(), n = t.queue;
+	function _s(e) {
+		var t = us(), n = t.queue;
 		if (n === null) throw Error(i(311));
 		n.lastRenderedReducer = e;
 		var r = n.dispatch, a = n.pending, o = t.memoizedState;
@@ -3203,34 +3203,34 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		}
 		return [o, r];
 	}
-	function _s(e, t, n) {
-		var r = L, a = V(), o = P;
+	function vs(e, t, n) {
+		var r = I, a = us(), o = P;
 		if (o) {
 			if (n === void 0) throw Error(i(407));
 			n = n();
 		} else n = t();
-		var s = !Yr((R || a).memoizedState, n);
-		if (s && (a.memoizedState = n, Fc = !0), a = a.queue, Hs(bs.bind(null, r, a, e), [e]), e = a.getSnapshot !== t || s || z !== null && !!(z.memoizedState.tag & 1), Ls(e ? 9 : 8, { destroy: void 0 }, ys.bind(null, r, a, n, t), null), e) {
+		var s = !Yr((L || a).memoizedState, n);
+		if (s && (a.memoizedState = n, Fc = !0), a = a.queue, Us(xs.bind(null, r, a, e), [e]), e = a.getSnapshot !== t || s || R !== null && !!(R.memoizedState.tag & 1), Rs(e ? 9 : 8, { destroy: void 0 }, bs.bind(null, r, a, n, t), null), e) {
 			if (r.flags |= 2048, K === null) throw Error(i(349));
-			o || Ko & 127 || vs(r, t, n);
+			o || qo & 127 || ys(r, t, n);
 		}
 		return n;
 	}
-	function vs(e, t, n) {
+	function ys(e, t, n) {
 		e.flags |= 16384, e = {
 			getSnapshot: t,
 			value: n
-		}, t = L.updateQueue, t === null ? (t = ls(), L.updateQueue = t, t.stores = [e]) : (n = t.stores, n === null ? t.stores = [e] : n.push(e));
+		}, t = I.updateQueue, t === null ? (t = ds(), I.updateQueue = t, t.stores = [e]) : (n = t.stores, n === null ? t.stores = [e] : n.push(e));
 	}
-	function ys(e, t, n, r) {
-		t.value = n, t.getSnapshot = r, xs(t) && Ss(e);
+	function bs(e, t, n, r) {
+		t.value = n, t.getSnapshot = r, Ss(t) && Cs(e);
 	}
-	function bs(e, t, n) {
+	function xs(e, t, n) {
 		return n(function() {
-			xs(t) && Ss(e);
+			Ss(t) && Cs(e);
 		});
 	}
-	function xs(e) {
+	function Ss(e) {
 		var t = e.getSnapshot;
 		e = e.value;
 		try {
@@ -3240,15 +3240,15 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			return !0;
 		}
 	}
-	function Ss(e) {
+	function Cs(e) {
 		var t = Pi(e, 2);
 		t !== null && Pd(t, e, 2);
 	}
-	function Cs(e) {
-		var t = cs();
+	function ws(e) {
+		var t = ls();
 		if (typeof e == "function") {
 			var n = e;
-			if (e = n(), Yo) {
+			if (e = n(), Xo) {
 				ot(!0);
 				try {
 					n();
@@ -3261,15 +3261,15 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			pending: null,
 			lanes: 0,
 			dispatch: null,
-			lastRenderedReducer: ps,
+			lastRenderedReducer: B,
 			lastRenderedState: e
 		}, t;
 	}
-	function ws(e, t, n, r) {
-		return e.baseState = n, hs(e, R, typeof r == "function" ? r : ps);
+	function Ts(e, t, n, r) {
+		return e.baseState = n, gs(e, L, typeof r == "function" ? r : B);
 	}
-	function Ts(e, t, n, r, a) {
-		if (pc(e)) throw Error(i(485));
+	function Es(e, t, n, r, a) {
+		if (V(e)) throw Error(i(485));
 		if (e = t.action, e !== null) {
 			var o = {
 				payload: a,
@@ -3284,61 +3284,61 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 					o.listeners.push(e);
 				}
 			};
-			D.T === null ? o.isTransition = !1 : n(!0), r(o), n = t.pending, n === null ? (o.next = t.pending = o, Es(t, o)) : (o.next = n.next, t.pending = n.next = o);
+			D.T === null ? o.isTransition = !1 : n(!0), r(o), n = t.pending, n === null ? (o.next = t.pending = o, Ds(t, o)) : (o.next = n.next, t.pending = n.next = o);
 		}
 	}
-	function Es(e, t) {
+	function Ds(e, t) {
 		var n = t.action, r = t.payload, i = e.state;
 		if (t.isTransition) {
 			var a = D.T, o = {};
 			o.types = a === null ? null : a.types, D.T = o;
 			try {
 				var s = n(i, r), c = D.S;
-				c !== null && c(o, s), Ds(e, t, s);
+				c !== null && c(o, s), Os(e, t, s);
 			} catch (n) {
-				ks(e, t, n);
+				As(e, t, n);
 			} finally {
 				a !== null && o.types !== null && (a.types = o.types), D.T = a;
 			}
 		} else try {
-			a = n(i, r), Ds(e, t, a);
+			a = n(i, r), Os(e, t, a);
 		} catch (n) {
-			ks(e, t, n);
+			As(e, t, n);
 		}
 	}
-	function Ds(e, t, n) {
-		typeof n == "object" && n && typeof n.then == "function" ? n.then(function(n) {
-			Os(e, t, n);
-		}, function(n) {
-			return ks(e, t, n);
-		}) : Os(e, t, n);
-	}
 	function Os(e, t, n) {
-		t.status = "fulfilled", t.value = n, As(t), e.state = n, t = e.pending, t !== null && (n = t.next, n === t ? e.pending = null : (n = n.next, t.next = n, Es(e, n)));
+		typeof n == "object" && n && typeof n.then == "function" ? n.then(function(n) {
+			ks(e, t, n);
+		}, function(n) {
+			return As(e, t, n);
+		}) : ks(e, t, n);
 	}
 	function ks(e, t, n) {
+		t.status = "fulfilled", t.value = n, js(t), e.state = n, t = e.pending, t !== null && (n = t.next, n === t ? e.pending = null : (n = n.next, t.next = n, Ds(e, n)));
+	}
+	function As(e, t, n) {
 		var r = e.pending;
 		if (e.pending = null, r !== null) {
 			r = r.next;
 			do
-				t.status = "rejected", t.reason = n, As(t), t = t.next;
+				t.status = "rejected", t.reason = n, js(t), t = t.next;
 			while (t !== r);
 		}
 		e.action = null;
 	}
-	function As(e) {
+	function js(e) {
 		e = e.listeners;
 		for (var t = 0; t < e.length; t++) (0, e[t])();
 	}
-	function js(e, t) {
+	function Ms(e, t) {
 		return t;
 	}
-	function Ms(e, t) {
+	function Ns(e, t) {
 		if (P) {
 			var n = K.formState;
 			if (n !== null) {
 				a: {
-					var r = L;
+					var r = I;
 					if (P) {
 						if (N) {
 							b: {
@@ -3360,48 +3360,48 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 				r && (t = n[0]);
 			}
 		}
-		return n = cs(), n.memoizedState = n.baseState = t, r = {
+		return n = ls(), n.memoizedState = n.baseState = t, r = {
 			pending: null,
 			lanes: 0,
 			dispatch: null,
-			lastRenderedReducer: js,
+			lastRenderedReducer: Ms,
 			lastRenderedState: t
-		}, n.queue = r, n = uc.bind(null, L, r), r.dispatch = n, r = Cs(!1), a = fc.bind(null, L, !1, r.queue), r = cs(), i = {
+		}, n.queue = r, n = dc.bind(null, I, r), r.dispatch = n, r = ws(!1), a = pc.bind(null, I, !1, r.queue), r = ls(), i = {
 			state: t,
 			dispatch: null,
 			action: e,
 			pending: null
-		}, r.queue = i, n = Ts.bind(null, L, i, a, n), i.dispatch = n, r.memoizedState = e, [
+		}, r.queue = i, n = Es.bind(null, I, i, a, n), i.dispatch = n, r.memoizedState = e, [
 			t,
 			n,
 			!1
 		];
 	}
-	function Ns(e) {
-		return Ps(V(), R, e);
+	function Ps(e) {
+		return Fs(us(), L, e);
 	}
-	function Ps(e, t, n) {
-		if (t = hs(e, t, js)[0], e = ms(ps)[0], typeof t == "object" && t && typeof t.then == "function") try {
-			var r = us(t);
+	function Fs(e, t, n) {
+		if (t = gs(e, t, Ms)[0], e = hs(B)[0], typeof t == "object" && t && typeof t.then == "function") try {
+			var r = fs(t);
 		} catch (e) {
-			throw e === eo ? no : e;
+			throw e === to ? ro : e;
 		}
 		else r = t;
-		t = V();
+		t = us();
 		var i = t.queue, a = i.dispatch;
-		return n !== t.memoizedState && (L.flags |= 2048, Ls(9, { destroy: void 0 }, Fs.bind(null, i, n), null)), [
+		return n !== t.memoizedState && (I.flags |= 2048, Rs(9, { destroy: void 0 }, Is.bind(null, i, n), null)), [
 			r,
 			a,
 			e
 		];
 	}
-	function Fs(e, t) {
+	function Is(e, t) {
 		e.action = t;
 	}
-	function Is(e) {
-		var t = V(), n = R;
-		if (n !== null) return Ps(t, n, e);
-		V(), t = t.memoizedState, n = V();
+	function Ls(e) {
+		var t = us(), n = L;
+		if (n !== null) return Fs(t, n, e);
+		us(), t = t.memoizedState, n = us();
 		var r = n.queue.dispatch;
 		return n.memoizedState = e, [
 			t,
@@ -3409,46 +3409,46 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			!1
 		];
 	}
-	function Ls(e, t, n, r) {
+	function Rs(e, t, n, r) {
 		return e = {
 			tag: e,
 			create: n,
 			deps: r,
 			inst: t,
 			next: null
-		}, t = L.updateQueue, t === null && (t = ls(), L.updateQueue = t), n = t.lastEffect, n === null ? t.lastEffect = e.next = e : (r = n.next, n.next = e, e.next = r, t.lastEffect = e), e;
+		}, t = I.updateQueue, t === null && (t = ds(), I.updateQueue = t), n = t.lastEffect, n === null ? t.lastEffect = e.next = e : (r = n.next, n.next = e, e.next = r, t.lastEffect = e), e;
 	}
-	function Rs() {
-		return V().memoizedState;
-	}
-	function zs(e, t, n, r) {
-		var i = cs();
-		L.flags |= e, i.memoizedState = Ls(1 | t, { destroy: void 0 }, n, r === void 0 ? null : r);
+	function zs() {
+		return us().memoizedState;
 	}
 	function Bs(e, t, n, r) {
-		var i = V();
+		var i = ls();
+		I.flags |= e, i.memoizedState = Rs(1 | t, { destroy: void 0 }, n, r === void 0 ? null : r);
+	}
+	function Vs(e, t, n, r) {
+		var i = us();
 		r = r === void 0 ? null : r;
 		var a = i.memoizedState.inst;
-		R !== null && r !== null && es(r, R.memoizedState.deps) ? i.memoizedState = Ls(t, a, n, r) : (L.flags |= e, i.memoizedState = Ls(1 | t, a, n, r));
-	}
-	function Vs(e, t) {
-		zs(8390656, 8, e, t);
+		L !== null && r !== null && ts(r, L.memoizedState.deps) ? i.memoizedState = Rs(t, a, n, r) : (I.flags |= e, i.memoizedState = Rs(1 | t, a, n, r));
 	}
 	function Hs(e, t) {
-		Bs(2048, 8, e, t);
+		Bs(8390656, 8, e, t);
 	}
-	function Us(e) {
-		L.flags |= 4;
-		var t = L.updateQueue;
-		if (t === null) t = ls(), L.updateQueue = t, t.events = [e];
+	function Us(e, t) {
+		Vs(2048, 8, e, t);
+	}
+	function Ws(e) {
+		I.flags |= 4;
+		var t = I.updateQueue;
+		if (t === null) t = ds(), I.updateQueue = t, t.events = [e];
 		else {
 			var n = t.events;
 			n === null ? t.events = [e] : n.push(e);
 		}
 	}
-	function Ws(e) {
-		var t = V().memoizedState;
-		return Us({
+	function Gs(e) {
+		var t = us().memoizedState;
+		return Ws({
 			ref: t,
 			nextImpl: e
 		}), function() {
@@ -3456,13 +3456,13 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			return t.impl.apply(void 0, arguments);
 		};
 	}
-	function Gs(e, t) {
-		return Bs(4, 2, e, t);
-	}
 	function Ks(e, t) {
-		return Bs(4, 4, e, t);
+		return Vs(4, 2, e, t);
 	}
 	function qs(e, t) {
+		return Vs(4, 4, e, t);
+	}
+	function Js(e, t) {
 		if (typeof t == "function") {
 			e = e();
 			var n = t(e);
@@ -3474,22 +3474,22 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			t.current = null;
 		};
 	}
-	function Js(e, t, n) {
-		n = n == null ? null : n.concat([e]), Bs(4, 4, qs.bind(null, t, e), n);
+	function Ys(e, t, n) {
+		n = n == null ? null : n.concat([e]), Vs(4, 4, Js.bind(null, t, e), n);
 	}
-	function Ys() {}
-	function Xs(e, t) {
-		var n = V();
-		t = t === void 0 ? null : t;
-		var r = n.memoizedState;
-		return t !== null && es(t, r[1]) ? r[0] : (n.memoizedState = [e, t], e);
-	}
+	function Xs() {}
 	function Zs(e, t) {
-		var n = V();
+		var n = us();
 		t = t === void 0 ? null : t;
 		var r = n.memoizedState;
-		if (t !== null && es(t, r[1])) return r[0];
-		if (r = e(), Yo) {
+		return t !== null && ts(t, r[1]) ? r[0] : (n.memoizedState = [e, t], e);
+	}
+	function Qs(e, t) {
+		var n = us();
+		t = t === void 0 ? null : t;
+		var r = n.memoizedState;
+		if (t !== null && ts(t, r[1])) return r[0];
+		if (r = e(), Xo) {
 			ot(!0);
 			try {
 				e();
@@ -3499,22 +3499,22 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		}
 		return n.memoizedState = [r, t], r;
 	}
-	function Qs(e, t, n) {
-		return n === void 0 || Ko & 1073741824 && !(J & 261930) ? e.memoizedState = t : (e.memoizedState = n, e = Md(), L.lanes |= e, sd |= e, n);
+	function $s(e, t, n) {
+		return n === void 0 || qo & 1073741824 && !(J & 261930) ? e.memoizedState = t : (e.memoizedState = n, e = Md(), I.lanes |= e, sd |= e, n);
 	}
-	function $s(e, t, n, r) {
-		return Yr(n, t) ? n : jo.current === null ? !(Ko & 106) || Ko & 1073741824 && !(J & 261930) ? (Fc = !0, e.memoizedState = n) : (e = Md(), L.lanes |= e, sd |= e, t) : (e = Qs(e, n, r), Yr(e, t) || (Fc = !0), e);
+	function ec(e, t, n, r) {
+		return Yr(n, t) ? n : Mo.current === null ? !(qo & 106) || qo & 1073741824 && !(J & 261930) ? (Fc = !0, e.memoizedState = n) : (e = Md(), I.lanes |= e, sd |= e, t) : (e = $s(e, n, r), Yr(e, t) || (Fc = !0), e);
 	}
-	function ec(e, t, n, r, i) {
+	function tc(e, t, n, r, i) {
 		var a = O.p;
 		O.p = a !== 0 && 8 > a ? a : 8;
 		var o = D.T, s = {};
-		s.types = o === null ? null : o.types, D.T = s, fc(e, !1, t, n);
+		s.types = o === null ? null : o.types, D.T = s, pc(e, !1, t, n);
 		try {
 			var c = i(), l = D.S;
-			l !== null && l(s, c), typeof c == "object" && c && typeof c.then == "function" ? dc(e, t, Ja(c, r), jd(e)) : dc(e, t, r, jd(e));
+			l !== null && l(s, c), typeof c == "object" && c && typeof c.then == "function" ? fc(e, t, Ya(c, r), jd(e)) : fc(e, t, r, jd(e));
 		} catch (n) {
-			dc(e, t, {
+			fc(e, t, {
 				then: function() {},
 				status: "rejected",
 				reason: n
@@ -3523,15 +3523,15 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			O.p = a, o !== null && s.types !== null && (o.types = s.types), D.T = o;
 		}
 	}
-	function tc() {}
-	function nc(e, t, n, r) {
+	function nc() {}
+	function rc(e, t, n, r) {
 		if (e.tag !== 5) throw Error(i(476));
-		var a = rc(e).queue;
-		ec(e, a, t, we, n === null ? tc : function() {
-			return ic(e), n(r);
+		var a = ic(e).queue;
+		tc(e, a, t, we, n === null ? nc : function() {
+			return ac(e), n(r);
 		});
 	}
-	function rc(e) {
+	function ic(e) {
 		var t = e.memoizedState;
 		if (t !== null) return t;
 		t = {
@@ -3542,7 +3542,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 				pending: null,
 				lanes: 0,
 				dispatch: null,
-				lastRenderedReducer: ps,
+				lastRenderedReducer: B,
 				lastRenderedState: we
 			},
 			next: null
@@ -3556,40 +3556,40 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 				pending: null,
 				lanes: 0,
 				dispatch: null,
-				lastRenderedReducer: ps,
+				lastRenderedReducer: B,
 				lastRenderedState: n
 			},
 			next: null
 		}, e.memoizedState = t, e = e.alternate, e !== null && (e.memoizedState = t), t;
 	}
-	function ic(e) {
-		var t = rc(e);
-		t.next === null && (t = e.alternate.memoizedState), dc(e, t.next.queue, {}, jd());
-	}
-	function ac() {
-		return ja(sh);
+	function ac(e) {
+		var t = ic(e);
+		t.next === null && (t = e.alternate.memoizedState), fc(e, t.next.queue, {}, jd());
 	}
 	function oc() {
-		return V().memoizedState;
+		return ja(sh);
 	}
 	function sc() {
-		return V().memoizedState;
+		return us().memoizedState;
 	}
-	function cc(e) {
+	function cc() {
+		return us().memoizedState;
+	}
+	function lc(e) {
 		for (var t = e.return; t !== null;) {
 			switch (t.tag) {
 				case 24:
 				case 3:
 					var n = jd();
-					e = So(n);
-					var r = Co(t, e, n);
-					r !== null && (Pd(r, t, n), wo(r, t, n)), t = { cache: La() }, e.payload = t;
+					e = Co(n);
+					var r = wo(t, e, n);
+					r !== null && (Pd(r, t, n), To(r, t, n)), t = { cache: Ra() }, e.payload = t;
 					return;
 			}
 			t = t.return;
 		}
 	}
-	function lc(e, t, n) {
+	function uc(e, t, n) {
 		var r = jd();
 		n = {
 			lane: r,
@@ -3599,12 +3599,12 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			hasEagerState: !1,
 			eagerState: null,
 			next: null
-		}, pc(e) ? mc(t, n) : (n = Ni(e, t, n, r), n !== null && (Pd(n, e, r), hc(n, t, r)));
+		}, V(e) ? mc(t, n) : (n = Ni(e, t, n, r), n !== null && (Pd(n, e, r), hc(n, t, r)));
 	}
-	function uc(e, t, n) {
-		dc(e, t, n, jd());
+	function dc(e, t, n) {
+		fc(e, t, n, jd());
 	}
-	function dc(e, t, n, r) {
+	function fc(e, t, n, r) {
 		var i = {
 			lane: r,
 			revertLane: 0,
@@ -3614,7 +3614,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			eagerState: null,
 			next: null
 		};
-		if (pc(e)) mc(t, i);
+		if (V(e)) mc(t, i);
 		else {
 			var a = e.alternate;
 			if (e.lanes === 0 && (a === null || a.lanes === 0) && (a = t.lastRenderedReducer, a !== null)) try {
@@ -3625,7 +3625,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		}
 		return !1;
 	}
-	function fc(e, t, n, r) {
+	function pc(e, t, n, r) {
 		if (r = {
 			lane: 2,
 			revertLane: Pf(),
@@ -3634,16 +3634,16 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			hasEagerState: !1,
 			eagerState: null,
 			next: null
-		}, pc(e)) {
+		}, V(e)) {
 			if (t) throw Error(i(479));
 		} else t = Ni(e, n, r, 2), t !== null && Pd(t, e, 2);
 	}
-	function pc(e) {
+	function V(e) {
 		var t = e.alternate;
-		return e === L || t !== null && t === L;
+		return e === I || t !== null && t === I;
 	}
 	function mc(e, t) {
-		Jo = qo = !0;
+		Yo = Jo = !0;
 		var n = e.pending;
 		n === null ? t.next = t : (t.next = n.next, n.next = t), e.pending = t;
 	}
@@ -3655,51 +3655,51 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 	}
 	var gc = {
 		readContext: ja,
-		use: ds,
-		useCallback: B,
-		useContext: B,
-		useEffect: B,
-		useImperativeHandle: B,
-		useLayoutEffect: B,
-		useInsertionEffect: B,
-		useMemo: B,
-		useReducer: B,
-		useRef: B,
-		useState: B,
-		useDebugValue: B,
-		useDeferredValue: B,
-		useTransition: B,
-		useSyncExternalStore: B,
-		useId: B,
-		useHostTransitionStatus: B,
-		useFormState: B,
-		useActionState: B,
-		useOptimistic: B,
-		useMemoCache: B,
-		useCacheRefresh: B,
-		useEffectEvent: B
+		use: ps,
+		useCallback: z,
+		useContext: z,
+		useEffect: z,
+		useImperativeHandle: z,
+		useLayoutEffect: z,
+		useInsertionEffect: z,
+		useMemo: z,
+		useReducer: z,
+		useRef: z,
+		useState: z,
+		useDebugValue: z,
+		useDeferredValue: z,
+		useTransition: z,
+		useSyncExternalStore: z,
+		useId: z,
+		useHostTransitionStatus: z,
+		useFormState: z,
+		useActionState: z,
+		useOptimistic: z,
+		useMemoCache: z,
+		useCacheRefresh: z,
+		useEffectEvent: z
 	}, _c = {
 		readContext: ja,
-		use: ds,
+		use: ps,
 		useCallback: function(e, t) {
-			return cs().memoizedState = [e, t === void 0 ? null : t], e;
+			return ls().memoizedState = [e, t === void 0 ? null : t], e;
 		},
 		useContext: ja,
-		useEffect: Vs,
+		useEffect: Hs,
 		useImperativeHandle: function(e, t, n) {
-			n = n == null ? null : n.concat([e]), zs(4194308, 4, qs.bind(null, t, e), n);
+			n = n == null ? null : n.concat([e]), Bs(4194308, 4, Js.bind(null, t, e), n);
 		},
 		useLayoutEffect: function(e, t) {
-			return zs(4194308, 4, e, t);
+			return Bs(4194308, 4, e, t);
 		},
 		useInsertionEffect: function(e, t) {
-			zs(4, 2, e, t);
+			Bs(4, 2, e, t);
 		},
 		useMemo: function(e, t) {
-			var n = cs();
+			var n = ls();
 			t = t === void 0 ? null : t;
 			var r = e();
-			if (Yo) {
+			if (Xo) {
 				ot(!0);
 				try {
 					e();
@@ -3710,10 +3710,10 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			return n.memoizedState = [r, t], r;
 		},
 		useReducer: function(e, t, n) {
-			var r = cs();
+			var r = ls();
 			if (n !== void 0) {
 				var i = n(t);
-				if (Yo) {
+				if (Xo) {
 					ot(!0);
 					try {
 						n(t);
@@ -3728,54 +3728,54 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 				dispatch: null,
 				lastRenderedReducer: e,
 				lastRenderedState: i
-			}, r.queue = e, e = e.dispatch = lc.bind(null, L, e), [r.memoizedState, e];
+			}, r.queue = e, e = e.dispatch = uc.bind(null, I, e), [r.memoizedState, e];
 		},
 		useRef: function(e) {
-			var t = cs();
+			var t = ls();
 			return e = { current: e }, t.memoizedState = e;
 		},
 		useState: function(e) {
-			e = Cs(e);
-			var t = e.queue, n = uc.bind(null, L, t);
+			e = ws(e);
+			var t = e.queue, n = dc.bind(null, I, t);
 			return t.dispatch = n, [e.memoizedState, n];
 		},
-		useDebugValue: Ys,
+		useDebugValue: Xs,
 		useDeferredValue: function(e, t) {
-			return Qs(cs(), e, t);
+			return $s(ls(), e, t);
 		},
 		useTransition: function() {
-			var e = Cs(!1);
-			return e = ec.bind(null, L, e.queue, !0, !1), cs().memoizedState = e, [!1, e];
+			var e = ws(!1);
+			return e = tc.bind(null, I, e.queue, !0, !1), ls().memoizedState = e, [!1, e];
 		},
 		useSyncExternalStore: function(e, t, n) {
-			var r = L, a = cs();
+			var r = I, a = ls();
 			if (P) {
 				if (n === void 0) throw Error(i(407));
 				n = n();
 			} else {
 				if (n = t(), K === null) throw Error(i(349));
-				J & 127 || vs(r, t, n);
+				J & 127 || ys(r, t, n);
 			}
 			a.memoizedState = n;
 			var o = {
 				value: n,
 				getSnapshot: t
 			};
-			return a.queue = o, Vs(bs.bind(null, r, o, e), [e]), r.flags |= 2048, Ls(9, { destroy: void 0 }, ys.bind(null, r, o, n, t), null), n;
+			return a.queue = o, Hs(xs.bind(null, r, o, e), [e]), r.flags |= 2048, Rs(9, { destroy: void 0 }, bs.bind(null, r, o, n, t), null), n;
 		},
 		useId: function() {
-			var e = cs(), t = K.identifierPrefix;
+			var e = ls(), t = K.identifierPrefix;
 			if (P) {
 				var n = ia, r = ra;
-				n = (r & ~(1 << 32 - st(r) - 1)).toString(32) + n, t = "_" + t + "R_" + n, n = Xo++, 0 < n && (t += "H" + n.toString(32)), t += "_";
-			} else n = $o++, t = "_" + t + "r_" + n.toString(32) + "_";
+				n = (r & ~(1 << 32 - st(r) - 1)).toString(32) + n, t = "_" + t + "R_" + n, n = Zo++, 0 < n && (t += "H" + n.toString(32)), t += "_";
+			} else n = es++, t = "_" + t + "r_" + n.toString(32) + "_";
 			return e.memoizedState = t;
 		},
-		useHostTransitionStatus: ac,
-		useFormState: Ms,
-		useActionState: Ms,
+		useHostTransitionStatus: oc,
+		useFormState: Ns,
+		useActionState: Ns,
 		useOptimistic: function(e) {
-			var t = cs();
+			var t = ls();
 			t.memoizedState = t.baseState = e;
 			var n = {
 				pending: null,
@@ -3784,14 +3784,14 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 				lastRenderedReducer: null,
 				lastRenderedState: null
 			};
-			return t.queue = n, t = fc.bind(null, L, !0, n), n.dispatch = t, [e, t];
+			return t.queue = n, t = pc.bind(null, I, !0, n), n.dispatch = t, [e, t];
 		},
-		useMemoCache: fs,
+		useMemoCache: ms,
 		useCacheRefresh: function() {
-			return cs().memoizedState = cc.bind(null, L);
+			return ls().memoizedState = lc.bind(null, I);
 		},
 		useEffectEvent: function(e) {
-			var t = cs(), n = { impl: e };
+			var t = ls(), n = { impl: e };
 			return t.memoizedState = n, function() {
 				if (G & 2) throw Error(i(440));
 				return n.impl.apply(void 0, arguments);
@@ -3799,74 +3799,74 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		}
 	}, vc = {
 		readContext: ja,
-		use: ds,
-		useCallback: Xs,
+		use: ps,
+		useCallback: Zs,
 		useContext: ja,
-		useEffect: Hs,
-		useImperativeHandle: Js,
-		useInsertionEffect: Gs,
-		useLayoutEffect: Ks,
-		useMemo: Zs,
-		useReducer: ms,
-		useRef: Rs,
+		useEffect: Us,
+		useImperativeHandle: Ys,
+		useInsertionEffect: Ks,
+		useLayoutEffect: qs,
+		useMemo: Qs,
+		useReducer: hs,
+		useRef: zs,
 		useState: function() {
-			return ms(ps);
+			return hs(B);
 		},
-		useDebugValue: Ys,
+		useDebugValue: Xs,
 		useDeferredValue: function(e, t) {
-			return $s(V(), R.memoizedState, e, t);
+			return ec(us(), L.memoizedState, e, t);
 		},
 		useTransition: function() {
-			var e = ms(ps)[0], t = V().memoizedState;
-			return [typeof e == "boolean" ? e : us(e), t];
+			var e = hs(B)[0], t = us().memoizedState;
+			return [typeof e == "boolean" ? e : fs(e), t];
 		},
-		useSyncExternalStore: _s,
-		useId: oc,
-		useHostTransitionStatus: ac,
-		useFormState: Ns,
-		useActionState: Ns,
+		useSyncExternalStore: vs,
+		useId: sc,
+		useHostTransitionStatus: oc,
+		useFormState: Ps,
+		useActionState: Ps,
 		useOptimistic: function(e, t) {
-			return ws(V(), R, e, t);
+			return Ts(us(), L, e, t);
 		},
-		useMemoCache: fs,
-		useCacheRefresh: sc,
-		useEffectEvent: Ws
+		useMemoCache: ms,
+		useCacheRefresh: cc,
+		useEffectEvent: Gs
 	}, yc = {
 		readContext: ja,
-		use: ds,
-		useCallback: Xs,
+		use: ps,
+		useCallback: Zs,
 		useContext: ja,
-		useEffect: Hs,
-		useImperativeHandle: Js,
-		useInsertionEffect: Gs,
-		useLayoutEffect: Ks,
-		useMemo: Zs,
-		useReducer: gs,
-		useRef: Rs,
+		useEffect: Us,
+		useImperativeHandle: Ys,
+		useInsertionEffect: Ks,
+		useLayoutEffect: qs,
+		useMemo: Qs,
+		useReducer: _s,
+		useRef: zs,
 		useState: function() {
-			return gs(ps);
+			return _s(B);
 		},
-		useDebugValue: Ys,
+		useDebugValue: Xs,
 		useDeferredValue: function(e, t) {
-			var n = V();
-			return R === null ? Qs(n, e, t) : $s(n, R.memoizedState, e, t);
+			var n = us();
+			return L === null ? $s(n, e, t) : ec(n, L.memoizedState, e, t);
 		},
 		useTransition: function() {
-			var e = gs(ps)[0], t = V().memoizedState;
-			return [typeof e == "boolean" ? e : us(e), t];
+			var e = _s(B)[0], t = us().memoizedState;
+			return [typeof e == "boolean" ? e : fs(e), t];
 		},
-		useSyncExternalStore: _s,
-		useId: oc,
-		useHostTransitionStatus: ac,
-		useFormState: Is,
-		useActionState: Is,
+		useSyncExternalStore: vs,
+		useId: sc,
+		useHostTransitionStatus: oc,
+		useFormState: Ls,
+		useActionState: Ls,
 		useOptimistic: function(e, t) {
-			var n = V();
-			return R === null ? (n.baseState = e, [e, n.queue.dispatch]) : ws(n, R, e, t);
+			var n = us();
+			return L === null ? (n.baseState = e, [e, n.queue.dispatch]) : Ts(n, L, e, t);
 		},
-		useMemoCache: fs,
-		useCacheRefresh: sc,
-		useEffectEvent: Ws
+		useMemoCache: ms,
+		useCacheRefresh: cc,
+		useEffectEvent: Gs
 	};
 	function bc(e, t, n, r) {
 		t = e.memoizedState, n = n(r, t), n = n == null ? t : C({}, t, n), e.memoizedState = n, e.lanes === 0 && (e.updateQueue.baseState = n);
@@ -3874,18 +3874,18 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 	var xc = {
 		enqueueSetState: function(e, t, n) {
 			e = e._reactInternals;
-			var r = jd(), i = So(r);
-			i.payload = t, n != null && (i.callback = n), t = Co(e, i, r), t !== null && (Pd(t, e, r), wo(t, e, r));
+			var r = jd(), i = Co(r);
+			i.payload = t, n != null && (i.callback = n), t = wo(e, i, r), t !== null && (Pd(t, e, r), To(t, e, r));
 		},
 		enqueueReplaceState: function(e, t, n) {
 			e = e._reactInternals;
-			var r = jd(), i = So(r);
-			i.tag = 1, i.payload = t, n != null && (i.callback = n), t = Co(e, i, r), t !== null && (Pd(t, e, r), wo(t, e, r));
+			var r = jd(), i = Co(r);
+			i.tag = 1, i.payload = t, n != null && (i.callback = n), t = wo(e, i, r), t !== null && (Pd(t, e, r), To(t, e, r));
 		},
 		enqueueForceUpdate: function(e, t) {
 			e = e._reactInternals;
-			var n = jd(), r = So(n);
-			r.tag = 2, t != null && (r.callback = t), t = Co(e, r, n), t !== null && (Pd(t, e, n), wo(t, e, n));
+			var n = jd(), r = Co(n);
+			r.tag = 2, t != null && (r.callback = t), t = wo(e, r, n), t !== null && (Pd(t, e, n), To(t, e, n));
 		}
 	};
 	function Sc(e, t, n, r, i, a, o) {
@@ -3933,12 +3933,12 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		}
 	}
 	function Ac(e, t, n) {
-		return n = So(n), n.tag = 3, n.payload = { element: null }, n.callback = function() {
+		return n = Co(n), n.tag = 3, n.payload = { element: null }, n.callback = function() {
 			Oc(e, t);
 		}, n;
 	}
 	function jc(e) {
-		return e = So(e), e.tag = 3, e;
+		return e = Co(e), e.tag = 3, e;
 	}
 	function Mc(e, t, n, r) {
 		var i = n.type.getDerivedStateFromError;
@@ -3959,12 +3959,12 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 	}
 	function Nc(e, t, n, r, a) {
 		if (n.flags |= 32768, typeof r == "object" && r && typeof r.then == "function") {
-			if (t = n.alternate, t !== null && Oa(t, n, a, !0), n = Io.current, n !== null) {
+			if (t = n.alternate, t !== null && Oa(t, n, a, !0), n = Lo.current, n !== null) {
 				switch (n.tag) {
 					case 31:
 					case 13:
-					case 19: return Lo === null ? Kd() : n.alternate === null && od === 0 && (od = 3), n.flags &= -257, n.flags |= 65536, n.lanes = a, r === ro ? n.flags |= 16384 : (t = n.updateQueue, t === null ? n.updateQueue = /* @__PURE__ */ new Set([r]) : t.add(r), mf(e, r, a)), !1;
-					case 22: return n.flags |= 65536, r === ro ? n.flags |= 16384 : (t = n.updateQueue, t === null ? (t = {
+					case 19: return Ro === null ? Kd() : n.alternate === null && od === 0 && (od = 3), n.flags &= -257, n.flags |= 65536, n.lanes = a, r === io ? n.flags |= 16384 : (t = n.updateQueue, t === null ? n.updateQueue = /* @__PURE__ */ new Set([r]) : t.add(r), mf(e, r, a)), !1;
+					case 22: return n.flags |= 65536, r === io ? n.flags |= 16384 : (t = n.updateQueue, t === null ? (t = {
 						transitions: null,
 						markerInstances: null,
 						retryQueue: /* @__PURE__ */ new Set([r])
@@ -3974,15 +3974,15 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			}
 			return mf(e, r, a), Kd(), !1;
 		}
-		if (P) return t = Io.current, t === null ? (r !== pa && (t = Error(i(423), { cause: r }), ba(Yi(t, n))), e = e.current.alternate, e.flags |= 65536, a &= -a, e.lanes |= a, r = Yi(r, n), a = Ac(e.stateNode, r, a), To(e, a), od !== 4 && (od = 2)) : (!(t.flags & 65536) && (t.flags |= 256), t.flags |= 65536, t.lanes = a, r !== pa && (e = Error(i(422), { cause: r }), ba(Yi(e, n)))), !1;
+		if (P) return t = Lo.current, t === null ? (r !== pa && (t = Error(i(423), { cause: r }), ba(Yi(t, n))), e = e.current.alternate, e.flags |= 65536, a &= -a, e.lanes |= a, r = Yi(r, n), a = Ac(e.stateNode, r, a), Eo(e, a), od !== 4 && (od = 2)) : (!(t.flags & 65536) && (t.flags |= 256), t.flags |= 65536, t.lanes = a, r !== pa && (e = Error(i(422), { cause: r }), ba(Yi(e, n)))), !1;
 		var o = Error(i(520), { cause: r });
 		if (o = Yi(o, n), fd === null ? fd = [o] : fd.push(o), od !== 4 && (od = 2), t === null) return !0;
 		r = Yi(r, n), n = t;
 		do {
 			switch (n.tag) {
-				case 3: return n.flags |= 65536, e = a & -a, n.lanes |= e, e = Ac(n.stateNode, r, e), To(n, e), !1;
+				case 3: return n.flags |= 65536, e = a & -a, n.lanes |= e, e = Ac(n.stateNode, r, e), Eo(n, e), !1;
 				case 1:
-					if (t = n.type, o = n.stateNode, !(n.flags & 128) && (typeof t.getDerivedStateFromError == "function" || o !== null && typeof o.componentDidCatch == "function" && (yd === null || !yd.has(o)))) return n.flags |= 65536, a &= -a, n.lanes |= a, a = jc(a), Mc(a, e, n, r), To(n, a), !1;
+					if (t = n.type, o = n.stateNode, !(n.flags & 128) && (typeof t.getDerivedStateFromError == "function" || o !== null && typeof o.componentDidCatch == "function" && (yd === null || !yd.has(o)))) return n.flags |= 65536, a &= -a, n.lanes |= a, a = jc(a), Mc(a, e, n, r), Eo(n, a), !1;
 					break;
 				case 22: if (n.memoizedState !== null) return n.flags |= 65536, !1;
 			}
@@ -3992,7 +3992,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 	}
 	var Pc = Error(i(461)), Fc = !1;
 	function Ic(e, t, n, r) {
-		t.child = e === null ? vo(t, null, n, r) : _o(t, e.child, n, r);
+		t.child = e === null ? yo(t, null, n, r) : vo(t, e.child, n, r);
 	}
 	function Lc(e, t, n, r, i) {
 		n = n.render;
@@ -4001,7 +4001,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			var o = {};
 			for (var s in r) s !== "ref" && (o[s] = r[s]);
 		} else o = r;
-		return Aa(t), r = ts(e, t, n, o, a, i), s = as(), e !== null && !Fc ? (os(e, t, i), dl(e, t, i)) : (P && s && sa(t), t.flags |= 1, Ic(e, t, r, i), t.child);
+		return Aa(t), r = ns(e, t, n, o, a, i), s = os(), e !== null && !Fc ? (ss(e, t, i), dl(e, t, i)) : (P && s && sa(t), t.flags |= 1, Ic(e, t, r, i), t.child);
 	}
 	function Rc(e, t, n, r, i) {
 		if (e === null) {
@@ -4042,9 +4042,9 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			if (n & 536870912) t.memoizedState = {
 				baseLanes: 0,
 				cachePool: null
-			}, e !== null && Qa(t, a === null ? null : a.cachePool), a === null ? Po() : No(t, a), Bo(t);
+			}, e !== null && $a(t, a === null ? null : a.cachePool), a === null ? Fo() : Po(t, a), Vo(t);
 			else return r = t.lanes = 536870912, Hc(e, t, a === null ? n : a.baseLanes | n, n, r);
-		} else a === null ? (e !== null && Qa(t, null), Po(), Vo()) : (Qa(t, a.cachePool), No(t, a), Vo(), t.memoizedState = null);
+		} else a === null ? (e !== null && $a(t, null), Fo(), Ho()) : ($a(t, a.cachePool), Po(t, a), Ho(), t.memoizedState = null);
 		return Ic(e, t, i, n), t.child;
 	}
 	function Vc(e, t) {
@@ -4056,14 +4056,14 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		}), t.sibling;
 	}
 	function Hc(e, t, n, r, i) {
-		var a = Za();
+		var a = Qa();
 		return a = a === null ? null : {
-			parent: F._currentValue,
+			parent: La._currentValue,
 			pool: a
 		}, t.memoizedState = {
 			baseLanes: n,
 			cachePool: a
-		}, e !== null && Qa(t, null), Po(), Bo(t), e !== null && Oa(e, t, r, !0), t.childLanes = i, null;
+		}, e !== null && $a(t, null), Fo(), Vo(t), e !== null && Oa(e, t, r, !0), t.childLanes = i, null;
 	}
 	function Uc(e, t) {
 		return t = nl({
@@ -4072,7 +4072,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		}, e.mode), t.ref = e.ref, e.child = t, t.return = e, t;
 	}
 	function Wc(e, t, n) {
-		return _o(t, e.child, null, n), e = Uc(t, t.pendingProps), e.flags |= 2, Ho(t), t.memoizedState = null, e;
+		return vo(t, e.child, null, n), e = Uc(t, t.pendingProps), e.flags |= 2, Uo(t), t.memoizedState = null, e;
 	}
 	function Gc(e, t, n) {
 		var r = t.pendingProps, a = !!(t.flags & 128);
@@ -4082,7 +4082,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 					baseLanes: 0,
 					cachePool: null
 				}, Vc(null, e);
-				if (zo(t), (e = N) ? (e = am(e, fa), e = e !== null && e.data === "&" ? e : null, e !== null && (t.memoizedState = {
+				if (Bo(t), (e = N) ? (e = am(e, fa), e = e !== null && e.data === "&" ? e : null, e !== null && (t.memoizedState = {
 					dehydrated: e,
 					treeContext: na === null ? null : {
 						id: ra,
@@ -4098,12 +4098,12 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		var o = e.memoizedState;
 		if (o !== null) {
 			var s = o.dehydrated;
-			if (zo(t), a) {
+			if (Bo(t), a) {
 				if (t.flags & 256) t.flags &= -257, t = Wc(e, t, n);
 				else if (t.memoizedState !== null) t.child = e.child, t.flags |= 128, t = null;
 				else throw Error(i(558));
 			} else if (Fc || Oa(e, t, n, !1), a = (n & e.childLanes) !== 0, Fc || a) {
-				if (jo.current === null) {
+				if (Mo.current === null) {
 					if (r = K, r !== null && (s = wt(r, n), s !== 0 && s !== o.retryLane)) throw o.retryLane = s, Pi(e, s), Pd(r, e, s), Pc;
 					Kd();
 				}
@@ -4125,15 +4125,15 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		}
 	}
 	function qc(e, t, n, r, i) {
-		return Aa(t), n = ts(e, t, n, r, void 0, i), r = as(), e !== null && !Fc ? (os(e, t, i), dl(e, t, i)) : (P && r && sa(t), t.flags |= 1, Ic(e, t, n, i), t.child);
+		return Aa(t), n = ns(e, t, n, r, void 0, i), r = os(), e !== null && !Fc ? (ss(e, t, i), dl(e, t, i)) : (P && r && sa(t), t.flags |= 1, Ic(e, t, n, i), t.child);
 	}
 	function Jc(e, t, n, r, i, a) {
-		return Aa(t), t.updateQueue = null, n = rs(t, r, n, i), ns(e), r = as(), e !== null && !Fc ? (os(e, t, a), dl(e, t, a)) : (P && r && sa(t), t.flags |= 1, Ic(e, t, n, a), t.child);
+		return Aa(t), t.updateQueue = null, n = is(t, r, n, i), rs(e), r = os(), e !== null && !Fc ? (ss(e, t, a), dl(e, t, a)) : (P && r && sa(t), t.flags |= 1, Ic(e, t, n, a), t.child);
 	}
 	function Yc(e, t, n, r, i) {
 		if (Aa(t), t.stateNode === null) {
 			var a = Li, o = n.contextType;
-			typeof o == "object" && o && (a = ja(o)), a = new n(r, a), t.memoizedState = a.state !== null && a.state !== void 0 ? a.state : null, a.updater = xc, t.stateNode = a, a._reactInternals = t, a = t.stateNode, a.props = r, a.state = t.memoizedState, a.refs = {}, bo(t), o = n.contextType, a.context = typeof o == "object" && o ? ja(o) : Li, a.state = t.memoizedState, o = n.getDerivedStateFromProps, typeof o == "function" && (bc(t, n, o, r), a.state = t.memoizedState), typeof n.getDerivedStateFromProps == "function" || typeof a.getSnapshotBeforeUpdate == "function" || typeof a.UNSAFE_componentWillMount != "function" && typeof a.componentWillMount != "function" || (o = a.state, typeof a.componentWillMount == "function" && a.componentWillMount(), typeof a.UNSAFE_componentWillMount == "function" && a.UNSAFE_componentWillMount(), o !== a.state && xc.enqueueReplaceState(a, a.state, null), Oo(t, r, a, i), Do(), a.state = t.memoizedState), typeof a.componentDidMount == "function" && (t.flags |= 4194308), r = !0;
+			typeof o == "object" && o && (a = ja(o)), a = new n(r, a), t.memoizedState = a.state !== null && a.state !== void 0 ? a.state : null, a.updater = xc, t.stateNode = a, a._reactInternals = t, a = t.stateNode, a.props = r, a.state = t.memoizedState, a.refs = {}, xo(t), o = n.contextType, a.context = typeof o == "object" && o ? ja(o) : Li, a.state = t.memoizedState, o = n.getDerivedStateFromProps, typeof o == "function" && (bc(t, n, o, r), a.state = t.memoizedState), typeof n.getDerivedStateFromProps == "function" || typeof a.getSnapshotBeforeUpdate == "function" || typeof a.UNSAFE_componentWillMount != "function" && typeof a.componentWillMount != "function" || (o = a.state, typeof a.componentWillMount == "function" && a.componentWillMount(), typeof a.UNSAFE_componentWillMount == "function" && a.UNSAFE_componentWillMount(), o !== a.state && xc.enqueueReplaceState(a, a.state, null), ko(t, r, a, i), Oo(), a.state = t.memoizedState), typeof a.componentDidMount == "function" && (t.flags |= 4194308), r = !0;
 		} else if (e === null) {
 			a = t.stateNode;
 			var s = t.memoizedProps, c = wc(n, s);
@@ -4141,15 +4141,15 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			var l = a.context, u = n.contextType;
 			o = Li, typeof u == "object" && u && (o = ja(u));
 			var d = n.getDerivedStateFromProps;
-			u = typeof d == "function" || typeof a.getSnapshotBeforeUpdate == "function", s = t.pendingProps !== s, u || typeof a.UNSAFE_componentWillReceiveProps != "function" && typeof a.componentWillReceiveProps != "function" || (s || l !== o) && Cc(t, a, r, o), yo = !1;
+			u = typeof d == "function" || typeof a.getSnapshotBeforeUpdate == "function", s = t.pendingProps !== s, u || typeof a.UNSAFE_componentWillReceiveProps != "function" && typeof a.componentWillReceiveProps != "function" || (s || l !== o) && Cc(t, a, r, o), bo = !1;
 			var f = t.memoizedState;
-			a.state = f, Oo(t, r, a, i), Do(), l = t.memoizedState, s || f !== l || yo ? (typeof d == "function" && (bc(t, n, d, r), l = t.memoizedState), (c = yo || Sc(t, n, c, r, f, l, o)) ? (u || typeof a.UNSAFE_componentWillMount != "function" && typeof a.componentWillMount != "function" || (typeof a.componentWillMount == "function" && a.componentWillMount(), typeof a.UNSAFE_componentWillMount == "function" && a.UNSAFE_componentWillMount()), typeof a.componentDidMount == "function" && (t.flags |= 4194308)) : (typeof a.componentDidMount == "function" && (t.flags |= 4194308), t.memoizedProps = r, t.memoizedState = l), a.props = r, a.state = l, a.context = o, r = c) : (typeof a.componentDidMount == "function" && (t.flags |= 4194308), r = !1);
+			a.state = f, ko(t, r, a, i), Oo(), l = t.memoizedState, s || f !== l || bo ? (typeof d == "function" && (bc(t, n, d, r), l = t.memoizedState), (c = bo || Sc(t, n, c, r, f, l, o)) ? (u || typeof a.UNSAFE_componentWillMount != "function" && typeof a.componentWillMount != "function" || (typeof a.componentWillMount == "function" && a.componentWillMount(), typeof a.UNSAFE_componentWillMount == "function" && a.UNSAFE_componentWillMount()), typeof a.componentDidMount == "function" && (t.flags |= 4194308)) : (typeof a.componentDidMount == "function" && (t.flags |= 4194308), t.memoizedProps = r, t.memoizedState = l), a.props = r, a.state = l, a.context = o, r = c) : (typeof a.componentDidMount == "function" && (t.flags |= 4194308), r = !1);
 		} else {
-			a = t.stateNode, xo(e, t), o = t.memoizedProps, u = wc(n, o), a.props = u, d = t.pendingProps, f = a.context, l = n.contextType, c = Li, typeof l == "object" && l && (c = ja(l)), s = n.getDerivedStateFromProps, (l = typeof s == "function" || typeof a.getSnapshotBeforeUpdate == "function") || typeof a.UNSAFE_componentWillReceiveProps != "function" && typeof a.componentWillReceiveProps != "function" || (o !== d || f !== c) && Cc(t, a, r, c), yo = !1, f = t.memoizedState, a.state = f, Oo(t, r, a, i), Do();
+			a = t.stateNode, So(e, t), o = t.memoizedProps, u = wc(n, o), a.props = u, d = t.pendingProps, f = a.context, l = n.contextType, c = Li, typeof l == "object" && l && (c = ja(l)), s = n.getDerivedStateFromProps, (l = typeof s == "function" || typeof a.getSnapshotBeforeUpdate == "function") || typeof a.UNSAFE_componentWillReceiveProps != "function" && typeof a.componentWillReceiveProps != "function" || (o !== d || f !== c) && Cc(t, a, r, c), bo = !1, f = t.memoizedState, a.state = f, ko(t, r, a, i), Oo();
 			var p = t.memoizedState;
-			o !== d || f !== p || yo || e !== null && e.dependencies !== null && ka(e.dependencies) ? (typeof s == "function" && (bc(t, n, s, r), p = t.memoizedState), (u = yo || Sc(t, n, u, r, f, p, c) || e !== null && e.dependencies !== null && ka(e.dependencies)) ? (l || typeof a.UNSAFE_componentWillUpdate != "function" && typeof a.componentWillUpdate != "function" || (typeof a.componentWillUpdate == "function" && a.componentWillUpdate(r, p, c), typeof a.UNSAFE_componentWillUpdate == "function" && a.UNSAFE_componentWillUpdate(r, p, c)), typeof a.componentDidUpdate == "function" && (t.flags |= 4), typeof a.getSnapshotBeforeUpdate == "function" && (t.flags |= 1024)) : (typeof a.componentDidUpdate != "function" || o === e.memoizedProps && f === e.memoizedState || (t.flags |= 4), typeof a.getSnapshotBeforeUpdate != "function" || o === e.memoizedProps && f === e.memoizedState || (t.flags |= 1024), t.memoizedProps = r, t.memoizedState = p), a.props = r, a.state = p, a.context = c, r = u) : (typeof a.componentDidUpdate != "function" || o === e.memoizedProps && f === e.memoizedState || (t.flags |= 4), typeof a.getSnapshotBeforeUpdate != "function" || o === e.memoizedProps && f === e.memoizedState || (t.flags |= 1024), r = !1);
+			o !== d || f !== p || bo || e !== null && e.dependencies !== null && ka(e.dependencies) ? (typeof s == "function" && (bc(t, n, s, r), p = t.memoizedState), (u = bo || Sc(t, n, u, r, f, p, c) || e !== null && e.dependencies !== null && ka(e.dependencies)) ? (l || typeof a.UNSAFE_componentWillUpdate != "function" && typeof a.componentWillUpdate != "function" || (typeof a.componentWillUpdate == "function" && a.componentWillUpdate(r, p, c), typeof a.UNSAFE_componentWillUpdate == "function" && a.UNSAFE_componentWillUpdate(r, p, c)), typeof a.componentDidUpdate == "function" && (t.flags |= 4), typeof a.getSnapshotBeforeUpdate == "function" && (t.flags |= 1024)) : (typeof a.componentDidUpdate != "function" || o === e.memoizedProps && f === e.memoizedState || (t.flags |= 4), typeof a.getSnapshotBeforeUpdate != "function" || o === e.memoizedProps && f === e.memoizedState || (t.flags |= 1024), t.memoizedProps = r, t.memoizedState = p), a.props = r, a.state = p, a.context = c, r = u) : (typeof a.componentDidUpdate != "function" || o === e.memoizedProps && f === e.memoizedState || (t.flags |= 4), typeof a.getSnapshotBeforeUpdate != "function" || o === e.memoizedProps && f === e.memoizedState || (t.flags |= 1024), r = !1);
 		}
-		return a = r, Kc(e, t), r = !!(t.flags & 128), a || r ? (a = t.stateNode, n = r && typeof n.getDerivedStateFromError != "function" ? null : a.render(), t.flags |= 1, e !== null && r ? (t.child = _o(t, e.child, null, i), t.child = _o(t, null, n, i)) : Ic(e, t, n, i), t.memoizedState = a.state, e = t.child) : e = dl(e, t, i), e;
+		return a = r, Kc(e, t), r = !!(t.flags & 128), a || r ? (a = t.stateNode, n = r && typeof n.getDerivedStateFromError != "function" ? null : a.render(), t.flags |= 1, e !== null && r ? (t.child = vo(t, e.child, null, i), t.child = vo(t, null, n, i)) : Ic(e, t, n, i), t.memoizedState = a.state, e = t.child) : e = dl(e, t, i), e;
 	}
 	function Xc(e, t, n, r) {
 		return va(), t.flags |= 256, Ic(e, t, n, r), t.child;
@@ -4163,7 +4163,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 	function Qc(e) {
 		return {
 			baseLanes: e,
-			cachePool: $a()
+			cachePool: eo()
 		};
 	}
 	function $c(e, t, n) {
@@ -4171,9 +4171,9 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 	}
 	function el(e, t, n) {
 		var r = t.pendingProps, i = !1, a = !!(t.flags & 128), o;
-		if ((o = a) || (o = e !== null && e.memoizedState === null ? !1 : !!(Uo.current & 2)), o && (i = !0, t.flags &= -129), o = !!(t.flags & 32), t.flags &= -33, e === null) {
+		if ((o = a) || (o = e !== null && e.memoizedState === null ? !1 : !!(F.current & 2)), o && (i = !0, t.flags &= -129), o = !!(t.flags & 32), t.flags &= -33, e === null) {
 			if (P) {
-				if (i ? Ro(t) : Vo(), (e = N) ? (e = am(e, fa), e = e !== null && e.data !== "&" ? e : null, e !== null && (t.memoizedState = {
+				if (i ? zo(t) : Ho(), (e = N) ? (e = am(e, fa), e = e !== null && e.data !== "&" ? e : null, e !== null && (t.memoizedState = {
 					dehydrated: e,
 					treeContext: na === null ? null : {
 						id: ra,
@@ -4184,26 +4184,26 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 				}, n = Ki(e), n.return = t, t.child = n, ua = t, N = null)) : e = null, e === null) throw ma(t);
 				return t.lanes = sm(e) ? 32 : 536870912, null;
 			}
-			return a = r.children, r = r.fallback, i ? (Vo(), i = t.mode, a = nl({
+			return a = r.children, r = r.fallback, i ? (Ho(), i = t.mode, a = nl({
 				mode: "hidden",
 				children: a
-			}, i), r = Wi(r, i, n, null), a.return = t, r.return = t, a.sibling = r, t.child = a, r = t.child, r.memoizedState = Qc(n), r.childLanes = $c(e, o, n), t.memoizedState = Zc, Vc(null, r)) : (Ro(t), tl(t, a));
+			}, i), r = Wi(r, i, n, null), a.return = t, r.return = t, a.sibling = r, t.child = a, r = t.child, r.memoizedState = Qc(n), r.childLanes = $c(e, o, n), t.memoizedState = Zc, Vc(null, r)) : (zo(t), tl(t, a));
 		}
 		var s = e.memoizedState;
 		if (s !== null) {
 			var c = s.dehydrated;
 			if (c !== null) return il(e, t, a, o, r, c, s, n);
 		}
-		return i ? (Vo(), i = r.fallback, a = t.mode, s = e.child, c = s.sibling, r = Vi(s, {
+		return i ? (Ho(), i = r.fallback, a = t.mode, s = e.child, c = s.sibling, r = Vi(s, {
 			mode: "hidden",
 			children: r.children
-		}), r.subtreeFlags = s.subtreeFlags & 1206910976, c === null ? (i = Wi(i, a, n, null), i.flags |= 2) : i = Vi(c, i), i.return = t, r.return = t, r.sibling = i, t.child = r, Vc(null, r), r = t.child, i = e.child.memoizedState, i === null ? i = Qc(n) : (a = i.cachePool, a === null ? a = $a() : (s = F._currentValue, a = a.parent === s ? a : {
+		}), r.subtreeFlags = s.subtreeFlags & 1206910976, c === null ? (i = Wi(i, a, n, null), i.flags |= 2) : i = Vi(c, i), i.return = t, r.return = t, r.sibling = i, t.child = r, Vc(null, r), r = t.child, i = e.child.memoizedState, i === null ? i = Qc(n) : (a = i.cachePool, a === null ? a = eo() : (s = La._currentValue, a = a.parent === s ? a : {
 			parent: s,
 			pool: s
 		}), i = {
 			baseLanes: i.baseLanes | n,
 			cachePool: a
-		}), r.memoizedState = i, r.childLanes = $c(e, o, n), t.memoizedState = Zc, Vc(e.child, r)) : (Ro(t), n = e.child, e = n.sibling, n = Vi(n, {
+		}), r.memoizedState = i, r.childLanes = $c(e, o, n), t.memoizedState = Zc, Vc(e.child, r)) : (zo(t), n = e.child, e = n.sibling, n = Vi(n, {
 			mode: "visible",
 			children: r.children
 		}), n.return = t, n.sibling = null, e !== null && (o = t.deletions, o === null ? (t.deletions = [e], t.flags |= 16) : o.push(e)), t.child = n, t.memoizedState = null, n);
@@ -4218,14 +4218,14 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		return e = zi(22, e, null, t), e.lanes = 0, e;
 	}
 	function rl(e, t, n) {
-		return _o(t, e.child, null, n), e = tl(t, t.pendingProps.children), e.flags |= 2, t.memoizedState = null, e;
+		return vo(t, e.child, null, n), e = tl(t, t.pendingProps.children), e.flags |= 2, t.memoizedState = null, e;
 	}
 	function il(e, t, n, r, a, o, s, c) {
-		if (n) return t.flags & 256 ? (Ro(t), t.flags &= -257, rl(e, t, c)) : t.memoizedState === null ? (Vo(), o = a.fallback, s = t.mode, a = nl({
+		if (n) return t.flags & 256 ? (zo(t), t.flags &= -257, rl(e, t, c)) : t.memoizedState === null ? (Ho(), o = a.fallback, s = t.mode, a = nl({
 			mode: "visible",
 			children: a.children
-		}, s), o = Wi(o, s, c, null), o.flags |= 2, a.return = t, o.return = t, a.sibling = o, t.child = a, _o(t, e.child, null, c), a = t.child, a.memoizedState = Qc(c), a.childLanes = $c(e, r, c), t.memoizedState = Zc, Vc(null, a)) : (Vo(), t.child = e.child, t.flags |= 128, null);
-		if (Ro(t), sm(o)) {
+		}, s), o = Wi(o, s, c, null), o.flags |= 2, a.return = t, o.return = t, a.sibling = o, t.child = a, vo(t, e.child, null, c), a = t.child, a.memoizedState = Qc(c), a.childLanes = $c(e, r, c), t.memoizedState = Zc, Vc(null, a)) : (Ho(), t.child = e.child, t.flags |= 128, null);
+		if (zo(t), sm(o)) {
 			if (r = o.nextSibling && o.nextSibling.dataset, r) var l = r.dgst;
 			return r = l, r !== "" && (a = Error(i(419)), a.stack = "", a.digest = r, ba({
 				value: a,
@@ -4234,7 +4234,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			})), rl(e, t, c);
 		}
 		if (Fc || Oa(e, t, c, !1), r = (c & e.childLanes) !== 0, Fc || r) {
-			if (jo.current !== null) return rl(e, t, c);
+			if (Mo.current !== null) return rl(e, t, c);
 			if (r = K, r !== null && (a = wt(r, c), a !== 0 && a !== s.retryLane)) throw s.retryLane = a, Pi(e, a), Pd(r, e, a), Pc;
 			return om(o) || Kd(), rl(e, t, c);
 		}
@@ -4248,7 +4248,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 	function ol(e) {
 		for (var t = null; e !== null;) {
 			var n = e.alternate;
-			n !== null && I(n) === null && (t = e), e = e.sibling;
+			n !== null && Ko(n) === null && (t = e), e = e.sibling;
 		}
 		return t;
 	}
@@ -4274,7 +4274,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 	function ll(e, t, n) {
 		var r = t.pendingProps, i = r.revealOrder, a = r.tail;
 		r = r.children;
-		var o = Uo.current;
+		var o = F.current;
 		if (t.flags & 128) return Wo(t, o), null;
 		var s = !!(o & 2);
 		if (s ? (o = o & 1 | 2, t.flags |= 128) : o &= 1, Wo(t, o), i === "backwards" && e !== null ? (cl(e), Ic(e, t, r, n), cl(e)) : Ic(e, t, r, n), r = P ? $i : 0, !s && e !== null && e.flags & 128) a: for (e = t.child; e !== null;) {
@@ -4297,7 +4297,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 				break;
 			case "unstable_legacy-backwards":
 				for (n = null, i = t.child, t.child = null; i !== null;) {
-					if (e = i.alternate, e !== null && I(e) === null) {
+					if (e = i.alternate, e !== null && Ko(e) === null) {
 						t.child = i;
 						break;
 					}
@@ -4338,7 +4338,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 	function pl(e, t, n) {
 		switch (t.tag) {
 			case 3:
-				Ne(t, t.stateNode.containerInfo), wa(t, F, e.memoizedState.cache), va();
+				Ne(t, t.stateNode.containerInfo), wa(t, La, e.memoizedState.cache), va();
 				break;
 			case 27:
 			case 5:
@@ -4351,17 +4351,17 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 				wa(t, t.type, t.memoizedProps.value);
 				break;
 			case 31:
-				if (t.memoizedState !== null) return t.flags |= 128, zo(t), null;
+				if (t.memoizedState !== null) return t.flags |= 128, Bo(t), null;
 				break;
 			case 13:
 				var r = t.memoizedState;
 				if (r !== null) {
-					if (r.dehydrated !== null) return Ro(t), t.flags |= 128, null;
+					if (r.dehydrated !== null) return zo(t), t.flags |= 128, null;
 					r = Oa(e, t, n, !1);
 					var i = t.child.childLanes;
-					return r || (n & i) !== 0 ? el(e, t, n) : (Ro(t), e = dl(e, t, n), e === null ? null : e.sibling);
+					return r || (n & i) !== 0 ? el(e, t, n) : (zo(t), e = dl(e, t, n), e === null ? null : e.sibling);
 				}
-				Ro(t);
+				zo(t);
 				break;
 			case 19:
 				if (t.flags & 128) return ll(e, t, n);
@@ -4369,10 +4369,10 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 					if (r) return ll(e, t, n);
 					t.flags |= 128;
 				}
-				if (i = t.memoizedState, i !== null && (i.rendering = null, i.tail = null, i.lastEffect = null), Wo(t, Uo.current), r) break;
+				if (i = t.memoizedState, i !== null && (i.rendering = null, i.tail = null, i.lastEffect = null), Wo(t, F.current), r) break;
 				return null;
 			case 22: return t.lanes = 0, Bc(e, t, n, t.pendingProps);
-			case 24: wa(t, F, e.memoizedState.cache);
+			case 24: wa(t, La, e.memoizedState.cache);
 		}
 		return dl(e, t, n);
 	}
@@ -4388,7 +4388,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			case 16:
 				a: {
 					var r = t.pendingProps;
-					if (e = oo(t.elementType), t.type = e, typeof e == "function") Bi(e) ? (r = wc(e, r), t.tag = 1, t = Yc(null, t, e, r, n)) : (t.tag = 0, t = qc(null, t, e, r, n));
+					if (e = so(t.elementType), t.type = e, typeof e == "function") Bi(e) ? (r = wc(e, r), t.tag = 1, t = Yc(null, t, e, r, n)) : (t.tag = 0, t = qc(null, t, e, r, n));
 					else {
 						if (e != null) {
 							var a = e.$$typeof;
@@ -4416,9 +4416,9 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 					if (Ne(t, t.stateNode.containerInfo), e === null) throw Error(i(387));
 					r = t.pendingProps;
 					var o = t.memoizedState;
-					a = o.element, xo(e, t), Oo(t, r, null, n);
+					a = o.element, So(e, t), ko(t, r, null, n);
 					var s = t.memoizedState;
-					if (r = s.cache, wa(t, F, r), r !== o.cache && Da(t, [F], n, !0), Do(), r = s.element, o.isDehydrated) {
+					if (r = s.cache, wa(t, La, r), r !== o.cache && Da(t, [La], n, !0), Oo(), r = s.element, o.isDehydrated) {
 						if (o = {
 							element: r,
 							isDehydrated: !1,
@@ -4437,7 +4437,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 								break;
 							default: e = e.nodeName === "HTML" ? e.ownerDocument.body : e;
 						}
-						for (N = lm(e.firstChild), ua = t, P = !0, da = null, fa = !0, n = vo(t, null, r, n), t.child = n; n;) n.flags = n.flags & -3 | 134221824, n = n.sibling;
+						for (N = lm(e.firstChild), ua = t, P = !0, da = null, fa = !0, n = yo(t, null, r, n), t.child = n; n;) n.flags = n.flags & -3 | 134221824, n = n.sibling;
 					} else {
 						if (va(), r === a) {
 							t = dl(e, t, n);
@@ -4450,10 +4450,10 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 				return t;
 			case 26: return Kc(e, t), e === null ? (n = Nm(t.type, null, t.pendingProps, null)) ? t.memoizedState = n : P || (t.stateNode = fp(t.type, t.pendingProps, je.current, t)) : t.memoizedState = Nm(t.type, e.memoizedProps, t.pendingProps, e.memoizedState), null;
 			case 27: return Fe(t), e === null && P && (r = t.stateNode = hm(t.type, t.pendingProps, je.current), ua = t, fa = !0, a = N, Sp(t.type) ? (um = a, N = lm(r.firstChild)) : N = a), Ic(e, t, t.pendingProps.children, n), Kc(e, t), e === null && (t.flags |= 4194304), t.child;
-			case 5: return e === null && P && ((a = r = N) && (r = rm(r, t.type, t.pendingProps, fa), r === null ? a = !1 : (t.stateNode = r, ua = t, N = lm(r.firstChild), fa = !1, a = !0)), a || ma(t)), Fe(t), a = t.type, o = t.pendingProps, s = e === null ? null : e.memoizedProps, r = o.children, pp(a, o) ? r = null : s !== null && pp(a, s) && (t.flags |= 32), t.memoizedState !== null && (a = ts(e, t, is, null, null, n), sh._currentValue = a), Kc(e, t), Ic(e, t, r, n), t.child;
+			case 5: return e === null && P && ((a = r = N) && (r = rm(r, t.type, t.pendingProps, fa), r === null ? a = !1 : (t.stateNode = r, ua = t, N = lm(r.firstChild), fa = !1, a = !0)), a || ma(t)), Fe(t), a = t.type, o = t.pendingProps, s = e === null ? null : e.memoizedProps, r = o.children, pp(a, o) ? r = null : s !== null && pp(a, s) && (t.flags |= 32), t.memoizedState !== null && (a = ns(e, t, as, null, null, n), sh._currentValue = a), Kc(e, t), Ic(e, t, r, n), t.child;
 			case 6: return e === null && P && ((e = n = N) && (n = im(n, t.pendingProps, fa), n === null ? e = !1 : (t.stateNode = n, ua = t, N = null, e = !0)), e || ma(t)), null;
 			case 13: return el(e, t, n);
-			case 4: return Ne(t, t.stateNode.containerInfo), r = t.pendingProps, e === null ? t.child = _o(t, null, r, n) : Ic(e, t, r, n), t.child;
+			case 4: return Ne(t, t.stateNode.containerInfo), r = t.pendingProps, e === null ? t.child = vo(t, null, r, n) : Ic(e, t, r, n), t.child;
 			case 11: return Lc(e, t, t.type, t.pendingProps, n);
 			case 7: return r = t.pendingProps, Kc(e, t), Ic(e, t, r, n), t.child;
 			case 8: return Ic(e, t, t.pendingProps.children, n), t.child;
@@ -4465,13 +4465,13 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			case 19: return ll(e, t, n);
 			case 31: return Gc(e, t, n);
 			case 22: return Bc(e, t, n, t.pendingProps);
-			case 24: return Aa(t), r = ja(F), e === null ? (a = Za(), a === null && (a = K, o = La(), a.pooledCache = o, o.refCount++, o !== null && (a.pooledCacheLanes |= n), a = o), t.memoizedState = {
+			case 24: return Aa(t), r = ja(La), e === null ? (a = Qa(), a === null && (a = K, o = Ra(), a.pooledCache = o, o.refCount++, o !== null && (a.pooledCacheLanes |= n), a = o), t.memoizedState = {
 				parent: r,
 				cache: a
-			}, bo(t), wa(t, F, a)) : ((e.lanes & n) !== 0 && (xo(e, t), Oo(t, null, null, n), Do()), a = e.memoizedState, o = t.memoizedState, a.parent === r ? (r = o.cache, wa(t, F, r), r !== a.cache && Da(t, [F], n, !0)) : (a = {
+			}, xo(t), wa(t, La, a)) : ((e.lanes & n) !== 0 && (So(e, t), ko(t, null, null, n), Oo()), a = e.memoizedState, o = t.memoizedState, a.parent === r ? (r = o.cache, wa(t, La, r), r !== a.cache && Da(t, [La], n, !0)) : (a = {
 				parent: r,
 				cache: r
-			}, t.memoizedState = a, t.lanes === 0 && (t.memoizedState = t.updateQueue.baseState = a), wa(t, F, r))), Ic(e, t, t.pendingProps.children, n), t.child;
+			}, t.memoizedState = a, t.lanes === 0 && (t.memoizedState = t.updateQueue.baseState = a), wa(t, La, r))), Ic(e, t, t.pendingProps.children, n), t.child;
 			case 30: return t.stateNode === null && (t.stateNode = {
 				autoName: null,
 				paired: null,
@@ -4491,7 +4491,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			if (e.flags |= 16777216, (i & 335544128) === i) {
 				if (e.stateNode.complete) e.flags |= 8192;
 				else if (Ud()) e.flags |= 8192;
-				else throw so = ro, to;
+				else throw co = io, no;
 			}
 		} else e.flags &= -16777217;
 	}
@@ -4499,7 +4499,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		if (t.type !== "stylesheet" || t.state.loading & 4) e.flags &= -16777217;
 		else if (e.flags |= 16777216, !Ym(t)) {
 			if (Ud()) e.flags |= 8192;
-			else throw so = ro, to;
+			else throw co = io, no;
 		}
 	}
 	function vl(e, t) {
@@ -4536,7 +4536,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			case 9:
 			case 14: return H(t), null;
 			case 1: return H(t), null;
-			case 3: return n = t.stateNode, r = null, e !== null && (r = e.memoizedState.cache), t.memoizedState.cache !== r && (t.flags |= 2048), Ta(F), Pe(), n.pendingContext && (n.context = n.pendingContext, n.pendingContext = null), (e === null || e.child === null) && (_a(t) ? hl(t) : e === null || e.memoizedState.isDehydrated && !(t.flags & 256) || (t.flags |= 1024, ya())), H(t), null;
+			case 3: return n = t.stateNode, r = null, e !== null && (r = e.memoizedState.cache), t.memoizedState.cache !== r && (t.flags |= 2048), Ta(La), Pe(), n.pendingContext && (n.context = n.pendingContext, n.pendingContext = null), (e === null || e.child === null) && (_a(t) ? hl(t) : e === null || e.memoizedState.isDehydrated && !(t.flags & 256) || (t.flags |= 1024, ya())), H(t), null;
 			case 26:
 				var a = t.type, o = t.memoizedState;
 				return e === null ? (hl(t), o === null ? (H(t), gl(t, a, null, r, n)) : (H(t), _l(t, o))) : o ? o === e.memoizedState ? (H(t), t.flags &= -16777217) : (hl(t), H(t), _l(t, o)) : (e = e.memoizedProps, e !== r && hl(t), H(t), gl(t, a, e, r, n)), null;
@@ -4637,7 +4637,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 						} else va(), !(t.flags & 128) && (t.memoizedState = null), t.flags |= 4;
 						H(t), e = !1;
 					} else n = ya(), e !== null && e.memoizedState !== null && (e.memoizedState.hydrationErrors = n), e = !0;
-					if (!e) return t.flags & 256 ? (Ho(t), t) : (Ho(t), null);
+					if (!e) return t.flags & 256 ? (Uo(t), t) : (Uo(t), null);
 					if (t.flags & 128) throw Error(i(558));
 				}
 				return H(t), null;
@@ -4651,9 +4651,9 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 						} else va(), !(t.flags & 128) && (t.memoizedState = null), t.flags |= 4;
 						H(t), a = !1;
 					} else a = ya(), e !== null && e.memoizedState !== null && (e.memoizedState.hydrationErrors = a), a = !0;
-					if (!a) return t.flags & 256 ? (Ho(t), t) : (Ho(t), null);
+					if (!a) return t.flags & 256 ? (Uo(t), t) : (Uo(t), null);
 				}
-				return Ho(t), t.flags & 128 ? (t.lanes = n, t) : (n = r !== null, e = e !== null && e.memoizedState !== null, n && (r = t.child, a = null, r.alternate !== null && r.alternate.memoizedState !== null && r.alternate.memoizedState.cachePool !== null && (a = r.alternate.memoizedState.cachePool.pool), o = null, r.memoizedState !== null && r.memoizedState.cachePool !== null && (o = r.memoizedState.cachePool.pool), o !== a && (r.flags |= 2048)), n !== e && n && (t.child.flags |= 8192), vl(t, t.updateQueue), H(t), null);
+				return Uo(t), t.flags & 128 ? (t.lanes = n, t) : (n = r !== null, e = e !== null && e.memoizedState !== null, n && (r = t.child, a = null, r.alternate !== null && r.alternate.memoizedState !== null && r.alternate.memoizedState.cachePool !== null && (a = r.alternate.memoizedState.cachePool.pool), o = null, r.memoizedState !== null && r.memoizedState.cachePool !== null && (o = r.memoizedState.cachePool.pool), o !== a && (r.flags |= 2048)), n !== e && n && (t.child.flags |= 8192), vl(t, t.updateQueue), H(t), null);
 			case 4: return Pe(), e === null && Wf(t.stateNode.containerInfo), t.flags |= 67108864, H(t), null;
 			case 10: return Ta(t.type), H(t), null;
 			case 19:
@@ -4662,9 +4662,9 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 					if (a) yl(r, !1);
 					else {
 						if (od !== 0 || e !== null && e.flags & 128) for (e = t.child; e !== null;) {
-							if (o = I(e), o !== null) {
+							if (o = Ko(e), o !== null) {
 								for (t.flags |= 128, yl(r, !1), e = o.updateQueue, t.updateQueue = e, vl(t, e), t.subtreeFlags = 0, e = n, n = t.child; n !== null;) Hi(n, e), n = n.sibling;
-								return Wo(t, Uo.current & 1 | 2), P && aa(t, r.treeForkCount), t.child;
+								return Wo(t, F.current & 1 | 2), P && aa(t, r.treeForkCount), t.child;
 							}
 							e = e.sibling;
 						}
@@ -4672,7 +4672,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 					}
 				} else {
 					if (!a) {
-						if (e = I(o), e !== null) {
+						if (e = Ko(o), e !== null) {
 							if (t.flags |= 128, a = !0, e = e.updateQueue, t.updateQueue = e, vl(t, e), yl(r, !0), r.tail === null && r.tailMode !== "collapsed" && r.tailMode !== "visible" && !o.alternate && !P) return H(t), null;
 						} else 2 * Ye() - r.renderingStartTime > _d && n !== 536870912 && (t.flags |= 128, a = !0, yl(r, !1), t.lanes = 4194304);
 					}
@@ -4690,12 +4690,12 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 						}
 						n = !0;
 					}
-					return r.rendering = e, r.tail = e.sibling, r.renderingStartTime = Ye(), e.sibling = null, o = Uo.current, o = a ? o & 1 | 2 : o & 1, r.tailMode === "visible" || r.tailMode === "collapsed" || !n || P ? Wo(t, o) : (n = o, k(Io, t), k(Uo, n), Lo === null && (Lo = t)), P && aa(t, r.treeForkCount), e;
+					return r.rendering = e, r.tail = e.sibling, r.renderingStartTime = Ye(), e.sibling = null, o = F.current, o = a ? o & 1 | 2 : o & 1, r.tailMode === "visible" || r.tailMode === "collapsed" || !n || P ? Wo(t, o) : (n = o, k(Lo, t), k(F, n), Ro === null && (Ro = t)), P && aa(t, r.treeForkCount), e;
 				}
 				return H(t), null;
 			case 22:
-			case 23: return Ho(t), Fo(), r = t.memoizedState !== null, e === null ? r && (t.flags |= 8192) : e.memoizedState !== null !== r && (t.flags |= 8192), r ? n & 536870912 && !(t.flags & 128) && (H(t), t.subtreeFlags & 6 && (t.flags |= 8192)) : H(t), n = t.updateQueue, n !== null && vl(t, n.retryQueue), n = null, e !== null && e.memoizedState !== null && e.memoizedState.cachePool !== null && (n = e.memoizedState.cachePool.pool), r = null, t.memoizedState !== null && t.memoizedState.cachePool !== null && (r = t.memoizedState.cachePool.pool), r !== n && (t.flags |= 2048), e !== null && Oe(Xa), null;
-			case 24: return n = null, e !== null && (n = e.memoizedState.cache), t.memoizedState.cache !== n && (t.flags |= 2048), Ta(F), H(t), null;
+			case 23: return Uo(t), Io(), r = t.memoizedState !== null, e === null ? r && (t.flags |= 8192) : e.memoizedState !== null !== r && (t.flags |= 8192), r ? n & 536870912 && !(t.flags & 128) && (H(t), t.subtreeFlags & 6 && (t.flags |= 8192)) : H(t), n = t.updateQueue, n !== null && vl(t, n.retryQueue), n = null, e !== null && e.memoizedState !== null && e.memoizedState.cachePool !== null && (n = e.memoizedState.cachePool.pool), r = null, t.memoizedState !== null && t.memoizedState.cachePool !== null && (r = t.memoizedState.cachePool.pool), r !== n && (t.flags |= 2048), e !== null && Oe(Za), null;
+			case 24: return n = null, e !== null && (n = e.memoizedState.cache), t.memoizedState.cache !== n && (t.flags |= 2048), Ta(La), H(t), null;
 			case 25: return null;
 			case 30: return t.flags |= 33554432, H(t), null;
 		}
@@ -4704,18 +4704,18 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 	function xl(e, t) {
 		switch (ca(t), t.tag) {
 			case 1: return e = t.flags, e & 65536 ? (t.flags = e & -65537 | 128, t) : null;
-			case 3: return Ta(F), Pe(), e = t.flags, e & 65536 && !(e & 128) ? (t.flags = e & -65537 | 128, t) : null;
+			case 3: return Ta(La), Pe(), e = t.flags, e & 65536 && !(e & 128) ? (t.flags = e & -65537 | 128, t) : null;
 			case 26:
 			case 27:
 			case 5: return Ie(t), null;
 			case 31:
 				if (t.memoizedState !== null) {
-					if (Ho(t), t.alternate === null) throw Error(i(340));
+					if (Uo(t), t.alternate === null) throw Error(i(340));
 					va();
 				}
 				return e = t.flags, e & 65536 ? (t.flags = e & -65537 | 128, t) : null;
 			case 13:
-				if (Ho(t), e = t.memoizedState, e !== null && e.dehydrated !== null) {
+				if (Uo(t), e = t.memoizedState, e !== null && e.dehydrated !== null) {
 					if (t.alternate === null) throw Error(i(340));
 					va();
 				}
@@ -4724,8 +4724,8 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			case 4: return Pe(), null;
 			case 10: return Ta(t.type), null;
 			case 22:
-			case 23: return Ho(t), Fo(), e !== null && Oe(Xa), e = t.flags, e & 65536 ? (t.flags = e & -65537 | 128, t) : null;
-			case 24: return Ta(F), null;
+			case 23: return Uo(t), Io(), e !== null && Oe(Za), e = t.flags, e & 65536 ? (t.flags = e & -65537 | 128, t) : null;
+			case 24: return Ta(La), null;
 			case 25: return null;
 			default: return null;
 		}
@@ -4733,7 +4733,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 	function Sl(e, t) {
 		switch (ca(t), t.tag) {
 			case 3:
-				Ta(F), Pe();
+				Ta(La), Pe();
 				break;
 			case 26:
 			case 27:
@@ -4744,10 +4744,10 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 				Pe();
 				break;
 			case 31:
-				t.memoizedState !== null && Ho(t);
+				t.memoizedState !== null && Uo(t);
 				break;
 			case 13:
-				Ho(t);
+				Uo(t);
 				break;
 			case 19:
 				Go(t);
@@ -4757,9 +4757,9 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 				break;
 			case 22:
 			case 23:
-				Ho(t), Fo(), e !== null && Oe(Xa);
+				Uo(t), Io(), e !== null && Oe(Za);
 				break;
-			case 24: Ta(F);
+			case 24: Ta(La);
 		}
 	}
 	function Cl(e, t) {
@@ -4812,7 +4812,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		if (t !== null) {
 			var n = e.stateNode;
 			try {
-				Ao(t, n);
+				jo(t, n);
 			} catch (t) {
 				Z(e, e.return, t);
 			}
@@ -5241,7 +5241,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 						case 1: t = n.child.stateNode;
 					}
 					try {
-						Ao(e, t);
+						jo(e, t);
 					} catch (e) {
 						Z(n, n.return, e);
 					}
@@ -5754,7 +5754,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 						var c = r.stateNode;
 						try {
 							var l = i.shared.hiddenCallbacks;
-							if (l !== null) for (i.shared.hiddenCallbacks = null, i = 0; i < l.length; i++) ko(l[i], c);
+							if (l !== null) for (i.shared.hiddenCallbacks = null, i = 0; i < l.length; i++) Ao(l[i], c);
 						} catch (e) {
 							Z(r, r.return, e);
 						}
@@ -5794,10 +5794,10 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 	}
 	function zu(e, t) {
 		var n = null;
-		e !== null && e.memoizedState !== null && e.memoizedState.cachePool !== null && (n = e.memoizedState.cachePool.pool), e = null, t.memoizedState !== null && t.memoizedState.cachePool !== null && (e = t.memoizedState.cachePool.pool), e !== n && (e != null && e.refCount++, n != null && Ra(n));
+		e !== null && e.memoizedState !== null && e.memoizedState.cachePool !== null && (n = e.memoizedState.cachePool.pool), e = null, t.memoizedState !== null && t.memoizedState.cachePool !== null && (e = t.memoizedState.cachePool.pool), e !== n && (e != null && e.refCount++, n != null && za(n));
 	}
 	function Bu(e, t) {
-		e = null, t.alternate !== null && (e = t.alternate.memoizedState.cache), t = t.memoizedState.cache, t !== e && (t.refCount++, e != null && Ra(e));
+		e = null, t.alternate !== null && (e = t.alternate.memoizedState.cache), t = t.memoizedState.cache, t !== e && (t.refCount++, e != null && za(e));
 	}
 	function Vu(e, t, n, r) {
 		var i = (n & 335544064) === n;
@@ -5818,7 +5818,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 				Vu(e, t, n, r);
 				break;
 			case 3:
-				Vu(e, t, n, r), i && mu && (e = e.containerInfo, e = e.nodeType === 9 ? e.body : e.nodeName === "HTML" ? e.ownerDocument.body : e, e.style.viewTransitionName === "root" && (e.style.viewTransitionName = ""), e = e.ownerDocument.documentElement, e !== null && e.style.viewTransitionName === "none" && (e.style.viewTransitionName = "")), a & 2048 && (a = null, t.alternate !== null && (a = t.alternate.memoizedState.cache), t = t.memoizedState.cache, t !== a && (t.refCount++, a != null && Ra(a)));
+				Vu(e, t, n, r), i && mu && (e = e.containerInfo, e = e.nodeType === 9 ? e.body : e.nodeName === "HTML" ? e.ownerDocument.body : e, e.style.viewTransitionName === "root" && (e.style.viewTransitionName = ""), e = e.ownerDocument.documentElement, e !== null && e.style.viewTransitionName === "none" && (e.style.viewTransitionName = "")), a & 2048 && (a = null, t.alternate !== null && (a = t.alternate.memoizedState.cache), t = t.memoizedState.cache, t !== a && (t.refCount++, a != null && za(a)));
 				break;
 			case 12:
 				if (a & 2048) {
@@ -5997,7 +5997,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 						r != null && r.refCount++;
 					}
 					break;
-				case 24: Ra(n.memoizedState.cache);
+				case 24: za(n.memoizedState.cache);
 			}
 			if (r = n.child, r !== null) r.return = n, uu = r;
 			else a: for (n = e; uu !== null;) {
@@ -6017,11 +6017,11 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 	}
 	var $u = {
 		getCacheForType: function(e) {
-			var t = ja(F), n = t.data.get(e);
+			var t = ja(La), n = t.data.get(e);
 			return n === void 0 && (n = e(), t.data.set(e, n)), n;
 		},
 		cacheSignal: function() {
-			return ja(F).controller.signal;
+			return ja(La).controller.signal;
 		}
 	}, ed = typeof WeakMap == "function" ? WeakMap : Map, G = 0, K = null, q = null, J = 0, Y = 0, td = null, nd = !1, rd = !1, id = !1, ad = 0, od = 0, sd = 0, cd = 0, ld = 0, ud = 0, dd = 0, fd = null, pd = null, md = !1, hd = 0, gd = 0, _d = Infinity, vd = null, yd = null, X = 0, bd = null, xd = null, Sd = 0, Cd = 0, wd = null, Td = null, Ed = null, Dd = null, Od = null, kd = 0, Ad = null;
 	function jd() {
@@ -6034,7 +6034,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 				ft <<= 1, !(ft & 3932160) && (ft = 262144), ud = e;
 			} else ud = 536870912;
 		}
-		return e = Io.current, e !== null && (e.flags |= 32), ud;
+		return e = Lo.current, e !== null && (e.flags |= 32), ud;
 	}
 	function Nd(e, t) {
 		if (t != null) {
@@ -6159,7 +6159,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 	function Bd() {
 		if (q !== null) {
 			if (Y === 0) var e = q.return;
-			else e = q, Ca = Sa = null, ss(e), uo = null, fo = 0, e = q;
+			else e = q, Ca = Sa = null, cs(e), fo = null, po = 0, e = q;
 			for (; e !== null;) Sl(e.alternate, e), e = e.return;
 			q = null;
 		}
@@ -6169,11 +6169,11 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		return n !== -1 && (e.timeoutHandle = -1, _p(n)), n = e.cancelPendingCommit, n !== null && (e.cancelPendingCommit = null, n()), Sd = 0, Bd(), K = e, q = n = Vi(e.current, null), J = t, Y = 0, td = null, nd = !1, rd = ht(e, t), id = !1, dd = ud = ld = cd = sd = od = 0, pd = fd = null, md = !1, ad = gt(e, t), ji(), n;
 	}
 	function Hd(e, t) {
-		L = null, D.H = gc, t === eo || t === no ? (t = co(), Y = 3) : t === to ? (t = co(), Y = 4) : Y = t === Pc ? 8 : typeof t == "object" && t && typeof t.then == "function" ? 6 : 1, td = t, q === null && (od = 1, Oc(e, Yi(t, e.current)));
+		I = null, D.H = gc, t === to || t === ro ? (t = lo(), Y = 3) : t === no ? (t = lo(), Y = 4) : Y = t === Pc ? 8 : typeof t == "object" && t && typeof t.then == "function" ? 6 : 1, td = t, q === null && (od = 1, Oc(e, Yi(t, e.current)));
 	}
 	function Ud() {
-		var e = Io.current;
-		return e === null ? !0 : (J & 4194048) === J ? Lo === null : (J & 62914560) === J || J & 536870912 ? e === Lo : !1;
+		var e = Lo.current;
+		return e === null ? !0 : (J & 4194048) === J ? Ro === null : (J & 62914560) === J || J & 536870912 ? e === Ro : !1;
 	}
 	function Wd() {
 		var e = D.H;
@@ -6184,7 +6184,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		return D.A = $u, e;
 	}
 	function Kd() {
-		od = 4, nd || (J & 4194048) !== J && Io.current !== null || (rd = !0), !(sd & 134217727) && !(cd & 134217727) || K === null || Rd(K, J, ud, !1);
+		od = 4, nd || (J & 4194048) !== J && Lo.current !== null || (rd = !0), !(sd & 134217727) && !(cd & 134217727) || K === null || Rd(K, J, ud, !1);
 	}
 	function qd(e, t, n) {
 		var r = G;
@@ -6204,7 +6204,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 						case 2:
 						case 9:
 						case 6:
-							Io.current === null && (t = !0);
+							Lo.current === null && (t = !0);
 							var l = Y;
 							if (Y = 0, td = null, $d(e, s, c, l), n && rd) {
 								o = 0;
@@ -6241,7 +6241,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 							break;
 						case 2:
 						case 9:
-							if (io(o)) {
+							if (ao(o)) {
 								Y = 0, td = null, Qd(t);
 								break;
 							}
@@ -6256,7 +6256,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 							Y = 5;
 							break a;
 						case 7:
-							io(o) ? (Y = 0, td = null, Qd(t)) : (Y = 0, td = null, $d(e, t, o, 7));
+							ao(o) ? (Y = 0, td = null, Qd(t)) : (Y = 0, td = null, $d(e, t, o, 7));
 							break;
 						case 5:
 							var s = null;
@@ -6313,7 +6313,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 				t = Jc(n, t, t.pendingProps, t.type.render, t.ref, J);
 				break;
 			case 5:
-				ss(t);
+				cs(t);
 				var r = t;
 				r === ua && (P ? (ga(r), r.tag === 5 && r.stateNode != null && (N = r.stateNode)) : (ga(r), P = !0));
 			default: Sl(n, t), t = q = Hi(t, ad), t = ml(n, t, ad);
@@ -6321,7 +6321,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		e.memoizedProps = e.pendingProps, t === null ? ef(e) : q = t;
 	}
 	function $d(e, t, n, r) {
-		Ca = Sa = null, ss(t), uo = null, fo = 0;
+		Ca = Sa = null, cs(t), fo = null, po = 0;
 		var i = t.return;
 		try {
 			if (Nc(e, i, t, n, J)) {
@@ -6333,7 +6333,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			od = 1, Oc(e, Yi(n, e.current)), q = null;
 			return;
 		}
-		t.flags & 32768 ? (P || r === 1 ? e = !0 : rd || J & 536870912 ? e = !1 : (nd = e = !0, (r === 2 || r === 9 || r === 3 || r === 6) && (r = Io.current, r !== null && r.tag === 13 && (r.flags |= 16384))), tf(t, e)) : ef(t);
+		t.flags & 32768 ? (P || r === 1 ? e = !0 : rd || J & 536870912 ? e = !1 : (nd = e = !0, (r === 2 || r === 9 || r === 3 || r === 6) && (r = Lo.current, r !== null && r.tag === 13 && (r.flags |= 16384))), tf(t, e)) : ef(t);
 	}
 	function ef(e) {
 		var t = e;
@@ -6384,7 +6384,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 	}
 	function rf(e, t, n, r, i, a, o) {
 		var s = t.lanes | t.childLanes;
-		if (Cd = s, s |= Ai, xt(e, n, s, r, i, a), Dd = null, (n & 335544064) === n ? (Od = Va(e), r = 10262) : (Od = null, r = 10256), (t.subtreeFlags & r) !== 0 || (t.flags & r) !== 0 ? (e.callbackNode = null, e.callbackPriority = 0, yf($e, function() {
+		if (Cd = s, s |= Ai, xt(e, n, s, r, i, a), Dd = null, (n & 335544064) === n ? (Od = Ha(e), r = 10262) : (Od = null, r = 10256), (t.subtreeFlags & r) !== 0 || (t.flags & r) !== 0 ? (e.callbackNode = null, e.callbackPriority = 0, yf($e, function() {
 			return ff(), null;
 		})) : (e.callbackNode = null, e.callbackPriority = 0), Vl = !1, r = !!(t.flags & 13878), t.subtreeFlags & 13878 || r) {
 			r = D.T, D.T = null, i = O.p, O.p = 2, a = G, G |= 4;
@@ -6497,7 +6497,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		}
 	}
 	function uf(e, t) {
-		(e.pooledCacheLanes &= t) === 0 && (t = e.pooledCache, t != null && (e.pooledCache = null, Ra(t)));
+		(e.pooledCacheLanes &= t) === 0 && (t = e.pooledCache, t != null && (e.pooledCache = null, za(t)));
 	}
 	function df() {
 		return Ed !== null && (Ed.skipTransition(), Ed = null), sf(), cf(), lf(), ff();
@@ -6521,7 +6521,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		}
 	}
 	function pf(e, t, n) {
-		t = Yi(n, t), t = Ac(e.stateNode, t, 2), e = Co(e, t, 2), e !== null && (bt(e, 2), Ef(e));
+		t = Yi(n, t), t = Ac(e.stateNode, t, 2), e = wo(e, t, 2), e !== null && (bt(e, 2), Ef(e));
 	}
 	function Z(e, t, n) {
 		if (e.tag === 3) pf(e, e, n);
@@ -6533,7 +6533,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			if (t.tag === 1) {
 				var r = t.stateNode;
 				if (typeof t.type.getDerivedStateFromError == "function" || typeof r.componentDidCatch == "function" && (yd === null || !yd.has(r))) {
-					e = Yi(n, e), n = jc(2), r = Co(t, n, 2), r !== null && (Mc(n, r, t, e), bt(r, 2), Ef(r));
+					e = Yi(n, e), n = jc(2), r = wo(t, n, 2), r !== null && (Mc(n, r, t, e), bt(r, 2), Ef(r));
 					break;
 				}
 			}
@@ -6663,7 +6663,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 	}
 	function Pf() {
 		if (Tf === 0) {
-			var e = Wa;
+			var e = Ga;
 			e === 0 && (e = dt, dt <<= 1, !(dt & 261888) && (dt = 256)), Tf = e;
 		}
 		return Tf;
@@ -6684,14 +6684,14 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 						if (r.defaultPrevented) {
 							if (Tf !== 0) {
 								var e = new FormData(i, o);
-								nc(n, {
+								rc(n, {
 									pending: !0,
 									data: e,
 									method: i.method,
 									action: a
 								}, null, e);
 							}
-						} else typeof a == "function" && (s.preventDefault(), e = new FormData(i, o), nc(n, {
+						} else typeof a == "function" && (s.preventDefault(), e = new FormData(i, o), rc(n, {
 							pending: !0,
 							data: e,
 							method: i.method,
@@ -8203,7 +8203,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 	}
 	function Cm(e) {
 		var t = Vt(e);
-		t !== null && t.tag === 5 && t.type === "form" ? ic(t) : xm.r(e);
+		t !== null && t.tag === 5 && t.type === "form" ? ac(t) : xm.r(e);
 	}
 	var wm = typeof document > "u" ? null : document;
 	function Tm(e, t, n) {
@@ -8612,17 +8612,17 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		this.tag = 1, this.containerInfo = e, this.pingCache = this.current = this.pendingChildren = null, this.timeoutHandle = -1, this.callbackNode = this.next = this.pendingContext = this.context = this.cancelPendingCommit = null, this.callbackPriority = 0, this.expirationTimes = yt(-1), this.entangledLanes = this.shellSuspendCounter = this.errorRecoveryDisabledLanes = this.expiredLanes = this.warmLanes = this.pingedLanes = this.suspendedLanes = this.pendingLanes = 0, this.entanglements = yt(0), this.hiddenUpdates = yt(null), this.identifierPrefix = r, this.onUncaughtError = i, this.onCaughtError = a, this.onRecoverableError = o, this.pooledCache = null, this.pooledCacheLanes = 0, this.formState = c, this.transitionTypes = null, this.incompleteTransitions = /* @__PURE__ */ new Map();
 	}
 	function lh(e, t, n, r, i, a, o, s, c, l, u, d) {
-		return e = new ch(e, t, n, o, c, l, u, d, s), t = 1, !0 === a && (t |= 24), a = zi(3, null, null, t), e.current = a, a.stateNode = e, t = La(), t.refCount++, e.pooledCache = t, t.refCount++, a.memoizedState = {
+		return e = new ch(e, t, n, o, c, l, u, d, s), t = 1, !0 === a && (t |= 24), a = zi(3, null, null, t), e.current = a, a.stateNode = e, t = Ra(), t.refCount++, e.pooledCache = t, t.refCount++, a.memoizedState = {
 			element: r,
 			isDehydrated: n,
 			cache: t
-		}, bo(a), e;
+		}, xo(a), e;
 	}
 	function uh(e) {
 		return e ? (e = Li, e) : Li;
 	}
 	function dh(e, t, n, r, i, a) {
-		i = uh(i), r.context === null ? r.context = i : r.pendingContext = i, r = So(t), r.payload = { element: n }, a = a === void 0 ? null : a, a !== null && (r.callback = a), n = Co(e, r, t), n !== null && (Pd(n, e, t), wo(n, e, t));
+		i = uh(i), r.context === null ? r.context = i : r.pendingContext = i, r = Co(t), r.payload = { element: n }, a = a === void 0 ? null : a, a !== null && (r.callback = a), n = wo(e, r, t), n !== null && (Pd(n, e, t), To(n, e, t));
 	}
 	function fh(e, t) {
 		if (e = e.memoizedState, e !== null && e.dehydrated !== null) {
@@ -8913,7 +8913,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 					break;
 				}
 				var a = Vt(n);
-				a !== null && (e.splice(t, 3), t -= 3, nc(a, {
+				a !== null && (e.splice(t, 3), t -= 3, rc(a, {
 					pending: !0,
 					data: i,
 					method: n.method,
@@ -9035,7 +9035,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 	}, e.hydrateRoot = function(e, t, n) {
 		if (!a(e)) throw Error(i(299));
 		var r = !1, o = "", s = Tc, c = Ec, l = Dc, u = null;
-		return n != null && (!0 === n.unstable_strictMode && (r = !0), n.identifierPrefix !== void 0 && (o = n.identifierPrefix), n.onUncaughtError !== void 0 && (s = n.onUncaughtError), n.onCaughtError !== void 0 && (c = n.onCaughtError), n.onRecoverableError !== void 0 && (l = n.onRecoverableError), n.formState !== void 0 && (u = n.formState)), t = lh(e, 1, !0, t, n ?? null, r, o, u, s, c, l, Uh), t.context = uh(null), n = t.current, r = jd(), r = Tt(r), o = So(r), o.callback = null, Co(n, o, r), n = r, t.current.lanes = n, bt(t, n), Ef(t), e[Mt] = t.current, Wf(e), new Gh(t);
+		return n != null && (!0 === n.unstable_strictMode && (r = !0), n.identifierPrefix !== void 0 && (o = n.identifierPrefix), n.onUncaughtError !== void 0 && (s = n.onUncaughtError), n.onCaughtError !== void 0 && (c = n.onCaughtError), n.onRecoverableError !== void 0 && (l = n.onRecoverableError), n.formState !== void 0 && (u = n.formState)), t = lh(e, 1, !0, t, n ?? null, r, o, u, s, c, l, Uh), t.context = uh(null), n = t.current, r = jd(), r = Tt(r), o = Co(r), o.callback = null, wo(n, o, r), n = r, t.current.lanes = n, bt(t, n), Ef(t), e[Mt] = t.current, Wf(e), new Gh(t);
 	};
 })), g = /* @__PURE__ */ o(((e, t) => {
 	function n() {
@@ -10785,14 +10785,16 @@ var ii = M(ri), ai = {
 };
 ai.node;
 var oi = M(ai), si = {
-	name: "arrow-up-right",
+	name: "award",
 	size: 24,
 	node: [["path", {
-		d: "M7 7h10v10",
-		key: "1tivn9"
-	}], ["path", {
-		d: "M7 17 17 7",
-		key: "1vkiza"
+		d: "m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526",
+		key: "1yiouv"
+	}], ["circle", {
+		cx: "12",
+		cy: "8",
+		r: "6",
+		key: "1vp47v"
 	}]]
 };
 si.node;
@@ -10895,6 +10897,21 @@ var bi = M(yi), xi = {
 };
 xi.node;
 var Si = M(xi), Ci = {
+	name: "circle-check",
+	size: 24,
+	node: [["circle", {
+		cx: "12",
+		cy: "12",
+		r: "10",
+		key: "1mglay"
+	}], ["path", {
+		d: "m16 9-5.5 5.5L8 12",
+		key: "xofnsj"
+	}]],
+	aliases: ["check-circle-2"]
+};
+Ci.node;
+var wi = M(Ci), Ti = {
 	name: "circle-question-mark",
 	size: 24,
 	node: [
@@ -10915,8 +10932,8 @@ var Si = M(xi), Ci = {
 	],
 	aliases: ["help-circle", "circle-help"]
 };
-Ci.node;
-var wi = M(Ci), Ti = {
+Ti.node;
+var Ei = M(Ti), Di = {
 	name: "clock-3",
 	size: 24,
 	node: [["circle", {
@@ -10929,8 +10946,56 @@ var wi = M(Ci), Ti = {
 		key: "135r8i"
 	}]]
 };
-Ti.node;
-var Ei = M(Ti), Di = {
+Di.node;
+var Oi = M(Di), ki = {
+	name: "cloud",
+	size: 24,
+	node: [["path", {
+		d: "M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z",
+		key: "p7xjir"
+	}]]
+};
+ki.node;
+var Ai = M(ki), ji = {
+	name: "download",
+	size: 24,
+	node: [
+		["path", {
+			d: "M12 15V3",
+			key: "m9g1x1"
+		}],
+		["path", {
+			d: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4",
+			key: "ih7n3h"
+		}],
+		["path", {
+			d: "m7 10 5 5 5-5",
+			key: "brsn70"
+		}]
+	]
+};
+ji.node;
+var Mi = M(ji), Ni = {
+	name: "file-check-corner",
+	size: 24,
+	node: [
+		["path", {
+			d: "M10.5 22H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v6",
+			key: "g5mvt7"
+		}],
+		["path", {
+			d: "M14 2v5a1 1 0 0 0 1 1h5",
+			key: "wfsgrz"
+		}],
+		["path", {
+			d: "m14 20 2 2 4-4",
+			key: "15kota"
+		}]
+	],
+	aliases: ["file-check-2"]
+};
+Ni.node;
+var Pi = M(Ni), Fi = {
 	name: "file-text",
 	size: 24,
 	node: [
@@ -10956,17 +11021,52 @@ var Ei = M(Ti), Di = {
 		}]
 	]
 };
-Di.node;
-var Oi = M(Di), ki = {
-	name: "folder-open",
+Fi.node;
+var Ii = M(Fi), Li = {
+	name: "folder-kanban",
 	size: 24,
-	node: [["path", {
-		d: "m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2",
-		key: "usdka0"
-	}]]
+	node: [
+		["path", {
+			d: "M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z",
+			key: "1fr9dc"
+		}],
+		["path", {
+			d: "M8 10v4",
+			key: "tgpxqk"
+		}],
+		["path", {
+			d: "M12 10v2",
+			key: "hh53o1"
+		}],
+		["path", {
+			d: "M16 10v6",
+			key: "1d6xys"
+		}]
+	]
 };
-ki.node;
-var Ai = M(ki), ji = {
+Li.node;
+var Ri = M(Li), zi = {
+	name: "globe",
+	size: 24,
+	node: [
+		["circle", {
+			cx: "12",
+			cy: "12",
+			r: "10",
+			key: "1mglay"
+		}],
+		["path", {
+			d: "M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20",
+			key: "13o1zl"
+		}],
+		["path", {
+			d: "M2 12h20",
+			key: "9i4pu4"
+		}]
+	]
+};
+zi.node;
+var Bi = M(zi), Vi = {
 	name: "graduation-cap",
 	size: 24,
 	node: [
@@ -10984,21 +11084,8 @@ var Ai = M(ki), ji = {
 		}]
 	]
 };
-ji.node;
-var Mi = M(ji), Ni = {
-	name: "house",
-	size: 24,
-	node: [["path", {
-		d: "M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8",
-		key: "5wwlr5"
-	}], ["path", {
-		d: "M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z",
-		key: "r6nss1"
-	}]],
-	aliases: ["home"]
-};
-Ni.node;
-var Pi = M(Ni), Fi = {
+Vi.node;
+var Hi = M(Vi), Ui = {
 	name: "layers",
 	size: 24,
 	node: [
@@ -11017,8 +11104,70 @@ var Pi = M(Ni), Fi = {
 	],
 	aliases: ["layers-3"]
 };
-Fi.node;
-var Ii = M(Fi), Li = {
+Ui.node;
+var Wi = M(Ui), Gi = {
+	name: "layout-grid",
+	size: 24,
+	node: [
+		["rect", {
+			width: "7",
+			height: "7",
+			x: "3",
+			y: "3",
+			rx: "1",
+			key: "1g98yp"
+		}],
+		["rect", {
+			width: "7",
+			height: "7",
+			x: "14",
+			y: "3",
+			rx: "1",
+			key: "6d4xhi"
+		}],
+		["rect", {
+			width: "7",
+			height: "7",
+			x: "14",
+			y: "14",
+			rx: "1",
+			key: "nxv5o0"
+		}],
+		["rect", {
+			width: "7",
+			height: "7",
+			x: "3",
+			y: "14",
+			rx: "1",
+			key: "1bb6yr"
+		}]
+	]
+};
+Gi.node;
+var Ki = M(Gi), qi = {
+	name: "library",
+	size: 24,
+	node: [
+		["path", {
+			d: "m16 6 4 14",
+			key: "ji33uf"
+		}],
+		["path", {
+			d: "M12 6v14",
+			key: "1n7gus"
+		}],
+		["path", {
+			d: "M8 8v12",
+			key: "1gg7y9"
+		}],
+		["path", {
+			d: "M4 4v16",
+			key: "6qkkli"
+		}]
+	]
+};
+qi.node;
+var Ji = M(qi), Yi = {
 	name: "lightbulb",
 	size: 24,
 	node: [
@@ -11036,8 +11185,39 @@ var Ii = M(Fi), Li = {
 		}]
 	]
 };
-Li.node;
-var Ri = M(Li), zi = {
+Yi.node;
+var Xi = M(Yi), Zi = {
+	name: "list-ordered",
+	size: 24,
+	node: [
+		["path", {
+			d: "M11 5h10",
+			key: "1cz7ny"
+		}],
+		["path", {
+			d: "M11 12h10",
+			key: "1438ji"
+		}],
+		["path", {
+			d: "M11 19h10",
+			key: "11t30w"
+		}],
+		["path", {
+			d: "M4 4h1v5",
+			key: "10yrso"
+		}],
+		["path", {
+			d: "M4 9h2",
+			key: "r1h2o0"
+		}],
+		["path", {
+			d: "M6.5 20H3.4c0-1 2.6-1.925 2.6-3.5a1.5 1.5 0 0 0-2.6-1.02",
+			key: "xtkcd5"
+		}]
+	]
+};
+Zi.node;
+var Qi = M(Zi), $i = {
 	name: "loader-circle",
 	size: 24,
 	node: [["path", {
@@ -11046,8 +11226,8 @@ var Ri = M(Li), zi = {
 	}]],
 	aliases: ["loader-2"]
 };
-zi.node;
-var Bi = M(zi), Vi = {
+$i.node;
+var ea = M($i), ta = {
 	name: "log-in",
 	size: 24,
 	node: [
@@ -11065,8 +11245,8 @@ var Bi = M(zi), Vi = {
 		}]
 	]
 };
-Vi.node;
-var Hi = M(Vi), Ui = {
+ta.node;
+var na = M(ta), ra = {
 	name: "log-out",
 	size: 24,
 	node: [
@@ -11084,8 +11264,24 @@ var Hi = M(Vi), Ui = {
 		}]
 	]
 };
-Ui.node;
-var Wi = M(Ui), Gi = {
+ra.node;
+var ia = M(ra), aa = {
+	name: "mail",
+	size: 24,
+	node: [["path", {
+		d: "m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7",
+		key: "132q7q"
+	}], ["rect", {
+		x: "2",
+		y: "4",
+		width: "20",
+		height: "16",
+		rx: "2",
+		key: "izxlao"
+	}]]
+};
+aa.node;
+var oa = M(aa), sa = {
 	name: "menu",
 	size: 24,
 	node: [
@@ -11103,37 +11299,17 @@ var Wi = M(Ui), Gi = {
 		}]
 	]
 };
-Gi.node;
-var Ki = M(Gi), qi = {
-	name: "monitor",
+sa.node;
+var ca = M(sa), la = {
+	name: "message-circle",
 	size: 24,
-	node: [
-		["rect", {
-			width: "20",
-			height: "14",
-			x: "2",
-			y: "3",
-			rx: "2",
-			key: "48i651"
-		}],
-		["line", {
-			x1: "8",
-			x2: "16",
-			y1: "21",
-			y2: "21",
-			key: "1svkeh"
-		}],
-		["line", {
-			x1: "12",
-			x2: "12",
-			y1: "17",
-			y2: "21",
-			key: "vw1qmm"
-		}]
-	]
+	node: [["path", {
+		d: "M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719",
+		key: "1sd12s"
+	}]]
 };
-qi.node;
-var Ji = M(qi), Yi = {
+la.node;
+var ua = M(la), N = {
 	name: "moon",
 	size: 24,
 	node: [["path", {
@@ -11141,8 +11317,8 @@ var Ji = M(qi), Yi = {
 		key: "kfwtm"
 	}]]
 };
-Yi.node;
-var Xi = M(Yi), Zi = {
+N.node;
+var P = M(N), da = {
 	name: "palette",
 	size: 24,
 	node: [
@@ -11180,8 +11356,8 @@ var Xi = M(Yi), Zi = {
 		}]
 	]
 };
-Zi.node;
-var Qi = M(Zi), $i = {
+da.node;
+var fa = M(da), pa = {
 	name: "panel-left-close",
 	size: 24,
 	node: [
@@ -11204,8 +11380,8 @@ var Qi = M(Zi), $i = {
 	],
 	aliases: ["sidebar-close"]
 };
-$i.node;
-var ea = M($i), ta = {
+pa.node;
+var ma = M(pa), ha = {
 	name: "panel-left-open",
 	size: 24,
 	node: [
@@ -11228,8 +11404,8 @@ var ea = M($i), ta = {
 	],
 	aliases: ["sidebar-open"]
 };
-ta.node;
-var na = M(ta), ra = {
+ha.node;
+var ga = M(ha), _a = {
 	name: "paperclip",
 	size: 24,
 	node: [["path", {
@@ -11237,8 +11413,8 @@ var na = M(ta), ra = {
 		key: "1miecu"
 	}]]
 };
-ra.node;
-var ia = M(ra), aa = {
+_a.node;
+var va = M(_a), ya = {
 	name: "pencil-line",
 	size: 24,
 	node: [
@@ -11256,8 +11432,8 @@ var ia = M(ra), aa = {
 		}]
 	]
 };
-aa.node;
-var oa = M(aa), sa = {
+ya.node;
+var ba = M(ya), xa = {
 	name: "plus",
 	size: 24,
 	node: [["path", {
@@ -11268,8 +11444,8 @@ var oa = M(aa), sa = {
 		key: "s699le"
 	}]]
 };
-sa.node;
-var ca = M(sa), la = {
+xa.node;
+var Sa = M(xa), Ca = {
 	name: "settings-2",
 	size: 24,
 	node: [
@@ -11295,20 +11471,26 @@ var ca = M(sa), la = {
 		}]
 	]
 };
-la.node;
-var ua = M(la), N = {
-	name: "shield-check",
+Ca.node;
+var wa = M(Ca), Ta = {
+	name: "shield",
 	size: 24,
 	node: [["path", {
 		d: "M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z",
 		key: "oel41y"
-	}], ["path", {
-		d: "m9 12 2 2 4-4",
-		key: "dzmm74"
 	}]]
 };
-N.node;
-var P = M(N), da = {
+Ta.node;
+var Ea = M(Ta), Da = {
+	name: "sigma",
+	size: 24,
+	node: [["path", {
+		d: "M18 7V5a1 1 0 0 0-1-1H6.5a.5.5 0 0 0-.4.8l4.5 6a2 2 0 0 1 0 2.4l-4.5 6a.5.5 0 0 0 .4.8H17a1 1 0 0 0 1-1v-2",
+		key: "wuwx1p"
+	}]]
+};
+Da.node;
+var Oa = M(Da), ka = {
 	name: "sliders-horizontal",
 	size: 24,
 	node: [
@@ -11350,8 +11532,8 @@ var P = M(N), da = {
 		}]
 	]
 };
-da.node;
-var fa = M(da), pa = {
+ka.node;
+var Aa = M(ka), ja = {
 	name: "sparkles",
 	size: 24,
 	node: [
@@ -11376,8 +11558,8 @@ var fa = M(da), pa = {
 	],
 	aliases: ["stars"]
 };
-pa.node;
-var ma = M(pa), ha = {
+ja.node;
+var Ma = M(ja), Na = {
 	name: "sprout",
 	size: 24,
 	node: [
@@ -11395,8 +11577,8 @@ var ma = M(pa), ha = {
 		}]
 	]
 };
-ha.node;
-var ga = M(ha), _a = {
+Na.node;
+var Pa = M(Na), Fa = {
 	name: "sun",
 	size: 24,
 	node: [
@@ -11440,33 +11622,88 @@ var ga = M(ha), _a = {
 		}]
 	]
 };
-_a.node;
-var va = M(_a), ya = {
-	name: "target",
+Fa.node;
+var Ia = M(Fa), La = {
+	name: "text-align-center",
 	size: 24,
 	node: [
-		["circle", {
-			cx: "12",
-			cy: "12",
-			r: "10",
-			key: "1mglay"
+		["path", {
+			d: "M21 5H3",
+			key: "1fi0y6"
 		}],
-		["circle", {
-			cx: "12",
-			cy: "12",
-			r: "6",
-			key: "1vlfrh"
+		["path", {
+			d: "M17 12H7",
+			key: "16if0g"
 		}],
-		["circle", {
-			cx: "12",
-			cy: "12",
-			r: "2",
-			key: "1c9p78"
+		["path", {
+			d: "M19 19H5",
+			key: "vjpgq2"
 		}]
-	]
+	],
+	aliases: ["align-center"]
 };
-ya.node;
-var ba = M(ya), xa = {
+La.node;
+var Ra = M(La), za = {
+	name: "text-align-end",
+	size: 24,
+	node: [
+		["path", {
+			d: "M21 5H3",
+			key: "1fi0y6"
+		}],
+		["path", {
+			d: "M21 12H9",
+			key: "dn1m92"
+		}],
+		["path", {
+			d: "M21 19H7",
+			key: "4cu937"
+		}]
+	],
+	aliases: ["align-right"]
+};
+za.node;
+var Ba = M(za), Va = {
+	name: "text-align-justify",
+	size: 24,
+	node: [
+		["path", {
+			d: "M3 5h18",
+			key: "1u36vt"
+		}],
+		["path", {
+			d: "M3 12h18",
+			key: "1i2n21"
+		}],
+		["path", {
+			d: "M3 19h18",
+			key: "awlh7x"
+		}]
+	],
+	aliases: ["align-justify"]
+};
+Va.node;
+var Ha = M(Va), Ua = {
+	name: "text-align-start",
+	size: 24,
+	node: [
+		["path", {
+			d: "M21 5H3",
+			key: "1fi0y6"
+		}],
+		["path", {
+			d: "M15 12H3",
+			key: "6jk70r"
+		}],
+		["path", {
+			d: "M17 19H3",
+			key: "z6ezky"
+		}]
+	],
+	aliases: ["text", "align-left"]
+};
+Ua.node;
+var Wa = M(Ua), Ga = {
 	name: "trash",
 	size: 24,
 	node: [
@@ -11493,8 +11730,8 @@ var ba = M(ya), xa = {
 	],
 	aliases: ["trash-2"]
 };
-xa.node;
-var Sa = M(xa), Ca = {
+Ga.node;
+var Ka = M(Ga), qa = {
 	name: "triangle-alert",
 	size: 24,
 	node: [
@@ -11513,8 +11750,22 @@ var Sa = M(xa), Ca = {
 	],
 	aliases: ["alert-triangle"]
 };
-Ca.node;
-var wa = M(Ca), Ta = {
+qa.node;
+var Ja = M(qa), Ya = {
+	name: "user",
+	size: 24,
+	node: [["path", {
+		d: "M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2",
+		key: "975kel"
+	}], ["circle", {
+		cx: "12",
+		cy: "7",
+		r: "4",
+		key: "17ys0d"
+	}]]
+};
+Ya.node;
+var Xa = M(Ya), Za = {
 	name: "users",
 	size: 24,
 	node: [
@@ -11538,8 +11789,8 @@ var wa = M(Ca), Ta = {
 		}]
 	]
 };
-Ta.node;
-var Ea = M(Ta), Da = {
+Za.node;
+var Qa = M(Za), $a = {
 	name: "wand-sparkles",
 	size: 24,
 	node: [
@@ -11578,8 +11829,8 @@ var Ea = M(Ta), Da = {
 	],
 	aliases: ["wand-2"]
 };
-Da.node;
-var Oa = M(Da), ka = {
+$a.node;
+var eo = M($a), to = {
 	name: "x",
 	size: 24,
 	node: [["path", {
@@ -11590,18 +11841,47 @@ var Oa = M(Da), ka = {
 		key: "d8bk6v"
 	}]]
 };
-ka.node;
-var Aa = M(ka);
+to.node;
+var no = M(to);
 // react-ui/src/WorkspaceNavigation.tsx
-function ja({ bridge: e, state: t }) {
-	let [n, r] = (0, _.useState)(!1), [i, a] = (0, _.useState)(!1), o = t.view !== "legacy" || t.legacyDestination !== "landing", s = t.view === "planning" ? "planning" : t.view === "wizard" ? "create" : t.legacyDestination === "library" || location.hash === "#/sessions" ? "library" : t.legacyDestination === "home" ? "home" : "document";
-	(0, _.useLayoutEffect)(() => (o ? document.body.dataset.workspaceNav = i ? "collapsed" : "expanded" : delete document.body.dataset.workspaceNav, () => {
+function ro({ name: e, size: t = 19 }) {
+	return e === "nueva-sesion" ? /* @__PURE__ */ (0, T.jsx)(Sa, {
+		size: t,
+		"aria-hidden": "true"
+	}) : e === "mi-espacio" ? /* @__PURE__ */ (0, T.jsx)(Ki, {
+		size: t,
+		"aria-hidden": "true"
+	}) : e === "unidades-experiencias" ? /* @__PURE__ */ (0, T.jsx)(Ri, {
+		size: t,
+		"aria-hidden": "true"
+	}) : e === "mi-biblioteca" ? /* @__PURE__ */ (0, T.jsx)(Ji, {
+		size: t,
+		"aria-hidden": "true"
+	}) : /* @__PURE__ */ (0, T.jsx)(Ki, {
+		size: t,
+		"aria-hidden": "true"
+	});
+}
+function io({ bridge: e, state: t }) {
+	let [n, r] = (0, _.useState)(!1), [i, a] = (0, _.useState)(!1), o = (0, _.useRef)(null), [s, c] = (0, _.useState)(null), l = t.view === "legacy" && ["advanced", "document"].includes(t.legacyDestination), u = t.view !== "legacy" || t.legacyDestination !== "landing", d = t.view === "planning" ? "planning" : t.view === "wizard" ? "create" : t.legacyDestination === "library" || location.hash === "#/sessions" ? "library" : t.legacyDestination === "home" ? "home" : "document";
+	(0, _.useLayoutEffect)(() => (u ? document.body.dataset.workspaceNav = i ? "collapsed" : "expanded" : delete document.body.dataset.workspaceNav, () => {
 		delete document.body.dataset.workspaceNav;
-	}), [o, i]);
-	async function c(e) {
+	}), [u, i]), (0, _.useLayoutEffect)(() => {
+		let e = document.getElementById("workflow-controls"), t = n ? s : o.current;
+		if (!l || !e || !t || !e.parentElement) return;
+		let i = e.parentElement, a = e.nextSibling, c = () => r(!1);
+		return t.appendChild(e), n && e.addEventListener("click", c), () => {
+			e.removeEventListener("click", c), i.insertBefore(e, a?.parentNode === i ? a : null);
+		};
+	}, [
+		l,
+		n,
+		s
+	]);
+	async function f(e) {
 		r(!1), await new Promise((e) => requestAnimationFrame(e)), e();
 	}
-	let l = /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [
+	let p = /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [
 		/* @__PURE__ */ (0, T.jsxs)("div", {
 			className: "sl-brand",
 			children: [/* @__PURE__ */ (0, T.jsx)("span", {
@@ -11615,115 +11895,123 @@ function ja({ bridge: e, state: t }) {
 				})
 			}), /* @__PURE__ */ (0, T.jsxs)("span", {
 				className: "workspace-nav-copy",
-				children: [
-					"Space",
-					/* @__PURE__ */ (0, T.jsx)("span", {
-						className: "sl-brand-light",
-						children: "Lab"
-					}),
-					/* @__PURE__ */ (0, T.jsx)("small", { children: "EL ESPACIO DE TUS IDEAS" })
-				]
+				children: ["Space Lab", /* @__PURE__ */ (0, T.jsx)("small", { children: "Sesiones educativas" })]
 			})]
 		}),
 		/* @__PURE__ */ (0, T.jsxs)("button", {
 			type: "button",
 			className: "sl-create-button",
 			title: "Nueva sesión",
-			onClick: () => void c(async () => {
+			"aria-label": "Nueva sesión",
+			"aria-current": d === "create" ? "page" : void 0,
+			onClick: () => void f(async () => {
 				await e.newSession() && e.setField("duracion", "90 min");
 			}),
-			children: [/* @__PURE__ */ (0, T.jsx)(ca, { size: 19 }), /* @__PURE__ */ (0, T.jsx)("span", {
+			children: [/* @__PURE__ */ (0, T.jsx)(ro, {
+				name: "nueva-sesion",
+				size: 19
+			}), /* @__PURE__ */ (0, T.jsx)("span", {
 				className: "workspace-nav-copy",
 				children: "Nueva sesión"
 			})]
 		}),
-		/* @__PURE__ */ (0, T.jsx)("span", {
-			className: "sl-nav-label workspace-nav-copy",
-			children: "TU ESPACIO DOCENTE"
-		}),
-		/* @__PURE__ */ (0, T.jsx)("nav", {
+		/* @__PURE__ */ (0, T.jsxs)("nav", {
 			"aria-label": "Navegación principal",
 			className: "sl-nav",
-			children: [
+			children: [[
 				{
 					id: "home",
 					label: "Mi espacio",
-					Icon: Pi,
+					icon: "mi-espacio",
 					action: () => e.showLegacy("home")
-				},
-				{
-					id: "create",
-					label: "Crear sesión",
-					Icon: ma,
-					action: () => e.prepare()
 				},
 				{
 					id: "planning",
 					label: "Unidades y experiencias",
-					Icon: Ii,
+					icon: "unidades-experiencias",
 					action: () => e.openPlanning()
 				},
 				{
 					id: "library",
 					label: "Mi biblioteca",
-					Icon: Ai,
+					icon: "mi-biblioteca",
 					action: () => e.showLegacy("library")
 				}
-			].map(({ id: e, label: t, Icon: n, action: r }) => /* @__PURE__ */ (0, T.jsxs)("button", {
+			].map(({ id: e, label: t, icon: n, action: r }) => /* @__PURE__ */ (0, T.jsxs)("button", {
 				type: "button",
 				title: t,
 				"aria-label": t,
-				className: s === e ? "active" : void 0,
-				"aria-current": s === e ? "page" : void 0,
-				onClick: () => void c(r),
+				className: d === e ? "active" : void 0,
+				"aria-current": d === e ? "page" : void 0,
+				onClick: () => void f(r),
 				children: [
-					/* @__PURE__ */ (0, T.jsx)(n, { size: 19 }),
+					/* @__PURE__ */ (0, T.jsx)(ro, {
+						name: n,
+						size: 19
+					}),
 					/* @__PURE__ */ (0, T.jsx)("span", {
 						className: "workspace-nav-copy",
 						children: t
 					}),
-					s === e && /* @__PURE__ */ (0, T.jsx)("span", { className: "sl-nav-dot" })
+					d === e && /* @__PURE__ */ (0, T.jsx)("span", { className: "sl-nav-dot" })
 				]
-			}, e))
-		}),
-		/* @__PURE__ */ (0, T.jsxs)("div", {
-			className: "sl-nav-bottom workspace-nav-copy",
-			children: [/* @__PURE__ */ (0, T.jsxs)("div", {
-				className: "sl-nav-tip",
-				children: [
-					/* @__PURE__ */ (0, T.jsx)("span", {
-						className: "sl-tip-symbol",
-						children: /* @__PURE__ */ (0, T.jsx)(ma, { size: 20 })
-					}),
-					/* @__PURE__ */ (0, T.jsx)("strong", { children: "Más tiempo para enseñar." }),
-					/* @__PURE__ */ (0, T.jsx)("p", { children: "Dale forma a tus ideas y crea experiencias para tu aula." }),
-					/* @__PURE__ */ (0, T.jsx)("span", { className: "sl-tip-line" })
-				]
-			}), /* @__PURE__ */ (0, T.jsxs)("span", {
-				className: "sl-sidebar-footer",
-				children: [/* @__PURE__ */ (0, T.jsx)("span", { className: "sl-status-dot" }), "Hecho para docentes"]
+			}, e)), t.account.isAdmin && /* @__PURE__ */ (0, T.jsxs)("a", {
+				href: "admin.html",
+				className: "workspace-admin-link",
+				title: "Panel Admin",
+				"aria-label": "Panel Admin",
+				children: [/* @__PURE__ */ (0, T.jsx)(Ea, {
+					size: 19,
+					"aria-hidden": "true"
+				}), /* @__PURE__ */ (0, T.jsx)("span", {
+					className: "workspace-nav-copy",
+					children: "Panel Admin"
+				})]
 			})]
 		})
-	] });
+	] }), m = /* @__PURE__ */ (0, T.jsxs)("button", {
+		type: "button",
+		className: "workspace-assistant-link",
+		"aria-label": "Volver al asistente",
+		title: "Volver al asistente",
+		onClick: () => void f(() => e.prepare()),
+		children: [/* @__PURE__ */ (0, T.jsx)(ii, {
+			size: 18,
+			"aria-hidden": "true"
+		}), /* @__PURE__ */ (0, T.jsx)("span", {
+			className: "workspace-nav-copy",
+			children: "Volver al asistente"
+		})]
+	});
 	return /* @__PURE__ */ (0, T.jsxs)("div", {
 		className: "workspace-navigation",
-		hidden: !o,
+		hidden: !u,
 		children: [/* @__PURE__ */ (0, T.jsxs)("aside", {
 			className: `sl-sidebar workspace-sidebar${i ? " is-collapsed" : ""}`,
 			"aria-label": "Tu espacio docente",
-			children: [l, /* @__PURE__ */ (0, T.jsxs)("button", {
-				type: "button",
-				className: "workspace-collapse",
-				"aria-label": i ? "Expandir barra lateral" : "Contraer barra lateral",
-				"aria-expanded": !i,
-				onClick: () => a((e) => !e),
-				children: [i ? /* @__PURE__ */ (0, T.jsx)(na, { size: 18 }) : /* @__PURE__ */ (0, T.jsx)(ea, { size: 18 }), /* @__PURE__ */ (0, T.jsx)("span", {
-					className: "workspace-nav-copy",
-					children: "Contraer menú"
-				})]
-			})]
+			children: [
+				p,
+				l && /* @__PURE__ */ (0, T.jsxs)("div", {
+					className: "workspace-editor-nav",
+					children: [m, /* @__PURE__ */ (0, T.jsx)("div", {
+						ref: o,
+						className: "workspace-editor-sections"
+					})]
+				}),
+				/* @__PURE__ */ (0, T.jsxs)("button", {
+					type: "button",
+					className: "workspace-collapse",
+					"aria-label": i ? "Expandir barra lateral" : "Contraer barra lateral",
+					"aria-expanded": !i,
+					onClick: () => a((e) => !e),
+					children: [i ? /* @__PURE__ */ (0, T.jsx)(ga, { size: 18 }) : /* @__PURE__ */ (0, T.jsx)(ma, { size: 18 }), /* @__PURE__ */ (0, T.jsx)("span", {
+						className: "workspace-nav-copy",
+						children: "Contraer menú"
+					})]
+				})
+			]
 		}), /* @__PURE__ */ (0, T.jsxs)(Sr, {
-			open: n && o,
+			open: n && u,
 			onOpenChange: r,
 			children: [/* @__PURE__ */ (0, T.jsx)(wr, {
 				asChild: !0,
@@ -11731,7 +12019,7 @@ function ja({ bridge: e, state: t }) {
 					className: "workspace-mobile-trigger sl-icon-button",
 					type: "button",
 					"aria-label": "Abrir navegación",
-					children: /* @__PURE__ */ (0, T.jsx)(Ki, { size: 22 })
+					children: /* @__PURE__ */ (0, T.jsx)(ca, { size: 22 })
 				})
 			}), /* @__PURE__ */ (0, T.jsxs)(Or, {
 				container: document.getElementById("react-preview-root"),
@@ -11747,14 +12035,21 @@ function ja({ bridge: e, state: t }) {
 						}),
 						/* @__PURE__ */ (0, T.jsx)(zr, {
 							className: "sl-sr-only",
-							children: "Accede a tus sesiones, unidades y biblioteca."
+							children: "Accede a tu espacio y a las secciones de la sesión."
 						}),
 						/* @__PURE__ */ (0, T.jsx)(Vr, {
 							className: "sl-drawer-close",
 							"aria-label": "Cerrar navegación",
-							children: /* @__PURE__ */ (0, T.jsx)(Aa, { size: 22 })
+							children: /* @__PURE__ */ (0, T.jsx)(no, { size: 22 })
 						}),
-						l
+						p,
+						l && /* @__PURE__ */ (0, T.jsxs)("div", {
+							className: "workspace-editor-nav",
+							children: [m, /* @__PURE__ */ (0, T.jsx)("div", {
+								ref: c,
+								className: "workspace-editor-sections"
+							})]
+						})
 					]
 				})]
 			})]
@@ -11762,16 +12057,16 @@ function ja({ bridge: e, state: t }) {
 	});
 }
 // node_modules/@radix-ui/react-collection/dist/index.mjs
-var Ma = Object.defineProperty, Na = (e, t) => Ma(e, "name", {
+var ao = Object.defineProperty, oo = (e, t) => ao(e, "name", {
 	value: t,
 	configurable: !0
 });
 // @__NO_SIDE_EFFECTS__
-function Pa(e) {
+function so(e) {
 	let t = e + "CollectionProvider", [n, r] = /* @__PURE__ */ ue(t), [i, a] = n(t, {
 		collectionRef: { current: null },
 		itemMap: /* @__PURE__ */ new Map()
-	}), o = /* @__PURE__ */ Na((e) => {
+	}), o = /* @__PURE__ */ oo((e) => {
 		let { scope: t, children: n } = e, r = _.useRef(null), a = _.useRef(/* @__PURE__ */ new Map()).current;
 		return /* @__PURE__ */ (0, T.jsx)(i, {
 			scope: t,
@@ -11810,7 +12105,7 @@ function Pa(e) {
 			return Array.from(n.itemMap.values()).sort((e, n) => t.indexOf(e.ref.current) - t.indexOf(n.ref.current));
 		}, [n.collectionRef, n.itemMap]);
 	}
-	return Na(m, "useCollection"), [
+	return oo(m, "useCollection"), [
 		{
 			Provider: o,
 			Slot: l,
@@ -11820,20 +12115,20 @@ function Pa(e) {
 		r
 	];
 }
-Na(Pa, "createCollection");
-var Fa = /* @__PURE__ */ new WeakMap(), Ia = class e extends Map {
+oo(so, "createCollection");
+var co = /* @__PURE__ */ new WeakMap(), lo = class e extends Map {
 	static {
-		Na(this, "OrderedDict");
+		oo(this, "OrderedDict");
 	}
 	#e;
 	constructor(e) {
-		super(e), this.#e = [...super.keys()], Fa.set(this, !0);
+		super(e), this.#e = [...super.keys()], co.set(this, !0);
 	}
 	set(e, t) {
-		return Fa.get(this) && !this.has(e) && this.#e.push(e), super.set(e, t), this;
+		return co.get(this) && !this.has(e) && this.#e.push(e), super.set(e, t), this;
 	}
 	insert(e, t, n) {
-		let r = this.has(t), i = r ? this.size : this.size + 1, a = Ra(e), o = a >= 0 ? Math.min(a, i - 1) : Math.max(i + a, 0);
+		let r = this.has(t), i = r ? this.size : this.size + 1, a = po(e), o = a >= 0 ? Math.min(a, i - 1) : Math.max(i + a, 0);
 		if (r ? this.#e.indexOf(t) === o : o === this.size) return this.set(t, n), this;
 		let s = this.#e.filter((e) => e !== t);
 		s.splice(o, 0, t);
@@ -11884,18 +12179,18 @@ var Fa = /* @__PURE__ */ new WeakMap(), Ia = class e extends Map {
 		return t !== void 0 && this.delete(t);
 	}
 	at(e) {
-		let t = F(this.#e, e);
+		let t = uo(this.#e, e);
 		if (t !== void 0) return this.get(t);
 	}
 	entryAt(e) {
-		let t = F(this.#e, e);
+		let t = uo(this.#e, e);
 		if (t !== void 0) return [t, this.get(t)];
 	}
 	indexOf(e) {
 		return this.#e.indexOf(e);
 	}
 	keyAt(e) {
-		return F(this.#e, e);
+		return uo(this.#e, e);
 	}
 	from(e, t) {
 		let n = this.indexOf(e);
@@ -12031,33 +12326,33 @@ var Fa = /* @__PURE__ */ new WeakMap(), Ia = class e extends Map {
 		return !1;
 	}
 };
-function F(e, t) {
+function uo(e, t) {
 	if ("at" in Array.prototype) return Array.prototype.at.call(e, t);
-	let n = La(e, t);
+	let n = fo(e, t);
 	return n === -1 ? void 0 : e[n];
 }
-Na(F, "at");
-function La(e, t) {
-	let n = e.length, r = Ra(t), i = r >= 0 ? r : n + r;
+oo(uo, "at");
+function fo(e, t) {
+	let n = e.length, r = po(t), i = r >= 0 ? r : n + r;
 	return i < 0 || i >= n ? -1 : i;
 }
-Na(La, "toSafeIndex");
-function Ra(e) {
+oo(fo, "toSafeIndex");
+function po(e) {
 	return e !== e || e === 0 ? 0 : Math.trunc(e);
 }
-Na(Ra, "toSafeInteger");
+oo(po, "toSafeInteger");
 // @__NO_SIDE_EFFECTS__
-function za(e) {
+function mo(e) {
 	let t = e + "CollectionProvider", [n, r] = /* @__PURE__ */ ue(t), [i, a] = n(t);
 	i.displayName = e + "CollectionStableContextProvider";
 	let [o, s] = n(t);
 	o.displayName = e + "CollectionStatefulContextProvider";
-	let c = /* @__PURE__ */ Na(({ state: e, ...t }) => e ? /* @__PURE__ */ (0, T.jsx)(u, {
+	let c = /* @__PURE__ */ oo(({ state: e, ...t }) => e ? /* @__PURE__ */ (0, T.jsx)(u, {
 		...t,
 		state: e
 	}) : /* @__PURE__ */ (0, T.jsx)(l, { ...t }), "CollectionProvider");
 	c.displayName = t;
-	let l = /* @__PURE__ */ Na((e) => {
+	let l = /* @__PURE__ */ oo((e) => {
 		let t = v();
 		return /* @__PURE__ */ (0, T.jsx)(u, {
 			...e,
@@ -12065,16 +12360,16 @@ function za(e) {
 		});
 	}, "CollectionInit");
 	l.displayName = e + "CollectionInit";
-	let u = /* @__PURE__ */ Na((e) => {
-		let { scope: t, children: n, state: r } = e, a = _.useRef(null), [s, c] = _.useState(null), l = w(a, c), [u, d] = r, f = _.useRef(new Ia()), p = _.useCallback(() => {
+	let u = /* @__PURE__ */ oo((e) => {
+		let { scope: t, children: n, state: r } = e, a = _.useRef(null), [s, c] = _.useState(null), l = w(a, c), [u, d] = r, f = _.useRef(new lo()), p = _.useCallback(() => {
 			let e = f.current;
-			return Ha(e) || e.sort(Ua), e;
+			return _o(e) || e.sort(vo), e;
 		}, []);
 		return _.useEffect(() => {
 			if (!s) return;
-			let e = Wa(() => {
+			let e = yo(() => {
 				d((e) => {
-					let t = e.toSorted(Ua);
+					let t = e.toSorted(vo);
 					return t.some(([t], n) => e.keyAt(n) !== t) ? t : e;
 				});
 			});
@@ -12110,7 +12405,7 @@ function za(e) {
 	p.displayName = d;
 	let m = e + "CollectionItemSlot", h = /* @__PURE__ */ je(m), g = _.forwardRef((e, t) => {
 		let { scope: n, children: r, ...i } = e, o = _.useRef(null), { setCollection: s, registryRef: c } = a(m, n), l = _.useRef(i);
-		Ba(l.current, i) || (l.current = i);
+		ho(l.current, i) || (l.current = i);
 		let u = l.current, d = w(t, _.useCallback((e) => {
 			let t = c.current;
 			e ? t.set(e, {
@@ -12132,17 +12427,17 @@ function za(e) {
 				element: e,
 				itemData: u
 			} : null, s((n) => {
-				let r = new Ia(n);
+				let r = new lo(n);
 				return t && t.element !== e && r.delete(t.element), e && r.set(e, {
 					...u,
 					element: e
-				}), r.sort(Ua);
+				}), r.sort(vo);
 			}));
 		}), _.useEffect(() => () => {
 			let e = f.current;
 			f.current = null, e && s((t) => {
 				if (!t.has(e.element)) return t;
-				let n = new Ia(t);
+				let n = new lo(t);
 				return n.delete(e.element), n;
 			});
 		}, [s]), /* @__PURE__ */ (0, T.jsx)(h, {
@@ -12153,19 +12448,19 @@ function za(e) {
 	});
 	g.displayName = m;
 	function v() {
-		return _.useState(new Ia());
+		return _.useState(new lo());
 	}
-	Na(v, "useInitCollection");
+	oo(v, "useInitCollection");
 	function y(t) {
 		let { collection: n } = s(e + "CollectionConsumer", t);
 		return n;
 	}
-	Na(y, "useCollection");
+	oo(y, "useCollection");
 	function b(t) {
 		let { getCollection: n } = a(e + "CollectionConsumer", t);
 		return n;
 	}
-	return Na(b, "useGetCollection"), [{
+	return oo(b, "useGetCollection"), [{
 		Provider: c,
 		Slot: p,
 		ItemSlot: g
@@ -12176,8 +12471,8 @@ function za(e) {
 		useInitCollection: v
 	}];
 }
-Na(za, "createCollection");
-function Ba(e, t) {
+oo(mo, "createCollection");
+function ho(e, t) {
 	if (e === t) return !0;
 	if (typeof e != "object" || typeof t != "object" || e == null || t == null) return !1;
 	let n = Object.keys(e), r = Object.keys(t);
@@ -12185,12 +12480,12 @@ function Ba(e, t) {
 	for (let r of n) if (!Object.prototype.hasOwnProperty.call(t, r) || e[r] !== t[r]) return !1;
 	return !0;
 }
-Na(Ba, "shallowEqual");
-function Va(e, t) {
+oo(ho, "shallowEqual");
+function go(e, t) {
 	return !!(t.compareDocumentPosition(e) & Node.DOCUMENT_POSITION_PRECEDING);
 }
-Na(Va, "isElementPreceding");
-function Ha(e) {
+oo(go, "isElementPreceding");
+function _o(e) {
 	let t;
 	for (let n of e.keys()) {
 		if (t) {
@@ -12201,12 +12496,12 @@ function Ha(e) {
 	}
 	return !0;
 }
-Na(Ha, "isInDocumentOrder");
-function Ua(e, t) {
-	return !e[1].element || !t[1].element ? 0 : Va(e[1].element, t[1].element) ? -1 : 1;
+oo(_o, "isInDocumentOrder");
+function vo(e, t) {
+	return !e[1].element || !t[1].element ? 0 : go(e[1].element, t[1].element) ? -1 : 1;
 }
-Na(Ua, "sortByDocumentPosition");
-function Wa(e) {
+oo(vo, "sortByDocumentPosition");
+function yo(e) {
 	return new MutationObserver((t) => {
 		for (let n of t) if (n.type === "childList") {
 			e();
@@ -12214,56 +12509,56 @@ function Wa(e) {
 		}
 	});
 }
-Na(Wa, "getChildListObserver");
+oo(yo, "getChildListObserver");
 // node_modules/@radix-ui/react-collapsible/dist/index.mjs
-var Ga = Object.defineProperty, Ka = (e, t) => Ga(e, "name", {
+var bo = Object.defineProperty, xo = (e, t) => bo(e, "name", {
 	value: t,
 	configurable: !0
-}), qa = "Collapsible", [Ja, Ya] = /* @__PURE__ */ ue(qa), [Xa, Za] = Ja(qa), Qa = /* @__PURE__ */ _.forwardRef(/* @__PURE__ */ Ka(function(e, t) {
+}), So = "Collapsible", [Co, wo] = /* @__PURE__ */ ue(So), [To, Eo] = Co(So), Do = /* @__PURE__ */ _.forwardRef(/* @__PURE__ */ xo(function(e, t) {
 	let { __scopeCollapsible: n, open: r, defaultOpen: i, disabled: a, onOpenChange: o, ...s } = e, [c, l] = we({
 		prop: r,
 		defaultProp: i ?? !1,
 		onChange: o,
-		caller: qa
+		caller: So
 	});
-	return /* @__PURE__ */ (0, T.jsx)(Xa, {
+	return /* @__PURE__ */ (0, T.jsx)(To, {
 		scope: n,
 		disabled: a,
 		contentId: _e(),
 		open: c,
 		onOpenToggle: _.useCallback(() => l((e) => !e), [l]),
 		children: /* @__PURE__ */ (0, T.jsx)(Je.div, {
-			"data-state": io(c),
+			"data-state": No(c),
 			"data-disabled": a ? "" : void 0,
 			...s,
 			ref: t
 		})
 	});
-}, "Collapsible")), $a = "CollapsibleTrigger", eo = /* @__PURE__ */ _.forwardRef(/* @__PURE__ */ Ka(function(e, t) {
-	let { __scopeCollapsible: n, ...r } = e, i = Za($a, n);
+}, "Collapsible")), Oo = "CollapsibleTrigger", ko = /* @__PURE__ */ _.forwardRef(/* @__PURE__ */ xo(function(e, t) {
+	let { __scopeCollapsible: n, ...r } = e, i = Eo(Oo, n);
 	return /* @__PURE__ */ (0, T.jsx)(Je.button, {
 		type: "button",
 		"aria-controls": i.open ? i.contentId : void 0,
 		"aria-expanded": i.open || !1,
-		"data-state": io(i.open),
+		"data-state": No(i.open),
 		"data-disabled": i.disabled ? "" : void 0,
 		disabled: i.disabled,
 		...r,
 		ref: t,
 		onClick: x(e.onClick, i.onOpenToggle)
 	});
-}, "CollapsibleTrigger")), to = "CollapsibleContent", no = /* @__PURE__ */ _.forwardRef(/* @__PURE__ */ Ka(function(e, t) {
-	let { forceMount: n, ...r } = e, i = Za(to, e.__scopeCollapsible);
+}, "CollapsibleTrigger")), Ao = "CollapsibleContent", jo = /* @__PURE__ */ _.forwardRef(/* @__PURE__ */ xo(function(e, t) {
+	let { forceMount: n, ...r } = e, i = Eo(Ao, e.__scopeCollapsible);
 	return /* @__PURE__ */ (0, T.jsx)(zt, {
 		present: n || i.open,
-		children: ({ present: e }) => /* @__PURE__ */ (0, T.jsx)(ro, {
+		children: ({ present: e }) => /* @__PURE__ */ (0, T.jsx)(Mo, {
 			...r,
 			ref: t,
 			present: e
 		})
 	});
-}, "CollapsibleContent")), ro = /* @__PURE__ */ _.forwardRef(/* @__PURE__ */ Ka(function(e, t) {
-	let { __scopeCollapsible: n, present: r, children: i, ...a } = e, o = Za(to, n), [s, c] = _.useState(r), l = _.useRef(null), u = w(t, l), d = _.useRef(0), f = d.current, p = _.useRef(0), m = p.current, h = o.open || s, g = _.useRef(h), v = _.useRef(void 0);
+}, "CollapsibleContent")), Mo = /* @__PURE__ */ _.forwardRef(/* @__PURE__ */ xo(function(e, t) {
+	let { __scopeCollapsible: n, present: r, children: i, ...a } = e, o = Eo(Ao, n), [s, c] = _.useState(r), l = _.useRef(null), u = w(t, l), d = _.useRef(0), f = d.current, p = _.useRef(0), m = p.current, h = o.open || s, g = _.useRef(h), v = _.useRef(void 0);
 	return _.useEffect(() => {
 		let e = requestAnimationFrame(() => g.current = !1);
 		return () => cancelAnimationFrame(e);
@@ -12278,7 +12573,7 @@ var Ga = Object.defineProperty, Ka = (e, t) => Ga(e, "name", {
 			d.current = t.height, p.current = t.width, g.current || (e.style.transitionDuration = v.current.transitionDuration, e.style.animationName = v.current.animationName), c(r);
 		}
 	}, [o.open, r]), /* @__PURE__ */ (0, T.jsx)(Je.div, {
-		"data-state": io(o.open),
+		"data-state": No(o.open),
 		"data-disabled": o.disabled ? "" : void 0,
 		id: o.contentId,
 		hidden: !h,
@@ -12292,106 +12587,106 @@ var Ga = Object.defineProperty, Ka = (e, t) => Ga(e, "name", {
 		children: h && i
 	});
 }, "CollapsibleContentImpl"));
-function io(e) {
+function No(e) {
 	return e ? "open" : "closed";
 }
-Ka(io, "getState");
+xo(No, "getState");
 // node_modules/@radix-ui/react-direction/dist/index.mjs
-var ao = Object.defineProperty, oo = (e, t) => ao(e, "name", {
+var Po = Object.defineProperty, Fo = (e, t) => Po(e, "name", {
 	value: t,
 	configurable: !0
-}), so = {
+}), Io = {
 	LTR: "ltr",
 	RTL: "rtl"
-}, co = _.createContext(void 0);
-function lo(e) {
-	let t = _.useContext(co);
-	return e || t || so.LTR;
+}, Lo = _.createContext(void 0);
+function Ro(e) {
+	let t = _.useContext(Lo);
+	return e || t || Io.LTR;
 }
-oo(lo, "useDirection");
+Fo(Ro, "useDirection");
 // node_modules/@radix-ui/react-accordion/dist/index.mjs
-var uo = Object.defineProperty, fo = (e, t) => uo(e, "name", {
+var zo = Object.defineProperty, Bo = (e, t) => zo(e, "name", {
 	value: t,
 	configurable: !0
-}), po = {
+}), Vo = {
 	Single: "single",
 	Multiple: "multiple"
-}, mo = {
+}, Ho = {
 	Vertical: "vertical",
 	Horizontal: "horizontal"
-}, ho = {
+}, Uo = {
 	LTR: "ltr",
 	RTL: "rtl"
-}, go = "Accordion", _o = [
+}, F = "Accordion", Wo = [
 	"Home",
 	"End",
 	"ArrowDown",
 	"ArrowUp",
 	"ArrowLeft",
 	"ArrowRight"
-], [vo, { useGetCollection: yo, createCollectionScope: bo }] = /* @__PURE__ */ za(go), [xo, So] = /* @__PURE__ */ ue(go, [bo, Ya]), Co = Ya(), wo = /* @__PURE__ */ _.forwardRef(/* @__PURE__ */ fo(function(e, t) {
+], [Go, { useGetCollection: Ko, createCollectionScope: qo }] = /* @__PURE__ */ mo(F), [I, L] = /* @__PURE__ */ ue(F, [qo, wo]), R = wo(), Jo = /* @__PURE__ */ _.forwardRef(/* @__PURE__ */ Bo(function(e, t) {
 	let { type: n, ...r } = e, i = r, a = r;
-	return /* @__PURE__ */ (0, T.jsx)(vo.Provider, {
+	return /* @__PURE__ */ (0, T.jsx)(Go.Provider, {
 		scope: e.__scopeAccordion,
-		children: n === po.Multiple ? /* @__PURE__ */ (0, T.jsx)(Ao, {
+		children: n === Vo.Multiple ? /* @__PURE__ */ (0, T.jsx)(es, {
 			...a,
 			ref: t
-		}) : /* @__PURE__ */ (0, T.jsx)(ko, {
+		}) : /* @__PURE__ */ (0, T.jsx)($o, {
 			...i,
 			ref: t
 		})
 	});
-}, "Accordion")), [To, Eo] = xo(go), [Do, Oo] = xo(go, { collapsible: !1 }), ko = /* @__PURE__ */ _.forwardRef(/* @__PURE__ */ fo(function(e, t) {
-	let { value: n, defaultValue: r, onValueChange: i = /* @__PURE__ */ fo(() => {}, "onValueChange"), collapsible: a = !1, ...o } = e, [s, c] = we({
+}, "Accordion")), [Yo, Xo] = I(F), [Zo, Qo] = I(F, { collapsible: !1 }), $o = /* @__PURE__ */ _.forwardRef(/* @__PURE__ */ Bo(function(e, t) {
+	let { value: n, defaultValue: r, onValueChange: i = /* @__PURE__ */ Bo(() => {}, "onValueChange"), collapsible: a = !1, ...o } = e, [s, c] = we({
 		prop: n,
 		defaultProp: r ?? "",
 		onChange: i,
-		caller: go
+		caller: F
 	});
-	return /* @__PURE__ */ (0, T.jsx)(To, {
+	return /* @__PURE__ */ (0, T.jsx)(Yo, {
 		scope: e.__scopeAccordion,
 		value: _.useMemo(() => s ? [s] : [], [s]),
 		onItemOpen: c,
 		onItemClose: _.useCallback(() => a && c(""), [a, c]),
-		children: /* @__PURE__ */ (0, T.jsx)(Do, {
+		children: /* @__PURE__ */ (0, T.jsx)(Zo, {
 			scope: e.__scopeAccordion,
 			collapsible: a,
-			children: /* @__PURE__ */ (0, T.jsx)(No, {
+			children: /* @__PURE__ */ (0, T.jsx)(ns, {
 				...o,
 				ref: t
 			})
 		})
 	});
-}, "AccordionImplSingle")), Ao = /* @__PURE__ */ _.forwardRef(/* @__PURE__ */ fo(function(e, t) {
-	let { value: n, defaultValue: r, onValueChange: i = /* @__PURE__ */ fo(() => {}, "onValueChange"), ...a } = e, [o, s] = we({
+}, "AccordionImplSingle")), es = /* @__PURE__ */ _.forwardRef(/* @__PURE__ */ Bo(function(e, t) {
+	let { value: n, defaultValue: r, onValueChange: i = /* @__PURE__ */ Bo(() => {}, "onValueChange"), ...a } = e, [o, s] = we({
 		prop: n,
 		defaultProp: r ?? [],
 		onChange: i,
-		caller: go
+		caller: F
 	}), c = _.useCallback((e) => s((t = []) => [...t, e]), [s]), l = _.useCallback((e) => s((t = []) => t.filter((t) => t !== e)), [s]);
-	return /* @__PURE__ */ (0, T.jsx)(To, {
+	return /* @__PURE__ */ (0, T.jsx)(Yo, {
 		scope: e.__scopeAccordion,
 		value: o,
 		onItemOpen: c,
 		onItemClose: l,
-		children: /* @__PURE__ */ (0, T.jsx)(Do, {
+		children: /* @__PURE__ */ (0, T.jsx)(Zo, {
 			scope: e.__scopeAccordion,
 			collapsible: !0,
-			children: /* @__PURE__ */ (0, T.jsx)(No, {
+			children: /* @__PURE__ */ (0, T.jsx)(ns, {
 				...a,
 				ref: t
 			})
 		})
 	});
-}, "AccordionImplMultiple")), [jo, Mo] = xo(go), No = /* @__PURE__ */ _.forwardRef(/* @__PURE__ */ fo(function(e, t) {
-	let { __scopeAccordion: n, disabled: r, dir: i, orientation: a = mo.Vertical, ...o } = e, s = w(_.useRef(null), t), c = yo(n), l = lo(i) === ho.LTR, u = x(e.onKeyDown, (e) => {
-		if (!_o.includes(e.key)) return;
+}, "AccordionImplMultiple")), [z, ts] = I(F), ns = /* @__PURE__ */ _.forwardRef(/* @__PURE__ */ Bo(function(e, t) {
+	let { __scopeAccordion: n, disabled: r, dir: i, orientation: a = Ho.Vertical, ...o } = e, s = w(_.useRef(null), t), c = Ko(n), l = Ro(i) === Uo.LTR, u = x(e.onKeyDown, (e) => {
+		if (!Wo.includes(e.key)) return;
 		let t = c(), n = e.target, r = t.filter(([, e]) => !e.element.disabled), i = r.findIndex(([, e]) => e.element === n), o = r.size;
 		if (i === -1) return;
 		e.preventDefault();
-		let s = i, u = o - 1, d = /* @__PURE__ */ fo(() => {
+		let s = i, u = o - 1, d = /* @__PURE__ */ Bo(() => {
 			s = i + 1, s > u && (s = 0);
-		}, "moveNext"), f = /* @__PURE__ */ fo(() => {
+		}, "moveNext"), f = /* @__PURE__ */ Bo(() => {
 			s = i - 1, s < 0 && (s = u);
 		}, "movePrev");
 		switch (e.key) {
@@ -12402,25 +12697,25 @@ var uo = Object.defineProperty, fo = (e, t) => uo(e, "name", {
 				s = u;
 				break;
 			case "ArrowRight":
-				a === mo.Horizontal && (l ? d() : f());
+				a === Ho.Horizontal && (l ? d() : f());
 				break;
 			case "ArrowDown":
-				a === mo.Vertical && d();
+				a === Ho.Vertical && d();
 				break;
 			case "ArrowLeft":
-				a === mo.Horizontal && (l ? f() : d());
+				a === Ho.Horizontal && (l ? f() : d());
 				break;
-			case "ArrowUp": a === mo.Vertical && f();
+			case "ArrowUp": a === Ho.Vertical && f();
 		}
 		let p = s % o;
 		r.at(p)?.element.focus();
 	});
-	return /* @__PURE__ */ (0, T.jsx)(jo, {
+	return /* @__PURE__ */ (0, T.jsx)(z, {
 		scope: n,
 		disabled: r,
 		direction: i,
 		orientation: a,
-		children: /* @__PURE__ */ (0, T.jsx)(vo.Slot, {
+		children: /* @__PURE__ */ (0, T.jsx)(Go.Slot, {
 			scope: n,
 			children: /* @__PURE__ */ (0, T.jsx)(Je.div, {
 				...o,
@@ -12430,16 +12725,16 @@ var uo = Object.defineProperty, fo = (e, t) => uo(e, "name", {
 			})
 		})
 	});
-}, "AccordionImpl")), Po = "AccordionItem", [Fo, Io] = xo(Po), Lo = /* @__PURE__ */ _.forwardRef(/* @__PURE__ */ fo(function(e, t) {
-	let { __scopeAccordion: n, value: r, ...i } = e, a = Mo(Po, n), o = Eo(Po, n), s = Co(n), c = _e(), l = r && o.value.includes(r) || !1, u = a.disabled || e.disabled;
-	return /* @__PURE__ */ (0, T.jsx)(Fo, {
+}, "AccordionImpl")), rs = "AccordionItem", [is, as] = I(rs), os = /* @__PURE__ */ _.forwardRef(/* @__PURE__ */ Bo(function(e, t) {
+	let { __scopeAccordion: n, value: r, ...i } = e, a = ts(rs, n), o = Xo(rs, n), s = R(n), c = _e(), l = r && o.value.includes(r) || !1, u = a.disabled || e.disabled;
+	return /* @__PURE__ */ (0, T.jsx)(is, {
 		scope: n,
 		open: l,
 		disabled: u,
 		triggerId: c,
-		children: /* @__PURE__ */ (0, T.jsx)(Qa, {
+		children: /* @__PURE__ */ (0, T.jsx)(Do, {
 			"data-orientation": a.orientation,
-			"data-state": Wo(l),
+			"data-state": ps(l),
 			...s,
 			...i,
 			ref: t,
@@ -12450,20 +12745,20 @@ var uo = Object.defineProperty, fo = (e, t) => uo(e, "name", {
 			}
 		})
 	});
-}, "AccordionItem")), Ro = "AccordionHeader", zo = /* @__PURE__ */ _.forwardRef(/* @__PURE__ */ fo(function(e, t) {
-	let { __scopeAccordion: n, ...r } = e, i = Mo(go, n), a = Io(Ro, n);
+}, "AccordionItem")), ss = "AccordionHeader", cs = /* @__PURE__ */ _.forwardRef(/* @__PURE__ */ Bo(function(e, t) {
+	let { __scopeAccordion: n, ...r } = e, i = ts(F, n), a = as(ss, n);
 	return /* @__PURE__ */ (0, T.jsx)(Je.h3, {
 		"data-orientation": i.orientation,
-		"data-state": Wo(a.open),
+		"data-state": ps(a.open),
 		"data-disabled": a.disabled ? "" : void 0,
 		...r,
 		ref: t
 	});
-}, "AccordionHeader")), Bo = "AccordionTrigger", Vo = /* @__PURE__ */ _.forwardRef(/* @__PURE__ */ fo(function(e, t) {
-	let { __scopeAccordion: n, ...r } = e, i = Mo(go, n), a = Io(Bo, n), o = Oo(Bo, n), s = Co(n);
-	return /* @__PURE__ */ (0, T.jsx)(vo.ItemSlot, {
+}, "AccordionHeader")), ls = "AccordionTrigger", us = /* @__PURE__ */ _.forwardRef(/* @__PURE__ */ Bo(function(e, t) {
+	let { __scopeAccordion: n, ...r } = e, i = ts(F, n), a = as(ls, n), o = Qo(ls, n), s = R(n);
+	return /* @__PURE__ */ (0, T.jsx)(Go.ItemSlot, {
 		scope: n,
-		children: /* @__PURE__ */ (0, T.jsx)(eo, {
+		children: /* @__PURE__ */ (0, T.jsx)(ko, {
 			"aria-disabled": a.open && !o.collapsible || void 0,
 			"data-orientation": i.orientation,
 			id: a.triggerId,
@@ -12472,9 +12767,9 @@ var uo = Object.defineProperty, fo = (e, t) => uo(e, "name", {
 			ref: t
 		})
 	});
-}, "AccordionTrigger")), Ho = "AccordionContent", Uo = /* @__PURE__ */ _.forwardRef(/* @__PURE__ */ fo(function(e, t) {
-	let { __scopeAccordion: n, ...r } = e, i = Mo(go, n), a = Io(Ho, n), o = Co(n);
-	return /* @__PURE__ */ (0, T.jsx)(no, {
+}, "AccordionTrigger")), ds = "AccordionContent", fs = /* @__PURE__ */ _.forwardRef(/* @__PURE__ */ Bo(function(e, t) {
+	let { __scopeAccordion: n, ...r } = e, i = ts(F, n), a = as(ds, n), o = R(n);
+	return /* @__PURE__ */ (0, T.jsx)(jo, {
 		role: "region",
 		"aria-labelledby": a.triggerId,
 		"data-orientation": i.orientation,
@@ -12488,19 +12783,19 @@ var uo = Object.defineProperty, fo = (e, t) => uo(e, "name", {
 		}
 	});
 }, "AccordionContent"));
-function Wo(e) {
+function ps(e) {
 	return e ? "open" : "closed";
 }
-fo(Wo, "getState");
+Bo(ps, "getState");
 // react-ui/src/components.tsx
-function Go({ title: e, children: t, icon: n, note: r }) {
-	return /* @__PURE__ */ (0, T.jsx)(wo, {
+function ms({ title: e, children: t, icon: n, note: r }) {
+	return /* @__PURE__ */ (0, T.jsx)(Jo, {
 		className: "sl-disclosure",
 		type: "single",
 		collapsible: !0,
-		children: /* @__PURE__ */ (0, T.jsxs)(Lo, {
+		children: /* @__PURE__ */ (0, T.jsxs)(os, {
 			value: "content",
-			children: [/* @__PURE__ */ (0, T.jsx)(zo, { children: /* @__PURE__ */ (0, T.jsxs)(Vo, {
+			children: [/* @__PURE__ */ (0, T.jsx)(cs, { children: /* @__PURE__ */ (0, T.jsxs)(us, {
 				className: "sl-disclosure-trigger",
 				children: [
 					n && /* @__PURE__ */ (0, T.jsx)(n, { size: 18 }),
@@ -12510,14 +12805,14 @@ function Go({ title: e, children: t, icon: n, note: r }) {
 						className: "sl-chevron"
 					})
 				]
-			}) }), /* @__PURE__ */ (0, T.jsx)(Uo, {
+			}) }), /* @__PURE__ */ (0, T.jsx)(fs, {
 				className: "sl-disclosure-content",
 				children: /* @__PURE__ */ (0, T.jsx)("div", { children: t })
 			})]
 		})
 	});
 }
-function I({ name: e, label: t, state: n, bridge: r, placeholder: i, error: a, hint: o, rows: s, options: c, wide: l }) {
+function B({ name: e, label: t, state: n, bridge: r, placeholder: i, error: a, hint: o, rows: s, options: c, wide: l }) {
 	let u = `react-${e}`, d = {
 		id: u,
 		value: n.fields[e],
@@ -12563,79 +12858,85 @@ function I({ name: e, label: t, state: n, bridge: r, placeholder: i, error: a, h
 		]
 	});
 }
-function Ko({ eyebrow: e, title: t, description: n, icon: r }) {
+function hs({ title: e, description: t, icon: n }) {
 	return /* @__PURE__ */ (0, T.jsxs)("div", {
 		className: "sl-card-heading",
 		children: [/* @__PURE__ */ (0, T.jsx)("span", {
 			className: "sl-card-icon",
-			children: /* @__PURE__ */ (0, T.jsx)(r, { size: 23 })
-		}), /* @__PURE__ */ (0, T.jsxs)("div", { children: [
-			/* @__PURE__ */ (0, T.jsx)("span", {
-				className: "sl-eyebrow",
-				children: e
-			}),
-			/* @__PURE__ */ (0, T.jsx)("h2", {
-				id: "react-step-heading",
-				tabIndex: -1,
-				children: t
-			}),
-			/* @__PURE__ */ (0, T.jsx)("p", { children: n })
-		] })]
+			children: /* @__PURE__ */ (0, T.jsx)(n, {
+				size: 23,
+				"aria-hidden": "true"
+			})
+		}), /* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsx)("h2", {
+			id: "react-step-heading",
+			tabIndex: -1,
+			children: e
+		}), /* @__PURE__ */ (0, T.jsx)("p", { children: t })] })]
 	});
 }
 // react-ui/src/DataStep.tsx
-function L({ state: e, bridge: t, errors: n }) {
-	let r = {
-		INICIAL: "Inicial",
-		PRIMARIA: "Primaria",
-		SECUNDARIA: "Secundaria"
-	}, i = e.grades.includes(e.fields.grado), a = [{
+var gs = [
+	{
+		value: "INICIAL",
+		label: "Inicial",
+		Icon: Pa
+	},
+	{
+		value: "PRIMARIA",
+		label: "Primaria",
+		Icon: fi
+	},
+	{
+		value: "SECUNDARIA",
+		label: "Secundaria",
+		Icon: Hi
+	}
+], _s = [
+	45,
+	60,
+	90,
+	120
+];
+function vs({ state: e, bridge: t, errors: n }) {
+	let r = e.grades.includes(e.fields.grado), i = Number(e.fields.duracion.match(/^\s*(\d+)\s*(?:min(?:utos)?\.?)?\s*$/i)?.[1]), a = [{
 		value: "",
 		label: e.fields.nivel === "INICIAL" ? "Selecciona la edad" : "Selecciona el grado"
 	}, ...e.grades.map((e) => ({
 		value: e,
 		label: e.includes("años") ? e : `${e.replace("°", ".º")} grado`
 	}))];
-	return e.fields.grado && !i && a.push({
+	return e.fields.grado && !r && a.push({
 		value: e.fields.grado,
 		label: `${e.fields.grado} · revisa el nivel`
 	}), /* @__PURE__ */ (0, T.jsxs)("section", {
 		className: "sl-card sl-main-card",
 		"aria-labelledby": "react-step-heading",
-		children: [/* @__PURE__ */ (0, T.jsx)(Ko, {
-			icon: Mi,
-			eyebrow: "EL PUNTO DE PARTIDA",
+		children: [/* @__PURE__ */ (0, T.jsx)(hs, {
+			icon: Hi,
 			title: "Cuéntanos sobre tu clase",
-			description: "Solo lo esencial para crear una sesión que conecte con tus estudiantes."
+			description: "Elige el grupo, el área y la duración de la clase."
 		}), /* @__PURE__ */ (0, T.jsxs)("div", {
 			className: "sl-form-body",
 			children: [
 				/* @__PURE__ */ (0, T.jsxs)("fieldset", {
-					className: "sl-level-field",
+					className: "sl-choice-field",
 					children: [/* @__PURE__ */ (0, T.jsx)("legend", { children: "Nivel educativo" }), /* @__PURE__ */ (0, T.jsx)("div", {
 						className: "sl-levels",
-						children: [
-							{
-								value: "INICIAL",
-								Icon: ga
-							},
-							{
-								value: "PRIMARIA",
-								Icon: fi
-							},
-							{
-								value: "SECUNDARIA",
-								Icon: Mi
-							}
-						].map(({ value: n, Icon: i }) => /* @__PURE__ */ (0, T.jsxs)("button", {
-							type: "button",
-							className: e.fields.nivel === n ? "sl-level selected" : "sl-level",
-							"aria-pressed": e.fields.nivel === n,
-							onClick: () => t.setField("nivel", n),
+						children: gs.map(({ value: n, label: r, Icon: i }) => /* @__PURE__ */ (0, T.jsxs)("label", {
+							className: "sl-choice sl-level",
 							children: [
-								/* @__PURE__ */ (0, T.jsx)(i, { size: 22 }),
-								/* @__PURE__ */ (0, T.jsx)("span", { children: r[n] }),
-								/* @__PURE__ */ (0, T.jsx)("span", { className: "sl-radio-dot" })
+								/* @__PURE__ */ (0, T.jsx)("input", {
+									type: "radio",
+									name: "react-level",
+									value: n,
+									checked: e.fields.nivel === n,
+									onChange: () => t.setField("nivel", n)
+								}),
+								/* @__PURE__ */ (0, T.jsx)(i, {
+									size: 20,
+									"aria-hidden": "true"
+								}),
+								/* @__PURE__ */ (0, T.jsx)("span", { children: r })
 							]
 						}, n))
 					})]
@@ -12643,7 +12944,7 @@ function L({ state: e, bridge: t, errors: n }) {
 				/* @__PURE__ */ (0, T.jsxs)("div", {
 					className: "sl-field-grid",
 					children: [
-						/* @__PURE__ */ (0, T.jsx)(I, {
+						/* @__PURE__ */ (0, T.jsx)(B, {
 							name: "grado",
 							label: e.fields.nivel === "INICIAL" ? "Edad de tus estudiantes" : "Grado de tus estudiantes",
 							state: e,
@@ -12651,7 +12952,7 @@ function L({ state: e, bridge: t, errors: n }) {
 							options: a,
 							error: n.grado
 						}),
-						/* @__PURE__ */ (0, T.jsx)(I, {
+						/* @__PURE__ */ (0, T.jsx)(B, {
 							name: "area",
 							label: "Área curricular",
 							state: e,
@@ -12662,7 +12963,7 @@ function L({ state: e, bridge: t, errors: n }) {
 							}),
 							error: n.area
 						}),
-						/* @__PURE__ */ (0, T.jsx)(I, {
+						/* @__PURE__ */ (0, T.jsx)(B, {
 							name: "titulo",
 							label: "¿Qué aprenderán hoy?",
 							state: e,
@@ -12674,68 +12975,69 @@ function L({ state: e, bridge: t, errors: n }) {
 						}),
 						/* @__PURE__ */ (0, T.jsxs)("div", {
 							className: "sl-duration sl-wide",
-							children: [/* @__PURE__ */ (0, T.jsxs)("div", {
-								className: "sl-duration-heading",
-								children: [/* @__PURE__ */ (0, T.jsx)(Ei, { size: 17 }), /* @__PURE__ */ (0, T.jsx)("span", { children: "Tiempo para aprender" })]
-							}), /* @__PURE__ */ (0, T.jsxs)("div", {
-								className: "sl-duration-options",
-								children: [[
-									45,
-									60,
-									90,
-									120
-								].map((n) => /* @__PURE__ */ (0, T.jsxs)("button", {
-									type: "button",
-									"aria-pressed": parseInt(e.fields.duracion) === n,
-									className: parseInt(e.fields.duracion) === n ? "selected" : "",
-									onClick: () => t.setField("duracion", `${n} min`),
-									children: [n, /* @__PURE__ */ (0, T.jsx)("small", { children: " min" })]
-								}, n)), /* @__PURE__ */ (0, T.jsx)(I, {
-									name: "duracion",
-									label: "Duración personalizada",
-									state: e,
-									bridge: t,
-									placeholder: "Ej. 80 min",
-									error: n.duracion
+							children: [/* @__PURE__ */ (0, T.jsxs)("fieldset", {
+								className: "sl-choice-field",
+								children: [/* @__PURE__ */ (0, T.jsxs)("legend", { children: [/* @__PURE__ */ (0, T.jsx)(Oi, {
+									size: 17,
+									"aria-hidden": "true"
+								}), " Duraciones habituales"] }), /* @__PURE__ */ (0, T.jsx)("div", {
+									className: "sl-duration-options",
+									children: _s.map((e) => /* @__PURE__ */ (0, T.jsxs)("label", {
+										className: "sl-choice",
+										children: [/* @__PURE__ */ (0, T.jsx)("input", {
+											type: "radio",
+											name: "react-duration",
+											value: e,
+											checked: i === e,
+											onChange: () => t.setField("duracion", `${e} min`)
+										}), /* @__PURE__ */ (0, T.jsxs)("span", { children: [e, " min"] })]
+									}, e))
 								})]
+							}), /* @__PURE__ */ (0, T.jsx)(B, {
+								name: "duracion",
+								label: "Duración en minutos",
+								state: e,
+								bridge: t,
+								placeholder: "Ej. 80 min",
+								error: n.duracion
 							})]
 						})
 					]
 				}),
-				/* @__PURE__ */ (0, T.jsxs)(Go, {
+				/* @__PURE__ */ (0, T.jsxs)(ms, {
 					icon: mi,
 					title: "Tu institución y tu aula",
 					note: "Opcional · puedes completarlo después",
 					children: [/* @__PURE__ */ (0, T.jsxs)("div", {
 						className: "sl-field-grid",
 						children: [
-							/* @__PURE__ */ (0, T.jsx)(I, {
+							/* @__PURE__ */ (0, T.jsx)(B, {
 								name: "institucion",
 								label: "Institución educativa",
 								state: e,
 								bridge: t,
 								wide: !0
 							}),
-							/* @__PURE__ */ (0, T.jsx)(I, {
+							/* @__PURE__ */ (0, T.jsx)(B, {
 								name: "docente",
 								label: "Docente",
 								state: e,
 								bridge: t
 							}),
-							/* @__PURE__ */ (0, T.jsx)(I, {
+							/* @__PURE__ */ (0, T.jsx)(B, {
 								name: "seccion",
 								label: "Sección",
 								state: e,
 								bridge: t,
 								placeholder: "Ej. A"
 							}),
-							/* @__PURE__ */ (0, T.jsx)(I, {
+							/* @__PURE__ */ (0, T.jsx)(B, {
 								name: "director",
 								label: "Director/a",
 								state: e,
 								bridge: t
 							}),
-							/* @__PURE__ */ (0, T.jsx)(I, {
+							/* @__PURE__ */ (0, T.jsx)(B, {
 								name: "ugel",
 								label: "UGEL",
 								state: e,
@@ -12752,16 +13054,15 @@ function L({ state: e, bridge: t, errors: n }) {
 	});
 }
 // react-ui/src/bridge.ts
-var R = (e) => e.split(/[;\n]+/).map((e) => e.trim().replace(/^[•*]\s*/, "")).filter(Boolean), z = (e) => e.trim().replace(/[.。]+$/u, "").replace(/\s+/g, " ").toLocaleLowerCase("es"), qo = (e, t) => R(e).some((e) => z(e) === z(t));
+var ys = (e) => e.split(/[;\n]+/).map((e) => e.trim().replace(/^[•*]\s*/, "")).filter(Boolean), bs = (e) => e.trim().replace(/[.。]+$/u, "").replace(/\s+/g, " ").toLocaleLowerCase("es"), xs = (e, t) => ys(e).some((e) => bs(e) === bs(t));
 // react-ui/src/LearningStep.tsx
-function Jo({ state: e, bridge: t }) {
-	let n = e.profiles.filter((t) => qo(e.fields.competencia, t.competency.officialName));
+function Ss({ state: e, bridge: t }) {
+	let n = e.profiles.filter((t) => xs(e.fields.competencia, t.competency.officialName));
 	return /* @__PURE__ */ (0, T.jsxs)("section", {
 		className: "sl-card sl-main-card",
 		"aria-labelledby": "react-step-heading",
-		children: [/* @__PURE__ */ (0, T.jsx)(Ko, {
+		children: [/* @__PURE__ */ (0, T.jsx)(hs, {
 			icon: ui,
-			eyebrow: "CON INTENCIÓN PEDAGÓGICA",
 			title: "Define los aprendizajes",
 			description: "Elige qué trabajarán tus estudiantes y aporta tus ideas para la clase."
 		}), /* @__PURE__ */ (0, T.jsxs)("div", {
@@ -12769,7 +13070,7 @@ function Jo({ state: e, bridge: t }) {
 			children: [
 				/* @__PURE__ */ (0, T.jsxs)("div", {
 					className: e.profiles.length ? "sl-inline-info" : "sl-inline-info caution",
-					children: [/* @__PURE__ */ (0, T.jsx)(wa, { size: 19 }), /* @__PURE__ */ (0, T.jsx)("p", { children: e.profiles.length ? "Referencias curriculares de perfiles piloto. Revisa su correspondencia con tu programa curricular." : e.curriculumStatus || "Comprobando la cobertura curricular…" })]
+					children: [/* @__PURE__ */ (0, T.jsx)(Ja, { size: 19 }), /* @__PURE__ */ (0, T.jsx)("p", { children: e.profiles.length ? "Referencias curriculares de perfiles piloto. Revisa su correspondencia con tu programa curricular." : e.curriculumStatus || "Comprobando la cobertura curricular…" })]
 				}),
 				/* @__PURE__ */ (0, T.jsxs)("div", {
 					className: "sl-section-label",
@@ -12781,7 +13082,7 @@ function Jo({ state: e, bridge: t }) {
 				/* @__PURE__ */ (0, T.jsx)("div", {
 					className: "sl-competencies",
 					children: e.profiles.map((n, r) => {
-						let i = qo(e.fields.competencia, n.competency.officialName);
+						let i = xs(e.fields.competencia, n.competency.officialName);
 						return /* @__PURE__ */ (0, T.jsxs)("div", {
 							className: `sl-competency${i ? " selected" : ""}`,
 							children: [/* @__PURE__ */ (0, T.jsxs)("label", {
@@ -12795,24 +13096,24 @@ function Jo({ state: e, bridge: t }) {
 								className: "sl-capacities",
 								children: n.capacities.map((n, i) => /* @__PURE__ */ (0, T.jsxs)("label", { children: [/* @__PURE__ */ (0, T.jsx)("input", {
 									type: "checkbox",
-									checked: qo(e.fields.capacidad, n.officialName),
+									checked: xs(e.fields.capacidad, n.officialName),
 									onChange: () => t.toggleCapacity(r, i)
 								}), /* @__PURE__ */ (0, T.jsx)("span", { children: n.officialName })] }, n.officialName))
 							})]
 						}, n.id);
 					})
 				}),
-				/* @__PURE__ */ (0, T.jsxs)(Go, {
-					icon: oa,
+				/* @__PURE__ */ (0, T.jsxs)(ms, {
+					icon: ba,
 					title: e.profiles.length ? "Ajustar o aportar aprendizajes manualmente" : "Añadir aprendizajes de tu programa curricular",
-					children: [/* @__PURE__ */ (0, T.jsx)(I, {
+					children: [/* @__PURE__ */ (0, T.jsx)(B, {
 						name: "competencia",
 						label: "Competencias",
 						state: e,
 						bridge: t,
 						rows: 3,
 						hint: "Una por línea o separadas por punto y coma."
-					}), /* @__PURE__ */ (0, T.jsx)(I, {
+					}), /* @__PURE__ */ (0, T.jsx)(B, {
 						name: "capacidad",
 						label: "Capacidades",
 						state: e,
@@ -12820,7 +13121,7 @@ function Jo({ state: e, bridge: t }) {
 						rows: 3
 					})]
 				}),
-				/* @__PURE__ */ (0, T.jsx)(I, {
+				/* @__PURE__ */ (0, T.jsx)(B, {
 					name: "desempeno",
 					label: "Desempeño precisado",
 					state: e,
@@ -12829,7 +13130,7 @@ function Jo({ state: e, bridge: t }) {
 					placeholder: "¿Qué desempeño observable esperas en esta sesión?",
 					hint: "Aporta el desempeño de tu programa curricular y contextualízalo para tu aula."
 				}),
-				n.length > 0 && /* @__PURE__ */ (0, T.jsx)(Go, {
+				n.length > 0 && /* @__PURE__ */ (0, T.jsx)(ms, {
 					icon: ui,
 					title: "Consultar desempeños de referencia",
 					children: n.map((t) => /* @__PURE__ */ (0, T.jsxs)("div", {
@@ -12846,13 +13147,9 @@ function Jo({ state: e, bridge: t }) {
 					children: [
 						/* @__PURE__ */ (0, T.jsxs)("div", {
 							className: "sl-ideas-heading",
-							children: [
-								/* @__PURE__ */ (0, T.jsx)("span", { children: /* @__PURE__ */ (0, T.jsx)(Ri, { size: 21 }) }),
-								/* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsx)("h3", { children: "Tus ideas hacen la diferencia" }), /* @__PURE__ */ (0, T.jsx)("p", { children: "Propuestas editables, separadas de las referencias curriculares." })] }),
-								/* @__PURE__ */ (0, T.jsx)(ma, { size: 19 })
-							]
+							children: [/* @__PURE__ */ (0, T.jsx)("span", { children: /* @__PURE__ */ (0, T.jsx)(Xi, { size: 21 }) }), /* @__PURE__ */ (0, T.jsx)("h3", { children: "Propuestas para la clase" })]
 						}),
-						/* @__PURE__ */ (0, T.jsx)(I, {
+						/* @__PURE__ */ (0, T.jsx)(B, {
 							name: "activities",
 							label: "Actividades que te gustaría incluir",
 							state: e,
@@ -12860,7 +13157,7 @@ function Jo({ state: e, bridge: t }) {
 							rows: 3,
 							placeholder: "Ej. Explorar precios del mercado y comparar cantidades en equipos"
 						}),
-						/* @__PURE__ */ (0, T.jsx)(I, {
+						/* @__PURE__ */ (0, T.jsx)(B, {
 							name: "criteria",
 							label: "Criterios de evaluación",
 							state: e,
@@ -12868,7 +13165,7 @@ function Jo({ state: e, bridge: t }) {
 							rows: 3,
 							placeholder: "¿Cómo reconocerás que están aprendiendo? Un criterio por línea."
 						}),
-						/* @__PURE__ */ (0, T.jsx)(I, {
+						/* @__PURE__ */ (0, T.jsx)(B, {
 							name: "evidence",
 							label: "Evidencia de aprendizaje",
 							state: e,
@@ -12887,14 +13184,13 @@ function Jo({ state: e, bridge: t }) {
 	});
 }
 // react-ui/src/ReviewStep.tsx
-function Yo({ state: e, bridge: t }) {
+function Cs({ state: e, bridge: t }) {
 	let n = e.fields;
 	return /* @__PURE__ */ (0, T.jsxs)("section", {
 		className: "sl-card sl-main-card",
 		"aria-labelledby": "react-step-heading",
-		children: [/* @__PURE__ */ (0, T.jsx)(Ko, {
+		children: [/* @__PURE__ */ (0, T.jsx)(hs, {
 			icon: vi,
-			eyebrow: "DALE EL ÚLTIMO VISTAZO",
 			title: "Tu sesión está tomando forma",
 			description: "Revisa el contexto y ajusta lo que necesites antes de generar."
 		}), /* @__PURE__ */ (0, T.jsxs)("div", {
@@ -12926,8 +13222,8 @@ function Yo({ state: e, bridge: t }) {
 						["Evidencia", n.evidence]
 					].map(([e, t]) => /* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsx)("h4", { children: e }), /* @__PURE__ */ (0, T.jsx)("p", { children: t || "Por definir y revisar con el resultado" })] }, e))
 				}),
-				e.warnings.length > 0 && /* @__PURE__ */ (0, T.jsx)(Go, {
-					icon: wa,
+				e.warnings.length > 0 && /* @__PURE__ */ (0, T.jsx)(ms, {
+					icon: Ja,
 					title: "Aspectos para revisar",
 					note: `${e.warnings.length} observaciones · no bloquean por sí solas la generación`,
 					children: /* @__PURE__ */ (0, T.jsx)("ul", {
@@ -12935,24 +13231,24 @@ function Yo({ state: e, bridge: t }) {
 						children: e.warnings.map((e) => /* @__PURE__ */ (0, T.jsx)("li", { children: e }, e))
 					})
 				}),
-				/* @__PURE__ */ (0, T.jsxs)("div", {
+				/* @__PURE__ */ (0, T.jsx)("div", {
 					className: "sl-section-label",
-					children: [/* @__PURE__ */ (0, T.jsx)("h3", { children: "A tu manera" }), /* @__PURE__ */ (0, T.jsx)("span", { children: "Opciones adicionales" })]
+					children: /* @__PURE__ */ (0, T.jsx)("h3", { children: "Opciones de la sesión" })
 				}),
-				/* @__PURE__ */ (0, T.jsxs)(Go, {
-					icon: ua,
+				/* @__PURE__ */ (0, T.jsxs)(ms, {
+					icon: wa,
 					title: "IA y metodología",
 					note: "Calidad de generación y enfoque didáctico",
 					children: [
 						/* @__PURE__ */ (0, T.jsxs)("div", {
 							className: "sl-field-grid",
-							children: [/* @__PURE__ */ (0, T.jsx)(I, {
+							children: [/* @__PURE__ */ (0, T.jsx)(B, {
 								name: "quality",
 								label: "Modo de calidad",
 								state: e,
 								bridge: t,
 								options: e.qualities
-							}), /* @__PURE__ */ (0, T.jsx)(I, {
+							}), /* @__PURE__ */ (0, T.jsx)(B, {
 								name: "methodology",
 								label: "Metodología",
 								state: e,
@@ -12972,27 +13268,27 @@ function Yo({ state: e, bridge: t }) {
 						})
 					]
 				}),
-				/* @__PURE__ */ (0, T.jsxs)(Go, {
-					icon: ia,
+				/* @__PURE__ */ (0, T.jsxs)(ms, {
+					icon: va,
 					title: "Material de referencia",
 					note: e.sourceFile || "Un archivo para dar contexto a la IA",
 					children: [e.sourceFile ? /* @__PURE__ */ (0, T.jsxs)("div", {
 						className: "sl-attached-file",
 						children: [
-							/* @__PURE__ */ (0, T.jsx)(Oi, { size: 22 }),
+							/* @__PURE__ */ (0, T.jsx)(Ii, { size: 22 }),
 							/* @__PURE__ */ (0, T.jsx)("span", { children: e.sourceFile }),
 							/* @__PURE__ */ (0, T.jsx)("button", {
 								type: "button",
 								className: "sl-icon-button",
 								"aria-label": "Quitar archivo",
 								onClick: () => t.removeAttachment(),
-								children: /* @__PURE__ */ (0, T.jsx)(Sa, { size: 18 })
+								children: /* @__PURE__ */ (0, T.jsx)(Ka, { size: 18 })
 							})
 						]
 					}) : /* @__PURE__ */ (0, T.jsxs)("label", {
 						className: "sl-upload",
 						children: [
-							/* @__PURE__ */ (0, T.jsx)(ia, { size: 25 }),
+							/* @__PURE__ */ (0, T.jsx)(va, { size: 25 }),
 							/* @__PURE__ */ (0, T.jsx)("strong", { children: "Añade una referencia para tu clase" }),
 							/* @__PURE__ */ (0, T.jsx)("span", { children: "Un material que ayude a contextualizar el aprendizaje." }),
 							/* @__PURE__ */ (0, T.jsx)("input", {
@@ -13004,7 +13300,7 @@ function Yo({ state: e, bridge: t }) {
 								}
 							})
 						]
-					}), /* @__PURE__ */ (0, T.jsx)(I, {
+					}), /* @__PURE__ */ (0, T.jsx)(B, {
 						name: "sourceInstruction",
 						label: "¿Cómo usamos esta referencia?",
 						state: e,
@@ -13013,19 +13309,19 @@ function Yo({ state: e, bridge: t }) {
 						placeholder: "Ej. Toma la situación de la primera página como punto de partida"
 					})]
 				}),
-				/* @__PURE__ */ (0, T.jsxs)(Go, {
-					icon: Qi,
+				/* @__PURE__ */ (0, T.jsxs)(ms, {
+					icon: fa,
 					title: "Documento y presentación",
 					note: "Plantilla y estilo de exportación",
 					children: [/* @__PURE__ */ (0, T.jsxs)("div", {
 						className: "sl-field-grid",
-						children: [/* @__PURE__ */ (0, T.jsx)(I, {
+						children: [/* @__PURE__ */ (0, T.jsx)(B, {
 							name: "template",
 							label: "Tipo de sesión",
 							state: e,
 							bridge: t,
 							options: e.templates
-						}), /* @__PURE__ */ (0, T.jsx)(I, {
+						}), /* @__PURE__ */ (0, T.jsx)(B, {
 							name: "designPreset",
 							label: "Estilo del documento",
 							state: e,
@@ -13039,11 +13335,11 @@ function Yo({ state: e, bridge: t }) {
 						children: "Abrir todas las opciones del editor"
 					})]
 				}),
-				/* @__PURE__ */ (0, T.jsx)(Go, {
-					icon: Ea,
+				/* @__PURE__ */ (0, T.jsx)(ms, {
+					icon: Qa,
 					title: "Estudiantes",
-					note: R(n.alumnos).length ? `${R(n.alumnos).length} registrados` : "Opcional · puedes generar sin una lista",
-					children: /* @__PURE__ */ (0, T.jsx)(I, {
+					note: ys(n.alumnos).length ? `${ys(n.alumnos).length} registrados` : "Opcional · puedes generar sin una lista",
+					children: /* @__PURE__ */ (0, T.jsx)(B, {
 						name: "alumnos",
 						label: "Lista de estudiantes",
 						state: e,
@@ -13054,7 +13350,7 @@ function Yo({ state: e, bridge: t }) {
 				}),
 				/* @__PURE__ */ (0, T.jsxs)("div", {
 					className: "sl-generation-note",
-					children: [/* @__PURE__ */ (0, T.jsx)(ma, { size: 20 }), /* @__PURE__ */ (0, T.jsx)("p", { children: "La IA elaborará una propuesta para tu revisión. Mantén esta pestaña abierta durante la generación y comprueba el resultado antes de usarlo en clase." })]
+					children: [/* @__PURE__ */ (0, T.jsx)(Ma, { size: 20 }), /* @__PURE__ */ (0, T.jsx)("p", { children: "La IA elaborará una propuesta para tu revisión. Mantén esta pestaña abierta durante la generación y comprueba el resultado antes de usarlo en clase." })]
 				}),
 				e.hasDocument && /* @__PURE__ */ (0, T.jsx)("p", {
 					className: "sl-small-note",
@@ -13065,99 +13361,45 @@ function Yo({ state: e, bridge: t }) {
 	});
 }
 // react-ui/src/SessionSummary.tsx
-function Xo({ state: e }) {
-	let t = e.fields;
-	return /* @__PURE__ */ (0, T.jsxs)("aside", {
+function ws({ state: e }) {
+	let { titulo: t, grado: n, duracion: r, area: i, competencia: a } = e.fields, o = ys(a);
+	return /* @__PURE__ */ (0, T.jsx)("aside", {
 		className: "sl-summary",
-		"aria-label": "Resumen de tu sesión",
-		children: [
-			/* @__PURE__ */ (0, T.jsxs)("div", {
-				className: "sl-session-preview",
-				children: [
-					/* @__PURE__ */ (0, T.jsxs)("div", {
-						className: "sl-preview-pattern",
-						"aria-hidden": "true",
-						children: [
-							/* @__PURE__ */ (0, T.jsx)("span", {}),
-							/* @__PURE__ */ (0, T.jsx)("span", {}),
-							/* @__PURE__ */ (0, T.jsx)("span", {}),
-							/* @__PURE__ */ (0, T.jsx)(fi, { size: 44 })
-						]
-					}),
-					/* @__PURE__ */ (0, T.jsx)("span", {
-						className: "sl-preview-kicker",
-						children: "ASÍ VA TU SESIÓN"
-					}),
-					/* @__PURE__ */ (0, T.jsx)("h3", {
-						className: t.titulo ? "" : "empty",
-						children: t.titulo || "Una idea que se convierte en aprendizaje"
-					}),
-					/* @__PURE__ */ (0, T.jsxs)("div", {
-						className: "sl-preview-tags",
-						children: [/* @__PURE__ */ (0, T.jsxs)("span", { children: [/* @__PURE__ */ (0, T.jsx)(Mi, { size: 14 }), t.grado || "Tu grupo"] }), /* @__PURE__ */ (0, T.jsxs)("span", { children: [/* @__PURE__ */ (0, T.jsx)(Ei, { size: 14 }), t.duracion || "Tu tiempo"] })]
-					}),
-					/* @__PURE__ */ (0, T.jsxs)("div", {
-						className: "sl-preview-area",
-						children: [/* @__PURE__ */ (0, T.jsx)("span", { children: t.area || "Elige un área curricular" }), /* @__PURE__ */ (0, T.jsx)(ci, { size: 17 })]
-					})
-				]
-			}),
-			/* @__PURE__ */ (0, T.jsxs)("div", {
-				className: "sl-summary-details",
-				children: [/* @__PURE__ */ (0, T.jsxs)("div", {
-					className: "sl-section-label",
-					children: [/* @__PURE__ */ (0, T.jsx)("h3", { children: "Una clase con propósito" }), /* @__PURE__ */ (0, T.jsx)("span", { className: "sl-status-dot" })]
-				}), [
-					{
-						Icon: ba,
-						title: "Aprendizajes claros",
-						text: R(t.competencia).length ? `${R(t.competencia).length} competencias seleccionadas` : "Competencias y criterios de evaluación"
-					},
-					{
-						Icon: Ii,
-						title: "Una secuencia completa",
-						text: "Inicio, desarrollo y cierre"
-					},
-					{
-						Icon: Oi,
-						title: "Lista para trabajar",
-						text: "Revisa, edita y exporta a Word o PDF"
-					}
-				].map(({ Icon: e, title: t, text: n }) => /* @__PURE__ */ (0, T.jsxs)("div", {
-					className: "sl-summary-item",
+		"aria-labelledby": "sl-summary-title",
+		children: /* @__PURE__ */ (0, T.jsxs)("div", {
+			className: "sl-session-preview",
+			children: [
+				/* @__PURE__ */ (0, T.jsxs)("h2", {
+					id: "sl-summary-title",
+					children: [/* @__PURE__ */ (0, T.jsx)(Ii, {
+						size: 19,
+						"aria-hidden": "true"
+					}), " Resumen de la sesión"]
+				}),
+				/* @__PURE__ */ (0, T.jsx)("p", {
+					className: "sl-summary-document-title",
+					children: t || "Sesión sin título"
+				}),
+				/* @__PURE__ */ (0, T.jsxs)("dl", {
+					className: "sl-summary-facts",
 					children: [
-						/* @__PURE__ */ (0, T.jsx)("span", { children: /* @__PURE__ */ (0, T.jsx)(e, { size: 18 }) }),
-						/* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsx)("strong", { children: t }), /* @__PURE__ */ (0, T.jsx)("p", { children: n })] }),
-						/* @__PURE__ */ (0, T.jsx)(gi, { size: 14 })
+						/* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsx)("dt", { children: "Grupo" }), /* @__PURE__ */ (0, T.jsx)("dd", { children: n || "Por definir" })] }),
+						/* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsx)("dt", { children: "Duración" }), /* @__PURE__ */ (0, T.jsx)("dd", { children: r || "Por definir" })] }),
+						/* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsx)("dt", { children: "Área" }), /* @__PURE__ */ (0, T.jsx)("dd", { children: i || "Por definir" })] }),
+						/* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsx)("dt", { children: "Competencias" }), /* @__PURE__ */ (0, T.jsx)("dd", { children: o.length || "Por definir" })] })
 					]
-				}, t))]
-			}),
-			/* @__PURE__ */ (0, T.jsxs)("div", {
-				className: "sl-teacher-note",
-				children: [/* @__PURE__ */ (0, T.jsx)(P, { size: 20 }), /* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsx)("strong", { children: "Tu criterio, siempre al centro." }), /* @__PURE__ */ (0, T.jsx)("p", { children: "La IA propone. Tú revisas y adaptas cada aprendizaje a tu aula." })] })]
-			})
-		]
+				})
+			]
+		})
 	});
 }
 // react-ui/src/App.tsx
-var Zo = [
-	{
-		title: "Datos",
-		description: "El contexto de tu clase",
-		Icon: Mi
-	},
-	{
-		title: "Aprendizajes",
-		description: "Qué y cómo aprenderán",
-		Icon: fi
-	},
-	{
-		title: "Revisar y generar",
-		description: "Tu último vistazo",
-		Icon: ma
-	}
+var Ts = [
+	"Datos",
+	"Aprendizajes",
+	"Revisión"
 ];
-function Qo({ bridge: e }) {
+function Es({ bridge: e }) {
 	let t = (0, _.useSyncExternalStore)(e.subscribe, e.getSnapshot), [n, r] = (0, _.useState)(0), [i, a] = (0, _.useState)({}), [o, s] = (0, _.useState)(""), c = (0, _.useRef)(null);
 	(0, _.useEffect)(() => {
 		if (![
@@ -13195,21 +13437,10 @@ function Qo({ bridge: e }) {
 		await e.generate(), e.getSnapshot().generated === t && s("La sesión todavía no se generó. Revisa el aviso, tu cuenta y las opciones seleccionadas.");
 	}
 	let f = t.view === "planning", p = t.view === "legacy";
-	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [/* @__PURE__ */ (0, T.jsx)(ja, {
+	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [/* @__PURE__ */ (0, T.jsx)(io, {
 		bridge: e,
 		state: t
-	}), p ? [
-		"home",
-		"library",
-		"landing"
-	].includes(t.legacyDestination) ? null : /* @__PURE__ */ (0, T.jsxs)("div", {
-		className: "sl-return-bar",
-		children: [/* @__PURE__ */ (0, T.jsxs)("span", { children: [/* @__PURE__ */ (0, T.jsx)(B, {}), "Space Lab"] }), /* @__PURE__ */ (0, T.jsxs)("button", {
-			type: "button",
-			onClick: () => e.prepare(),
-			children: [/* @__PURE__ */ (0, T.jsx)(ii, { size: 17 }), "Volver al generador"]
-		})]
-	}) : /* @__PURE__ */ (0, T.jsxs)("div", {
+	}), !p && /* @__PURE__ */ (0, T.jsxs)("div", {
 		className: "sl-app",
 		children: [/* @__PURE__ */ (0, T.jsx)("a", {
 			className: "sl-skip",
@@ -13226,7 +13457,7 @@ function Qo({ bridge: e }) {
 					/* @__PURE__ */ (0, T.jsxs)("span", {
 						className: "sl-mobile-brand",
 						children: [
-							/* @__PURE__ */ (0, T.jsx)(B, {}),
+							/* @__PURE__ */ (0, T.jsx)(Os, {}),
 							"Space",
 							/* @__PURE__ */ (0, T.jsx)("span", { children: "Lab" })
 						]
@@ -13242,37 +13473,122 @@ function Qo({ bridge: e }) {
 					/* @__PURE__ */ (0, T.jsxs)("div", {
 						className: "sl-topbar-actions",
 						children: [
-							/* @__PURE__ */ (0, T.jsx)("a", {
-								className: "sl-icon-button",
-								href: "mailto:pabloclsa87@gmail.com",
-								"aria-label": "Contactar con soporte por correo",
-								children: /* @__PURE__ */ (0, T.jsx)(wi, { size: 19 })
-							}),
-							/* @__PURE__ */ (0, T.jsx)("span", {
-								className: "sl-beta-tag",
-								children: "BETA"
+							t.account.signedIn && /* @__PURE__ */ (0, T.jsxs)("button", {
+								type: "button",
+								className: "sl-credits-chip",
+								onClick: () => e.openPlans(),
+								title: "Ver créditos de IA y planes",
+								children: [/* @__PURE__ */ (0, T.jsx)(Ma, {
+									size: 15,
+									"aria-hidden": "true"
+								}), /* @__PURE__ */ (0, T.jsx)("span", { children: t.account.credits || "-- créditos" })]
 							}),
 							/* @__PURE__ */ (0, T.jsx)("button", {
 								type: "button",
 								className: "sl-icon-button",
 								"aria-label": t.theme === "dark" ? "Usar tema claro" : "Usar tema oscuro",
 								onClick: () => e.toggleTheme(),
-								children: t.theme === "dark" ? /* @__PURE__ */ (0, T.jsx)(va, { size: 19 }) : /* @__PURE__ */ (0, T.jsx)(Xi, { size: 19 })
+								children: t.theme === "dark" ? /* @__PURE__ */ (0, T.jsx)(Ia, { size: 19 }) : /* @__PURE__ */ (0, T.jsx)(P, { size: 19 })
 							}),
-							/* @__PURE__ */ (0, T.jsx)(es, {}),
-							/* @__PURE__ */ (0, T.jsxs)("button", {
+							/* @__PURE__ */ (0, T.jsx)(ks, {}),
+							t.account.signedIn ? /* @__PURE__ */ (0, T.jsxs)("details", {
+								className: "command-menu sl-account-menu",
+								children: [/* @__PURE__ */ (0, T.jsxs)("summary", {
+									className: "sl-account",
+									"aria-label": "Menú de cuenta",
+									children: [
+										/* @__PURE__ */ (0, T.jsx)("span", {
+											className: "sl-avatar",
+											"aria-hidden": "true",
+											children: t.account.initials || t.account.name.slice(0, 2).toUpperCase()
+										}),
+										/* @__PURE__ */ (0, T.jsx)("span", { children: t.account.name }),
+										/* @__PURE__ */ (0, T.jsx)(bi, {
+											size: 15,
+											"aria-hidden": "true"
+										})
+									]
+								}), /* @__PURE__ */ (0, T.jsxs)("div", {
+									className: "command-menu-panel",
+									role: "group",
+									"aria-label": "Opciones de cuenta",
+									children: [
+										/* @__PURE__ */ (0, T.jsx)("p", {
+											className: "command-menu-heading",
+											children: t.account.plan || "Plan docente"
+										}),
+										/* @__PURE__ */ (0, T.jsxs)("button", {
+											type: "button",
+											className: "btn btn-ghost",
+											onClick: (t) => {
+												t.currentTarget.closest("details")?.removeAttribute("open"), e.openProfile();
+											},
+											children: [/* @__PURE__ */ (0, T.jsx)(Xa, {
+												size: 17,
+												"aria-hidden": "true"
+											}), " Mi perfil"]
+										}),
+										/* @__PURE__ */ (0, T.jsxs)("button", {
+											type: "button",
+											className: "btn btn-ghost",
+											onClick: (t) => {
+												t.currentTarget.closest("details")?.removeAttribute("open"), e.showLegacy("home");
+											},
+											children: [/* @__PURE__ */ (0, T.jsx)(Ki, {
+												size: 17,
+												"aria-hidden": "true"
+											}), " Mi espacio"]
+										}),
+										/* @__PURE__ */ (0, T.jsxs)("button", {
+											type: "button",
+											className: "btn btn-ghost",
+											onClick: (t) => {
+												t.currentTarget.closest("details")?.removeAttribute("open"), e.openPlans();
+											},
+											children: [/* @__PURE__ */ (0, T.jsx)(Ma, {
+												size: 17,
+												"aria-hidden": "true"
+											}), " Ver planes"]
+										}),
+										t.account.isAdmin && /* @__PURE__ */ (0, T.jsxs)("a", {
+											className: "btn btn-ghost account-admin-link",
+											href: "admin.html",
+											children: [/* @__PURE__ */ (0, T.jsx)(Ea, {
+												size: 17,
+												"aria-hidden": "true"
+											}), " Panel Admin"]
+										}),
+										/* @__PURE__ */ (0, T.jsxs)("a", {
+											className: "btn btn-ghost",
+											href: "mailto:pabloclsa87@gmail.com",
+											children: [/* @__PURE__ */ (0, T.jsx)(oa, {
+												size: 17,
+												"aria-hidden": "true"
+											}), " Soporte"]
+										}),
+										/* @__PURE__ */ (0, T.jsxs)("button", {
+											type: "button",
+											className: "btn btn-ghost",
+											onClick: (t) => {
+												t.currentTarget.closest("details")?.removeAttribute("open"), e.signOut();
+											},
+											children: [/* @__PURE__ */ (0, T.jsx)(ia, {
+												size: 17,
+												"aria-hidden": "true"
+											}), " Cerrar sesión"]
+										})
+									]
+								})]
+							}) : /* @__PURE__ */ (0, T.jsxs)("button", {
 								type: "button",
 								className: "sl-account",
-								onClick: () => t.account.signedIn ? e.showLegacy("home") : e.signIn(),
-								children: [t.account.signedIn ? /* @__PURE__ */ (0, T.jsx)("span", {
-									className: "sl-avatar",
-									children: t.account.name.slice(0, 2).toUpperCase()
-								}) : /* @__PURE__ */ (0, T.jsx)(Hi, { size: 18 }), /* @__PURE__ */ (0, T.jsx)("span", { children: t.account.name })]
+								onClick: () => e.signIn(),
+								children: [/* @__PURE__ */ (0, T.jsx)(na, { size: 18 }), /* @__PURE__ */ (0, T.jsx)("span", { children: t.account.name })]
 							})
 						]
 					})
 				]
-			}), f ? /* @__PURE__ */ (0, T.jsx)($o, {}) : /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [/* @__PURE__ */ (0, T.jsx)("main", {
+			}), f ? /* @__PURE__ */ (0, T.jsx)(Ds, {}) : /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [/* @__PURE__ */ (0, T.jsx)("main", {
 				className: "sl-main",
 				ref: c,
 				children: /* @__PURE__ */ (0, T.jsxs)("div", {
@@ -13280,43 +13596,25 @@ function Qo({ bridge: e }) {
 					children: [
 						/* @__PURE__ */ (0, T.jsxs)("div", {
 							className: "sl-page-heading",
-							children: [/* @__PURE__ */ (0, T.jsxs)("div", { children: [
-								/* @__PURE__ */ (0, T.jsxs)("span", {
-									className: "sl-page-eyebrow",
-									children: [/* @__PURE__ */ (0, T.jsx)("span", {}), "MENOS PAPELEO, MÁS APRENDIZAJE"]
-								}),
-								/* @__PURE__ */ (0, T.jsxs)("h1", { children: ["Tu próxima gran clase empieza aquí", /* @__PURE__ */ (0, T.jsx)("span", { children: "." })] }),
-								/* @__PURE__ */ (0, T.jsx)("p", { children: "Trae una idea. Dale propósito. Conviértela en una sesión para tu aula." })
-							] }), /* @__PURE__ */ (0, T.jsxs)("button", {
-								className: "sl-advanced-link",
+							children: [/* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsx)("h1", { children: t.linked ? "Sesión vinculada" : "Planificar una sesión" }), /* @__PURE__ */ (0, T.jsx)("p", { children: "Configura el contexto, selecciona los aprendizajes y revisa tu sesión." })] }), /* @__PURE__ */ (0, T.jsxs)("button", {
+								className: "sl-advanced-link btn-alternate",
 								type: "button",
 								onClick: () => e.showLegacy("advanced"),
-								children: [
-									/* @__PURE__ */ (0, T.jsx)(fa, { size: 17 }),
-									/* @__PURE__ */ (0, T.jsx)("span", { children: "Modo avanzado" }),
-									/* @__PURE__ */ (0, T.jsx)(ci, { size: 15 })
-								]
+								children: [/* @__PURE__ */ (0, T.jsx)(Aa, { size: 17 }), /* @__PURE__ */ (0, T.jsx)("span", { children: "Modo avanzado" })]
 							})]
 						}),
 						/* @__PURE__ */ (0, T.jsx)("nav", {
 							className: "sl-stepper",
 							"aria-label": "Pasos del generador",
-							children: Zo.map(({ title: e, description: t, Icon: r }, i) => /* @__PURE__ */ (0, T.jsxs)("button", {
+							children: Ts.map((e, t) => /* @__PURE__ */ (0, T.jsxs)("button", {
 								type: "button",
-								className: `sl-step ${n === i ? "current" : i < n ? "done" : ""}`,
-								"aria-current": n === i ? "step" : void 0,
-								onClick: () => u(i),
-								children: [
-									/* @__PURE__ */ (0, T.jsx)("span", {
-										className: "sl-step-number",
-										children: i < n ? /* @__PURE__ */ (0, T.jsx)(gi, { size: 18 }) : i + 1
-									}),
-									/* @__PURE__ */ (0, T.jsxs)("span", { children: [/* @__PURE__ */ (0, T.jsx)("strong", { children: e }), /* @__PURE__ */ (0, T.jsx)("small", { children: t })] }),
-									/* @__PURE__ */ (0, T.jsx)(r, {
-										size: 21,
-										className: "sl-step-icon"
-									})
-								]
+								className: `sl-step ${n === t ? "current" : t < n ? "done" : ""}`,
+								"aria-current": n === t ? "step" : void 0,
+								onClick: () => u(t),
+								children: [/* @__PURE__ */ (0, T.jsx)("span", {
+									className: "sl-step-number",
+									children: t < n ? /* @__PURE__ */ (0, T.jsx)(gi, { size: 18 }) : t + 1
+								}), /* @__PURE__ */ (0, T.jsx)("strong", { children: e })]
 							}, e))
 						}),
 						o && /* @__PURE__ */ (0, T.jsx)("div", {
@@ -13328,21 +13626,21 @@ function Qo({ bridge: e }) {
 							className: "sl-content-grid",
 							children: [/* @__PURE__ */ (0, T.jsxs)("div", {
 								className: "sl-step-content",
-								children: [n === 0 ? /* @__PURE__ */ (0, T.jsx)(L, {
+								children: [n === 0 ? /* @__PURE__ */ (0, T.jsx)(vs, {
 									state: t,
 									bridge: e,
 									errors: i
-								}) : n === 1 ? /* @__PURE__ */ (0, T.jsx)(Jo, {
+								}) : n === 1 ? /* @__PURE__ */ (0, T.jsx)(Ss, {
 									state: t,
 									bridge: e
-								}) : /* @__PURE__ */ (0, T.jsx)(Yo, {
+								}) : /* @__PURE__ */ (0, T.jsx)(Cs, {
 									state: t,
 									bridge: e
 								}), /* @__PURE__ */ (0, T.jsxs)("div", {
 									className: "sl-trust-line",
-									children: [/* @__PURE__ */ (0, T.jsx)(Oi, { size: 15 }), /* @__PURE__ */ (0, T.jsx)("span", { children: t.hasDocument ? "Tus cambios se guardan con el documento." : "Podrás guardar y exportar tu sesión cuando esté generada." })]
+									children: [/* @__PURE__ */ (0, T.jsx)(Ii, { size: 15 }), /* @__PURE__ */ (0, T.jsx)("span", { children: t.hasDocument ? "Tus cambios se guardan con el documento." : "Podrás guardar y exportar tu sesión cuando esté generada." })]
 								})]
-							}), /* @__PURE__ */ (0, T.jsx)(Xo, { state: t })]
+							}), /* @__PURE__ */ (0, T.jsx)(ws, { state: t })]
 						})
 					]
 				})
@@ -13351,7 +13649,7 @@ function Qo({ bridge: e }) {
 				children: /* @__PURE__ */ (0, T.jsxs)("div", { children: [
 					/* @__PURE__ */ (0, T.jsxs)("button", {
 						type: "button",
-						className: "sl-back-button",
+						className: "sl-back-button btn-secondary",
 						onClick: () => u(n - 1),
 						disabled: n === 0 || t.busy,
 						children: [/* @__PURE__ */ (0, T.jsx)(ii, { size: 18 }), "Anterior"]
@@ -13362,24 +13660,24 @@ function Qo({ bridge: e }) {
 							"PASO ",
 							n + 1,
 							" DE 3"
-						] }), /* @__PURE__ */ (0, T.jsx)("strong", { children: t.busy ? "Preparando tu sesión…" : Zo[n].title })]
+						] }), /* @__PURE__ */ (0, T.jsx)("strong", { children: t.busy ? "Preparando tu sesión…" : Ts[n] })]
 					}),
 					/* @__PURE__ */ (0, T.jsx)("button", {
 						type: "button",
 						className: "sl-primary-button",
 						disabled: t.busy,
 						onClick: () => n === 2 ? void d() : u(n + 1),
-						children: t.busy ? /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [/* @__PURE__ */ (0, T.jsx)(Bi, {
+						children: t.busy ? /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [/* @__PURE__ */ (0, T.jsx)(ea, {
 							size: 19,
 							className: "sl-spin"
-						}), "Generando…"] }) : n === 2 ? /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [/* @__PURE__ */ (0, T.jsx)(ma, { size: 19 }), "Generar mi sesión"] }) : /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: ["Continuar", /* @__PURE__ */ (0, T.jsx)(oi, { size: 19 })] })
+						}), "Generando…"] }) : n === 2 ? /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [/* @__PURE__ */ (0, T.jsx)(Ma, { size: 19 }), "Generar mi sesión"] }) : /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: ["Continuar", /* @__PURE__ */ (0, T.jsx)(oi, { size: 19 })] })
 					})
 				] })
 			})] })]
 		})]
 	})] });
 }
-function $o() {
+function Ds() {
 	let e = (0, _.useRef)(null);
 	return (0, _.useLayoutEffect)(() => {
 		let t = document.getElementById("planning-dialog");
@@ -13395,7 +13693,7 @@ function $o() {
 		ref: e
 	});
 }
-function B() {
+function Os() {
 	return /* @__PURE__ */ (0, T.jsx)("img", {
 		className: "sl-brand-logo",
 		src: "assets/favicon.svg",
@@ -13404,14 +13702,14 @@ function B() {
 		height: 40
 	});
 }
-function es() {
+function ks() {
 	return /* @__PURE__ */ (0, T.jsxs)(Sr, { children: [/* @__PURE__ */ (0, T.jsx)(wr, {
 		asChild: !0,
 		children: /* @__PURE__ */ (0, T.jsx)("button", {
 			className: "sl-icon-button",
 			type: "button",
 			"aria-label": "Ayuda del generador",
-			children: /* @__PURE__ */ (0, T.jsx)(wi, { size: 20 })
+			children: /* @__PURE__ */ (0, T.jsx)(Ei, { size: 20 })
 		})
 	}), /* @__PURE__ */ (0, T.jsxs)(Or, {
 		container: document.getElementById("react-preview-root"),
@@ -13421,13 +13719,13 @@ function es() {
 				/* @__PURE__ */ (0, T.jsx)(Vr, {
 					className: "sl-drawer-close",
 					"aria-label": "Cerrar ayuda",
-					children: /* @__PURE__ */ (0, T.jsx)(Aa, { size: 21 })
+					children: /* @__PURE__ */ (0, T.jsx)(no, { size: 21 })
 				}),
 				/* @__PURE__ */ (0, T.jsx)("span", {
 					className: "sl-help-symbol",
-					children: /* @__PURE__ */ (0, T.jsx)(ma, { size: 29 })
+					children: /* @__PURE__ */ (0, T.jsx)(Ma, { size: 29 })
 				}),
-				/* @__PURE__ */ (0, T.jsx)(Rr, { children: "De tu idea a tu próxima clase." }),
+				/* @__PURE__ */ (0, T.jsx)(Rr, { children: "Ayuda del generador" }),
 				/* @__PURE__ */ (0, T.jsx)(zr, { children: "El generador te acompaña en tres pasos. Tú mantienes las decisiones pedagógicas." }),
 				/* @__PURE__ */ (0, T.jsxs)("ol", { children: [
 					/* @__PURE__ */ (0, T.jsxs)("li", { children: [/* @__PURE__ */ (0, T.jsx)("strong", { children: "Datos." }), " Define grupo, tema y tiempo."] }),
@@ -13435,20 +13733,20 @@ function es() {
 					/* @__PURE__ */ (0, T.jsxs)("li", { children: [/* @__PURE__ */ (0, T.jsx)("strong", { children: "Revisar y generar." }), " Ajusta las opciones y crea la sesión con tu cuenta."] })
 				] }),
 				/* @__PURE__ */ (0, T.jsx)("p", { children: "La disponibilidad curricular varía por nivel. La generación requiere una cuenta y créditos; revisa siempre el resultado antes de compartirlo." }),
-				/* @__PURE__ */ (0, T.jsx)(Vr, {
-					asChild: !0,
-					children: /* @__PURE__ */ (0, T.jsxs)("button", {
-						className: "sl-primary-button",
-						type: "button",
-						children: ["Vamos a crear", /* @__PURE__ */ (0, T.jsx)(oi, { size: 18 })]
-					})
+				/* @__PURE__ */ (0, T.jsxs)("a", {
+					className: "sl-help-support",
+					href: "mailto:pabloclsa87@gmail.com",
+					children: [/* @__PURE__ */ (0, T.jsx)(oa, {
+						size: 18,
+						"aria-hidden": "true"
+					}), " Contactar con soporte"]
 				})
 			]
 		})]
 	})] });
 }
 // react-ui/src/surfaces/Icons.tsx
-function ts() {
+function As() {
 	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [
 		" ",
 		/* @__PURE__ */ (0, T.jsxs)("svg", {
@@ -13795,7 +14093,7 @@ function ts() {
 	] });
 }
 // react-ui/src/regions.tsx
-var ns = /* @__PURE__ */ new Map(), rs = /* @__PURE__ */ new Set([
+var js = /* @__PURE__ */ new Map(), Ms = /* @__PURE__ */ new Set([
 	"script",
 	"iframe",
 	"object",
@@ -13804,7 +14102,7 @@ var ns = /* @__PURE__ */ new Map(), rs = /* @__PURE__ */ new Set([
 	"link",
 	"meta",
 	"style"
-]), is = /* @__PURE__ */ new Set([
+]), Ns = /* @__PURE__ */ new Set([
 	"disabled",
 	"hidden",
 	"required",
@@ -13813,7 +14111,7 @@ var ns = /* @__PURE__ */ new Map(), rs = /* @__PURE__ */ new Set([
 	"readonly",
 	"autofocus",
 	"checked"
-]), as = {
+]), Ps = {
 	class: "className",
 	for: "htmlFor",
 	tabindex: "tabIndex",
@@ -13829,10 +14127,10 @@ var ns = /* @__PURE__ */ new Map(), rs = /* @__PURE__ */ new Set([
 	"stroke-width": "strokeWidth",
 	"stroke-linecap": "strokeLinecap",
 	"stroke-linejoin": "strokeLinejoin"
-}, os = (e) => e.replace(/-([a-z])/g, (e, t) => t.toUpperCase());
-function ss(e, t) {
+}, Fs = (e) => e.replace(/-([a-z])/g, (e, t) => t.toUpperCase());
+function Is(e, t) {
 	if (e.nodeType === Node.TEXT_NODE) return e.textContent;
-	if (!(e instanceof Element) || rs.has(e.localName)) return null;
+	if (!(e instanceof Element) || Ms.has(e.localName)) return null;
 	let n = e.localName, r = { key: t };
 	for (let { name: t, value: i } of Array.from(e.attributes)) if (!(t.startsWith("on") || [
 		"srcdoc",
@@ -13859,13 +14157,13 @@ function ss(e, t) {
 				continue;
 			}
 		}
-		t === "value" && ["input", "textarea"].includes(n) ? r.defaultValue = i : t === "checked" ? r.defaultChecked = !0 : r[as[t] || t] = is.has(t) ? !0 : i;
+		t === "value" && ["input", "textarea"].includes(n) ? r.defaultValue = i : t === "checked" ? r.defaultChecked = !0 : r[Ps[t] || t] = Ns.has(t) ? !0 : i;
 	}
 	if (e instanceof HTMLElement) {
 		let t = {};
 		for (let n of Array.from(e.style)) {
 			let r = e.style.getPropertyValue(n);
-			/(?:url\s*\(|expression\s*\(|javascript\s*:)/i.test(r) || (t[n.startsWith("--") ? n : os(n)] = r);
+			/(?:url\s*\(|expression\s*\(|javascript\s*:)/i.test(r) || (t[n.startsWith("--") ? n : Fs(n)] = r);
 		}
 		r.style = t;
 	}
@@ -13882,33 +14180,33 @@ function ss(e, t) {
 		"col",
 		"source",
 		"wbr"
-	].includes(n) ? (0, _.createElement)(n, r) : (0, _.createElement)(n, r, ...Array.from(e.childNodes, ss));
+	].includes(n) ? (0, _.createElement)(n, r) : (0, _.createElement)(n, r, ...Array.from(e.childNodes, Is));
 }
-function cs(e, t) {
-	for (let [t, n] of ns) t !== e && e.contains(t) && (n.root.unmount(), ns.delete(t));
-	let n = ns.get(e);
+function Ls(e, t) {
+	for (let [t, n] of js) t !== e && e.contains(t) && (n.root.unmount(), js.delete(t));
+	let n = js.get(e);
 	n || (n = {
 		root: (0, v.createRoot)(e),
 		revision: 0
-	}, ns.set(e, n));
+	}, js.set(e, n));
 	let r = document.createElement("template");
 	r.innerHTML = String(t);
-	let i = Array.from(r.content.childNodes, ss), a = n;
+	let i = Array.from(r.content.childNodes, Is), a = n;
 	return (0, k.flushSync)(() => a.root.render((0, _.createElement)(_.Fragment, { key: ++a.revision }, ...i))), t;
 }
-function V() {
+function Rs() {
 	let e = new MutationObserver(() => {
-		for (let [e, t] of ns) e.isConnected || (t.root.unmount(), ns.delete(e));
+		for (let [e, t] of js) e.isConnected || (t.root.unmount(), js.delete(e));
 	});
 	return e.observe(document.body, {
 		childList: !0,
 		subtree: !0
 	}), () => {
-		e.disconnect(), ns.forEach((e) => e.root.unmount()), ns.clear();
+		e.disconnect(), js.forEach((e) => e.root.unmount()), js.clear();
 	};
 }
 // react-ui/src/live.tsx
-function ls(e) {
+function zs(e) {
 	let t = e, n = /* @__PURE__ */ new Set();
 	return {
 		get: () => t,
@@ -13919,28 +14217,28 @@ function ls(e) {
 		}
 	};
 }
-var us = ls([]), ds = ls({
+var Bs = zs([]), Vs = zs({
 	signedIn: !1,
 	isAdmin: !1
-}), fs = ls([]), ps = /* @__PURE__ */ new Map(), ms = 0, hs = (e) => {
-	clearTimeout(ps.get(e)), ps.delete(e), fs.set(fs.get().filter((t) => t.id !== e));
+}), Hs = zs([]), Us = /* @__PURE__ */ new Map(), Ws = 0, Gs = (e) => {
+	clearTimeout(Us.get(e)), Us.delete(e), Hs.set(Hs.get().filter((t) => t.id !== e));
 };
-function gs({ name: e }) {
+function Ks({ name: e }) {
 	return /* @__PURE__ */ (0, T.jsx)("svg", {
 		className: "ui-icon",
 		"aria-hidden": "true",
 		children: /* @__PURE__ */ (0, T.jsx)("use", { href: `#icon-${e}` })
 	});
 }
-function _s() {
-	let e = (0, _.useSyncExternalStore)(us.subscribe, us.get, us.server);
+function qs() {
+	let e = (0, _.useSyncExternalStore)(Bs.subscribe, Bs.get, Bs.server);
 	return e.length ? /* @__PURE__ */ (0, T.jsx)(T.Fragment, { children: e.map((e) => /* @__PURE__ */ (0, T.jsxs)("article", {
 		className: "home-session-item",
 		children: [/* @__PURE__ */ (0, T.jsxs)("div", {
 			className: "home-session-main",
 			children: [/* @__PURE__ */ (0, T.jsx)("span", {
 				className: "home-session-symbol",
-				children: /* @__PURE__ */ (0, T.jsx)(gs, { name: "file" })
+				children: /* @__PURE__ */ (0, T.jsx)(Ks, { name: "file" })
 			}), /* @__PURE__ */ (0, T.jsxs)("div", {
 				className: "home-session-copy",
 				children: [/* @__PURE__ */ (0, T.jsx)("strong", { children: e.title }), /* @__PURE__ */ (0, T.jsx)("span", { children: e.description })]
@@ -13953,34 +14251,28 @@ function _s() {
 				children: e.date
 			}), /* @__PURE__ */ (0, T.jsxs)("button", {
 				type: "button",
-				className: "btn btn-ghost btn-sm home-open-session",
+				className: "btn btn-secondary btn-sm home-open-session",
 				"data-session-id": e.id,
-				children: ["Abrir ", /* @__PURE__ */ (0, T.jsx)(gs, { name: "arrow-right" })]
+				children: ["Abrir ", /* @__PURE__ */ (0, T.jsx)(Ks, { name: "arrow-right" })]
 			})]
 		})]
 	}, e.id)) }) : /* @__PURE__ */ (0, T.jsxs)("div", {
 		className: "home-empty-sessions",
 		children: [
-			/* @__PURE__ */ (0, T.jsx)("span", { children: /* @__PURE__ */ (0, T.jsx)(gs, { name: "folder" }) }),
+			/* @__PURE__ */ (0, T.jsx)("span", { children: /* @__PURE__ */ (0, T.jsx)(Ks, { name: "folder" }) }),
 			/* @__PURE__ */ (0, T.jsx)("h3", { children: "Aún no tienes sesiones guardadas" }),
-			/* @__PURE__ */ (0, T.jsx)("p", { children: "Crea tu primera planificación y aparecerá aquí automáticamente." }),
-			/* @__PURE__ */ (0, T.jsx)("button", {
-				type: "button",
-				className: "btn btn-primary btn-sm",
-				"data-home-action": "new-session",
-				children: "Crear mi primera sesión"
-			})
+			/* @__PURE__ */ (0, T.jsx)("p", { children: "Las sesiones que guardes desde el editor aparecerán aquí." })
 		]
 	});
 }
-function vs() {
-	let e = (0, _.useSyncExternalStore)(ds.subscribe, ds.get, ds.server);
+function Js() {
+	let e = (0, _.useSyncExternalStore)(Vs.subscribe, Vs.get, Vs.server);
 	return e.signedIn ? /* @__PURE__ */ (0, T.jsxs)("div", {
 		className: "user-menu-container",
 		children: [e.isAdmin && /* @__PURE__ */ (0, T.jsxs)("a", {
 			href: "admin.html",
 			className: "btn btn-accent btn-sm",
-			children: [/* @__PURE__ */ (0, T.jsx)(gs, { name: "shield" }), /* @__PURE__ */ (0, T.jsx)("span", {
+			children: [/* @__PURE__ */ (0, T.jsx)(Ks, { name: "shield" }), /* @__PURE__ */ (0, T.jsx)("span", {
 				className: "auth-label",
 				children: "Admin"
 			})]
@@ -13989,7 +14281,7 @@ function vs() {
 			className: "btn btn-ghost btn-sm",
 			title: "Cerrar sesión",
 			onClick: e.onLogout,
-			children: [/* @__PURE__ */ (0, T.jsx)(gs, { name: "logout" }), /* @__PURE__ */ (0, T.jsx)("span", {
+			children: [/* @__PURE__ */ (0, T.jsx)(Ks, { name: "logout" }), /* @__PURE__ */ (0, T.jsx)("span", {
 				className: "auth-label",
 				children: "Salir"
 			})]
@@ -13999,16 +14291,16 @@ function vs() {
 		className: "btn btn-ghost btn-sm",
 		"aria-label": "Iniciar sesión",
 		onClick: e.onLogin,
-		children: [/* @__PURE__ */ (0, T.jsx)(gs, { name: "user" }), /* @__PURE__ */ (0, T.jsx)("span", {
+		children: [/* @__PURE__ */ (0, T.jsx)(Ks, { name: "user" }), /* @__PURE__ */ (0, T.jsx)("span", {
 			className: "auth-label",
 			children: "Iniciar sesión"
 		})]
 	});
 }
-function ys() {
-	let e = (0, _.useSyncExternalStore)(fs.subscribe, fs.get, fs.server);
+function Ys() {
+	let e = (0, _.useSyncExternalStore)(Hs.subscribe, Hs.get, Hs.server);
 	(0, _.useEffect)(() => () => {
-		ps.forEach(clearTimeout), ps.clear();
+		Us.forEach(clearTimeout), Us.clear();
 	}, []);
 	let t = {
 		success: "check",
@@ -14019,11 +14311,11 @@ function ys() {
 	return /* @__PURE__ */ (0, T.jsx)(T.Fragment, { children: e.map((e) => /* @__PURE__ */ (0, T.jsxs)("div", {
 		className: `toast toast-${e.type}`,
 		role: e.type === "error" ? "alert" : "status",
-		onClick: () => hs(e.id),
+		onClick: () => Gs(e.id),
 		children: [
 			/* @__PURE__ */ (0, T.jsx)("span", {
 				className: "toast-icon",
-				children: /* @__PURE__ */ (0, T.jsx)(gs, { name: t[e.type] || "sparkles" })
+				children: /* @__PURE__ */ (0, T.jsx)(Ks, { name: t[e.type] || "sparkles" })
 			}),
 			/* @__PURE__ */ (0, T.jsx)("span", {
 				className: "toast-msg",
@@ -14033,29 +14325,29 @@ function ys() {
 				type: "button",
 				className: "btn btn-ghost btn-sm",
 				"aria-label": "Cerrar aviso",
-				onClick: () => hs(e.id),
+				onClick: () => Gs(e.id),
 				children: "×"
 			})
 		]
 	}, e.id)) });
 }
-function bs() {
+function Xs() {
 	window.SpaceLabReactUI = {
-		region: cs,
-		sessions: (e) => us.set(e),
-		auth: (e) => ds.set(e),
+		region: Ls,
+		sessions: (e) => Bs.set(e),
+		auth: (e) => Vs.set(e),
 		toast(e, t = "info", n = 3500) {
-			let r = ++ms;
-			fs.get().length >= 5 && hs(fs.get()[0].id), fs.set([...fs.get(), {
+			let r = ++Ws;
+			Hs.get().length >= 5 && Gs(Hs.get()[0].id), Hs.set([...Hs.get(), {
 				id: r,
 				message: String(e ?? ""),
 				type: t
-			}]), ps.set(r, setTimeout(() => hs(r), Math.max(0, n)));
+			}]), Us.set(r, setTimeout(() => Gs(r), Math.max(0, n)));
 		}
 	};
 }
 // react-ui/src/surfaces/AuthDialog.tsx
-function xs() {
+function Zs() {
 	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [
 		" ",
 		"\n",
@@ -14408,13 +14700,15 @@ function xs() {
 	] });
 }
 // react-ui/src/surfaces/ConfirmDialogSurface.tsx
-function Ss() {
+function Qs() {
 	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [
 		" ",
 		"\n",
-		/* @__PURE__ */ (0, T.jsxs)("div", {
+		/* @__PURE__ */ (0, T.jsxs)("dialog", {
 			id: "confirm-dialog",
 			className: "confirm-overlay hidden",
+			"aria-labelledby": "confirm-title",
+			"aria-describedby": "confirm-message",
 			children: [
 				"\n",
 				/* @__PURE__ */ (0, T.jsxs)("div", {
@@ -14474,7 +14768,7 @@ function Ss() {
 	] });
 }
 // react-ui/src/surfaces/EngineRequired.tsx
-function Cs() {
+function $s() {
 	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [
 		" ",
 		"\n",
@@ -14590,7 +14884,7 @@ function Cs() {
 	] });
 }
 // react-ui/src/surfaces/PdfGuide.tsx
-function ws() {
+function ec() {
 	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [
 		" ",
 		"\n",
@@ -14852,7 +15146,7 @@ function ws() {
 	] });
 }
 // react-ui/src/surfaces/TermsDialog.tsx
-function Ts() {
+function tc() {
 	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [
 		" ",
 		"\n",
@@ -15365,21 +15659,21 @@ function Ts() {
 	] });
 }
 // react-ui/src/surfaces/GlobalOverlays.tsx
-function Es() {
+function nc() {
 	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [
 		" ",
 		"\n",
 		/* @__PURE__ */ (0, T.jsx)("div", {
 			id: "toast-container",
 			className: "toast-container",
-			children: /* @__PURE__ */ (0, T.jsx)(ys, {})
+			children: /* @__PURE__ */ (0, T.jsx)(Ys, {})
 		}),
 		"\n",
-		/* @__PURE__ */ (0, T.jsx)(Ss, {}),
+		/* @__PURE__ */ (0, T.jsx)(Qs, {}),
 		"\n",
-		/* @__PURE__ */ (0, T.jsx)(xs, {}),
+		/* @__PURE__ */ (0, T.jsx)(Zs, {}),
 		"\n",
-		/* @__PURE__ */ (0, T.jsx)(Ts, {}),
+		/* @__PURE__ */ (0, T.jsx)(tc, {}),
 		"\n",
 		"\n",
 		/* @__PURE__ */ (0, T.jsxs)("div", {
@@ -15418,9 +15712,9 @@ function Es() {
 			]
 		}),
 		"\n",
-		/* @__PURE__ */ (0, T.jsx)(ws, {}),
+		/* @__PURE__ */ (0, T.jsx)(ec, {}),
 		"\n",
-		/* @__PURE__ */ (0, T.jsx)(Cs, {}),
+		/* @__PURE__ */ (0, T.jsx)($s, {}),
 		"\n",
 		"\n",
 		/* @__PURE__ */ (0, T.jsx)("canvas", {
@@ -15432,1469 +15726,1701 @@ function Es() {
 		"\n"
 	] });
 }
+// react-ui/src/surfaces/ThemeToggle.tsx
+function rc() {
+	return /* @__PURE__ */ (0, T.jsxs)("button", {
+		className: "btn btn-ghost theme-toggle",
+		type: "button",
+		"data-theme-toggle": "",
+		"aria-label": "Cambiar tema",
+		children: [/* @__PURE__ */ (0, T.jsx)(P, {
+			className: "theme-toggle-moon",
+			size: 19,
+			"aria-hidden": "true"
+		}), /* @__PURE__ */ (0, T.jsx)(Ia, {
+			className: "theme-toggle-sun",
+			size: 19,
+			"aria-hidden": "true"
+		})]
+	});
+}
 // react-ui/src/surfaces/Landing.tsx
-function Ds() {
-	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [
-		" ",
-		"\n",
-		/* @__PURE__ */ (0, T.jsxs)("div", {
-			id: "landing-view",
-			className: "landing-view",
-			children: [
-				"\n",
-				"\n",
-				/* @__PURE__ */ (0, T.jsxs)("header", {
-					className: "landing-navbar",
+var ic = [
+	["#capacidades", "Funciones"],
+	["#como-funciona", "Cómo funciona"],
+	["#motor-local", "Motor local"],
+	["#modelos-ia", "Modelos IA"],
+	["#preguntas-frecuentes", "FAQ"]
+], ac = [
+	{
+		Icon: ui,
+		title: "Catálogo CNEB integrado",
+		description: "Competencias, capacidades y desempeños organizados por nivel, ciclo, grado y área curricular."
+	},
+	{
+		Icon: Wi,
+		title: "Unidades y sesiones vinculadas",
+		description: "Diseña unidades o proyectos de aprendizaje y genera sesiones enlazadas con secuencia coherente."
+	},
+	{
+		Icon: Ii,
+		title: "Editor A4 en vivo",
+		description: "Ajusta encabezados institucionales, logos, márgenes, tipografía y tablas directamente sobre la hoja."
+	},
+	{
+		Icon: Oa,
+		title: "Matemática y evaluación",
+		description: "Renderizado LaTeX/KaTeX, ecuaciones editables OMML en Word, rúbricas, listas de cotejo y fichas."
+	},
+	{
+		Icon: eo,
+		title: "Copiloto pedagógico IA",
+		description: "Refina bloques de texto, propone criterios y resuelve dudas desde el asistente flotante."
+	},
+	{
+		Icon: Ai,
+		title: "Guardado local y nube",
+		description: "Trabaja sin conexión en tu navegador y sincroniza tu biblioteca al iniciar sesión."
+	}
+], oc = [
+	{
+		num: "01",
+		title: "Define el contexto",
+		description: "Indica el nivel, el grado, el área, la duración y el enfoque de la sesión."
+	},
+	{
+		num: "02",
+		title: "Elige los aprendizajes",
+		description: "Revisa las competencias del CNEB y aporta tus criterios, actividades y evidencias."
+	},
+	{
+		num: "03",
+		title: "Revisa y exporta",
+		description: "Edita la propuesta en la hoja A4, guárdala en tu biblioteca o descárgala en Word o PDF."
+	}
+], sc = [
+	"Word .docx nativo con tablas, encabezados y logos",
+	"Ecuaciones matemáticas OMML editables en Office",
+	"PDF A4 fiel a la vista previa oficial MINEDU",
+	"Conexión local segura únicamente en 127.0.0.1"
+], cc = [
+	{
+		name: "OpenAI",
+		tag: "Razonamiento equilibrado",
+		description: "Ideal para redactar secuencias didácticas claras, propósitos coherentes y fichas paso a paso."
+	},
+	{
+		name: "Claude",
+		tag: "Redacción pedagógica",
+		description: "Destaca en rúbricas detalladas, preguntas de reflexión y adaptación de textos escolares."
+	},
+	{
+		name: "Gemini",
+		tag: "Velocidad y contexto",
+		description: "Ágil para estructurar borradores extensos, analizar fuentes adjuntas y variar actividades."
+	},
+	{
+		name: "DeepSeek",
+		tag: "Enfoque analítico",
+		description: "Útil para ejercicios graduados, problemas matemáticos y revisión lógica de criterios."
+	}
+], lc = [
+	["¿Necesito instalar el motor local?", "Puedes preparar, editar, guardar e imprimir sesiones desde el navegador. El motor local para Windows habilita la exportación a Word editable."],
+	["¿Qué partes de la sesión puedo editar?", "Puedes ajustar los datos de la clase, el propósito, los criterios de evaluación y las actividades. También puedes cambiar el diseño del documento y añadir el logo de tu institución."],
+	["¿Cómo se guarda mi trabajo?", "Las sesiones se guardan en este dispositivo. Con una cuenta, también puedes sincronizar tu biblioteca en la nube."],
+	["¿Cuándo uso créditos de IA?", "La generación con IA usa créditos de tu cuenta. Consulta tu saldo y tu plan en Mi espacio."],
+	["¿Funciona para Inicial, Primaria y Secundaria?", "Sí. El asistente y el catálogo curricular abarcan los tres niveles de la Educación Básica Regular con sus ciclos y áreas correspondientes."],
+	["¿Puedo crear unidades y proyectos de aprendizaje?", "Sí. Desde Mi espacio puedes organizar unidades y proyectos con secuencias de sesiones vinculadas que mantienen continuidad pedagógica."]
+];
+function uc() {
+	return /* @__PURE__ */ (0, T.jsx)("ul", { children: ic.map(([e, t]) => /* @__PURE__ */ (0, T.jsx)("li", { children: /* @__PURE__ */ (0, T.jsx)("a", {
+		href: e,
+		children: t
+	}) }, e)) });
+}
+function dc() {
+	return /* @__PURE__ */ (0, T.jsxs)("div", {
+		id: "landing-view",
+		className: "landing-view",
+		children: [
+			/* @__PURE__ */ (0, T.jsx)("a", {
+				className: "landing-skip",
+				href: "#landing-main",
+				children: "Ir al contenido"
+			}),
+			/* @__PURE__ */ (0, T.jsx)("header", {
+				className: "landing-navbar",
+				children: /* @__PURE__ */ (0, T.jsxs)("div", {
+					className: "landing-wrap landing-nav",
 					children: [
-						"\n",
 						/* @__PURE__ */ (0, T.jsxs)("a", {
-							href: "#/",
+							href: "#/landing",
 							className: "landing-brand",
-							"aria-label": "Space Lab - Inicio",
-							children: [
-								"\n",
-								/* @__PURE__ */ (0, T.jsxs)("div", {
-									className: "landing-brand-logo",
-									children: [
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("img", {
-											src: "assets/favicon.svg",
-											alt: "Space Lab Logo"
-										}),
-										"\n"
-									]
-								}),
-								"\n",
-								/* @__PURE__ */ (0, T.jsxs)("div", {
-									className: "landing-brand-text",
-									children: [
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("span", {
-											className: "landing-brand-title",
-											children: "Space Lab"
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("span", {
-											className: "landing-brand-badge",
-											children: "MINEDU 2026 · CNEB"
-										}),
-										"\n"
-									]
-								}),
-								"\n"
-							]
+							"aria-label": "Space Lab, inicio",
+							children: [/* @__PURE__ */ (0, T.jsx)("img", {
+								src: "assets/favicon.svg",
+								alt: "",
+								width: "36",
+								height: "36"
+							}), /* @__PURE__ */ (0, T.jsxs)("span", { children: ["Space Lab", /* @__PURE__ */ (0, T.jsx)("small", { children: "Sesiones educativas" })] })]
 						}),
-						"\n",
-						/* @__PURE__ */ (0, T.jsxs)("ul", {
+						/* @__PURE__ */ (0, T.jsx)("nav", {
 							className: "landing-nav-links",
-							children: [
-								"\n",
-								/* @__PURE__ */ (0, T.jsx)("li", { children: /* @__PURE__ */ (0, T.jsx)("a", {
-									href: "#como-funciona",
-									className: "landing-nav-link",
-									children: "¿Cómo Funciona?"
-								}) }),
-								"\n",
-								/* @__PURE__ */ (0, T.jsx)("li", { children: /* @__PURE__ */ (0, T.jsx)("a", {
-									href: "#motor-local",
-									className: "landing-nav-link",
-									children: "Motor Local"
-								}) }),
-								"\n",
-								/* @__PURE__ */ (0, T.jsx)("li", { children: /* @__PURE__ */ (0, T.jsx)("a", {
-									href: "#modelos-ia",
-									className: "landing-nav-link",
-									children: "Modelos IA"
-								}) }),
-								"\n",
-								/* @__PURE__ */ (0, T.jsx)("li", { children: /* @__PURE__ */ (0, T.jsx)("a", {
-									href: "#preguntas-frecuentes",
-									className: "landing-nav-link",
-									children: "Preguntas Frecuentes"
-								}) }),
-								"\n",
-								/* @__PURE__ */ (0, T.jsx)("li", { children: /* @__PURE__ */ (0, T.jsx)("a", {
-									href: "#contacto",
-									className: "landing-nav-link",
-									children: "Contacto"
-								}) }),
-								"\n",
-								/* @__PURE__ */ (0, T.jsx)("li", { children: /* @__PURE__ */ (0, T.jsx)("a", {
-									href: "descargas_landing.html",
-									className: "landing-nav-link",
-									children: "Descargas"
-								}) }),
-								"\n"
-							]
+							"aria-label": "Secciones de la portada",
+							children: /* @__PURE__ */ (0, T.jsx)(uc, {})
 						}),
-						"\n",
 						/* @__PURE__ */ (0, T.jsxs)("div", {
 							className: "landing-nav-actions",
 							children: [
-								"\n",
-								/* @__PURE__ */ (0, T.jsxs)("label", {
-									className: "theme-picker",
-									title: "Tema de la aplicación",
-									children: [
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("svg", {
-											className: "ui-icon",
-											"aria-hidden": "true",
-											children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-theme" })
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("span", {
-											className: "sr-only",
-											children: "Tema de la aplicación"
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsxs)("select", {
-											"data-theme-selector": "",
-											"aria-label": "Tema de la aplicación",
-											children: [
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("option", {
-													value: "system",
-													children: "Sistema"
-												}),
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("option", {
-													value: "light",
-													children: "Claro"
-												}),
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("option", {
-													value: "dark",
-													children: "Oscuro"
-												}),
-												"\n"
-											]
-										}),
-										"\n"
-									]
-								}),
-								"\n",
-								/* @__PURE__ */ (0, T.jsxs)("button", {
+								/* @__PURE__ */ (0, T.jsx)(rc, {}),
+								/* @__PURE__ */ (0, T.jsx)("button", {
 									type: "button",
-									className: "btn btn-ghost btn-sm",
+									className: "btn btn-secondary landing-login",
 									"data-action": "open-login",
-									"aria-label": "Iniciar sesión con tu cuenta",
-									children: [
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("svg", {
-											className: "ui-icon",
-											"aria-hidden": "true",
-											children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-user" })
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("span", { children: "Iniciar Sesión" }),
-										"\n"
-									]
+									children: "Iniciar sesión"
 								}),
-								"\n",
-								/* @__PURE__ */ (0, T.jsxs)("button", {
+								/* @__PURE__ */ (0, T.jsx)("button", {
 									type: "button",
-									className: "btn btn-primary btn-sm",
+									className: "btn btn-secondary landing-editor",
 									"data-action": "enter-app",
-									"aria-label": "Abrir editor de sesiones de aprendizaje",
-									children: [
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("svg", {
-											className: "ui-icon",
-											"aria-hidden": "true",
-											children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-sparkles" })
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("span", { children: "Ir al Editor" }),
-										"\n"
-									]
+									children: "Ir al editor"
 								}),
-								"\n"
-							]
-						}),
-						"\n"
-					]
-				}),
-				"\n",
-				"\n",
-				/* @__PURE__ */ (0, T.jsxs)("section", {
-					className: "landing-hero",
-					children: [
-						"\n",
-						/* @__PURE__ */ (0, T.jsxs)("div", {
-							className: "landing-hero-copy",
-							children: [
-								"\n",
-								/* @__PURE__ */ (0, T.jsxs)("div", {
-									className: "landing-pill-badge",
-									children: [
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("svg", {
-											className: "ui-icon",
-											"aria-hidden": "true",
-											children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-sparkles" })
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("span", { children: "Plataforma Inteligente MINEDU 2026 · CNEB Perú" }),
-										"\n"
-									]
-								}),
-								"\n",
-								/* @__PURE__ */ (0, T.jsxs)("h1", {
-									className: "landing-hero-title",
-									children: [
-										"\n                    Menos tiempo planificando.",
-										/* @__PURE__ */ (0, T.jsx)("br", {}),
-										/* @__PURE__ */ (0, T.jsx)("span", {
-											className: "highlight",
-											children: "Más tiempo enseñando."
-										}),
-										"\n"
-									]
-								}),
-								"\n",
-								/* @__PURE__ */ (0, T.jsxs)("p", {
-									className: "landing-hero-subtitle",
-									children: [
-										"\n                    Prepara tu próxima clase para ",
-										/* @__PURE__ */ (0, T.jsx)("strong", { children: "Inicial, Primaria o Secundaria" }),
-										". Elige los aprendizajes, construye tu sesión con ayuda de la IA y dale tu toque antes de exportarla a ",
-										/* @__PURE__ */ (0, T.jsx)("strong", { children: "Word o PDF" }),
-										".\n                "
-									]
-								}),
-								"\n",
-								/* @__PURE__ */ (0, T.jsxs)("div", {
-									className: "landing-hero-actions",
-									children: [
-										"\n",
-										/* @__PURE__ */ (0, T.jsxs)("button", {
+								/* @__PURE__ */ (0, T.jsxs)("details", {
+									className: "command-menu landing-mobile-menu",
+									children: [/* @__PURE__ */ (0, T.jsx)("summary", {
+										className: "btn btn-ghost",
+										"aria-label": "Menú de la portada",
+										children: /* @__PURE__ */ (0, T.jsx)(ca, {
+											size: 20,
+											"aria-hidden": "true"
+										})
+									}), /* @__PURE__ */ (0, T.jsxs)("nav", {
+										className: "command-menu-panel",
+										"aria-label": "Secciones de la portada",
+										children: [/* @__PURE__ */ (0, T.jsx)(uc, {}), /* @__PURE__ */ (0, T.jsx)("button", {
 											type: "button",
-											className: "landing-btn-lg landing-btn-primary",
-											"data-action": "enter-app",
-											"aria-label": "Comenzar a planificar sesión de aprendizaje gratis",
-											children: [
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("svg", {
-													className: "ui-icon",
-													"aria-hidden": "true",
-													children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-sparkles" })
-												}),
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("span", { children: "Crear mi sesión" }),
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("svg", {
-													className: "ui-icon",
-													"aria-hidden": "true",
-													children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-arrow-right" })
-												}),
-												"\n"
-											]
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsxs)("a", {
-											href: "#como-funciona",
-											className: "landing-btn-lg landing-btn-ghost",
-											"aria-label": "Ver cómo funciona la plataforma",
-											children: [
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("span", { children: "Ver Cómo Funciona" }),
-												"\n"
-											]
-										}),
-										"\n"
-									]
-								}),
-								"\n",
-								/* @__PURE__ */ (0, T.jsxs)("div", {
-									className: "landing-badges-row",
-									children: [
-										"\n",
-										/* @__PURE__ */ (0, T.jsxs)("div", {
-											className: "landing-badge-item",
-											children: [
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("svg", {
-													className: "ui-icon",
-													"aria-hidden": "true",
-													children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-check" })
-												}),
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("span", { children: "CNEB 2026 Oficial" }),
-												"\n"
-											]
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsxs)("div", {
-											className: "landing-badge-item",
-											children: [
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("svg", {
-													className: "ui-icon",
-													"aria-hidden": "true",
-													children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-sparkles" })
-												}),
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("span", { children: "GPT-6 Luna & DeepSeek R1" }),
-												"\n"
-											]
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsxs)("div", {
-											className: "landing-badge-item",
-											children: [
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("svg", {
-													className: "ui-icon",
-													"aria-hidden": "true",
-													children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-file" })
-												}),
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("span", { children: "Motor Word (.docx) Nativo" }),
-												"\n"
-											]
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsxs)("div", {
-											className: "landing-badge-item",
-											children: [
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("svg", {
-													className: "ui-icon",
-													"aria-hidden": "true",
-													children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-shield" })
-												}),
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("span", { children: "Privado y Seguro" }),
-												"\n"
-											]
-										}),
-										"\n"
-									]
-								}),
-								"\n"
+											className: "btn btn-ghost",
+											"data-action": "open-login",
+											children: "Iniciar sesión"
+										})]
+									})]
+								})
 							]
-						}),
-						"\n",
-						"\n",
-						/* @__PURE__ */ (0, T.jsxs)("div", {
-							className: "landing-hero-preview landing-lesson-visual",
-							role: "img",
-							"aria-label": "Ejemplo de planificación: elegir competencias y capacidades, revisar la sesión y llevarla a Word o PDF.",
+						})
+					]
+				})
+			}),
+			/* @__PURE__ */ (0, T.jsxs)("main", {
+				id: "landing-main",
+				tabIndex: -1,
+				children: [
+					/* @__PURE__ */ (0, T.jsxs)("section", {
+						className: "landing-wrap landing-intro",
+						"aria-labelledby": "landing-title",
+						children: [/* @__PURE__ */ (0, T.jsxs)("div", {
+							className: "landing-intro-copy",
 							children: [
-								"\n",
+								/* @__PURE__ */ (0, T.jsx)("h1", {
+									id: "landing-title",
+									children: "Planifica tus sesiones de aprendizaje"
+								}),
+								/* @__PURE__ */ (0, T.jsx)("p", {
+									className: "landing-lede",
+									children: "Prepara clases para Inicial, Primaria y Secundaria. Trabaja con el CNEB, ajusta tu sesión en una hoja A4 y llévala a Word o PDF."
+								}),
 								/* @__PURE__ */ (0, T.jsxs)("div", {
-									className: "lesson-scene",
-									"aria-hidden": "true",
+									className: "landing-actions",
+									children: [/* @__PURE__ */ (0, T.jsxs)("button", {
+										type: "button",
+										className: "btn btn-primary",
+										"data-action": "enter-app",
+										children: ["Crear mi sesión ", /* @__PURE__ */ (0, T.jsx)(oi, {
+											size: 18,
+											"aria-hidden": "true"
+										})]
+									}), /* @__PURE__ */ (0, T.jsx)("a", {
+										href: "#como-funciona",
+										className: "btn-alternate",
+										children: "Ver cómo funciona"
+									})]
+								}),
+								/* @__PURE__ */ (0, T.jsxs)("dl", {
+									className: "landing-proof-strip",
+									"aria-label": "Resumen de capacidades",
 									children: [
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("div", { className: "lesson-dot-grid" }),
-										"\n",
-										/* @__PURE__ */ (0, T.jsxs)("div", {
-											className: "lesson-mini-app",
-											children: [
-												"\n",
-												/* @__PURE__ */ (0, T.jsxs)("div", {
-													className: "lesson-mini-top",
-													children: [/* @__PURE__ */ (0, T.jsxs)("span", { children: [/* @__PURE__ */ (0, T.jsx)("svg", {
-														className: "ui-icon",
-														children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-folder" })
-													}), " Tu próxima clase"] }), /* @__PURE__ */ (0, T.jsxs)("span", {
-														className: "lesson-mini-saved",
-														children: [/* @__PURE__ */ (0, T.jsx)("i", {}), " Guardado"]
-													})]
-												}),
-												"\n",
-												/* @__PURE__ */ (0, T.jsxs)("div", {
-													className: "lesson-mini-body",
-													children: [
-														"\n",
-														/* @__PURE__ */ (0, T.jsxs)("div", {
-															className: "lesson-mini-steps",
-															children: [
-																/* @__PURE__ */ (0, T.jsxs)("span", { children: [/* @__PURE__ */ (0, T.jsx)("svg", {
-																	className: "ui-icon",
-																	children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-check" })
-																}), " Datos"] }),
-																/* @__PURE__ */ (0, T.jsx)("strong", { children: "2 Aprendizajes" }),
-																/* @__PURE__ */ (0, T.jsx)("span", { children: "3 Revisión" })
-															]
-														}),
-														"\n",
-														/* @__PURE__ */ (0, T.jsx)("span", {
-															className: "lesson-mini-context",
-															children: "MATEMÁTICA · 2.° DE SECUNDARIA"
-														}),
-														"\n",
-														/* @__PURE__ */ (0, T.jsxs)("h2", { children: [
-															"Aprender también",
-															/* @__PURE__ */ (0, T.jsx)("br", {}),
-															"empieza con elegir."
-														] }),
-														"\n",
-														/* @__PURE__ */ (0, T.jsx)("p", { children: "¿Qué trabajarán tus estudiantes?" }),
-														"\n",
-														/* @__PURE__ */ (0, T.jsxs)("div", {
-															className: "lesson-mini-option selected",
-															children: [/* @__PURE__ */ (0, T.jsx)("span", {
-																className: "lesson-mini-check",
-																children: /* @__PURE__ */ (0, T.jsx)("svg", {
-																	className: "ui-icon",
-																	children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-check" })
-																})
-															}), /* @__PURE__ */ (0, T.jsxs)("span", { children: ["Resuelve problemas de cantidad", /* @__PURE__ */ (0, T.jsx)("small", { children: "4 capacidades disponibles" })] })]
-														}),
-														"\n",
-														/* @__PURE__ */ (0, T.jsxs)("div", {
-															className: "lesson-mini-option",
-															children: [/* @__PURE__ */ (0, T.jsx)("span", { className: "lesson-mini-box" }), /* @__PURE__ */ (0, T.jsxs)("span", { children: [
-																"Resuelve problemas de regularidad,",
-																/* @__PURE__ */ (0, T.jsx)("br", {}),
-																"equivalencia y cambio"
-															] })]
-														}),
-														"\n",
-														/* @__PURE__ */ (0, T.jsxs)("div", {
-															className: "lesson-mini-capacity",
-															children: [/* @__PURE__ */ (0, T.jsx)("svg", {
-																className: "ui-icon",
-																children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-check" })
-															}), " Traduce cantidades a expresiones numéricas"]
-														}),
-														"\n",
-														/* @__PURE__ */ (0, T.jsxs)("div", {
-															className: "lesson-mini-capacity",
-															children: [/* @__PURE__ */ (0, T.jsx)("svg", {
-																className: "ui-icon",
-																children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-check" })
-															}), " Argumenta sus procedimientos"]
-														}),
-														"\n",
-														/* @__PURE__ */ (0, T.jsx)("div", {
-															className: "lesson-mini-bottom",
-															children: "Tu sesión va tomando forma"
-														}),
-														"\n"
-													]
-												}),
-												"\n"
-											]
+										/* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsx)("dt", { children: "3 niveles" }), /* @__PURE__ */ (0, T.jsx)("dd", { children: "Inicial, Primaria y Secundaria" })] }),
+										/* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsx)("dt", { children: "A4 MINEDU" }), /* @__PURE__ */ (0, T.jsx)("dd", { children: "Word (.docx) y PDF oficial" })] }),
+										/* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsx)("dt", { children: "4 motores IA" }), /* @__PURE__ */ (0, T.jsx)("dd", { children: "Selección automática o manual" })] })
+									]
+								})
+							]
+						}), /* @__PURE__ */ (0, T.jsxs)("div", {
+							className: "landing-document-desk",
+							"aria-label": "Ejemplo de una sesión de aprendizaje",
+							children: [
+								/* @__PURE__ */ (0, T.jsxs)("div", {
+									className: "landing-document-bar",
+									children: [
+										/* @__PURE__ */ (0, T.jsxs)("span", {
+											className: "landing-desk-title",
+											children: [/* @__PURE__ */ (0, T.jsx)(Ii, {
+												size: 16,
+												"aria-hidden": "true"
+											}), " Vista previa"]
 										}),
-										"\n",
 										/* @__PURE__ */ (0, T.jsxs)("div", {
-											className: "lesson-floating-paper",
+											className: "landing-sample-tabs",
+											role: "tablist",
+											"aria-label": "Ejemplos por nivel educativo",
 											children: [
-												/* @__PURE__ */ (0, T.jsxs)("span", {
-													className: "lesson-paper-label",
-													children: [/* @__PURE__ */ (0, T.jsx)("svg", {
-														className: "ui-icon",
-														children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-file" })
-													}), " TU SESIÓN, LISTA PARA EL AULA"]
+												/* @__PURE__ */ (0, T.jsx)("button", {
+													type: "button",
+													role: "tab",
+													"aria-selected": "true",
+													className: "landing-sample-tab is-active",
+													"data-landing-sample": "secundaria",
+													children: "Secundaria"
 												}),
-												/* @__PURE__ */ (0, T.jsxs)("div", {
-													className: "lesson-paper-lines",
-													children: [
-														/* @__PURE__ */ (0, T.jsx)("i", {}),
-														/* @__PURE__ */ (0, T.jsx)("i", {}),
-														/* @__PURE__ */ (0, T.jsx)("i", {})
-													]
+												/* @__PURE__ */ (0, T.jsx)("button", {
+													type: "button",
+													role: "tab",
+													"aria-selected": "false",
+													className: "landing-sample-tab",
+													"data-landing-sample": "primaria",
+													children: "Primaria"
 												}),
-												/* @__PURE__ */ (0, T.jsxs)("div", {
-													className: "lesson-paper-table",
-													children: [
-														/* @__PURE__ */ (0, T.jsx)("span", { children: "Inicio" }),
-														/* @__PURE__ */ (0, T.jsx)("i", {}),
-														/* @__PURE__ */ (0, T.jsx)("span", { children: "Desarrollo" }),
-														/* @__PURE__ */ (0, T.jsx)("i", {}),
-														/* @__PURE__ */ (0, T.jsx)("span", { children: "Cierre" }),
-														/* @__PURE__ */ (0, T.jsx)("i", {})
-													]
-												}),
-												/* @__PURE__ */ (0, T.jsxs)("div", {
-													className: "lesson-paper-formats",
-													children: [
-														"WORD ",
-														/* @__PURE__ */ (0, T.jsx)("span", { children: "·" }),
-														" PDF ",
-														/* @__PURE__ */ (0, T.jsx)("svg", {
-															className: "ui-icon",
-															children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-check" })
-														})
-													]
+												/* @__PURE__ */ (0, T.jsx)("button", {
+													type: "button",
+													role: "tab",
+													"aria-selected": "false",
+													className: "landing-sample-tab",
+													"data-landing-sample": "inicial",
+													children: "Inicial"
 												})
 											]
 										}),
-										"\n",
+										/* @__PURE__ */ (0, T.jsx)("span", {
+											className: "landing-a4-badge",
+											children: "A4"
+										})
+									]
+								}),
+								/* @__PURE__ */ (0, T.jsxs)("article", {
+									className: "landing-document",
+									id: "landing-sample-sheet",
+									children: [
+										/* @__PURE__ */ (0, T.jsxs)("header", { children: [/* @__PURE__ */ (0, T.jsx)("p", {
+											"data-sample-field": "meta",
+											children: "Ciencia y Tecnología · 2.º de Secundaria"
+										}), /* @__PURE__ */ (0, T.jsx)("h2", {
+											"data-sample-field": "title",
+											children: "Diseñamos un huerto para nuestra escuela"
+										})] }),
+										/* @__PURE__ */ (0, T.jsxs)("dl", {
+											className: "landing-document-meta",
+											children: [/* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsx)("dt", { children: "Duración" }), /* @__PURE__ */ (0, T.jsx)("dd", {
+												"data-sample-field": "duration",
+												children: "90 min"
+											})] }), /* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsx)("dt", { children: "Evidencia" }), /* @__PURE__ */ (0, T.jsx)("dd", {
+												"data-sample-field": "evidence",
+												children: "Boceto del huerto"
+											})] })]
+										}),
+										/* @__PURE__ */ (0, T.jsx)("h3", { children: "Propósito de aprendizaje" }),
+										/* @__PURE__ */ (0, T.jsx)("p", {
+											"data-sample-field": "purpose",
+											children: "Proponer una solución para cultivar plantas en un espacio de la escuela."
+										}),
+										/* @__PURE__ */ (0, T.jsx)("h3", { children: "Secuencia didáctica" }),
+										/* @__PURE__ */ (0, T.jsxs)("dl", {
+											className: "landing-document-sequence",
+											children: [
+												/* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsx)("dt", { children: "Inicio" }), /* @__PURE__ */ (0, T.jsx)("dd", {
+													"data-sample-field": "inicio",
+													children: "Observamos los espacios disponibles."
+												})] }),
+												/* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsx)("dt", { children: "Desarrollo" }), /* @__PURE__ */ (0, T.jsx)("dd", {
+													"data-sample-field": "desarrollo",
+													children: "Comparamos alternativas y dibujamos el huerto."
+												})] }),
+												/* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsx)("dt", { children: "Cierre" }), /* @__PURE__ */ (0, T.jsx)("dd", {
+													"data-sample-field": "cierre",
+													children: "Explicamos qué necesita el diseño para funcionar."
+												})] })
+											]
+										}),
 										/* @__PURE__ */ (0, T.jsxs)("div", {
-											className: "lesson-teacher-note",
-											children: [/* @__PURE__ */ (0, T.jsx)("svg", {
-												className: "ui-icon",
-												children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-sparkles" })
+											className: "landing-document-instrument",
+											children: [/* @__PURE__ */ (0, T.jsx)(Pi, {
+												size: 15,
+												"aria-hidden": "true"
 											}), /* @__PURE__ */ (0, T.jsxs)("span", { children: [
-												"La IA propone.",
-												/* @__PURE__ */ (0, T.jsx)("br", {}),
-												/* @__PURE__ */ (0, T.jsx)("strong", { children: "Tú le das tu toque." })
+												/* @__PURE__ */ (0, T.jsx)("strong", { children: "Instrumento:" }),
+												" ",
+												/* @__PURE__ */ (0, T.jsx)("span", {
+													"data-sample-field": "instrument",
+													children: "Rúbrica y lista de cotejo"
+												})
 											] })]
-										}),
-										"\n"
+										})
 									]
 								}),
-								"\n"
-							]
-						}),
-						"\n"
-					]
-				}),
-				"\n",
-				"\n",
-				/* @__PURE__ */ (0, T.jsxs)("section", {
-					id: "como-funciona",
-					className: "landing-section",
-					children: [
-						"\n",
-						/* @__PURE__ */ (0, T.jsxs)("div", {
-							className: "landing-section-header",
-							children: [
-								"\n",
-								/* @__PURE__ */ (0, T.jsx)("span", {
-									className: "landing-section-eyebrow",
-									children: "Flujo Pedagógico"
-								}),
-								"\n",
-								/* @__PURE__ */ (0, T.jsx)("h2", {
-									className: "landing-section-title",
-									children: "¿Cómo Funciona en 3 Simples Pasos?"
-								}),
-								"\n",
-								/* @__PURE__ */ (0, T.jsx)("p", {
-									className: "landing-section-desc",
-									children: "Diseñado para ahorrarte horas de trabajo administrativo y enfocarte en la enseñanza."
-								}),
-								"\n"
-							]
-						}),
-						"\n",
-						/* @__PURE__ */ (0, T.jsxs)("div", {
-							className: "landing-steps-grid",
-							children: [
-								"\n",
-								/* @__PURE__ */ (0, T.jsxs)("div", {
-									className: "landing-step-card",
-									children: [
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("span", {
-											className: "landing-step-number",
-											children: "1"
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("h3", {
-											className: "landing-step-title",
-											children: "Configuración Curricular CNEB"
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("p", {
-											className: "landing-step-text",
-											children: "Elige tu nivel educativo (Inicial, Primaria o Secundaria), área, grado, competencias y capacidades precargadas del CNEB de forma automática."
-										}),
-										"\n"
-									]
-								}),
-								"\n",
-								/* @__PURE__ */ (0, T.jsxs)("div", {
-									className: "landing-step-card",
-									children: [
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("span", {
-											className: "landing-step-number",
-											children: "2"
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("h3", {
-											className: "landing-step-title",
-											children: "Generación Pedagógica con IA"
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("p", {
-											className: "landing-step-text",
-											children: "Los modelos de IA (GPT-6 Luna, DeepSeek R1 o Gemini) redactan situaciones significativas, la secuencia didáctica completa (Inicio, Desarrollo, Cierre) y los criterios de evaluación."
-										}),
-										"\n"
-									]
-								}),
-								"\n",
-								/* @__PURE__ */ (0, T.jsxs)("div", {
-									className: "landing-step-card",
-									children: [
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("span", {
-											className: "landing-step-number",
-											children: "3"
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("h3", {
-											className: "landing-step-title",
-											children: "Compilación Nativa con Motor Local"
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("p", {
-											className: "landing-step-text",
-											children: "Descarga el motor de escritorio para compilar Word (.docx) nativo con tablas CNEB perfectas, fórmulas matemáticas OMML editables y membretes oficiales sin descuadres."
-										}),
-										"\n"
-									]
-								}),
-								"\n"
-							]
-						}),
-						"\n"
-					]
-				}),
-				"\n",
-				"\n",
-				/* @__PURE__ */ (0, T.jsxs)("section", {
-					id: "motor-local",
-					className: "landing-section",
-					children: [
-						"\n",
-						/* @__PURE__ */ (0, T.jsxs)("div", {
-							className: "landing-section-header",
-							children: [
-								"\n",
-								/* @__PURE__ */ (0, T.jsx)("span", {
-									className: "landing-section-eyebrow",
-									children: "Arquitectura Híbrida"
-								}),
-								"\n",
-								/* @__PURE__ */ (0, T.jsx)("h2", {
-									className: "landing-section-title",
-									children: "¿Por qué Space Lab Incluye un Motor Local?"
-								}),
-								"\n",
-								/* @__PURE__ */ (0, T.jsx)("p", {
-									className: "landing-section-desc",
-									children: "Unificamos la flexibilidad de la web con la potencia del compilador nativo de escritorio para documentos Word (.docx) de máxima fidelidad."
-								}),
-								"\n"
-							]
-						}),
-						"\n",
-						/* @__PURE__ */ (0, T.jsxs)("div", {
-							className: "motor-local-card",
-							children: [
-								"\n",
-								/* @__PURE__ */ (0, T.jsxs)("div", {
-									className: "motor-local-info",
-									children: [
-										"\n",
-										/* @__PURE__ */ (0, T.jsxs)("div", {
-											className: "motor-local-badge",
-											children: [
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("svg", {
-													className: "ui-icon",
-													"aria-hidden": "true",
-													children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-sparkles" })
-												}),
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("span", { children: "Fidelidad Documental 100%" }),
-												"\n"
-											]
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("h3", {
-											className: "motor-local-title",
-											children: "Motor Local de Exportación para Windows"
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsxs)("p", {
-											className: "motor-local-desc",
-											children: [
-												"\n                        Los navegadores web no pueden crear de forma nativa documentos de Microsoft Word con tablas anidadas multinivel, márgenes físicos A4 de imprenta ni fórmulas matemáticas editables (OMML). Por eso creamos ",
-												/* @__PURE__ */ (0, T.jsx)("strong", { children: "pablitopyhost.exe" }),
-												": un motor ultraligero que corre en tu PC y se comunica de forma transparente y segura con esta aplicación web a través de ",
-												/* @__PURE__ */ (0, T.jsx)("code", { children: "localhost:8000" }),
-												".\n                    "
-											]
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsxs)("div", {
-											className: "motor-local-features",
-											children: [
-												"\n",
-												/* @__PURE__ */ (0, T.jsxs)("div", {
-													className: "motor-feature-item",
-													children: [
-														"\n",
-														/* @__PURE__ */ (0, T.jsx)("svg", {
-															className: "ui-icon",
-															"aria-hidden": "true",
-															children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-check" })
-														}),
-														"\n",
-														/* @__PURE__ */ (0, T.jsx)("span", { children: "Tablas CNEB oficiales sin celdas descuadradas" }),
-														"\n"
-													]
-												}),
-												"\n",
-												/* @__PURE__ */ (0, T.jsxs)("div", {
-													className: "motor-feature-item",
-													children: [
-														"\n",
-														/* @__PURE__ */ (0, T.jsx)("svg", {
-															className: "ui-icon",
-															"aria-hidden": "true",
-															children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-check" })
-														}),
-														"\n",
-														/* @__PURE__ */ (0, T.jsx)("span", { children: "Ecuaciones matemáticas editables en formato OMML" }),
-														"\n"
-													]
-												}),
-												"\n",
-												/* @__PURE__ */ (0, T.jsxs)("div", {
-													className: "motor-feature-item",
-													children: [
-														"\n",
-														/* @__PURE__ */ (0, T.jsx)("svg", {
-															className: "ui-icon",
-															"aria-hidden": "true",
-															children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-check" })
-														}),
-														"\n",
-														/* @__PURE__ */ (0, T.jsx)("span", { children: "Membretes institucionales de DRE y UGEL" }),
-														"\n"
-													]
-												}),
-												"\n",
-												/* @__PURE__ */ (0, T.jsxs)("div", {
-													className: "motor-feature-item",
-													children: [
-														"\n",
-														/* @__PURE__ */ (0, T.jsx)("svg", {
-															className: "ui-icon",
-															"aria-hidden": "true",
-															children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-check" })
-														}),
-														"\n",
-														/* @__PURE__ */ (0, T.jsx)("span", { children: "Exportación instantánea sin límites de memoria web" }),
-														"\n"
-													]
-												}),
-												"\n"
-											]
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsxs)("div", {
-											className: "motor-local-actions",
-											children: [
-												"\n",
-												/* @__PURE__ */ (0, T.jsxs)("a", {
-													href: "descargas_landing.html",
-													className: "landing-btn-lg landing-btn-primary",
-													"aria-label": "Ir a la página de descarga del motor local",
-													children: [
-														"\n",
-														/* @__PURE__ */ (0, T.jsx)("svg", {
-															className: "ui-icon",
-															"aria-hidden": "true",
-															children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-download" })
-														}),
-														"\n",
-														/* @__PURE__ */ (0, T.jsx)("span", { children: "Descargar Motor Local (.exe)" }),
-														"\n"
-													]
-												}),
-												"\n",
-												/* @__PURE__ */ (0, T.jsxs)("a", {
-													href: "conexion.html",
-													className: "landing-btn-lg landing-btn-ghost",
-													"aria-label": "Ver estado de conexión del motor",
-													children: [
-														"\n",
-														/* @__PURE__ */ (0, T.jsx)("svg", {
-															className: "ui-icon",
-															"aria-hidden": "true",
-															children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-refresh" })
-														}),
-														"\n",
-														/* @__PURE__ */ (0, T.jsx)("span", { children: "Verificar Estado de Conexión" }),
-														"\n"
-													]
-												}),
-												"\n"
-											]
-										}),
-										"\n"
-									]
-								}),
-								"\n"
-							]
-						}),
-						"\n"
-					]
-				}),
-				"\n",
-				"\n",
-				/* @__PURE__ */ (0, T.jsxs)("section", {
-					id: "modelos-ia",
-					className: "landing-section",
-					children: [
-						"\n",
-						/* @__PURE__ */ (0, T.jsxs)("div", {
-							className: "landing-section-header",
-							children: [
-								"\n",
-								/* @__PURE__ */ (0, T.jsx)("span", {
-									className: "landing-section-eyebrow",
-									children: "Tecnología de Vanguardia"
-								}),
-								"\n",
-								/* @__PURE__ */ (0, T.jsx)("h2", {
-									className: "landing-section-title",
-									children: "Impulsado por los Mejores Modelos de IA"
-								}),
-								"\n",
-								/* @__PURE__ */ (0, T.jsx)("p", {
-									className: "landing-section-desc",
-									children: "Elige el motor de inteligencia artificial que mejor se adapte a tu estilo pedagógico."
-								}),
-								"\n"
-							]
-						}),
-						"\n",
-						/* @__PURE__ */ (0, T.jsxs)("div", {
-							className: "landing-models-grid",
-							children: [
-								"\n",
-								/* @__PURE__ */ (0, T.jsxs)("div", {
-									className: "landing-model-card",
-									children: [
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("span", {
-											className: "landing-model-badge",
-											children: "Nuevo"
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsxs)("div", {
-											className: "landing-model-icon",
-											children: [
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("svg", {
-													className: "ui-icon",
-													"aria-hidden": "true",
-													children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-sparkles" })
-												}),
-												"\n"
-											]
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("h3", {
-											className: "landing-model-title",
-											children: "GPT-6 Luna"
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("span", {
-											className: "landing-model-provider",
-											children: "OpenAI Router"
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("p", {
-											className: "landing-model-desc",
-											children: "Máxima agilidad y creatividad en el planteamiento de situaciones significativas contextualizadas a la realidad y coyuntura peruana."
-										}),
-										"\n"
-									]
-								}),
-								"\n",
-								/* @__PURE__ */ (0, T.jsxs)("div", {
-									className: "landing-model-card",
-									children: [
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("span", {
-											className: "landing-model-badge",
-											style: {
-												background: "rgba(123, 97, 255, 0.15)",
-												color: "#7b61ff",
-												borderColor: "rgba(123, 97, 255, 0.3)"
-											},
-											children: "Recomendado"
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsxs)("div", {
-											className: "landing-model-icon",
-											style: { color: "#7b61ff" },
-											children: [
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("svg", {
-													className: "ui-icon",
-													"aria-hidden": "true",
-													children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-target" })
-												}),
-												"\n"
-											]
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("h3", {
-											className: "landing-model-title",
-											children: "DeepSeek R1 / V3"
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("span", {
-											className: "landing-model-provider",
-											children: "DeepSeek Router"
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("p", {
-											className: "landing-model-desc",
-											children: "Razonamiento pedagógico profundo, coherencia estricta en la alineación de propósitos y diseño de instrumentos de evaluación formativa."
-										}),
-										"\n"
-									]
-								}),
-								"\n",
-								/* @__PURE__ */ (0, T.jsxs)("div", {
-									className: "landing-model-card",
-									children: [
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("span", {
-											className: "landing-model-badge",
-											style: {
-												background: "rgba(16, 185, 129, 0.15)",
-												color: "#10b981",
-												borderColor: "rgba(16, 185, 129, 0.3)"
-											},
-											children: "Rápido"
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsxs)("div", {
-											className: "landing-model-icon",
-											style: { color: "#10b981" },
-											children: [
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("svg", {
-													className: "ui-icon",
-													"aria-hidden": "true",
-													children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-check" })
-												}),
-												"\n"
-											]
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("h3", {
-											className: "landing-model-title",
-											children: "Gemini 2.5 Flash"
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("span", {
-											className: "landing-model-provider",
-											children: "Google DeepMind"
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("p", {
-											className: "landing-model-desc",
-											children: "Velocidad instantánea para actividades prácticas de inicio, desarrollo y cierre, fichas de trabajo y adaptación a distintos ritmos de aprendizaje."
-										}),
-										"\n"
-									]
-								}),
-								"\n"
-							]
-						}),
-						"\n"
-					]
-				}),
-				"\n",
-				"\n",
-				/* @__PURE__ */ (0, T.jsxs)("section", {
-					id: "preguntas-frecuentes",
-					className: "landing-section",
-					children: [
-						"\n",
-						/* @__PURE__ */ (0, T.jsxs)("div", {
-							className: "landing-section-header",
-							children: [
-								"\n",
-								/* @__PURE__ */ (0, T.jsx)("span", {
-									className: "landing-section-eyebrow",
-									children: "Respuestas Claras"
-								}),
-								"\n",
-								/* @__PURE__ */ (0, T.jsx)("h2", {
-									className: "landing-section-title",
-									children: "Preguntas Frecuentes para Docentes"
-								}),
-								"\n",
-								/* @__PURE__ */ (0, T.jsx)("p", {
-									className: "landing-section-desc",
-									children: "Todo lo que necesitas saber sobre la plataforma, el motor local y el currículo."
-								}),
-								"\n"
-							]
-						}),
-						"\n",
-						/* @__PURE__ */ (0, T.jsxs)("div", {
-							className: "landing-faq-container",
-							children: [
-								"\n",
-								/* @__PURE__ */ (0, T.jsxs)("div", {
-									className: "landing-faq-item",
-									children: [
-										"\n",
-										/* @__PURE__ */ (0, T.jsxs)("h3", {
-											className: "landing-faq-question",
-											children: [
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("svg", {
-													className: "ui-icon",
-													"aria-hidden": "true",
-													children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-download" })
-												}),
-												"\n                        ¿Qué es el Motor Local y por qué debo descargarlo?\n                    "
-											]
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsxs)("p", {
-											className: "landing-faq-answer",
-											children: [
-												"Para que tus sesiones se descarguen en Microsoft Word (.docx) con las tablas oficiales del MINEDU, márgenes exactos, listas de cotejo y fórmulas matemáticas editables (OMML) sin que se mueva ninguna celda, desarrollamos un motor nativo (",
-												/* @__PURE__ */ (0, T.jsx)("code", { children: "pablitopyhost.exe" }),
-												"). Se ejecuta en segundo plano en tu computadora y procesa el documento con máxima fidelidad."
-											]
-										}),
-										"\n"
-									]
-								}),
-								"\n",
-								/* @__PURE__ */ (0, T.jsxs)("div", {
-									className: "landing-faq-item",
-									children: [
-										"\n",
-										/* @__PURE__ */ (0, T.jsxs)("h3", {
-											className: "landing-faq-question",
-											children: [
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("svg", {
-													className: "ui-icon",
-													"aria-hidden": "true",
-													children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-check" })
-												}),
-												"\n                        ¿Puedo usar la plataforma sin descargar el motor local?\n                    "
-											]
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("p", {
-											className: "landing-faq-answer",
-											children: "Sí. Puedes diseñar, redactar, editar, guardar en la nube o localmente, y utilizar todos los modelos de Inteligencia Artificial directamente en tu navegador. El motor local solo es necesario cuando deseas compilar y descargar tus sesiones en formato Word (.docx) editable de alta fidelidad."
-										}),
-										"\n"
-									]
-								}),
-								"\n",
-								/* @__PURE__ */ (0, T.jsxs)("div", {
-									className: "landing-faq-item",
-									children: [
-										"\n",
-										/* @__PURE__ */ (0, T.jsxs)("h3", {
-											className: "landing-faq-question",
-											children: [
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("svg", {
-													className: "ui-icon",
-													"aria-hidden": "true",
-													children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-target" })
-												}),
-												"\n                        ¿Cómo se alinea al Currículo Nacional de la Educación Básica (CNEB)?\n                    "
-											]
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("p", {
-											className: "landing-faq-answer",
-											children: "Toda la base de datos de competencias, capacidades, desempeños por grado y ciclo (Inicial, Primaria y Secundaria), enfoques transversales e instrumentos de evaluación está completamente estructurada según las directivas curriculares vigentes del Ministerio de Educación del Perú (MINEDU)."
-										}),
-										"\n"
-									]
-								}),
-								"\n",
-								/* @__PURE__ */ (0, T.jsxs)("div", {
-									className: "landing-faq-item",
-									children: [
-										"\n",
-										/* @__PURE__ */ (0, T.jsxs)("h3", {
-											className: "landing-faq-question",
-											children: [
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("svg", {
-													className: "ui-icon",
-													"aria-hidden": "true",
-													children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-sparkles" })
-												}),
-												"\n                        ¿Qué modelos de Inteligencia Artificial están disponibles?\n                    "
-											]
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("p", {
-											className: "landing-faq-answer",
-											children: "Dispones de una arquitectura multi-modelo conectada a través de routers seguros: GPT-6 Luna de OpenAI, DeepSeek V3 y Reasoner R1 para razonamiento pedagógico profundo, y Google Gemini 2.5 Flash para generación ultrarrápida de actividades y criterios."
-										}),
-										"\n"
-									]
-								}),
-								"\n",
-								/* @__PURE__ */ (0, T.jsxs)("div", {
-									className: "landing-faq-item",
-									children: [
-										"\n",
-										/* @__PURE__ */ (0, T.jsxs)("h3", {
-											className: "landing-faq-question",
-											children: [
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("svg", {
-													className: "ui-icon",
-													"aria-hidden": "true",
-													children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-sliders" })
-												}),
-												"\n                        ¿Cómo funciona el sistema de créditos y monetización automatizada?\n                    "
-											]
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("p", {
-											className: "landing-faq-answer",
-											children: "La plataforma cuenta con un sistema de créditos automatizado gestionado en la nube con Supabase. No requiere procesos manuales de verificación: tus créditos de IA se recargan y acreditan de forma automática para que puedas seguir planificando sin interrupciones."
-										}),
-										"\n"
-									]
-								}),
-								"\n",
-								/* @__PURE__ */ (0, T.jsxs)("div", {
-									className: "landing-faq-item",
-									children: [
-										"\n",
-										/* @__PURE__ */ (0, T.jsxs)("h3", {
-											className: "landing-faq-question",
-											children: [
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("svg", {
-													className: "ui-icon",
-													"aria-hidden": "true",
-													children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-shield" })
-												}),
-												"\n                        ¿Mis sesiones y datos personales están seguros?\n                    "
-											]
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("p", {
-											className: "landing-faq-answer",
-											children: "Totalmente seguros. Tus sesiones se guardan localmente en tu propio dispositivo (LocalStorage e IndexedDB) y, si inicias sesión, se sincronizan en la nube mediante Supabase con políticas de seguridad de nivel de fila (RLS). Tu información docente nunca se comparte con terceros."
-										}),
-										"\n"
-									]
-								}),
-								"\n"
-							]
-						}),
-						"\n"
-					]
-				}),
-				"\n",
-				"\n",
-				/* @__PURE__ */ (0, T.jsxs)("section", {
-					className: "landing-cta-banner",
-					children: [
-						"\n",
-						/* @__PURE__ */ (0, T.jsxs)("div", {
-							className: "landing-cta-card",
-							children: [
-								"\n",
-								/* @__PURE__ */ (0, T.jsx)("h2", {
-									className: "landing-cta-title",
-									children: "¿Listo para Planificar tu Próxima Sesión?"
-								}),
-								"\n",
-								/* @__PURE__ */ (0, T.jsx)("p", {
-									className: "landing-cta-text",
-									children: "Únete a los docentes que ya optimizan su tiempo administrativo con inteligencia artificial curricular."
-								}),
-								"\n",
-								/* @__PURE__ */ (0, T.jsxs)("button", {
-									type: "button",
-									className: "landing-btn-lg landing-btn-primary",
-									"data-action": "enter-app",
-									"aria-label": "Entrar al editor y planificar sesión ahora",
-									children: [
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("svg", {
-											className: "ui-icon",
-											"aria-hidden": "true",
-											children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-sparkles" })
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("span", { children: "Entrar al Editor y Crear mi Sesión Ahora" }),
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("svg", {
-											className: "ui-icon",
-											"aria-hidden": "true",
-											children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-arrow-right" })
-										}),
-										"\n"
-									]
-								}),
-								"\n"
-							]
-						}),
-						"\n"
-					]
-				}),
-				"\n",
-				"\n",
-				/* @__PURE__ */ (0, T.jsxs)("section", {
-					id: "contacto",
-					className: "landing-contact-section",
-					children: [
-						"\n",
-						/* @__PURE__ */ (0, T.jsxs)("div", {
-							className: "landing-contact-content",
-							children: [
-								"\n",
-								/* @__PURE__ */ (0, T.jsx)("h2", {
-									className: "landing-contact-title",
-									children: "ESTABLECER ENLACE"
-								}),
-								"\n",
-								/* @__PURE__ */ (0, T.jsx)("div", { className: "landing-contact-divider" }),
-								"\n",
-								/* @__PURE__ */ (0, T.jsx)("p", {
-									className: "landing-contact-desc",
-									children: "\n                    ¿Tienes un proyecto en mente o necesitas una solución digital? Transmite tus requerimientos por cualquiera de estos canales.\n                "
-								}),
-								"\n",
-								/* @__PURE__ */ (0, T.jsxs)("div", {
-									className: "landing-contact-buttons",
-									children: [
-										"\n",
-										/* @__PURE__ */ (0, T.jsxs)("a", {
-											href: "https://wa.me/51918165428",
-											target: "_blank",
-											rel: "noopener noreferrer",
-											className: "contact-btn contact-btn-whatsapp",
-											"aria-label": "Contactar por WhatsApp al 918165428",
-											children: [
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("svg", {
-													className: "ui-icon",
-													"aria-hidden": "true",
-													children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-whatsapp" })
-												}),
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("span", { children: "WHATSAPP" }),
-												"\n"
-											]
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsxs)("a", {
-											href: "mailto:pabloclsa87@gmail.com",
-											className: "contact-btn contact-btn-email",
-											"aria-label": "Enviar correo a pabloclsa87@gmail.com",
-											children: [
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("svg", {
-													className: "ui-icon",
-													"aria-hidden": "true",
-													children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-mail" })
-												}),
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("span", { children: "EMAIL" }),
-												"\n"
-											]
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsxs)("a", {
-											href: "https://space.sypablitodp.site",
-											target: "_blank",
-											rel: "noopener noreferrer",
-											className: "contact-btn contact-btn-web",
-											"aria-label": "Visitar sitio personal space.sypablitodp.site",
-											children: [
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("svg", {
-													className: "ui-icon",
-													"aria-hidden": "true",
-													children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-globe" })
-												}),
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("span", { children: "WEB PERSONAL" }),
-												"\n"
-											]
-										}),
-										"\n"
-									]
-								}),
-								"\n"
-							]
-						}),
-						"\n"
-					]
-				}),
-				"\n",
-				"\n",
-				/* @__PURE__ */ (0, T.jsxs)("footer", {
-					className: "landing-footer",
-					children: [
-						"\n",
-						/* @__PURE__ */ (0, T.jsxs)("div", {
-							className: "landing-creator-box",
-							children: [
-								"\n",
-								/* @__PURE__ */ (0, T.jsxs)("div", {
-									className: "landing-creator-icon",
-									"aria-hidden": "true",
-									children: [
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("svg", {
-											className: "ui-icon",
-											"aria-hidden": "true",
-											children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-sparkles" })
-										}),
-										"\n"
-									]
-								}),
-								"\n",
 								/* @__PURE__ */ (0, T.jsxs)("p", {
-									className: "landing-creator-text",
+									className: "landing-desk-footer",
+									children: [/* @__PURE__ */ (0, T.jsx)(wi, {
+										size: 15,
+										"aria-hidden": "true"
+									}), "Listo para editar en vivo y exportar a Word (.docx) o PDF"]
+								})
+							]
+						})]
+					}),
+					/* @__PURE__ */ (0, T.jsx)("section", {
+						id: "capacidades",
+						className: "landing-band",
+						"aria-labelledby": "landing-features-title",
+						"data-reveal": "",
+						children: /* @__PURE__ */ (0, T.jsxs)("div", {
+							className: "landing-wrap landing-block",
+							children: [/* @__PURE__ */ (0, T.jsxs)("div", {
+								className: "landing-block-header",
+								children: [/* @__PURE__ */ (0, T.jsx)("h2", {
+									id: "landing-features-title",
+									children: "Todo el flujo pedagógico en un solo taller"
+								}), /* @__PURE__ */ (0, T.jsx)("p", { children: "Desde el propósito curricular hasta el documento final listo para imprimir o compartir." })]
+							}), /* @__PURE__ */ (0, T.jsx)("div", {
+								className: "landing-features-grid",
+								children: ac.map(({ Icon: e, title: t, description: n }) => /* @__PURE__ */ (0, T.jsxs)("article", {
+									className: "landing-feature-card",
+									"data-reveal": "",
 									children: [
-										"\n                    SISTEMA CREADO CON ",
-										/* @__PURE__ */ (0, T.jsx)("svg", {
-											className: "ui-icon icon-heart",
+										/* @__PURE__ */ (0, T.jsx)("span", {
+											className: "landing-feature-icon",
 											"aria-hidden": "true",
-											children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-heart" })
+											children: /* @__PURE__ */ (0, T.jsx)(e, { size: 20 })
 										}),
-										" POR ",
-										/* @__PURE__ */ (0, T.jsx)("a", {
-											href: "https://space.sypablitodp.site",
-											target: "_blank",
-											rel: "noopener noreferrer",
-											className: "creator-highlight",
-											children: "SAMUEL PABLO CLAUDIO"
-										}),
-										"\n"
+										/* @__PURE__ */ (0, T.jsx)("h3", { children: t }),
+										/* @__PURE__ */ (0, T.jsx)("p", { children: n })
 									]
+								}, t))
+							})]
+						})
+					}),
+					/* @__PURE__ */ (0, T.jsxs)("section", {
+						id: "como-funciona",
+						className: "landing-wrap landing-block",
+						"aria-labelledby": "landing-workflow",
+						"data-reveal": "",
+						children: [/* @__PURE__ */ (0, T.jsxs)("div", {
+							className: "landing-block-header",
+							children: [/* @__PURE__ */ (0, T.jsx)("h2", {
+								id: "landing-workflow",
+								children: "De los datos de clase al documento"
+							}), /* @__PURE__ */ (0, T.jsx)("p", { children: "Tres pasos claros para preparar una sesión alineada al currículo sin perder tiempo en formato." })]
+						}), /* @__PURE__ */ (0, T.jsx)("ol", {
+							className: "landing-steps-cards",
+							children: oc.map((e) => /* @__PURE__ */ (0, T.jsxs)("li", {
+								"data-reveal": "",
+								children: [
+									/* @__PURE__ */ (0, T.jsx)("span", {
+										className: "landing-step-badge",
+										children: e.num
+									}),
+									/* @__PURE__ */ (0, T.jsx)("h3", { children: e.title }),
+									/* @__PURE__ */ (0, T.jsx)("p", { children: e.description })
+								]
+							}, e.num))
+						})]
+					}),
+					/* @__PURE__ */ (0, T.jsx)("section", {
+						id: "motor-local",
+						className: "landing-band",
+						"aria-labelledby": "landing-engine",
+						"data-reveal": "",
+						children: /* @__PURE__ */ (0, T.jsxs)("div", {
+							className: "landing-wrap landing-engine-grid",
+							children: [/* @__PURE__ */ (0, T.jsxs)("div", { children: [
+								/* @__PURE__ */ (0, T.jsx)("h2", {
+									id: "landing-engine",
+									children: "Word editable con el motor local"
 								}),
-								"\n",
-								/* @__PURE__ */ (0, T.jsx)("span", {
-									className: "landing-classified-tag",
-									children: "© 2026 PABLITO_DP — ACCESO CLASIFICADO"
-								}),
-								"\n"
-							]
-						}),
-						"\n",
-						/* @__PURE__ */ (0, T.jsxs)("div", {
-							className: "landing-footer-links",
-							children: [
-								"\n",
-								/* @__PURE__ */ (0, T.jsx)("a", {
-									href: "https://space.sypablitodp.site",
-									target: "_blank",
-									rel: "noopener noreferrer",
-									className: "landing-footer-link",
-									children: "space.sypablitodp.site"
-								}),
-								"\n",
-								/* @__PURE__ */ (0, T.jsx)("a", {
-									href: "descargas_landing.html",
-									className: "landing-footer-link",
-									children: "Motor Local de Word"
-								}),
-								"\n",
-								/* @__PURE__ */ (0, T.jsx)("a", {
-									href: "conexion.html",
-									className: "landing-footer-link",
-									children: "Estado de Conexión"
-								}),
-								"\n",
-								/* @__PURE__ */ (0, T.jsx)("a", {
-									href: "#",
-									id: "link-terms-footer",
-									className: "landing-footer-link",
-									children: "Términos y Privacidad"
-								}),
-								"\n",
-								/* @__PURE__ */ (0, T.jsx)("a", {
-									href: "#/app",
-									className: "landing-footer-link",
+								/* @__PURE__ */ (0, T.jsx)("p", { children: "Instala el motor en Windows para exportar sesiones en formato .docx con sus tablas, encabezados y logos. Para obtener un PDF, puedes imprimir directamente desde el editor." }),
+								/* @__PURE__ */ (0, T.jsxs)("div", {
+									className: "landing-actions",
+									children: [/* @__PURE__ */ (0, T.jsxs)("a", {
+										href: "descargas_landing.html",
+										className: "btn-alternate",
+										children: [/* @__PURE__ */ (0, T.jsx)(Mi, {
+											size: 17,
+											"aria-hidden": "true"
+										}), " Descargar motor local (.exe)"]
+									}), /* @__PURE__ */ (0, T.jsx)("a", {
+										href: "conexion.html",
+										className: "landing-text-link",
+										children: "Ver estado de conexión"
+									})]
+								})
+							] }), /* @__PURE__ */ (0, T.jsxs)("div", {
+								className: "landing-engine-card",
+								children: [/* @__PURE__ */ (0, T.jsxs)("p", {
+									className: "landing-engine-card-title",
+									children: [/* @__PURE__ */ (0, T.jsx)(Pi, {
+										size: 18,
+										"aria-hidden": "true"
+									}), " Exportación oficial Windows"]
+								}), /* @__PURE__ */ (0, T.jsx)("ul", {
+									className: "landing-engine-specs",
+									children: sc.map((e) => /* @__PURE__ */ (0, T.jsxs)("li", { children: [/* @__PURE__ */ (0, T.jsx)(wi, {
+										size: 16,
+										"aria-hidden": "true"
+									}), /* @__PURE__ */ (0, T.jsx)("span", { children: e })] }, e))
+								})]
+							})]
+						})
+					}),
+					/* @__PURE__ */ (0, T.jsxs)("section", {
+						id: "modelos-ia",
+						className: "landing-wrap landing-block",
+						"aria-labelledby": "landing-models",
+						"data-reveal": "",
+						children: [/* @__PURE__ */ (0, T.jsxs)("div", {
+							className: "landing-block-header",
+							children: [/* @__PURE__ */ (0, T.jsx)("h2", {
+								id: "landing-models",
+								children: "Modelos de IA"
+							}), /* @__PURE__ */ (0, T.jsx)("p", { children: "Usa la selección automática o elige el modelo que prefieras en el editor. Revisa y ajusta siempre la propuesta antes de llevarla al aula." })]
+						}), /* @__PURE__ */ (0, T.jsx)("ul", {
+							className: "landing-models-grid",
+							children: cc.map((e) => /* @__PURE__ */ (0, T.jsxs)("li", {
+								className: "landing-model-card",
+								"data-reveal": "",
+								children: [/* @__PURE__ */ (0, T.jsxs)("div", {
+									className: "landing-model-head",
+									children: [/* @__PURE__ */ (0, T.jsxs)("strong", { children: [
+										/* @__PURE__ */ (0, T.jsx)(Ma, {
+											size: 16,
+											"aria-hidden": "true"
+										}),
+										" ",
+										e.name
+									] }), /* @__PURE__ */ (0, T.jsx)("span", { children: e.tag })]
+								}), /* @__PURE__ */ (0, T.jsx)("p", { children: e.description })]
+							}, e.name))
+						})]
+					}),
+					/* @__PURE__ */ (0, T.jsx)("section", {
+						id: "preguntas-frecuentes",
+						className: "landing-band",
+						"aria-labelledby": "landing-faq",
+						"data-reveal": "",
+						children: /* @__PURE__ */ (0, T.jsxs)("div", {
+							className: "landing-wrap landing-section-grid",
+							children: [/* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsx)("h2", {
+								id: "landing-faq",
+								children: "Preguntas frecuentes"
+							}), /* @__PURE__ */ (0, T.jsx)("p", {
+								className: "landing-faq-note",
+								children: "Respuestas rápidas sobre el editor, los niveles curriculares y la exportación."
+							})] }), /* @__PURE__ */ (0, T.jsx)("div", {
+								className: "landing-questions",
+								children: lc.map(([e, t]) => /* @__PURE__ */ (0, T.jsxs)("details", { children: [/* @__PURE__ */ (0, T.jsxs)("summary", { children: [e, /* @__PURE__ */ (0, T.jsx)(bi, {
+									size: 18,
+									"aria-hidden": "true"
+								})] }), /* @__PURE__ */ (0, T.jsx)("p", { children: t })] }, e))
+							})]
+						})
+					}),
+					/* @__PURE__ */ (0, T.jsx)("section", {
+						className: "landing-wrap landing-cta-section",
+						"aria-labelledby": "landing-cta-title",
+						"data-reveal": "",
+						children: /* @__PURE__ */ (0, T.jsxs)("div", {
+							className: "landing-cta-banner",
+							children: [/* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsx)("h2", {
+								id: "landing-cta-title",
+								children: "Empieza a planificar tu próxima clase"
+							}), /* @__PURE__ */ (0, T.jsx)("p", { children: "Crea una sesión desde cero en minutos o ingresa a tu biblioteca para continuar tus borradores." })] }), /* @__PURE__ */ (0, T.jsxs)("div", {
+								className: "landing-actions",
+								children: [/* @__PURE__ */ (0, T.jsxs)("button", {
+									type: "button",
+									className: "btn btn-primary",
 									"data-action": "enter-app",
-									children: "Ir al Editor"
-								}),
-								"\n"
-							]
+									children: ["Crear mi sesión ", /* @__PURE__ */ (0, T.jsx)(oi, {
+										size: 18,
+										"aria-hidden": "true"
+									})]
+								}), /* @__PURE__ */ (0, T.jsx)("button", {
+									type: "button",
+									className: "btn btn-secondary",
+									"data-action": "open-login",
+									children: "Iniciar sesión"
+								})]
+							})]
+						})
+					}),
+					/* @__PURE__ */ (0, T.jsx)("section", {
+						id: "contacto",
+						className: "landing-band",
+						"aria-labelledby": "landing-contact",
+						"data-reveal": "",
+						children: /* @__PURE__ */ (0, T.jsxs)("div", {
+							className: "landing-wrap landing-section-grid",
+							children: [/* @__PURE__ */ (0, T.jsx)("h2", {
+								id: "landing-contact",
+								children: "Contacto y soporte"
+							}), /* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsx)("p", { children: "Escríbenos si necesitas ayuda con el editor, tu cuenta o el motor local." }), /* @__PURE__ */ (0, T.jsxs)("div", {
+								className: "landing-actions",
+								children: [
+									/* @__PURE__ */ (0, T.jsxs)("a", {
+										href: "https://wa.me/51918165428",
+										target: "_blank",
+										rel: "noopener noreferrer",
+										className: "btn-secondary",
+										children: [/* @__PURE__ */ (0, T.jsx)(ua, {
+											size: 17,
+											"aria-hidden": "true"
+										}), " WhatsApp"]
+									}),
+									/* @__PURE__ */ (0, T.jsxs)("a", {
+										href: "mailto:pabloclsa87@gmail.com",
+										className: "btn-secondary",
+										children: [/* @__PURE__ */ (0, T.jsx)(oa, {
+											size: 17,
+											"aria-hidden": "true"
+										}), " Correo"]
+									}),
+									/* @__PURE__ */ (0, T.jsxs)("a", {
+										href: "https://space.sypablitodp.site",
+										target: "_blank",
+										rel: "noopener noreferrer",
+										className: "landing-text-link",
+										children: [/* @__PURE__ */ (0, T.jsx)(Bi, {
+											size: 17,
+											"aria-hidden": "true"
+										}), " Web personal"]
+									})
+								]
+							})] })]
+						})
+					})
+				]
+			}),
+			/* @__PURE__ */ (0, T.jsxs)("footer", {
+				className: "landing-wrap landing-footer",
+				children: [/* @__PURE__ */ (0, T.jsx)("p", { children: "Space Lab · Samuel Pablo Claudio" }), /* @__PURE__ */ (0, T.jsxs)("nav", {
+					"aria-label": "Enlaces del pie de página",
+					children: [
+						/* @__PURE__ */ (0, T.jsx)("a", {
+							href: "descargas_landing.html",
+							children: "Descargas"
 						}),
-						"\n"
+						/* @__PURE__ */ (0, T.jsx)("a", {
+							href: "#contacto",
+							children: "Contacto"
+						}),
+						/* @__PURE__ */ (0, T.jsx)("a", {
+							href: "#",
+							id: "link-terms-footer",
+							children: "Términos y privacidad"
+						})
+					]
+				})]
+			})
+		]
+	});
+}
+// react-ui/src/surfaces/Home.tsx
+function fc() {
+	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [/* @__PURE__ */ (0, T.jsxs)("div", {
+		id: "home-view",
+		className: "home-view hidden",
+		children: [/* @__PURE__ */ (0, T.jsxs)("header", {
+			className: "home-header",
+			children: [/* @__PURE__ */ (0, T.jsx)("strong", {
+				className: "home-context",
+				children: "Mi espacio"
+			}), /* @__PURE__ */ (0, T.jsxs)("div", {
+				className: "home-account",
+				children: [/* @__PURE__ */ (0, T.jsx)(rc, {}), /* @__PURE__ */ (0, T.jsxs)("details", {
+					className: "command-menu home-account-menu",
+					children: [/* @__PURE__ */ (0, T.jsxs)("summary", {
+						className: "btn btn-secondary",
+						"aria-label": "Menú de cuenta",
+						children: [
+							/* @__PURE__ */ (0, T.jsx)("span", {
+								id: "home-account-avatar",
+								className: "home-account-avatar",
+								"aria-hidden": "true",
+								children: "D"
+							}),
+							/* @__PURE__ */ (0, T.jsx)("span", {
+								id: "home-account-name",
+								children: "Docente"
+							}),
+							/* @__PURE__ */ (0, T.jsx)(bi, {
+								size: 16,
+								"aria-hidden": "true"
+							})
+						]
+					}), /* @__PURE__ */ (0, T.jsxs)("div", {
+						className: "command-menu-panel",
+						role: "group",
+						"aria-label": "Opciones de cuenta",
+						children: [
+							/* @__PURE__ */ (0, T.jsx)("p", {
+								id: "home-account-plan",
+								className: "command-menu-heading",
+								children: "Plan docente"
+							}),
+							/* @__PURE__ */ (0, T.jsxs)("button", {
+								type: "button",
+								className: "btn btn-ghost",
+								"data-home-action": "open-profile",
+								children: [/* @__PURE__ */ (0, T.jsx)(Xa, {
+									size: 17,
+									"aria-hidden": "true"
+								}), " Mi perfil"]
+							}),
+							/* @__PURE__ */ (0, T.jsxs)("button", {
+								type: "button",
+								className: "btn btn-ghost",
+								"data-home-action": "view-plans",
+								children: [/* @__PURE__ */ (0, T.jsx)(Ma, {
+									size: 17,
+									"aria-hidden": "true"
+								}), " Ver planes"]
+							}),
+							/* @__PURE__ */ (0, T.jsxs)("a", {
+								id: "home-admin-link",
+								className: "btn btn-ghost account-admin-link",
+								href: "admin.html",
+								"data-admin-only": "",
+								hidden: !0,
+								children: [/* @__PURE__ */ (0, T.jsx)(Ea, {
+									size: 17,
+									"aria-hidden": "true"
+								}), " Panel Admin"]
+							}),
+							/* @__PURE__ */ (0, T.jsxs)("a", {
+								className: "btn btn-ghost",
+								href: "mailto:pabloclsa87@gmail.com",
+								children: [/* @__PURE__ */ (0, T.jsx)(oa, {
+									size: 17,
+									"aria-hidden": "true"
+								}), " Soporte"]
+							}),
+							/* @__PURE__ */ (0, T.jsxs)("button", {
+								type: "button",
+								id: "home-logout",
+								className: "btn btn-ghost",
+								children: [/* @__PURE__ */ (0, T.jsx)(ia, {
+									size: 17,
+									"aria-hidden": "true"
+								}), " Cerrar sesión"]
+							})
+						]
+					})]
+				})]
+			})]
+		}), /* @__PURE__ */ (0, T.jsxs)("main", {
+			className: "home-main",
+			id: "home-main",
+			children: [
+				/* @__PURE__ */ (0, T.jsx)("section", {
+					className: "home-welcome",
+					"aria-labelledby": "home-welcome-title",
+					children: /* @__PURE__ */ (0, T.jsxs)("div", {
+						className: "home-welcome-copy",
+						children: [
+							/* @__PURE__ */ (0, T.jsx)("h1", {
+								id: "home-welcome-title",
+								children: "Tu planificación"
+							}),
+							/* @__PURE__ */ (0, T.jsx)("p", { children: "Consulta tus sesiones y retoma la planificación de tu próxima clase." }),
+							/* @__PURE__ */ (0, T.jsxs)("div", {
+								className: "home-primary-actions",
+								children: [
+									/* @__PURE__ */ (0, T.jsxs)("button", {
+										type: "button",
+										id: "home-new-session",
+										className: "btn btn-primary home-primary-button",
+										"data-home-action": "new-session",
+										children: [/* @__PURE__ */ (0, T.jsx)(Sa, {
+											size: 19,
+											"aria-hidden": "true"
+										}), /* @__PURE__ */ (0, T.jsx)("span", { children: "Crear mi primera sesión" })]
+									}),
+									/* @__PURE__ */ (0, T.jsxs)("button", {
+										type: "button",
+										id: "home-continue-session",
+										className: "btn btn-alternate hidden",
+										"data-home-action": "continue-session",
+										children: ["Continuar último borrador", /* @__PURE__ */ (0, T.jsx)(oi, {
+											size: 17,
+											"aria-hidden": "true"
+										})]
+									}),
+									/* @__PURE__ */ (0, T.jsxs)("button", {
+										type: "button",
+										id: "home-resume-wizard",
+										className: "btn btn-alternate hidden",
+										"data-home-action": "resume-wizard",
+										children: ["Continuar planificación", /* @__PURE__ */ (0, T.jsx)(oi, {
+											size: 17,
+											"aria-hidden": "true"
+										})]
+									})
+								]
+							})
+						]
+					})
+				}),
+				/* @__PURE__ */ (0, T.jsxs)("dl", {
+					className: "home-summary",
+					"aria-label": "Resumen de la cuenta",
+					children: [
+						/* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsxs)("dt", {
+							className: "home-summary-label",
+							children: [/* @__PURE__ */ (0, T.jsx)(Ii, {
+								size: 16,
+								"aria-hidden": "true"
+							}), /* @__PURE__ */ (0, T.jsx)("span", { children: "Sesiones guardadas" })]
+						}), /* @__PURE__ */ (0, T.jsx)("dd", {
+							id: "home-session-count",
+							children: "0"
+						})] }),
+						/* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsxs)("dt", {
+							className: "home-summary-label",
+							children: [/* @__PURE__ */ (0, T.jsx)(Ma, {
+								size: 16,
+								"aria-hidden": "true"
+							}), /* @__PURE__ */ (0, T.jsx)("span", { children: "Créditos de IA" })]
+						}), /* @__PURE__ */ (0, T.jsx)("dd", {
+							id: "home-credit-count",
+							children: "—"
+						})] }),
+						/* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsxs)("dt", {
+							className: "home-summary-label",
+							children: [/* @__PURE__ */ (0, T.jsx)(ci, {
+								size: 16,
+								"aria-hidden": "true"
+							}), /* @__PURE__ */ (0, T.jsx)("span", { children: "Plan actual" })]
+						}), /* @__PURE__ */ (0, T.jsx)("dd", {
+							id: "home-plan-name",
+							children: "Docente"
+						})] })
 					]
 				}),
-				"\n"
+				/* @__PURE__ */ (0, T.jsx)("nav", {
+					className: "home-fallback-nav",
+					"aria-label": "Planificación",
+					children: /* @__PURE__ */ (0, T.jsx)("button", {
+						type: "button",
+						className: "btn btn-secondary",
+						"data-open-planning": "",
+						children: "Unidades y Proyectos de aprendizaje"
+					})
+				}),
+				/* @__PURE__ */ (0, T.jsxs)("section", {
+					id: "home-sessions-section",
+					className: "home-section home-sessions-section",
+					"aria-labelledby": "home-sessions-title",
+					children: [/* @__PURE__ */ (0, T.jsxs)("div", {
+						className: "home-section-heading",
+						children: [/* @__PURE__ */ (0, T.jsx)("h2", {
+							id: "home-sessions-title",
+							children: "Mis sesiones"
+						}), /* @__PURE__ */ (0, T.jsx)("button", {
+							type: "button",
+							id: "home-toggle-all-sessions",
+							className: "btn btn-secondary btn-sm hidden",
+							children: "Ver todas"
+						})]
+					}), /* @__PURE__ */ (0, T.jsx)("div", {
+						id: "home-session-list",
+						className: "home-session-list",
+						"aria-live": "polite",
+						children: /* @__PURE__ */ (0, T.jsx)(qs, {})
+					})]
+				})
 			]
+		})]
+	}), /* @__PURE__ */ (0, T.jsxs)("dialog", {
+		id: "home-plans-dialog",
+		className: "home-plans-dialog",
+		"aria-labelledby": "home-plans-title",
+		"aria-describedby": "home-plans-description",
+		children: [
+			"\n",
+			/* @__PURE__ */ (0, T.jsxs)("div", {
+				className: "home-plans-shell",
+				children: [
+					"\n",
+					/* @__PURE__ */ (0, T.jsxs)("header", {
+						className: "home-plans-header",
+						children: [
+							"\n",
+							/* @__PURE__ */ (0, T.jsxs)("div", { children: [
+								"\n",
+								/* @__PURE__ */ (0, T.jsx)("span", {
+									className: "home-eyebrow",
+									children: "Comparación de planes"
+								}),
+								"\n",
+								/* @__PURE__ */ (0, T.jsx)("h2", {
+									id: "home-plans-title",
+									children: "Conoce qué incluye cada plan"
+								}),
+								"\n",
+								/* @__PURE__ */ (0, T.jsx)("p", {
+									id: "home-plans-description",
+									children: "Conoce las diferencias antes de decidir. Los cambios de plan y los pagos todavía no están habilitados."
+								}),
+								"\n"
+							] }),
+							"\n",
+							/* @__PURE__ */ (0, T.jsxs)("button", {
+								type: "button",
+								className: "home-plans-close",
+								"data-home-action": "close-plans",
+								"aria-label": "Cerrar comparación de planes",
+								children: [
+									"\n",
+									/* @__PURE__ */ (0, T.jsx)("svg", {
+										className: "ui-icon",
+										"aria-hidden": "true",
+										children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-close" })
+									}),
+									"\n"
+								]
+							}),
+							"\n"
+						]
+					}),
+					"\n",
+					/* @__PURE__ */ (0, T.jsxs)("div", {
+						className: "home-plans-grid",
+						children: [
+							"\n",
+							/* @__PURE__ */ (0, T.jsxs)("article", {
+								className: "home-plan-card",
+								"data-plan-code": "free",
+								children: [
+									"\n",
+									/* @__PURE__ */ (0, T.jsxs)("div", {
+										className: "home-plan-card-heading",
+										children: [
+											"\n",
+											/* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsx)("span", {
+												className: "home-plan-kicker",
+												children: "Para comenzar"
+											}), /* @__PURE__ */ (0, T.jsx)("h3", { children: "Gratuito" })] }),
+											"\n",
+											/* @__PURE__ */ (0, T.jsx)("span", {
+												className: "home-plan-current-badge",
+												hidden: !0,
+												children: "Tu plan actual"
+											}),
+											"\n"
+										]
+									}),
+									"\n",
+									/* @__PURE__ */ (0, T.jsx)("p", {
+										className: "home-plan-description",
+										children: "Lo esencial para crear y guardar tus primeras sesiones."
+									}),
+									"\n",
+									/* @__PURE__ */ (0, T.jsxs)("p", {
+										className: "home-plan-credits",
+										children: [/* @__PURE__ */ (0, T.jsx)("strong", { children: "30" }), /* @__PURE__ */ (0, T.jsx)("span", { children: "créditos de IA por ciclo" })]
+									}),
+									"\n",
+									/* @__PURE__ */ (0, T.jsxs)("ul", {
+										className: "home-plan-benefits",
+										children: [
+											"\n",
+											/* @__PURE__ */ (0, T.jsxs)("li", { children: [/* @__PURE__ */ (0, T.jsx)("svg", {
+												className: "ui-icon",
+												"aria-hidden": "true",
+												children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-check" })
+											}), "Crear sesiones con IA"] }),
+											"\n",
+											/* @__PURE__ */ (0, T.jsxs)("li", { children: [/* @__PURE__ */ (0, T.jsx)("svg", {
+												className: "ui-icon",
+												"aria-hidden": "true",
+												children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-check" })
+											}), "Guardar tus planificaciones"] }),
+											"\n",
+											/* @__PURE__ */ (0, T.jsxs)("li", { children: [/* @__PURE__ */ (0, T.jsx)("svg", {
+												className: "ui-icon",
+												"aria-hidden": "true",
+												children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-check" })
+											}), "Exportar a Word y PDF"] }),
+											"\n"
+										]
+									}),
+									"\n",
+									/* @__PURE__ */ (0, T.jsx)("span", {
+										className: "home-plan-status",
+										children: "En desarrollo"
+									}),
+									"\n"
+								]
+							}),
+							"\n",
+							/* @__PURE__ */ (0, T.jsxs)("article", {
+								className: "home-plan-card",
+								"data-plan-code": "beta_teacher",
+								children: [
+									"\n",
+									/* @__PURE__ */ (0, T.jsxs)("div", {
+										className: "home-plan-card-heading",
+										children: [
+											"\n",
+											/* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsx)("span", {
+												className: "home-plan-kicker",
+												children: "Acceso anticipado"
+											}), /* @__PURE__ */ (0, T.jsx)("h3", { children: "Docente Beta" })] }),
+											"\n",
+											/* @__PURE__ */ (0, T.jsx)("span", {
+												className: "home-plan-current-badge",
+												hidden: !0,
+												children: "Tu plan actual"
+											}),
+											"\n"
+										]
+									}),
+									"\n",
+									/* @__PURE__ */ (0, T.jsx)("p", {
+										className: "home-plan-description",
+										children: "Para docentes que prueban y ayudan a mejorar Space Lab."
+									}),
+									"\n",
+									/* @__PURE__ */ (0, T.jsxs)("p", {
+										className: "home-plan-credits",
+										children: [/* @__PURE__ */ (0, T.jsx)("strong", { children: "100" }), /* @__PURE__ */ (0, T.jsx)("span", { children: "créditos de IA por ciclo" })]
+									}),
+									"\n",
+									/* @__PURE__ */ (0, T.jsxs)("ul", {
+										className: "home-plan-benefits",
+										children: [
+											"\n",
+											/* @__PURE__ */ (0, T.jsxs)("li", { children: [/* @__PURE__ */ (0, T.jsx)("svg", {
+												className: "ui-icon",
+												"aria-hidden": "true",
+												children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-check" })
+											}), "Todo lo incluido en Gratuito"] }),
+											"\n",
+											/* @__PURE__ */ (0, T.jsxs)("li", { children: [/* @__PURE__ */ (0, T.jsx)("svg", {
+												className: "ui-icon",
+												"aria-hidden": "true",
+												children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-check" })
+											}), "Adjuntar fuentes al copiloto"] }),
+											"\n",
+											/* @__PURE__ */ (0, T.jsxs)("li", { children: [/* @__PURE__ */ (0, T.jsx)("svg", {
+												className: "ui-icon",
+												"aria-hidden": "true",
+												children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-check" })
+											}), "Acceso anticipado a novedades"] }),
+											"\n"
+										]
+									}),
+									"\n",
+									/* @__PURE__ */ (0, T.jsx)("span", {
+										className: "home-plan-status",
+										children: "En desarrollo"
+									}),
+									"\n"
+								]
+							}),
+							"\n",
+							/* @__PURE__ */ (0, T.jsxs)("article", {
+								className: "home-plan-card home-plan-card-featured",
+								"data-plan-code": "teacher",
+								children: [
+									"\n",
+									/* @__PURE__ */ (0, T.jsxs)("div", {
+										className: "home-plan-card-heading",
+										children: [
+											"\n",
+											/* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsx)("span", {
+												className: "home-plan-kicker",
+												children: "Para el día a día"
+											}), /* @__PURE__ */ (0, T.jsx)("h3", { children: "Docente Plus" })] }),
+											"\n",
+											/* @__PURE__ */ (0, T.jsx)("span", {
+												className: "home-plan-current-badge",
+												hidden: !0,
+												children: "Tu plan actual"
+											}),
+											"\n"
+										]
+									}),
+									"\n",
+									/* @__PURE__ */ (0, T.jsx)("p", {
+										className: "home-plan-description",
+										children: "Más capacidad y herramientas para una planificación frecuente."
+									}),
+									"\n",
+									/* @__PURE__ */ (0, T.jsxs)("p", {
+										className: "home-plan-credits",
+										children: [/* @__PURE__ */ (0, T.jsx)("strong", { children: "150" }), /* @__PURE__ */ (0, T.jsx)("span", { children: "créditos de IA por ciclo" })]
+									}),
+									"\n",
+									/* @__PURE__ */ (0, T.jsxs)("ul", {
+										className: "home-plan-benefits",
+										children: [
+											"\n",
+											/* @__PURE__ */ (0, T.jsxs)("li", { children: [/* @__PURE__ */ (0, T.jsx)("svg", {
+												className: "ui-icon",
+												"aria-hidden": "true",
+												children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-check" })
+											}), "Todo lo incluido en Gratuito"] }),
+											"\n",
+											/* @__PURE__ */ (0, T.jsxs)("li", { children: [/* @__PURE__ */ (0, T.jsx)("svg", {
+												className: "ui-icon",
+												"aria-hidden": "true",
+												children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-check" })
+											}), "Archivos y calidad equilibrada"] }),
+											"\n",
+											/* @__PURE__ */ (0, T.jsxs)("li", { children: [/* @__PURE__ */ (0, T.jsx)("svg", {
+												className: "ui-icon",
+												"aria-hidden": "true",
+												children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-check" })
+											}), "Plantillas personalizadas"] }),
+											"\n"
+										]
+									}),
+									"\n",
+									/* @__PURE__ */ (0, T.jsx)("span", {
+										className: "home-plan-status",
+										children: "En desarrollo"
+									}),
+									"\n"
+								]
+							}),
+							"\n",
+							/* @__PURE__ */ (0, T.jsxs)("article", {
+								className: "home-plan-card",
+								"data-plan-code": "pro",
+								children: [
+									"\n",
+									/* @__PURE__ */ (0, T.jsxs)("div", {
+										className: "home-plan-card-heading",
+										children: [
+											"\n",
+											/* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsx)("span", {
+												className: "home-plan-kicker",
+												children: "Máxima capacidad"
+											}), /* @__PURE__ */ (0, T.jsx)("h3", { children: "Docente Pro" })] }),
+											"\n",
+											/* @__PURE__ */ (0, T.jsx)("span", {
+												className: "home-plan-current-badge",
+												hidden: !0,
+												children: "Tu plan actual"
+											}),
+											"\n"
+										]
+									}),
+									"\n",
+									/* @__PURE__ */ (0, T.jsx)("p", {
+										className: "home-plan-description",
+										children: "Para un uso intensivo y las capacidades más avanzadas."
+									}),
+									"\n",
+									/* @__PURE__ */ (0, T.jsxs)("p", {
+										className: "home-plan-credits",
+										children: [/* @__PURE__ */ (0, T.jsx)("strong", { children: "400" }), /* @__PURE__ */ (0, T.jsx)("span", { children: "créditos de IA por ciclo" })]
+									}),
+									"\n",
+									/* @__PURE__ */ (0, T.jsxs)("ul", {
+										className: "home-plan-benefits",
+										children: [
+											"\n",
+											/* @__PURE__ */ (0, T.jsxs)("li", { children: [/* @__PURE__ */ (0, T.jsx)("svg", {
+												className: "ui-icon",
+												"aria-hidden": "true",
+												children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-check" })
+											}), "Todo lo incluido en Plus"] }),
+											"\n",
+											/* @__PURE__ */ (0, T.jsxs)("li", { children: [/* @__PURE__ */ (0, T.jsx)("svg", {
+												className: "ui-icon",
+												"aria-hidden": "true",
+												children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-check" })
+											}), "Calidad máxima de IA"] }),
+											"\n",
+											/* @__PURE__ */ (0, T.jsxs)("li", { children: [/* @__PURE__ */ (0, T.jsx)("svg", {
+												className: "ui-icon",
+												"aria-hidden": "true",
+												children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-check" })
+											}), "Acceso previsto a planificación avanzada"] }),
+											"\n"
+										]
+									}),
+									"\n",
+									/* @__PURE__ */ (0, T.jsx)("span", {
+										className: "home-plan-status",
+										children: "En desarrollo"
+									}),
+									"\n"
+								]
+							}),
+							"\n"
+						]
+					}),
+					"\n",
+					/* @__PURE__ */ (0, T.jsxs)("footer", {
+						className: "home-plans-footer",
+						children: [
+							"\n",
+							/* @__PURE__ */ (0, T.jsx)("svg", {
+								className: "ui-icon",
+								"aria-hidden": "true",
+								children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-shield" })
+							}),
+							"\n",
+							/* @__PURE__ */ (0, T.jsxs)("p", { children: [/* @__PURE__ */ (0, T.jsx)("strong", { children: "Vista informativa." }), " No se realizará ningún cobro ni cambio de plan desde esta pantalla."] }),
+							"\n"
+						]
+					}),
+					"\n"
+				]
+			}),
+			"\n"
+		]
+	})] });
+}
+// react-ui/src/surfaces/PlanningHost.tsx
+function pc() {
+	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [
+		" ",
+		/* @__PURE__ */ (0, T.jsx)("dialog", {
+			id: "planning-dialog",
+			className: "planning-dialog",
+			"aria-labelledby": "planning-title"
 		}),
 		"\n"
 	] });
 }
-// react-ui/src/surfaces/Home.tsx
-function Os() {
-	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [/* @__PURE__ */ (0, T.jsxs)("div", {
-		id: "home-view",
-		className: "home-view hidden",
+// react-ui/src/surfaces/SessionToolbar.tsx
+function V({ name: e }) {
+	return /* @__PURE__ */ (0, T.jsx)("svg", {
+		className: "ui-icon",
+		"aria-hidden": "true",
+		children: /* @__PURE__ */ (0, T.jsx)("use", { href: `#icon-${e}` })
+	});
+}
+function mc({ label: e, children: t }) {
+	return /* @__PURE__ */ (0, T.jsxs)("details", {
+		className: "command-menu toolbar-menu",
+		children: [/* @__PURE__ */ (0, T.jsxs)("summary", {
+			className: "btn btn-ghost toolbar-btn",
+			children: [e, /* @__PURE__ */ (0, T.jsx)(bi, {
+				className: "command-menu-chevron",
+				size: 14,
+				"aria-hidden": "true"
+			})]
+		}), /* @__PURE__ */ (0, T.jsx)("div", {
+			className: "command-menu-panel",
+			role: "group",
+			"aria-label": e,
+			children: t
+		})]
+	});
+}
+var hc = [
+	{
+		id: "left",
+		label: "Alinear a la izquierda",
+		Icon: Wa
+	},
+	{
+		id: "center",
+		label: "Centrar",
+		Icon: Ra
+	},
+	{
+		id: "right",
+		label: "Alinear a la derecha",
+		Icon: Ba
+	},
+	{
+		id: "justify",
+		label: "Justificar",
+		Icon: Ha
+	}
+];
+function gc() {
+	return /* @__PURE__ */ (0, T.jsxs)("div", {
+		className: "preview-toolbar no-print",
+		"aria-label": "Herramientas del documento",
+		role: "group",
 		children: [
-			/* @__PURE__ */ (0, T.jsxs)("header", {
-				className: "home-header",
+			/* @__PURE__ */ (0, T.jsxs)("div", {
+				className: "toolbar-group toolbar-format",
+				role: "group",
+				"aria-label": "Historial y formato de texto",
 				children: [
-					/* @__PURE__ */ (0, T.jsxs)("button", {
+					/* @__PURE__ */ (0, T.jsx)("button", {
 						type: "button",
-						className: "home-brand",
-						"data-action": "view-home",
-						"aria-label": "Ir a Mi espacio",
-						children: [/* @__PURE__ */ (0, T.jsx)("span", {
-							className: "home-brand-mark",
-							children: /* @__PURE__ */ (0, T.jsx)("img", {
-								src: "assets/favicon.svg",
-								alt: "",
-								"aria-hidden": "true"
-							})
-						}), /* @__PURE__ */ (0, T.jsxs)("span", { children: [/* @__PURE__ */ (0, T.jsx)("strong", { children: "Mi espacio" }), /* @__PURE__ */ (0, T.jsx)("small", { children: "Todo listo para tu próxima clase" })] })]
+						id: "btn-format-undo",
+						className: "btn btn-ghost toolbar-btn",
+						title: "Deshacer (Ctrl+Z)",
+						"aria-label": "Deshacer",
+						children: /* @__PURE__ */ (0, T.jsx)(V, { name: "undo" })
 					}),
-					/* @__PURE__ */ (0, T.jsxs)("nav", {
-						className: "home-nav",
-						"aria-label": "Navegación del espacio",
-						children: [/* @__PURE__ */ (0, T.jsx)("a", {
-							href: "#/home",
-							className: "home-nav-link active",
-							children: "Mi espacio"
-						}), /* @__PURE__ */ (0, T.jsx)("a", {
-							href: "#/sessions",
-							className: "home-nav-link",
-							children: "Mis sesiones"
-						})]
+					/* @__PURE__ */ (0, T.jsx)("button", {
+						type: "button",
+						id: "btn-format-redo",
+						className: "btn btn-ghost toolbar-btn",
+						title: "Rehacer (Ctrl+Y)",
+						"aria-label": "Rehacer",
+						children: /* @__PURE__ */ (0, T.jsx)(V, { name: "redo" })
+					}),
+					/* @__PURE__ */ (0, T.jsx)("button", {
+						type: "button",
+						id: "btn-format-bold",
+						className: "btn btn-ghost toolbar-btn",
+						title: "Negrita (Ctrl+B)",
+						"aria-label": "Negrita",
+						"aria-pressed": "false",
+						children: "B"
+					}),
+					/* @__PURE__ */ (0, T.jsx)("button", {
+						type: "button",
+						id: "btn-format-italic",
+						className: "btn btn-ghost toolbar-btn",
+						title: "Cursiva (Ctrl+I)",
+						"aria-label": "Cursiva",
+						"aria-pressed": "false",
+						children: "I"
+					}),
+					/* @__PURE__ */ (0, T.jsx)("button", {
+						type: "button",
+						id: "btn-format-underline",
+						className: "btn btn-ghost toolbar-btn",
+						title: "Subrayado (Ctrl+U)",
+						"aria-label": "Subrayado",
+						"aria-pressed": "false",
+						children: "U"
+					}),
+					/* @__PURE__ */ (0, T.jsxs)(mc, {
+						label: "Formato",
+						children: [
+							/* @__PURE__ */ (0, T.jsxs)("div", {
+								className: "toolbar-options",
+								children: [
+									/* @__PURE__ */ (0, T.jsx)("p", {
+										className: "command-menu-heading",
+										children: "Listas"
+									}),
+									/* @__PURE__ */ (0, T.jsxs)("button", {
+										type: "button",
+										id: "btn-format-list-bullet",
+										className: "btn btn-ghost",
+										children: [/* @__PURE__ */ (0, T.jsx)(V, { name: "list" }), " Lista de viñetas"]
+									}),
+									/* @__PURE__ */ (0, T.jsxs)("button", {
+										type: "button",
+										id: "btn-format-list-number",
+										className: "btn btn-ghost",
+										children: [/* @__PURE__ */ (0, T.jsx)(Qi, {
+											size: 17,
+											"aria-hidden": "true"
+										}), " Lista numerada"]
+									})
+								]
+							}),
+							/* @__PURE__ */ (0, T.jsxs)("div", {
+								className: "toolbar-options",
+								children: [/* @__PURE__ */ (0, T.jsx)("p", {
+									className: "command-menu-heading",
+									children: "Alineación"
+								}), hc.map(({ id: e, label: t, Icon: n }) => /* @__PURE__ */ (0, T.jsxs)("button", {
+									type: "button",
+									id: `btn-format-align-${e}`,
+									className: "btn btn-ghost",
+									children: [
+										/* @__PURE__ */ (0, T.jsx)(n, {
+											size: 17,
+											"aria-hidden": "true"
+										}),
+										" ",
+										t
+									]
+								}, e))]
+							}),
+							/* @__PURE__ */ (0, T.jsxs)("div", {
+								className: "toolbar-options",
+								children: [
+									/* @__PURE__ */ (0, T.jsxs)("label", {
+										className: "toolbar-color-row",
+										htmlFor: "btn-format-forecolor",
+										children: ["Color de letra", /* @__PURE__ */ (0, T.jsx)("input", {
+											type: "color",
+											id: "btn-format-forecolor",
+											defaultValue: "#000000",
+											"aria-label": "Color de letra"
+										})]
+									}),
+									/* @__PURE__ */ (0, T.jsxs)("label", {
+										className: "toolbar-color-row",
+										htmlFor: "btn-format-backcolor",
+										children: ["Resaltado", /* @__PURE__ */ (0, T.jsx)("input", {
+											type: "color",
+											id: "btn-format-backcolor",
+											defaultValue: "#ffff00",
+											"aria-label": "Color de resaltado"
+										})]
+									}),
+									/* @__PURE__ */ (0, T.jsxs)("button", {
+										type: "button",
+										id: "btn-clean-format",
+										className: "btn btn-ghost",
+										children: [/* @__PURE__ */ (0, T.jsx)(V, { name: "clean" }), " Limpiar formato"]
+									})
+								]
+							})
+						]
+					})
+				]
+			}),
+			/* @__PURE__ */ (0, T.jsx)("div", {
+				className: "toolbar-group",
+				role: "group",
+				"aria-label": "Diseño de página",
+				children: /* @__PURE__ */ (0, T.jsxs)("button", {
+					type: "button",
+					className: "btn btn-ghost toolbar-btn",
+					id: "btn-design-a4",
+					popoverTarget: "design-a4-popover",
+					children: [/* @__PURE__ */ (0, T.jsx)(V, { name: "sliders" }), " Diseño A4"]
+				})
+			}),
+			/* @__PURE__ */ (0, T.jsx)("div", {
+				className: "toolbar-group",
+				role: "group",
+				"aria-label": "Herramientas de tabla",
+				children: /* @__PURE__ */ (0, T.jsxs)(mc, {
+					label: "Tabla",
+					children: [/* @__PURE__ */ (0, T.jsxs)("button", {
+						type: "button",
+						id: "btn-table-row-insert",
+						className: "btn btn-ghost",
+						"aria-label": "Insertar fila debajo",
+						children: [/* @__PURE__ */ (0, T.jsx)(V, { name: "plus" }), " Insertar fila debajo"]
+					}), /* @__PURE__ */ (0, T.jsxs)("button", {
+						type: "button",
+						id: "btn-table-row-delete",
+						className: "btn btn-ghost command-destructive",
+						"aria-label": "Eliminar fila actual",
+						children: [/* @__PURE__ */ (0, T.jsx)(V, { name: "minus" }), " Eliminar fila actual"]
+					})]
+				})
+			}),
+			/* @__PURE__ */ (0, T.jsx)("div", {
+				className: "toolbar-group toolbar-ai",
+				role: "group",
+				"aria-label": "Copiloto IA",
+				children: /* @__PURE__ */ (0, T.jsxs)(mc, {
+					label: "Copiloto IA",
+					children: [
+						/* @__PURE__ */ (0, T.jsxs)("button", {
+							type: "button",
+							id: "btn-ai-rubrica",
+							className: "btn btn-ghost",
+							children: [/* @__PURE__ */ (0, T.jsx)(V, { name: "target" }), " Crear rúbrica"]
+						}),
+						/* @__PURE__ */ (0, T.jsxs)("button", {
+							type: "button",
+							id: "btn-ai-improve-text",
+							className: "btn btn-ghost",
+							children: [/* @__PURE__ */ (0, T.jsx)(V, { name: "edit" }), " Mejorar redacción"]
+						}),
+						/* @__PURE__ */ (0, T.jsxs)("button", {
+							type: "button",
+							id: "btn-toolbar-ficha-prompt",
+							className: "btn btn-ghost",
+							children: [/* @__PURE__ */ (0, T.jsx)(V, { name: "file" }), " Preparar ficha con IA"]
+						})
+					]
+				})
+			})
+		]
+	});
+}
+// react-ui/src/surfaces/EditorHeader.tsx
+function _c() {
+	return /* @__PURE__ */ (0, T.jsxs)("header", {
+		className: "app-header editor-header",
+		children: [
+			/* @__PURE__ */ (0, T.jsxs)("div", {
+				className: "editor-context",
+				children: [
+					/* @__PURE__ */ (0, T.jsx)("button", {
+						id: "btn-home-nav",
+						type: "button",
+						className: "btn btn-ghost",
+						"data-action": "view-home",
+						hidden: !0,
+						title: "Mi espacio",
+						"aria-label": "Volver a Mi espacio",
+						children: /* @__PURE__ */ (0, T.jsx)(ii, {
+							size: 18,
+							"aria-hidden": "true"
+						})
+					}),
+					/* @__PURE__ */ (0, T.jsx)("button", {
+						type: "button",
+						className: "btn btn-ghost editor-home-brand",
+						"data-action": "view-landing",
+						"aria-label": "Volver a la portada",
+						children: /* @__PURE__ */ (0, T.jsx)("img", {
+							src: "assets/favicon.svg",
+							alt: "",
+							width: "26",
+							height: "26"
+						})
+					}),
+					/* @__PURE__ */ (0, T.jsx)("h1", {
+						id: "session-context-title",
+						className: "header-context-title",
+						children: "Nueva sesión"
 					}),
 					/* @__PURE__ */ (0, T.jsxs)("div", {
-						className: "home-account",
-						children: [
-							/* @__PURE__ */ (0, T.jsxs)("a", {
-								className: "home-support",
-								href: "mailto:pabloclsa87@gmail.com",
-								"aria-label": "Contactar con soporte",
-								children: [/* @__PURE__ */ (0, T.jsx)(wi, { size: 18 }), /* @__PURE__ */ (0, T.jsx)("span", { children: "Soporte" })]
-							}),
-							/* @__PURE__ */ (0, T.jsxs)("label", {
-								className: "theme-picker",
-								title: "Tema de la aplicación",
-								children: [
-									/* @__PURE__ */ (0, T.jsx)(Ji, {
-										size: 16,
-										"aria-hidden": "true"
-									}),
-									/* @__PURE__ */ (0, T.jsx)("span", {
-										className: "sr-only",
-										children: "Tema de la aplicación"
-									}),
-									/* @__PURE__ */ (0, T.jsxs)("select", {
-										"data-theme-selector": "",
+						className: "save-indicator",
+						id: "save-indicator",
+						role: "status",
+						"aria-live": "polite",
+						children: [/* @__PURE__ */ (0, T.jsx)("span", { className: "save-dot" }), /* @__PURE__ */ (0, T.jsx)("span", {
+							className: "save-text",
+							children: "Sin cambios"
+						})]
+					})
+				]
+			}),
+			/* @__PURE__ */ (0, T.jsxs)("div", {
+				className: "editor-mode-switch",
+				role: "group",
+				"aria-label": "Modo del documento",
+				children: [/* @__PURE__ */ (0, T.jsxs)("button", {
+					type: "button",
+					id: "btn-toggle-edit",
+					className: "btn btn-ghost",
+					"aria-pressed": "true",
+					children: [/* @__PURE__ */ (0, T.jsx)(V, { name: "edit" }), " Editar"]
+				}), /* @__PURE__ */ (0, T.jsxs)("button", {
+					type: "button",
+					id: "btn-preview",
+					className: "btn btn-ghost",
+					"aria-pressed": "false",
+					children: [/* @__PURE__ */ (0, T.jsx)(V, { name: "eye" }), " Vista previa"]
+				})]
+			}),
+			/* @__PURE__ */ (0, T.jsxs)("nav", {
+				className: "editor-commands",
+				"aria-label": "Acciones de sesión",
+				children: [
+					/* @__PURE__ */ (0, T.jsxs)("details", {
+						id: "file-command-menu",
+						className: "command-menu",
+						children: [/* @__PURE__ */ (0, T.jsxs)("summary", {
+							className: "btn btn-ghost",
+							children: ["Archivo", /* @__PURE__ */ (0, T.jsx)(V, { name: "chevron-down" })]
+						}), /* @__PURE__ */ (0, T.jsxs)("div", {
+							className: "command-menu-panel",
+							role: "group",
+							"aria-label": "Archivo",
+							children: [
+								/* @__PURE__ */ (0, T.jsxs)("button", {
+									type: "button",
+									id: "btn-save",
+									className: "btn btn-ghost",
+									children: [/* @__PURE__ */ (0, T.jsx)(V, { name: "save" }), " Guardar"]
+								}),
+								/* @__PURE__ */ (0, T.jsxs)("button", {
+									type: "button",
+									id: "btn-save-as",
+									className: "btn btn-ghost",
+									children: [/* @__PURE__ */ (0, T.jsx)(V, { name: "save" }), " Guardar como…"]
+								}),
+								/* @__PURE__ */ (0, T.jsxs)("button", {
+									type: "button",
+									id: "btn-load",
+									className: "btn btn-ghost",
+									children: [/* @__PURE__ */ (0, T.jsx)(V, { name: "folder" }), " Cargar sesión"]
+								}),
+								/* @__PURE__ */ (0, T.jsxs)("button", {
+									type: "button",
+									id: "btn-import-json",
+									className: "btn btn-ghost",
+									children: [/* @__PURE__ */ (0, T.jsx)(V, { name: "upload" }), " Importar JSON"]
+								}),
+								/* @__PURE__ */ (0, T.jsx)("input", {
+									type: "file",
+									id: "input-import-file",
+									className: "hidden",
+									accept: ".json"
+								}),
+								/* @__PURE__ */ (0, T.jsx)("span", {
+									className: "command-menu-separator",
+									"aria-hidden": "true"
+								}),
+								/* @__PURE__ */ (0, T.jsx)("button", {
+									type: "button",
+									id: "btn-new",
+									className: "btn btn-ghost command-destructive",
+									children: "Limpiar formulario"
+								}),
+								/* @__PURE__ */ (0, T.jsx)("button", {
+									type: "button",
+									id: "btn-close-session",
+									className: "btn btn-ghost command-destructive",
+									children: "Cerrar y crear nueva sesión"
+								})
+							]
+						})]
+					}),
+					/* @__PURE__ */ (0, T.jsxs)("details", {
+						id: "export-command-menu",
+						className: "command-menu",
+						children: [/* @__PURE__ */ (0, T.jsxs)("summary", {
+							className: "btn btn-primary",
+							children: [
+								/* @__PURE__ */ (0, T.jsx)(V, { name: "download" }),
+								" Exportar",
+								/* @__PURE__ */ (0, T.jsx)(V, { name: "chevron-down" })
+							]
+						}), /* @__PURE__ */ (0, T.jsxs)("div", {
+							className: "command-menu-panel",
+							role: "group",
+							"aria-label": "Exportar sesión",
+							children: [
+								/* @__PURE__ */ (0, T.jsxs)("button", {
+									type: "button",
+									id: "btn-export-word",
+									className: "btn btn-word",
+									children: [/* @__PURE__ */ (0, T.jsx)(V, { name: "file" }), /* @__PURE__ */ (0, T.jsx)("span", {
+										className: "btn-label",
+										children: "Word (.docx)"
+									})]
+								}),
+								/* @__PURE__ */ (0, T.jsx)("p", {
+									id: "editor-engine-status",
+									className: "command-menu-heading",
+									role: "status",
+									children: "Comprobando motor local…"
+								}),
+								/* @__PURE__ */ (0, T.jsxs)("a", {
+									id: "btn-download-engine",
+									className: "btn btn-ghost",
+									href: "descargas_landing.html",
+									children: [/* @__PURE__ */ (0, T.jsx)(V, { name: "download" }), /* @__PURE__ */ (0, T.jsx)("span", {
+										className: "btn-label",
+										children: "Descargar motor local"
+									})]
+								}),
+								/* @__PURE__ */ (0, T.jsx)("span", {
+									className: "command-menu-separator",
+									"aria-hidden": "true"
+								}),
+								/* @__PURE__ */ (0, T.jsxs)("button", {
+									type: "button",
+									id: "btn-export-pdf",
+									className: "btn btn-pdf",
+									children: [/* @__PURE__ */ (0, T.jsx)(V, { name: "file" }), /* @__PURE__ */ (0, T.jsx)("span", {
+										className: "btn-label",
+										children: "PDF (A4)"
+									})]
+								}),
+								/* @__PURE__ */ (0, T.jsxs)("button", {
+									type: "button",
+									id: "btn-export-json",
+									className: "btn btn-ghost",
+									children: [/* @__PURE__ */ (0, T.jsx)(V, { name: "download" }), /* @__PURE__ */ (0, T.jsx)("span", {
+										className: "btn-label",
+										children: "Respaldo JSON"
+									})]
+								})
+							]
+						})]
+					}),
+					/* @__PURE__ */ (0, T.jsxs)("button", {
+						type: "button",
+						id: "ai-credit-indicator",
+						className: "btn btn-ghost ai-credit-indicator",
+						"data-action": "open-plans",
+						role: "status",
+						hidden: !0,
+						title: "Ver créditos de IA y planes",
+						children: [/* @__PURE__ */ (0, T.jsx)(V, { name: "sparkles" }), /* @__PURE__ */ (0, T.jsx)("span", {
+							id: "ai-credit-indicator-text",
+							children: "-- créditos"
+						})]
+					}),
+					/* @__PURE__ */ (0, T.jsxs)("details", {
+						className: "command-menu editor-account-menu",
+						children: [/* @__PURE__ */ (0, T.jsxs)("summary", {
+							className: "btn btn-ghost",
+							"aria-label": "Cuenta y tema",
+							children: [/* @__PURE__ */ (0, T.jsx)(V, { name: "user" }), /* @__PURE__ */ (0, T.jsx)(V, { name: "chevron-down" })]
+						}), /* @__PURE__ */ (0, T.jsxs)("div", {
+							className: "command-menu-panel",
+							role: "group",
+							"aria-label": "Cuenta y tema",
+							children: [
+								/* @__PURE__ */ (0, T.jsxs)("div", {
+									id: "header-user-badge",
+									className: "header-user-badge",
+									"aria-label": "Perfil y créditos del docente",
+									hidden: !0,
+									children: [/* @__PURE__ */ (0, T.jsx)("div", {
+										className: "user-avatar-badge",
+										id: "header-user-avatar",
+										"aria-hidden": "true",
+										children: "--"
+									}), /* @__PURE__ */ (0, T.jsxs)("div", {
+										className: "user-details-col",
+										children: [
+											/* @__PURE__ */ (0, T.jsx)("strong", {
+												className: "user-display-name",
+												id: "header-user-name",
+												children: "Docente"
+											}),
+											/* @__PURE__ */ (0, T.jsx)("span", {
+												className: "user-plan-tag",
+												id: "header-user-plan",
+												children: "Plan docente"
+											}),
+											/* @__PURE__ */ (0, T.jsx)("span", {
+												className: "user-credits-text",
+												id: "header-user-credits",
+												children: "-- créditos IA"
+											})
+										]
+									})]
+								}),
+								/* @__PURE__ */ (0, T.jsxs)("button", {
+									type: "button",
+									id: "btn-editor-profile",
+									className: "btn btn-ghost",
+									"data-action": "open-profile",
+									hidden: !0,
+									children: [/* @__PURE__ */ (0, T.jsx)(V, { name: "user" }), " Mi perfil"]
+								}),
+								/* @__PURE__ */ (0, T.jsxs)("button", {
+									type: "button",
+									id: "btn-editor-plans",
+									className: "btn btn-ghost",
+									"data-action": "open-plans",
+									hidden: !0,
+									children: [/* @__PURE__ */ (0, T.jsx)(V, { name: "sparkles" }), " Ver planes"]
+								}),
+								/* @__PURE__ */ (0, T.jsxs)("label", {
+									className: "theme-picker",
+									htmlFor: "theme-preference",
+									children: [/* @__PURE__ */ (0, T.jsx)("span", { children: "Apariencia" }), /* @__PURE__ */ (0, T.jsxs)("select", {
+										id: "theme-preference",
 										"aria-label": "Tema de la aplicación",
 										children: [
 											/* @__PURE__ */ (0, T.jsx)("option", {
@@ -16910,718 +17436,38 @@ function Os() {
 												children: "Oscuro"
 											})
 										]
-									})
-								]
-							}),
-							/* @__PURE__ */ (0, T.jsxs)("div", {
-								className: "home-account-copy",
-								children: [/* @__PURE__ */ (0, T.jsx)("strong", {
-									id: "home-account-name",
-									children: "Docente"
-								}), /* @__PURE__ */ (0, T.jsx)("span", {
-									id: "home-account-plan",
-									children: "Plan docente"
-								})]
-							}),
-							/* @__PURE__ */ (0, T.jsx)("span", {
-								id: "home-account-avatar",
-								className: "home-account-avatar",
-								"aria-hidden": "true",
-								children: "D"
-							}),
-							/* @__PURE__ */ (0, T.jsxs)("button", {
-								type: "button",
-								id: "home-logout",
-								className: "btn btn-ghost btn-sm",
-								"aria-label": "Cerrar sesión",
-								children: [/* @__PURE__ */ (0, T.jsx)(Wi, { size: 17 }), /* @__PURE__ */ (0, T.jsx)("span", { children: "Salir" })]
-							})
-						]
-					})
-				]
-			}),
-			/* @__PURE__ */ (0, T.jsxs)("main", {
-				className: "home-main",
-				id: "home-main",
-				children: [
-					/* @__PURE__ */ (0, T.jsxs)("section", {
-						className: "home-welcome",
-						"aria-labelledby": "home-welcome-title",
-						children: [/* @__PURE__ */ (0, T.jsxs)("div", {
-							className: "home-welcome-copy",
-							children: [
-								/* @__PURE__ */ (0, T.jsxs)("span", {
-									className: "home-eyebrow",
-									children: [/* @__PURE__ */ (0, T.jsx)("span", { className: "home-live-dot" }), "TU CENTRO DE PLANIFICACIÓN"]
-								}),
-								/* @__PURE__ */ (0, T.jsx)("h1", {
-									id: "home-welcome-title",
-									children: "Bienvenido a tu espacio docente"
-								}),
-								/* @__PURE__ */ (0, T.jsxs)("p", { children: [
-									"Una idea para tu aula. Un espacio para darle forma.",
-									/* @__PURE__ */ (0, T.jsx)("br", {}),
-									"Crea, organiza y continúa tus próximas clases."
-								] }),
-								/* @__PURE__ */ (0, T.jsxs)("div", {
-									className: "home-primary-actions",
-									children: [/* @__PURE__ */ (0, T.jsxs)("button", {
-										type: "button",
-										className: "btn btn-primary home-primary-button",
-										"data-home-action": "new-session",
-										children: [
-											/* @__PURE__ */ (0, T.jsx)(ca, { size: 19 }),
-											"Crear nueva sesión",
-											/* @__PURE__ */ (0, T.jsx)(ci, { size: 17 })
-										]
-									}), /* @__PURE__ */ (0, T.jsxs)("button", {
-										type: "button",
-										id: "home-continue-session",
-										className: "btn btn-ghost home-secondary-button hidden",
-										"data-home-action": "continue-session",
-										children: [
-											/* @__PURE__ */ (0, T.jsx)(fi, { size: 17 }),
-											"Continuar último borrador",
-											/* @__PURE__ */ (0, T.jsx)(oi, { size: 16 })
-										]
 									})]
 								}),
-								/* @__PURE__ */ (0, T.jsxs)("span", {
-									className: "home-welcome-note",
-									children: [/* @__PURE__ */ (0, T.jsx)(gi, { size: 14 }), "Tus ideas, tus decisiones. La IA te acompaña."]
-								})
-							]
-						}), /* @__PURE__ */ (0, T.jsxs)("aside", {
-							className: "home-guide",
-							"aria-label": "Guía para comenzar",
-							children: [
-								/* @__PURE__ */ (0, T.jsxs)("div", {
-									className: "home-guide-art",
-									"aria-hidden": "true",
-									children: [
-										/* @__PURE__ */ (0, T.jsx)("span", { className: "home-orbit orbit-one" }),
-										/* @__PURE__ */ (0, T.jsx)("span", { className: "home-orbit orbit-two" }),
-										/* @__PURE__ */ (0, T.jsx)("span", {
-											className: "home-guide-spark",
-											children: /* @__PURE__ */ (0, T.jsx)(Oa, { size: 32 })
-										}),
-										/* @__PURE__ */ (0, T.jsx)("span", {
-											className: "home-orbit-star",
-											children: /* @__PURE__ */ (0, T.jsx)(ma, { size: 18 })
-										})
-									]
+								/* @__PURE__ */ (0, T.jsxs)("a", {
+									href: "mailto:pabloclsa87@gmail.com",
+									className: "btn btn-ghost",
+									children: [/* @__PURE__ */ (0, T.jsx)(V, { name: "mail" }), " Soporte"]
 								}),
-								/* @__PURE__ */ (0, T.jsxs)("div", {
-									className: "home-guide-heading",
-									children: [/* @__PURE__ */ (0, T.jsx)("span", {
-										className: "home-guide-icon",
-										children: /* @__PURE__ */ (0, T.jsx)(ma, { size: 18 })
-									}), /* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsx)("span", { children: "DE LA IDEA AL AULA" }), /* @__PURE__ */ (0, T.jsx)("strong", { children: "Tu próxima clase, paso a paso" })] })]
-								}),
-								/* @__PURE__ */ (0, T.jsxs)("ol", {
-									className: "home-guide-steps",
-									children: [
-										/* @__PURE__ */ (0, T.jsxs)("li", { children: [/* @__PURE__ */ (0, T.jsx)("span", { children: "1" }), /* @__PURE__ */ (0, T.jsxs)("p", { children: [/* @__PURE__ */ (0, T.jsx)("strong", { children: "Completa los datos" }), "Indica nivel, área y propósito."] })] }),
-										/* @__PURE__ */ (0, T.jsxs)("li", { children: [/* @__PURE__ */ (0, T.jsx)("span", { children: "2" }), /* @__PURE__ */ (0, T.jsxs)("p", { children: [/* @__PURE__ */ (0, T.jsx)("strong", { children: "Genera con IA" }), "Obtén una propuesta alineada al CNEB."] })] }),
-										/* @__PURE__ */ (0, T.jsxs)("li", { children: [/* @__PURE__ */ (0, T.jsx)("span", { children: "3" }), /* @__PURE__ */ (0, T.jsxs)("p", { children: [/* @__PURE__ */ (0, T.jsx)("strong", { children: "Revisa y exporta" }), "Edita libremente y descarga tu documento."] })] })
-									]
+								/* @__PURE__ */ (0, T.jsx)("div", {
+									id: "auth-header-container",
+									className: "auth-header-container",
+									children: /* @__PURE__ */ (0, T.jsx)(Js, {})
 								})
 							]
 						})]
 					}),
-					/* @__PURE__ */ (0, T.jsxs)("section", {
-						className: "home-summary",
-						"aria-label": "Resumen de la cuenta",
-						children: [
-							/* @__PURE__ */ (0, T.jsxs)("article", {
-								className: "home-summary-card",
-								children: [
-									/* @__PURE__ */ (0, T.jsx)("span", {
-										className: "home-summary-icon",
-										children: /* @__PURE__ */ (0, T.jsx)(Oi, { size: 21 })
-									}),
-									/* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsx)("strong", {
-										id: "home-session-count",
-										children: "0"
-									}), /* @__PURE__ */ (0, T.jsx)("span", { children: "Sesiones guardadas" })] }),
-									/* @__PURE__ */ (0, T.jsx)("span", {
-										className: "home-stat-caption",
-										children: "Tu trabajo, a mano"
-									})
-								]
-							}),
-							/* @__PURE__ */ (0, T.jsxs)("article", {
-								className: "home-summary-card",
-								children: [
-									/* @__PURE__ */ (0, T.jsx)("span", {
-										className: "home-summary-icon accent-purple",
-										children: /* @__PURE__ */ (0, T.jsx)(ma, { size: 21 })
-									}),
-									/* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsx)("strong", {
-										id: "home-credit-count",
-										children: "--"
-									}), /* @__PURE__ */ (0, T.jsx)("span", { children: "Créditos de IA" })] }),
-									/* @__PURE__ */ (0, T.jsx)("span", {
-										className: "home-stat-caption",
-										children: "Para tus próximas ideas"
-									})
-								]
-							}),
-							/* @__PURE__ */ (0, T.jsxs)("article", {
-								className: "home-summary-card home-plan-summary",
-								children: [
-									/* @__PURE__ */ (0, T.jsx)("span", {
-										className: "home-summary-icon accent-green",
-										children: /* @__PURE__ */ (0, T.jsx)(P, { size: 21 })
-									}),
-									/* @__PURE__ */ (0, T.jsxs)("div", {
-										className: "home-plan-summary-copy",
-										children: [/* @__PURE__ */ (0, T.jsx)("strong", {
-											id: "home-plan-name",
-											children: "Docente"
-										}), /* @__PURE__ */ (0, T.jsx)("span", { children: "Plan actual" })]
-									}),
-									/* @__PURE__ */ (0, T.jsxs)("button", {
-										type: "button",
-										className: "home-plan-link",
-										"data-home-action": "view-plans",
-										children: ["Ver planes", /* @__PURE__ */ (0, T.jsx)(oi, { size: 15 })]
-									})
-								]
-							})
-						]
-					}),
-					/* @__PURE__ */ (0, T.jsxs)("section", {
-						className: "home-section",
-						"aria-labelledby": "home-tools-title",
-						children: [
-							"\n",
-							/* @__PURE__ */ (0, T.jsxs)("div", {
-								className: "home-section-heading",
-								children: [
-									"\n",
-									/* @__PURE__ */ (0, T.jsxs)("div", { children: [
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("span", {
-											className: "home-eyebrow",
-											children: "Herramientas"
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("h2", {
-											id: "home-tools-title",
-											children: "¿Qué deseas preparar?"
-										}),
-										"\n"
-									] }),
-									"\n"
-								]
-							}),
-							"\n",
-							/* @__PURE__ */ (0, T.jsxs)("div", {
-								className: "home-tool-grid",
-								children: [
-									"\n",
-									/* @__PURE__ */ (0, T.jsxs)("article", {
-										className: "home-tool-card home-tool-card-active",
-										children: [
-											"\n",
-											/* @__PURE__ */ (0, T.jsx)("span", {
-												className: "home-tool-icon",
-												children: /* @__PURE__ */ (0, T.jsx)("svg", {
-													className: "ui-icon",
-													"aria-hidden": "true",
-													children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-file" })
-												})
-											}),
-											"\n",
-											/* @__PURE__ */ (0, T.jsxs)("div", {
-												className: "home-tool-copy",
-												children: [
-													"\n",
-													/* @__PURE__ */ (0, T.jsx)("span", {
-														className: "home-tool-status",
-														children: "Disponible"
-													}),
-													"\n",
-													/* @__PURE__ */ (0, T.jsx)("h3", { children: "Sesión individual" }),
-													"\n",
-													/* @__PURE__ */ (0, T.jsx)("p", { children: "Diseña, genera y exporta sesiones alineadas al CNEB para Inicial, Primaria y Secundaria." }),
-													"\n"
-												]
-											}),
-											"\n",
-											/* @__PURE__ */ (0, T.jsxs)("button", {
-												type: "button",
-												className: "home-tool-action",
-												"data-home-action": "new-session",
-												children: [
-													"\n                            Crear sesión ",
-													/* @__PURE__ */ (0, T.jsx)("svg", {
-														className: "ui-icon",
-														"aria-hidden": "true",
-														children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-arrow-right" })
-													}),
-													"\n"
-												]
-											}),
-											"\n"
-										]
-									}),
-									"\n",
-									/* @__PURE__ */ (0, T.jsxs)("article", {
-										className: "home-tool-card home-tool-card-active",
-										"aria-label": "Planificación articulada",
-										children: [
-											"\n",
-											/* @__PURE__ */ (0, T.jsx)("span", {
-												className: "home-tool-icon",
-												children: /* @__PURE__ */ (0, T.jsx)("svg", {
-													className: "ui-icon",
-													"aria-hidden": "true",
-													children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-folder" })
-												})
-											}),
-											"\n",
-											/* @__PURE__ */ (0, T.jsxs)("div", {
-												className: "home-tool-copy",
-												children: [
-													"\n",
-													/* @__PURE__ */ (0, T.jsx)("span", {
-														className: "home-tool-status",
-														children: "Beta"
-													}),
-													"\n",
-													/* @__PURE__ */ (0, T.jsx)("h3", { children: "Planificación articulada" }),
-													"\n",
-													/* @__PURE__ */ (0, T.jsx)("p", { children: "Experiencias, Unidades y Proyectos de aprendizaje. Construye y guarda tu mapa paso a paso." }),
-													"\n"
-												]
-											}),
-											"\n",
-											/* @__PURE__ */ (0, T.jsx)("button", {
-												type: "button",
-												className: "home-tool-action",
-												"data-open-planning": "",
-												children: "Abrir planificaciones"
-											}),
-											"\n"
-										]
-									}),
-									"\n"
-								]
-							}),
-							"\n"
-						]
-					}),
-					"\n",
-					/* @__PURE__ */ (0, T.jsxs)("section", {
-						id: "home-sessions-section",
-						className: "home-section home-sessions-section",
-						"aria-labelledby": "home-sessions-title",
-						children: [
-							"\n",
-							/* @__PURE__ */ (0, T.jsxs)("div", {
-								className: "home-section-heading",
-								children: [
-									"\n",
-									/* @__PURE__ */ (0, T.jsxs)("div", { children: [
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("span", {
-											className: "home-eyebrow",
-											children: "Biblioteca personal"
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("h2", {
-											id: "home-sessions-title",
-											children: "Mis sesiones"
-										}),
-										"\n"
-									] }),
-									"\n",
-									/* @__PURE__ */ (0, T.jsx)("button", {
-										type: "button",
-										id: "home-toggle-all-sessions",
-										className: "btn btn-ghost btn-sm hidden",
-										children: "Ver todas"
-									}),
-									"\n"
-								]
-							}),
-							"\n",
-							/* @__PURE__ */ (0, T.jsx)("div", {
-								id: "home-session-list",
-								className: "home-session-list",
-								"aria-live": "polite",
-								children: /* @__PURE__ */ (0, T.jsx)(_s, {})
-							})
-						]
-					}),
-					"\n"
+					/* @__PURE__ */ (0, T.jsx)("button", {
+						id: "btn-menu-mobile",
+						type: "button",
+						className: "btn btn-ghost mobile-only",
+						"aria-label": "Abrir planificación",
+						title: "Abrir planificación",
+						"aria-expanded": "false",
+						"aria-controls": "sidebar",
+						children: /* @__PURE__ */ (0, T.jsx)(V, { name: "menu" })
+					})
 				]
-			}),
-			"\n",
-			/* @__PURE__ */ (0, T.jsxs)("dialog", {
-				id: "home-plans-dialog",
-				className: "home-plans-dialog",
-				"aria-labelledby": "home-plans-title",
-				"aria-describedby": "home-plans-description",
-				children: [
-					"\n",
-					/* @__PURE__ */ (0, T.jsxs)("div", {
-						className: "home-plans-shell",
-						children: [
-							"\n",
-							/* @__PURE__ */ (0, T.jsxs)("header", {
-								className: "home-plans-header",
-								children: [
-									"\n",
-									/* @__PURE__ */ (0, T.jsxs)("div", { children: [
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("span", {
-											className: "home-eyebrow",
-											children: "Comparación de planes"
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("h2", {
-											id: "home-plans-title",
-											children: "Conoce qué incluye cada plan"
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("p", {
-											id: "home-plans-description",
-											children: "Conoce las diferencias antes de decidir. Los cambios de plan y los pagos todavía no están habilitados."
-										}),
-										"\n"
-									] }),
-									"\n",
-									/* @__PURE__ */ (0, T.jsxs)("button", {
-										type: "button",
-										className: "home-plans-close",
-										"data-home-action": "close-plans",
-										"aria-label": "Cerrar comparación de planes",
-										children: [
-											"\n",
-											/* @__PURE__ */ (0, T.jsx)("svg", {
-												className: "ui-icon",
-												"aria-hidden": "true",
-												children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-close" })
-											}),
-											"\n"
-										]
-									}),
-									"\n"
-								]
-							}),
-							"\n",
-							/* @__PURE__ */ (0, T.jsxs)("div", {
-								className: "home-plans-grid",
-								children: [
-									"\n",
-									/* @__PURE__ */ (0, T.jsxs)("article", {
-										className: "home-plan-card",
-										"data-plan-code": "free",
-										children: [
-											"\n",
-											/* @__PURE__ */ (0, T.jsxs)("div", {
-												className: "home-plan-card-heading",
-												children: [
-													"\n",
-													/* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsx)("span", {
-														className: "home-plan-kicker",
-														children: "Para comenzar"
-													}), /* @__PURE__ */ (0, T.jsx)("h3", { children: "Gratuito" })] }),
-													"\n",
-													/* @__PURE__ */ (0, T.jsx)("span", {
-														className: "home-plan-current-badge",
-														hidden: !0,
-														children: "Tu plan actual"
-													}),
-													"\n"
-												]
-											}),
-											"\n",
-											/* @__PURE__ */ (0, T.jsx)("p", {
-												className: "home-plan-description",
-												children: "Lo esencial para crear y guardar tus primeras sesiones."
-											}),
-											"\n",
-											/* @__PURE__ */ (0, T.jsxs)("p", {
-												className: "home-plan-credits",
-												children: [/* @__PURE__ */ (0, T.jsx)("strong", { children: "30" }), /* @__PURE__ */ (0, T.jsx)("span", { children: "créditos de IA por ciclo" })]
-											}),
-											"\n",
-											/* @__PURE__ */ (0, T.jsxs)("ul", {
-												className: "home-plan-benefits",
-												children: [
-													"\n",
-													/* @__PURE__ */ (0, T.jsxs)("li", { children: [/* @__PURE__ */ (0, T.jsx)("svg", {
-														className: "ui-icon",
-														"aria-hidden": "true",
-														children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-check" })
-													}), "Crear sesiones con IA"] }),
-													"\n",
-													/* @__PURE__ */ (0, T.jsxs)("li", { children: [/* @__PURE__ */ (0, T.jsx)("svg", {
-														className: "ui-icon",
-														"aria-hidden": "true",
-														children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-check" })
-													}), "Guardar tus planificaciones"] }),
-													"\n",
-													/* @__PURE__ */ (0, T.jsxs)("li", { children: [/* @__PURE__ */ (0, T.jsx)("svg", {
-														className: "ui-icon",
-														"aria-hidden": "true",
-														children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-check" })
-													}), "Exportar a Word y PDF"] }),
-													"\n"
-												]
-											}),
-											"\n",
-											/* @__PURE__ */ (0, T.jsx)("span", {
-												className: "home-plan-status",
-												children: "En desarrollo"
-											}),
-											"\n"
-										]
-									}),
-									"\n",
-									/* @__PURE__ */ (0, T.jsxs)("article", {
-										className: "home-plan-card",
-										"data-plan-code": "beta_teacher",
-										children: [
-											"\n",
-											/* @__PURE__ */ (0, T.jsxs)("div", {
-												className: "home-plan-card-heading",
-												children: [
-													"\n",
-													/* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsx)("span", {
-														className: "home-plan-kicker",
-														children: "Acceso anticipado"
-													}), /* @__PURE__ */ (0, T.jsx)("h3", { children: "Docente Beta" })] }),
-													"\n",
-													/* @__PURE__ */ (0, T.jsx)("span", {
-														className: "home-plan-current-badge",
-														hidden: !0,
-														children: "Tu plan actual"
-													}),
-													"\n"
-												]
-											}),
-											"\n",
-											/* @__PURE__ */ (0, T.jsx)("p", {
-												className: "home-plan-description",
-												children: "Para docentes que prueban y ayudan a mejorar Space Lab."
-											}),
-											"\n",
-											/* @__PURE__ */ (0, T.jsxs)("p", {
-												className: "home-plan-credits",
-												children: [/* @__PURE__ */ (0, T.jsx)("strong", { children: "100" }), /* @__PURE__ */ (0, T.jsx)("span", { children: "créditos de IA por ciclo" })]
-											}),
-											"\n",
-											/* @__PURE__ */ (0, T.jsxs)("ul", {
-												className: "home-plan-benefits",
-												children: [
-													"\n",
-													/* @__PURE__ */ (0, T.jsxs)("li", { children: [/* @__PURE__ */ (0, T.jsx)("svg", {
-														className: "ui-icon",
-														"aria-hidden": "true",
-														children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-check" })
-													}), "Todo lo incluido en Gratuito"] }),
-													"\n",
-													/* @__PURE__ */ (0, T.jsxs)("li", { children: [/* @__PURE__ */ (0, T.jsx)("svg", {
-														className: "ui-icon",
-														"aria-hidden": "true",
-														children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-check" })
-													}), "Adjuntar fuentes al copiloto"] }),
-													"\n",
-													/* @__PURE__ */ (0, T.jsxs)("li", { children: [/* @__PURE__ */ (0, T.jsx)("svg", {
-														className: "ui-icon",
-														"aria-hidden": "true",
-														children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-check" })
-													}), "Acceso anticipado a novedades"] }),
-													"\n"
-												]
-											}),
-											"\n",
-											/* @__PURE__ */ (0, T.jsx)("span", {
-												className: "home-plan-status",
-												children: "En desarrollo"
-											}),
-											"\n"
-										]
-									}),
-									"\n",
-									/* @__PURE__ */ (0, T.jsxs)("article", {
-										className: "home-plan-card home-plan-card-featured",
-										"data-plan-code": "teacher",
-										children: [
-											"\n",
-											/* @__PURE__ */ (0, T.jsxs)("div", {
-												className: "home-plan-card-heading",
-												children: [
-													"\n",
-													/* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsx)("span", {
-														className: "home-plan-kicker",
-														children: "Para el día a día"
-													}), /* @__PURE__ */ (0, T.jsx)("h3", { children: "Docente Plus" })] }),
-													"\n",
-													/* @__PURE__ */ (0, T.jsx)("span", {
-														className: "home-plan-current-badge",
-														hidden: !0,
-														children: "Tu plan actual"
-													}),
-													"\n"
-												]
-											}),
-											"\n",
-											/* @__PURE__ */ (0, T.jsx)("p", {
-												className: "home-plan-description",
-												children: "Más capacidad y herramientas para una planificación frecuente."
-											}),
-											"\n",
-											/* @__PURE__ */ (0, T.jsxs)("p", {
-												className: "home-plan-credits",
-												children: [/* @__PURE__ */ (0, T.jsx)("strong", { children: "150" }), /* @__PURE__ */ (0, T.jsx)("span", { children: "créditos de IA por ciclo" })]
-											}),
-											"\n",
-											/* @__PURE__ */ (0, T.jsxs)("ul", {
-												className: "home-plan-benefits",
-												children: [
-													"\n",
-													/* @__PURE__ */ (0, T.jsxs)("li", { children: [/* @__PURE__ */ (0, T.jsx)("svg", {
-														className: "ui-icon",
-														"aria-hidden": "true",
-														children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-check" })
-													}), "Todo lo incluido en Gratuito"] }),
-													"\n",
-													/* @__PURE__ */ (0, T.jsxs)("li", { children: [/* @__PURE__ */ (0, T.jsx)("svg", {
-														className: "ui-icon",
-														"aria-hidden": "true",
-														children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-check" })
-													}), "Archivos y calidad equilibrada"] }),
-													"\n",
-													/* @__PURE__ */ (0, T.jsxs)("li", { children: [/* @__PURE__ */ (0, T.jsx)("svg", {
-														className: "ui-icon",
-														"aria-hidden": "true",
-														children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-check" })
-													}), "Plantillas personalizadas"] }),
-													"\n"
-												]
-											}),
-											"\n",
-											/* @__PURE__ */ (0, T.jsx)("span", {
-												className: "home-plan-status",
-												children: "En desarrollo"
-											}),
-											"\n"
-										]
-									}),
-									"\n",
-									/* @__PURE__ */ (0, T.jsxs)("article", {
-										className: "home-plan-card",
-										"data-plan-code": "pro",
-										children: [
-											"\n",
-											/* @__PURE__ */ (0, T.jsxs)("div", {
-												className: "home-plan-card-heading",
-												children: [
-													"\n",
-													/* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsx)("span", {
-														className: "home-plan-kicker",
-														children: "Máxima capacidad"
-													}), /* @__PURE__ */ (0, T.jsx)("h3", { children: "Docente Pro" })] }),
-													"\n",
-													/* @__PURE__ */ (0, T.jsx)("span", {
-														className: "home-plan-current-badge",
-														hidden: !0,
-														children: "Tu plan actual"
-													}),
-													"\n"
-												]
-											}),
-											"\n",
-											/* @__PURE__ */ (0, T.jsx)("p", {
-												className: "home-plan-description",
-												children: "Para un uso intensivo y las capacidades más avanzadas."
-											}),
-											"\n",
-											/* @__PURE__ */ (0, T.jsxs)("p", {
-												className: "home-plan-credits",
-												children: [/* @__PURE__ */ (0, T.jsx)("strong", { children: "400" }), /* @__PURE__ */ (0, T.jsx)("span", { children: "créditos de IA por ciclo" })]
-											}),
-											"\n",
-											/* @__PURE__ */ (0, T.jsxs)("ul", {
-												className: "home-plan-benefits",
-												children: [
-													"\n",
-													/* @__PURE__ */ (0, T.jsxs)("li", { children: [/* @__PURE__ */ (0, T.jsx)("svg", {
-														className: "ui-icon",
-														"aria-hidden": "true",
-														children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-check" })
-													}), "Todo lo incluido en Plus"] }),
-													"\n",
-													/* @__PURE__ */ (0, T.jsxs)("li", { children: [/* @__PURE__ */ (0, T.jsx)("svg", {
-														className: "ui-icon",
-														"aria-hidden": "true",
-														children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-check" })
-													}), "Calidad máxima de IA"] }),
-													"\n",
-													/* @__PURE__ */ (0, T.jsxs)("li", { children: [/* @__PURE__ */ (0, T.jsx)("svg", {
-														className: "ui-icon",
-														"aria-hidden": "true",
-														children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-check" })
-													}), "Acceso previsto a planificación avanzada"] }),
-													"\n"
-												]
-											}),
-											"\n",
-											/* @__PURE__ */ (0, T.jsx)("span", {
-												className: "home-plan-status",
-												children: "En desarrollo"
-											}),
-											"\n"
-										]
-									}),
-									"\n"
-								]
-							}),
-							"\n",
-							/* @__PURE__ */ (0, T.jsxs)("footer", {
-								className: "home-plans-footer",
-								children: [
-									"\n",
-									/* @__PURE__ */ (0, T.jsx)("svg", {
-										className: "ui-icon",
-										"aria-hidden": "true",
-										children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-shield" })
-									}),
-									"\n",
-									/* @__PURE__ */ (0, T.jsxs)("p", { children: [/* @__PURE__ */ (0, T.jsx)("strong", { children: "Vista informativa." }), " No se realizará ningún cobro ni cambio de plan desde esta pantalla."] }),
-									"\n"
-								]
-							}),
-							"\n"
-						]
-					}),
-					"\n"
-				]
-			}),
-			"\n"
+			})
 		]
-	}), "\n"] });
-}
-// react-ui/src/surfaces/PlanningHost.tsx
-function ks() {
-	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [
-		" ",
-		/* @__PURE__ */ (0, T.jsx)("dialog", {
-			id: "planning-dialog",
-			className: "planning-dialog",
-			"aria-labelledby": "planning-title"
-		}),
-		"\n"
-	] });
+	});
 }
 // react-ui/src/surfaces/QuickSession.tsx
-function As() {
+function vc() {
 	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [
 		" ",
 		/* @__PURE__ */ (0, T.jsxs)("div", {
@@ -17846,7 +17692,7 @@ function As() {
 	] });
 }
 // react-ui/src/surfaces/SessionPreview.tsx
-function js() {
+function yc() {
 	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [
 		" ",
 		"\n",
@@ -17858,304 +17704,35 @@ function js() {
 				"\n",
 				/* @__PURE__ */ (0, T.jsxs)("div", {
 					id: "empty-state",
-					className: "empty-state",
-					children: [
-						"\n",
-						/* @__PURE__ */ (0, T.jsxs)("div", {
-							className: "empty-state-copy",
-							children: [
-								"\n",
-								/* @__PURE__ */ (0, T.jsxs)("div", {
-									className: "hero-badge",
-									children: [
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("svg", {
-											className: "ui-icon",
-											"aria-hidden": "true",
-											children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-sparkles" })
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("span", { children: "MINEDU 2026 · CNEB Perú · Planificación con IA" }),
-										"\n"
-									]
-								}),
-								"\n",
-								/* @__PURE__ */ (0, T.jsxs)("div", {
-									className: "empty-brand-row",
-									children: [
-										"\n",
-										/* @__PURE__ */ (0, T.jsxs)("div", {
-											className: "empty-brand-mark",
-											style: {
-												background: "linear-gradient(135deg, rgba(0,212,255,0.2) 0%, rgba(123,97,255,0.2) 100%)",
-												borderRadius: "12px",
-												padding: "10px",
-												display: "inline-flex",
-												boxShadow: "0 0 20px rgba(0,212,255,0.25)"
-											},
-											children: [
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("img", {
-													src: "assets/favicon.svg",
-													alt: "Space Lab Icon",
-													"aria-hidden": "true"
-												}),
-												"\n"
-											]
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("span", {
-											className: "empty-eyebrow",
-											children: "Workspace Curricular Inteligente"
-										}),
-										"\n"
-									]
-								}),
-								"\n",
-								/* @__PURE__ */ (0, T.jsx)("h2", {
-									className: "empty-title",
-									children: "Diseña Sesiones de Aprendizaje Oficiales MINEDU con IA"
-								}),
-								"\n",
-								/* @__PURE__ */ (0, T.jsxs)("p", {
-									className: "empty-text",
-									children: [
-										"Genera tu planificación curricular por competencias para ",
-										/* @__PURE__ */ (0, T.jsx)("strong", { children: "Inicial, Primaria y Secundaria" }),
-										" alineada al CNEB 2026. Con situaciones significativas, secuencia didáctica (Inicio, Desarrollo, Cierre), criterios e instrumentos de evaluación listos para editar y exportar a ",
-										/* @__PURE__ */ (0, T.jsx)("strong", { children: "Word (.docx)" }),
-										" y ",
-										/* @__PURE__ */ (0, T.jsx)("strong", { children: "PDF" }),
-										"."
-									]
-								}),
-								"\n",
-								/* @__PURE__ */ (0, T.jsxs)("div", {
-									className: "hero-features-list",
-									children: [
-										"\n",
-										/* @__PURE__ */ (0, T.jsxs)("div", {
-											className: "hero-feature-pill",
-											children: [
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("svg", {
-													className: "ui-icon",
-													"aria-hidden": "true",
-													children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-check" })
-												}),
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("span", { children: "Alineado al CNEB 2026" }),
-												"\n"
-											]
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsxs)("div", {
-											className: "hero-feature-pill",
-											children: [
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("svg", {
-													className: "ui-icon",
-													"aria-hidden": "true",
-													children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-sparkles" })
-												}),
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("span", { children: "GPT-6 Luna, Claude & Gemini" }),
-												"\n"
-											]
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsxs)("div", {
-											className: "hero-feature-pill",
-											children: [
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("svg", {
-													className: "ui-icon",
-													"aria-hidden": "true",
-													children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-file" })
-												}),
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("span", { children: "Word (.docx) & PDF A4" }),
-												"\n"
-											]
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsxs)("div", {
-											className: "hero-feature-pill",
-											children: [
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("svg", {
-													className: "ui-icon",
-													"aria-hidden": "true",
-													children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-shield" })
-												}),
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("span", { children: "Privado y en tu navegador" }),
-												"\n"
-											]
-										}),
-										"\n"
-									]
-								}),
-								"\n",
-								/* @__PURE__ */ (0, T.jsxs)("div", {
-									className: "hero-actions-row",
-									children: [
-										"\n",
-										/* @__PURE__ */ (0, T.jsxs)("button", {
-											type: "button",
-											id: "btn-empty-start",
-											className: "btn btn-primary empty-primary-action",
-											"aria-label": "Comenzar a planificar sesión de aprendizaje",
-											children: [
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("svg", {
-													className: "ui-icon",
-													"aria-hidden": "true",
-													children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-sparkles" })
-												}),
-												"\n                                Comenzar a planificar\n                                ",
-												/* @__PURE__ */ (0, T.jsx)("svg", {
-													className: "ui-icon",
-													"aria-hidden": "true",
-													children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-arrow-right" })
-												}),
-												"\n"
-											]
-										}),
-										"\n"
-									]
-								}),
-								"\n"
-							]
-						}),
-						"\n",
-						/* @__PURE__ */ (0, T.jsxs)("div", {
-							className: "empty-steps",
-							children: [
-								"\n",
-								/* @__PURE__ */ (0, T.jsxs)("div", {
-									className: "step-item",
-									children: [
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("span", {
-											className: "step-num",
-											children: "1"
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsxs)("div", {
-											className: "step-content",
-											children: [
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("strong", {
-													className: "step-title",
-													children: "1. Configura el Contexto"
-												}),
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("span", {
-													className: "step-desc",
-													children: "Selecciona nivel (Inicial, Primaria, Secundaria), área, competencias y el modelo de IA (GPT-6 Luna, Claude o Gemini)."
-												}),
-												"\n"
-											]
-										}),
-										"\n"
-									]
-								}),
-								"\n",
-								/* @__PURE__ */ (0, T.jsxs)("div", {
-									className: "step-item",
-									children: [
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("span", {
-											className: "step-num",
-											children: "2"
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsxs)("div", {
-											className: "step-content",
-											children: [
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("strong", {
-													className: "step-title",
-													children: "2. Genera con IA"
-												}),
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("span", {
-													className: "step-desc",
-													children: "Space AI estructura la situación significativa, los momentos didácticos (Inicio, Desarrollo, Cierre), criterios y evidencias."
-												}),
-												"\n"
-											]
-										}),
-										"\n"
-									]
-								}),
-								"\n",
-								/* @__PURE__ */ (0, T.jsxs)("div", {
-									className: "step-item",
-									children: [
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("span", {
-											className: "step-num",
-											children: "3"
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsxs)("div", {
-											className: "step-content",
-											children: [
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("strong", {
-													className: "step-title",
-													children: "3. Edita en Hoja A4"
-												}),
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("span", {
-													className: "step-desc",
-													children: "Ajusta los contenidos en tiempo real sobre la vista previa editable con fórmulas matemáticas KaTeX y tablas interactivas."
-												}),
-												"\n"
-											]
-										}),
-										"\n"
-									]
-								}),
-								"\n",
-								/* @__PURE__ */ (0, T.jsxs)("div", {
-									className: "step-item",
-									children: [
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("span", {
-											className: "step-num",
-											children: "4"
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsxs)("div", {
-											className: "step-content",
-											children: [
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("strong", {
-													className: "step-title",
-													children: "4. Exporta y Presenta"
-												}),
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("span", {
-													className: "step-desc",
-													children: "Descarga en Microsoft Word (.docx) nativo con membretes de UGEL/MINEDU o exporta en PDF físico listo para presentar."
-												}),
-												"\n"
-											]
-										}),
-										"\n"
-									]
-								}),
-								"\n"
-							]
-						}),
-						"\n"
-					]
+					className: "empty-state editor-empty",
+					children: [/* @__PURE__ */ (0, T.jsxs)("div", {
+						className: "empty-state-copy",
+						children: [
+							/* @__PURE__ */ (0, T.jsx)("h2", {
+								className: "empty-title",
+								children: "El documento de tu sesión"
+							}),
+							/* @__PURE__ */ (0, T.jsx)("p", {
+								className: "empty-text",
+								children: "Completa los datos y genera una propuesta para editarla aquí y exportarla a Word o PDF."
+							}),
+							/* @__PURE__ */ (0, T.jsxs)("button", {
+								type: "button",
+								id: "btn-empty-start",
+								className: "btn btn-primary empty-primary-action",
+								children: ["Comenzar a planificar ", /* @__PURE__ */ (0, T.jsx)(V, { name: "arrow-right" })]
+							})
+						]
+					}), /* @__PURE__ */ (0, T.jsxs)("ol", {
+						className: "editor-empty-steps",
+						"aria-label": "Pasos para crear una sesión",
+						children: [
+							/* @__PURE__ */ (0, T.jsx)("li", { children: "Completa el contexto de la clase." }),
+							/* @__PURE__ */ (0, T.jsx)("li", { children: "Selecciona los aprendizajes y genera una propuesta." }),
+							/* @__PURE__ */ (0, T.jsx)("li", { children: "Revisa la hoja A4 antes de exportar." })
+						]
+					})]
 				}),
-				"\n",
-				"\n",
 				/* @__PURE__ */ (0, T.jsxs)("div", {
 					id: "print-preview",
 					className: "print-preview hidden",
@@ -18195,885 +17772,25 @@ function js() {
 						}),
 						"\n",
 						"\n",
-						/* @__PURE__ */ (0, T.jsxs)("div", {
-							className: "preview-toolbar no-print",
-							children: [
-								"\n",
-								"\n",
-								/* @__PURE__ */ (0, T.jsxs)("div", {
-									className: "toolbar-group",
-									children: [
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("button", {
-											type: "button",
-											id: "btn-format-undo",
-											className: "btn btn-ghost btn-xs toolbar-btn",
-											title: "Deshacer (Ctrl+Z)",
-											"aria-label": "Deshacer",
-											children: /* @__PURE__ */ (0, T.jsx)("svg", {
-												className: "ui-icon",
-												"aria-hidden": "true",
-												children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-undo" })
-											})
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("button", {
-											type: "button",
-											id: "btn-format-redo",
-											className: "btn btn-ghost btn-xs toolbar-btn",
-											title: "Rehacer (Ctrl+Y)",
-											"aria-label": "Rehacer",
-											children: /* @__PURE__ */ (0, T.jsx)("svg", {
-												className: "ui-icon",
-												"aria-hidden": "true",
-												children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-redo" })
-											})
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("div", {
-											className: "toolbar-divider",
-											style: {
-												margin: "0 2px",
-												height: "18px",
-												alignSelf: "center"
-											}
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("button", {
-											type: "button",
-											id: "btn-format-bold",
-											className: "btn btn-ghost btn-xs toolbar-btn",
-											style: { fontWeight: "800" },
-											title: "Negrita (Ctrl+B)",
-											children: "B"
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("button", {
-											type: "button",
-											id: "btn-format-italic",
-											className: "btn btn-ghost btn-xs toolbar-btn",
-											style: { fontStyle: "italic" },
-											title: "Cursiva (Ctrl+I)",
-											children: "I"
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("button", {
-											type: "button",
-											id: "btn-format-underline",
-											className: "btn btn-ghost btn-xs toolbar-btn",
-											style: { textDecoration: "underline" },
-											title: "Subrayado (Ctrl+U)",
-											children: "U"
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("div", {
-											className: "toolbar-divider",
-											style: {
-												margin: "0 2px",
-												height: "18px",
-												alignSelf: "center"
-											}
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("button", {
-											type: "button",
-											id: "btn-format-list-bullet",
-											className: "btn btn-ghost btn-xs toolbar-btn",
-											title: "Lista de viñetas",
-											"aria-label": "Lista de viñetas",
-											children: /* @__PURE__ */ (0, T.jsx)("svg", {
-												className: "ui-icon",
-												"aria-hidden": "true",
-												children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-list" })
-											})
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("button", {
-											type: "button",
-											id: "btn-format-list-number",
-											className: "btn btn-ghost btn-xs toolbar-btn",
-											title: "Lista numerada",
-											"aria-label": "Lista numerada",
-											children: "1."
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("div", {
-											className: "toolbar-divider",
-											style: {
-												margin: "0 2px",
-												height: "18px",
-												alignSelf: "center"
-											}
-										}),
-										"\n",
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("button", {
-											type: "button",
-											id: "btn-format-align-left",
-											className: "btn btn-ghost btn-xs toolbar-btn",
-											style: {
-												fontSize: "0.72rem",
-												padding: "2px 4px !important"
-											},
-											title: "Alinear a la izquierda",
-											children: "Izq"
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("button", {
-											type: "button",
-											id: "btn-format-align-center",
-											className: "btn btn-ghost btn-xs toolbar-btn",
-											style: {
-												fontSize: "0.72rem",
-												padding: "2px 4px !important"
-											},
-											title: "Centrar",
-											children: "Cen"
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("button", {
-											type: "button",
-											id: "btn-format-align-right",
-											className: "btn btn-ghost btn-xs toolbar-btn",
-											style: {
-												fontSize: "0.72rem",
-												padding: "2px 4px !important"
-											},
-											title: "Alinear a la derecha",
-											children: "Der"
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("button", {
-											type: "button",
-											id: "btn-format-align-justify",
-											className: "btn btn-ghost btn-xs toolbar-btn",
-											style: {
-												fontSize: "0.72rem",
-												padding: "2px 4px !important"
-											},
-											title: "Justificar",
-											children: "Just"
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("div", {
-											className: "toolbar-divider",
-											style: {
-												margin: "0 2px",
-												height: "18px",
-												alignSelf: "center"
-											}
-										}),
-										"\n",
-										"\n",
-										/* @__PURE__ */ (0, T.jsxs)("div", {
-											style: {
-												display: "flex",
-												alignItems: "center",
-												gap: "3px"
-											},
-											title: "Color de letra",
-											children: [
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("span", {
-													style: {
-														fontSize: "0.85rem",
-														fontWeight: "bold",
-														borderBottom: "2.5px solid #ff4444",
-														lineHeight: "1",
-														padding: "0 2px",
-														color: "var(--text)"
-													},
-													children: "A"
-												}),
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("input", {
-													type: "color",
-													id: "btn-format-forecolor",
-													className: "toolbar-color",
-													defaultValue: "#000000",
-													style: {
-														width: "20px",
-														height: "20px",
-														border: "1px solid var(--border)",
-														borderRadius: "4px",
-														padding: "0",
-														background: "transparent",
-														cursor: "pointer"
-													}
-												}),
-												"\n"
-											]
-										}),
-										"\n",
-										"\n",
-										/* @__PURE__ */ (0, T.jsxs)("div", {
-											style: {
-												display: "flex",
-												alignItems: "center",
-												gap: "3px"
-											},
-											title: "Color de resaltado",
-											children: [
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("span", {
-													style: {
-														fontSize: "0.72rem",
-														fontWeight: "bold",
-														background: "#ffff00",
-														color: "#000000",
-														padding: "0 3px",
-														borderRadius: "3px",
-														lineHeight: "1.2"
-													},
-													children: "ab"
-												}),
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("input", {
-													type: "color",
-													id: "btn-format-backcolor",
-													className: "toolbar-color",
-													defaultValue: "#ffff00",
-													style: {
-														width: "20px",
-														height: "20px",
-														border: "1px solid var(--border)",
-														borderRadius: "4px",
-														padding: "0",
-														background: "transparent",
-														cursor: "pointer"
-													}
-												}),
-												"\n"
-											]
-										}),
-										"\n"
-									]
-								}),
-								"\n",
-								"\n",
-								/* @__PURE__ */ (0, T.jsx)("div", { className: "toolbar-divider" }),
-								"\n",
-								"\n",
-								/* @__PURE__ */ (0, T.jsxs)("div", {
-									className: "toolbar-group",
-									children: [
-										"\n",
-										/* @__PURE__ */ (0, T.jsxs)("div", {
-											className: "toolbar-item",
-											children: [
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("label", {
-													htmlFor: "ribbon-font-family",
-													className: "toolbar-sublabel",
-													children: "Fuente"
-												}),
-												"\n",
-												/* @__PURE__ */ (0, T.jsxs)("select", {
-													id: "ribbon-font-family",
-													className: "form-select select-sm toolbar-select",
-													style: { width: "105px" },
-													children: [
-														"\n",
-														/* @__PURE__ */ (0, T.jsx)("option", {
-															value: "Arial, sans-serif",
-															children: "Arial"
-														}),
-														"\n",
-														/* @__PURE__ */ (0, T.jsx)("option", {
-															value: "Calibri, Arial, sans-serif",
-															children: "Calibri"
-														}),
-														"\n",
-														/* @__PURE__ */ (0, T.jsx)("option", {
-															value: "'Times New Roman', serif",
-															children: "Times New Roman"
-														}),
-														"\n",
-														/* @__PURE__ */ (0, T.jsx)("option", {
-															value: "Georgia, serif",
-															children: "Georgia"
-														}),
-														"\n",
-														/* @__PURE__ */ (0, T.jsx)("option", {
-															value: "'Courier New', monospace",
-															children: "Courier New"
-														}),
-														"\n",
-														/* @__PURE__ */ (0, T.jsx)("option", {
-															value: "'Space Grotesk', sans-serif",
-															children: "Space Grotesk"
-														}),
-														"\n"
-													]
-												}),
-												"\n"
-											]
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsxs)("div", {
-											className: "toolbar-item",
-											children: [
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("label", {
-													htmlFor: "ribbon-font-size",
-													className: "toolbar-sublabel",
-													children: "Tamaño"
-												}),
-												"\n",
-												/* @__PURE__ */ (0, T.jsxs)("select", {
-													id: "ribbon-font-size",
-													className: "form-select select-sm toolbar-select",
-													style: { width: "65px" },
-													children: [
-														"\n",
-														/* @__PURE__ */ (0, T.jsx)("option", {
-															value: "8pt",
-															children: "8pt"
-														}),
-														"\n",
-														/* @__PURE__ */ (0, T.jsx)("option", {
-															value: "9pt",
-															children: "9pt"
-														}),
-														"\n",
-														/* @__PURE__ */ (0, T.jsx)("option", {
-															value: "10pt",
-															children: "10pt"
-														}),
-														"\n",
-														/* @__PURE__ */ (0, T.jsx)("option", {
-															value: "11pt",
-															children: "11pt"
-														}),
-														"\n",
-														/* @__PURE__ */ (0, T.jsx)("option", {
-															value: "12pt",
-															children: "12pt"
-														}),
-														"\n"
-													]
-												}),
-												"\n"
-											]
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsxs)("div", {
-											className: "toolbar-item",
-											children: [
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("label", {
-													htmlFor: "ribbon-padding",
-													className: "toolbar-sublabel",
-													children: "Padding"
-												}),
-												"\n",
-												/* @__PURE__ */ (0, T.jsxs)("select", {
-													id: "ribbon-padding",
-													className: "form-select select-sm toolbar-select",
-													style: { width: "85px" },
-													children: [
-														"\n",
-														/* @__PURE__ */ (0, T.jsx)("option", {
-															value: "2px 4px",
-															children: "Compacto"
-														}),
-														"\n",
-														/* @__PURE__ */ (0, T.jsx)("option", {
-															value: "4px 6px",
-															children: "Estándar"
-														}),
-														"\n",
-														/* @__PURE__ */ (0, T.jsx)("option", {
-															value: "6px 8px",
-															children: "Amplio"
-														}),
-														"\n",
-														/* @__PURE__ */ (0, T.jsx)("option", {
-															value: "8px 10px",
-															children: "Espacioso"
-														}),
-														"\n"
-													]
-												}),
-												"\n"
-											]
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsxs)("div", {
-											className: "toolbar-item",
-											children: [
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("label", {
-													htmlFor: "ribbon-line-height",
-													className: "toolbar-sublabel",
-													children: "Interl."
-												}),
-												"\n",
-												/* @__PURE__ */ (0, T.jsxs)("select", {
-													id: "ribbon-line-height",
-													className: "form-select select-sm toolbar-select",
-													style: { width: "55px" },
-													children: [
-														"\n",
-														/* @__PURE__ */ (0, T.jsx)("option", {
-															value: "1.2",
-															children: "1.2"
-														}),
-														"\n",
-														/* @__PURE__ */ (0, T.jsx)("option", {
-															value: "1.3",
-															children: "1.3"
-														}),
-														"\n",
-														/* @__PURE__ */ (0, T.jsx)("option", {
-															value: "1.4",
-															children: "1.4"
-														}),
-														"\n",
-														/* @__PURE__ */ (0, T.jsx)("option", {
-															value: "1.5",
-															children: "1.5"
-														}),
-														"\n"
-													]
-												}),
-												"\n"
-											]
-										}),
-										"\n"
-									]
-								}),
-								"\n",
-								"\n",
-								/* @__PURE__ */ (0, T.jsx)("div", { className: "toolbar-divider" }),
-								"\n",
-								"\n",
-								/* @__PURE__ */ (0, T.jsxs)("div", {
-									className: "toolbar-group",
-									children: [
-										"\n",
-										/* @__PURE__ */ (0, T.jsxs)("div", {
-											className: "toolbar-item",
-											style: {
-												flexDirection: "row",
-												gap: "4px",
-												alignItems: "center",
-												height: "100%"
-											},
-											children: [
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("label", {
-													htmlFor: "ribbon-theme-color",
-													className: "toolbar-sublabel",
-													children: "Borde"
-												}),
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("input", {
-													type: "color",
-													id: "ribbon-theme-color",
-													className: "toolbar-color",
-													defaultValue: "#000000",
-													title: "Color de borde"
-												}),
-												"\n"
-											]
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsxs)("div", {
-											className: "toolbar-item",
-											style: { marginLeft: "6px" },
-											children: [
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("label", {
-													htmlFor: "ribbon-header-bg",
-													className: "toolbar-sublabel",
-													children: "Fondo Momentos"
-												}),
-												"\n",
-												/* @__PURE__ */ (0, T.jsxs)("select", {
-													id: "ribbon-header-bg",
-													className: "form-select select-sm toolbar-select",
-													style: { width: "105px" },
-													children: [
-														"\n",
-														/* @__PURE__ */ (0, T.jsx)("option", {
-															value: "#BDD6EE",
-															children: "MINEDU"
-														}),
-														"\n",
-														/* @__PURE__ */ (0, T.jsx)("option", {
-															value: "#DBEAFE",
-															children: "Institucional"
-														}),
-														"\n",
-														/* @__PURE__ */ (0, T.jsx)("option", {
-															value: "#CCFBF1",
-															children: "Moderno"
-														}),
-														"\n",
-														/* @__PURE__ */ (0, T.jsx)("option", {
-															value: "#F3F4F6",
-															children: "Clásico"
-														}),
-														"\n",
-														/* @__PURE__ */ (0, T.jsx)("option", {
-															value: "#CFFAFE",
-															children: "Accesible"
-														}),
-														"\n",
-														/* @__PURE__ */ (0, T.jsx)("option", {
-															value: "#F1F5F9",
-															children: "Gris"
-														}),
-														"\n",
-														/* @__PURE__ */ (0, T.jsx)("option", {
-															value: "#E0F2FE",
-															children: "Azul"
-														}),
-														"\n",
-														/* @__PURE__ */ (0, T.jsx)("option", {
-															value: "#DCFCE7",
-															children: "Verde"
-														}),
-														"\n",
-														/* @__PURE__ */ (0, T.jsx)("option", {
-															value: "#FEE2E2",
-															children: "Rojo"
-														}),
-														"\n",
-														/* @__PURE__ */ (0, T.jsx)("option", {
-															value: "#FEF3C7",
-															children: "Amarillo"
-														}),
-														"\n"
-													]
-												}),
-												"\n"
-											]
-										}),
-										"\n"
-									]
-								}),
-								"\n",
-								"\n",
-								/* @__PURE__ */ (0, T.jsx)("div", { className: "toolbar-divider" }),
-								"\n",
-								"\n",
-								/* @__PURE__ */ (0, T.jsxs)("div", {
-									className: "toolbar-group",
-									children: [
-										"\n",
-										/* @__PURE__ */ (0, T.jsxs)("div", {
-											className: "toolbar-item",
-											children: [
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("label", {
-													className: "toolbar-sublabel",
-													children: "Insertar Logos"
-												}),
-												"\n",
-												/* @__PURE__ */ (0, T.jsxs)("button", {
-													type: "button",
-													id: "btn-ribbon-add-logo",
-													className: "btn btn-ghost btn-sm toolbar-btn",
-													style: {
-														height: "28px",
-														minHeight: "28px",
-														padding: "2px 8px !important",
-														display: "flex",
-														alignItems: "center",
-														gap: "4px"
-													},
-													title: "Añadir un nuevo logo al encabezado oficial",
-													children: [/* @__PURE__ */ (0, T.jsx)("svg", {
-														className: "ui-icon",
-														"aria-hidden": "true",
-														children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-plus" })
-													}), "Añadir logo"]
-												}),
-												"\n"
-											]
-										}),
-										"\n"
-									]
-								}),
-								"\n",
-								"\n",
-								/* @__PURE__ */ (0, T.jsx)("div", { className: "toolbar-divider" }),
-								"\n",
-								"\n",
-								/* @__PURE__ */ (0, T.jsxs)("div", {
-									className: "toolbar-group",
-									children: [
-										"\n",
-										/* @__PURE__ */ (0, T.jsxs)("div", {
-											className: "toolbar-item",
-											children: [
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("label", {
-													className: "toolbar-sublabel",
-													children: "Filas de Tabla"
-												}),
-												"\n",
-												/* @__PURE__ */ (0, T.jsxs)("div", {
-													className: "btn-group",
-													style: {
-														display: "flex",
-														gap: "4px"
-													},
-													children: [
-														"\n",
-														/* @__PURE__ */ (0, T.jsxs)("button", {
-															type: "button",
-															id: "btn-table-row-insert",
-															className: "btn btn-ghost btn-sm toolbar-btn",
-															style: {
-																height: "28px",
-																minHeight: "28px",
-																padding: "2px 8px !important"
-															},
-															title: "Insertar fila debajo",
-															children: [/* @__PURE__ */ (0, T.jsx)("svg", {
-																className: "ui-icon",
-																"aria-hidden": "true",
-																children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-plus" })
-															}), "Fila"]
-														}),
-														"\n",
-														/* @__PURE__ */ (0, T.jsxs)("button", {
-															type: "button",
-															id: "btn-table-row-delete",
-															className: "btn btn-ghost btn-sm toolbar-btn",
-															style: {
-																height: "28px",
-																minHeight: "28px",
-																padding: "2px 8px !important"
-															},
-															title: "Eliminar fila",
-															children: [/* @__PURE__ */ (0, T.jsx)("svg", {
-																className: "ui-icon",
-																"aria-hidden": "true",
-																children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-minus" })
-															}), "Fila"]
-														}),
-														"\n"
-													]
-												}),
-												"\n"
-											]
-										}),
-										"\n"
-									]
-								}),
-								"\n",
-								"\n",
-								/* @__PURE__ */ (0, T.jsx)("div", { className: "toolbar-divider" }),
-								"\n",
-								"\n",
-								/* @__PURE__ */ (0, T.jsxs)("div", {
-									className: "toolbar-group",
-									children: [
-										"\n",
-										/* @__PURE__ */ (0, T.jsxs)("div", {
-											className: "toolbar-item",
-											children: [
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("label", {
-													className: "toolbar-sublabel",
-													children: "Copiloto IA"
-												}),
-												"\n",
-												/* @__PURE__ */ (0, T.jsxs)("div", {
-													className: "btn-group",
-													style: {
-														display: "flex",
-														gap: "4px"
-													},
-													children: [
-														"\n",
-														/* @__PURE__ */ (0, T.jsxs)("button", {
-															type: "button",
-															id: "btn-ai-rubrica",
-															className: "btn btn-ghost btn-sm toolbar-btn",
-															style: {
-																height: "28px",
-																minHeight: "28px",
-																padding: "2px 8px !important",
-																fontWeight: "600"
-															},
-															title: "Autogenerar criterios o rúbrica de evaluación",
-															children: [/* @__PURE__ */ (0, T.jsx)("svg", {
-																className: "ui-icon",
-																"aria-hidden": "true",
-																children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-target" })
-															}), "Rúbrica"]
-														}),
-														"\n",
-														/* @__PURE__ */ (0, T.jsxs)("button", {
-															type: "button",
-															id: "btn-ai-improve-text",
-															className: "btn btn-ghost btn-sm toolbar-btn",
-															style: {
-																height: "28px",
-																minHeight: "28px",
-																padding: "2px 8px !important",
-																fontWeight: "600"
-															},
-															title: "Mejorar redacción técnica del texto seleccionado",
-															children: [/* @__PURE__ */ (0, T.jsx)("svg", {
-																className: "ui-icon",
-																"aria-hidden": "true",
-																children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-sparkles" })
-															}), "Redactar"]
-														}),
-														"\n",
-														/* @__PURE__ */ (0, T.jsxs)("button", {
-															type: "button",
-															id: "btn-toolbar-ficha-prompt",
-															className: "btn btn-ghost btn-sm toolbar-btn",
-															style: {
-																height: "28px",
-																minHeight: "28px",
-																padding: "2px 8px !important",
-																fontWeight: "600"
-															},
-															title: "Ver prompt para Ficha en IA externa",
-															children: [/* @__PURE__ */ (0, T.jsx)("svg", {
-																className: "ui-icon",
-																"aria-hidden": "true",
-																children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-sparkles" })
-															}), "Ficha IA"]
-														}),
-														"\n"
-													]
-												}),
-												"\n"
-											]
-										}),
-										"\n"
-									]
-								}),
-								"\n",
-								"\n",
-								/* @__PURE__ */ (0, T.jsx)("div", { className: "toolbar-divider" }),
-								"\n",
-								"\n",
-								/* @__PURE__ */ (0, T.jsxs)("div", {
-									className: "toolbar-group toolbar-group-actions",
-									style: {
-										marginLeft: "auto",
-										display: "flex",
-										gap: "8px",
-										alignItems: "center"
-									},
-									children: [
-										"\n",
-										/* @__PURE__ */ (0, T.jsxs)("span", {
-											className: "preview-badge",
-											id: "edit-mode-badge",
-											children: [/* @__PURE__ */ (0, T.jsx)("svg", {
-												className: "ui-icon",
-												"aria-hidden": "true",
-												children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-edit" })
-											}), "Modo edición"]
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("button", {
-											id: "btn-export-word-preview",
-											className: "btn btn-ghost btn-sm toolbar-btn",
-											style: {
-												width: "32px",
-												height: "32px",
-												padding: "0 !important"
-											},
-											title: "Exportar sesión a Word",
-											"aria-label": "Exportar sesión a Word",
-											children: /* @__PURE__ */ (0, T.jsx)("svg", {
-												className: "ui-icon",
-												"aria-hidden": "true",
-												children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-file" })
-											})
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("button", {
-											id: "btn-clean-format",
-											className: "btn btn-ghost btn-sm toolbar-btn",
-											style: {
-												width: "32px",
-												height: "32px",
-												padding: "0 !important"
-											},
-											title: "Limpiar formato pegado",
-											"aria-label": "Limpiar formato pegado",
-											children: /* @__PURE__ */ (0, T.jsx)("svg", {
-												className: "ui-icon",
-												"aria-hidden": "true",
-												children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-clean" })
-											})
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("button", {
-											id: "btn-close-session",
-											className: "btn btn-ghost btn-sm toolbar-btn",
-											style: {
-												width: "32px",
-												height: "32px",
-												padding: "0 !important",
-												color: "#ef4444",
-												fontWeight: "bold",
-												fontSize: "1.1rem"
-											},
-											title: "Cerrar sesión actual e iniciar una nueva",
-											"aria-label": "Cerrar sesión actual e iniciar una nueva",
-											children: /* @__PURE__ */ (0, T.jsx)("svg", {
-												className: "ui-icon",
-												"aria-hidden": "true",
-												children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-close" })
-											})
-										}),
-										"\n"
-									]
-								}),
-								"\n"
-							]
-						}),
-						"\n",
-						"\n",
+						/* @__PURE__ */ (0, T.jsx)(gc, {}),
 						/* @__PURE__ */ (0, T.jsxs)("div", {
 							id: "time-balance-warning",
-							className: "time-balance-banner no-print",
-							style: {
-								background: "rgba(245, 158, 11, 0.12)",
-								border: "1px solid rgba(245, 158, 11, 0.3)",
-								color: "#eab308",
-								padding: "10px 16px",
-								borderRadius: "8px",
-								margin: "10px auto",
-								maxWidth: "820px",
-								fontSize: "0.85rem",
-								fontWeight: "600",
-								display: "none",
-								alignItems: "center",
-								gap: "8px"
-							},
-							children: [
-								"\n",
-								/* @__PURE__ */ (0, T.jsx)("svg", {
-									className: "ui-icon",
-									"aria-hidden": "true",
-									children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-alert" })
-								}),
-								"\n",
-								/* @__PURE__ */ (0, T.jsx)("span", { id: "time-balance-warning-text" }),
-								"\n"
-							]
+							className: "time-balance-banner no-print hidden",
+							role: "status",
+							children: [/* @__PURE__ */ (0, T.jsx)(V, { name: "alert" }), /* @__PURE__ */ (0, T.jsx)("span", { id: "time-balance-warning-text" })]
 						}),
-						"\n",
-						"\n",
-						/* @__PURE__ */ (0, T.jsxs)("div", {
-							id: "session-sheet",
-							className: "session-sheet a4-page",
-							children: ["\n", "\n"]
+						/* @__PURE__ */ (0, T.jsx)("div", {
+							className: "sheet-scroll",
+							tabIndex: 0,
+							role: "region",
+							"aria-label": "Hoja A4",
+							children: /* @__PURE__ */ (0, T.jsx)("div", {
+								className: "sheet-stage",
+								children: /* @__PURE__ */ (0, T.jsx)("div", {
+									id: "session-sheet",
+									className: "session-sheet a4-page"
+								})
+							})
 						}),
 						"\n"
 					]
@@ -19085,7 +17802,7 @@ function js() {
 	] });
 }
 // react-ui/src/surfaces/SessionEditor.tsx
-function Ms() {
+function bc() {
 	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [
 		" ",
 		"\n",
@@ -19095,440 +17812,7 @@ function Ms() {
 			children: [
 				"\n",
 				"\n",
-				/* @__PURE__ */ (0, T.jsxs)("header", {
-					className: "app-header glass-card",
-					children: [
-						"\n",
-						/* @__PURE__ */ (0, T.jsxs)("div", {
-							className: "header-leading",
-							children: [
-								"\n",
-								/* @__PURE__ */ (0, T.jsxs)("div", {
-									className: "header-brand",
-									"data-action": "view-landing",
-									style: { cursor: "pointer" },
-									title: "Volver al inicio / presentación",
-									role: "button",
-									tabIndex: 0,
-									"aria-label": "Volver al inicio de Space Lab",
-									children: [
-										"\n",
-										/* @__PURE__ */ (0, T.jsxs)("div", {
-											className: "brand-icon",
-											style: {
-												background: "linear-gradient(135deg, rgba(0,212,255,0.2) 0%, rgba(123,97,255,0.2) 100%)",
-												borderColor: "rgba(0,212,255,0.35)"
-											},
-											children: [
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("img", {
-													src: "assets/favicon.svg",
-													alt: "Space Lab Logo",
-													className: "brand-logo-img"
-												}),
-												"\n"
-											]
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsxs)("div", { children: [
-											"\n",
-											/* @__PURE__ */ (0, T.jsx)("h1", {
-												className: "brand-title",
-												children: "Space Lab"
-											}),
-											"\n",
-											/* @__PURE__ */ (0, T.jsx)("span", {
-												className: "brand-subtitle",
-												children: "Sesiones Educativas"
-											}),
-											"\n"
-										] }),
-										"\n"
-									]
-								}),
-								"\n",
-								/* @__PURE__ */ (0, T.jsxs)("div", {
-									className: "header-context",
-									"aria-label": "Contexto de la sesión",
-									children: [
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("span", {
-											className: "header-context-label",
-											children: "Editor de sesión"
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("span", {
-											id: "session-context-title",
-											className: "header-context-title",
-											children: "Nueva sesión"
-										}),
-										"\n"
-									]
-								}),
-								"\n",
-								"\n",
-								/* @__PURE__ */ (0, T.jsxs)("div", {
-									id: "header-user-badge",
-									className: "header-user-badge",
-									role: "region",
-									"aria-label": "Perfil y créditos del docente",
-									hidden: !0,
-									children: [
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("div", {
-											className: "user-avatar-badge",
-											id: "header-user-avatar",
-											"aria-hidden": "true",
-											children: "--"
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsxs)("div", {
-											className: "user-details-col",
-											children: [
-												"\n",
-												/* @__PURE__ */ (0, T.jsxs)("div", {
-													className: "user-name-row",
-													children: [
-														"\n",
-														/* @__PURE__ */ (0, T.jsx)("span", {
-															className: "user-display-name",
-															id: "header-user-name",
-															children: "Docente"
-														}),
-														"\n",
-														/* @__PURE__ */ (0, T.jsx)("span", {
-															className: "user-plan-tag",
-															id: "header-user-plan",
-															children: "Plan docente"
-														}),
-														"\n"
-													]
-												}),
-												"\n",
-												/* @__PURE__ */ (0, T.jsxs)("div", {
-													className: "user-credits-sub",
-													children: [
-														"\n",
-														/* @__PURE__ */ (0, T.jsx)("svg", {
-															className: "ui-icon",
-															"aria-hidden": "true",
-															children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-sparkles" })
-														}),
-														"\n",
-														/* @__PURE__ */ (0, T.jsx)("span", {
-															className: "user-credits-text",
-															id: "header-user-credits",
-															children: "-- créditos IA"
-														}),
-														"\n"
-													]
-												}),
-												"\n"
-											]
-										}),
-										"\n"
-									]
-								}),
-								"\n"
-							]
-						}),
-						"\n",
-						/* @__PURE__ */ (0, T.jsxs)("div", {
-							className: "save-indicator",
-							id: "save-indicator",
-							role: "status",
-							"aria-live": "polite",
-							children: [
-								"\n",
-								/* @__PURE__ */ (0, T.jsx)("span", { className: "save-dot" }),
-								"\n",
-								/* @__PURE__ */ (0, T.jsx)("span", {
-									className: "save-text",
-									children: "Sin cambios"
-								}),
-								"\n"
-							]
-						}),
-						"\n",
-						/* @__PURE__ */ (0, T.jsxs)("nav", {
-							className: "header-actions",
-							children: [
-								"\n",
-								/* @__PURE__ */ (0, T.jsx)("a", {
-									href: "mailto:pabloclsa87@gmail.com",
-									className: "btn btn-ghost btn-sm",
-									"aria-label": "Contactar con soporte por correo",
-									children: "Soporte"
-								}),
-								"\n",
-								/* @__PURE__ */ (0, T.jsx)("span", {
-									id: "ai-credit-indicator",
-									className: "ai-credit-indicator",
-									role: "status",
-									"aria-live": "polite",
-									hidden: !0,
-									children: "IA · -- créditos"
-								}),
-								"\n",
-								/* @__PURE__ */ (0, T.jsxs)("button", {
-									id: "btn-home-nav",
-									type: "button",
-									className: "btn btn-ghost btn-sm",
-									"data-action": "view-home",
-									hidden: !0,
-									children: [
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("svg", {
-											className: "ui-icon",
-											"aria-hidden": "true",
-											children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-folder" })
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("span", {
-											className: "btn-label",
-											children: "Mi espacio"
-										}),
-										"\n"
-									]
-								}),
-								"\n",
-								/* @__PURE__ */ (0, T.jsxs)("label", {
-									className: "theme-picker",
-									title: "Tema de la aplicación",
-									children: [
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("svg", {
-											className: "ui-icon",
-											"aria-hidden": "true",
-											children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-theme" })
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("span", {
-											className: "sr-only",
-											children: "Tema de la aplicación"
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsxs)("select", {
-											id: "theme-preference",
-											"aria-label": "Tema de la aplicación",
-											children: [
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("option", {
-													value: "system",
-													children: "Sistema"
-												}),
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("option", {
-													value: "light",
-													children: "Claro"
-												}),
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("option", {
-													value: "dark",
-													children: "Oscuro"
-												}),
-												"\n"
-											]
-										}),
-										"\n"
-									]
-								}),
-								"\n",
-								/* @__PURE__ */ (0, T.jsxs)("button", {
-									id: "btn-toggle-edit",
-									className: "btn btn-ghost btn-icon",
-									title: "Modo edición / lectura",
-									"aria-label": "Cambiar modo de edición",
-									children: [
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("svg", {
-											className: "ui-icon",
-											"aria-hidden": "true",
-											children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-edit" })
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("span", {
-											className: "btn-label",
-											children: "Editar"
-										}),
-										"\n"
-									]
-								}),
-								"\n",
-								/* @__PURE__ */ (0, T.jsxs)("button", {
-									id: "btn-preview",
-									className: "btn btn-ghost btn-icon",
-									title: "Vista previa de impresión",
-									"aria-label": "Abrir vista previa",
-									children: [
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("svg", {
-											className: "ui-icon",
-											"aria-hidden": "true",
-											children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-eye" })
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("span", {
-											className: "btn-label",
-											children: "Vista Previa"
-										}),
-										"\n"
-									]
-								}),
-								"\n",
-								/* @__PURE__ */ (0, T.jsxs)("details", {
-									id: "export-command-menu",
-									className: "command-menu",
-									children: [
-										"\n",
-										/* @__PURE__ */ (0, T.jsxs)("summary", {
-											className: "btn btn-primary",
-											"aria-label": "Abrir opciones de exportación",
-											children: [
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("svg", {
-													className: "ui-icon",
-													"aria-hidden": "true",
-													children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-download" })
-												}),
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("span", {
-													className: "btn-label",
-													children: "Exportar"
-												}),
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("svg", {
-													className: "ui-icon command-menu-chevron",
-													"aria-hidden": "true",
-													children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-chevron-down" })
-												}),
-												"\n"
-											]
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsxs)("div", {
-											className: "command-menu-panel",
-											role: "group",
-											"aria-label": "Opciones de exportación",
-											children: [
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("span", {
-													className: "command-menu-heading",
-													children: "Exportar sesión"
-												}),
-												"\n",
-												/* @__PURE__ */ (0, T.jsxs)("button", {
-													id: "btn-export-pdf",
-													className: "btn btn-pdf",
-													title: "Exportar sesión a PDF",
-													"aria-label": "Exportar sesión a PDF",
-													children: [
-														"\n",
-														/* @__PURE__ */ (0, T.jsx)("svg", {
-															className: "ui-icon",
-															"aria-hidden": "true",
-															children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-file" })
-														}),
-														"\n",
-														/* @__PURE__ */ (0, T.jsx)("span", {
-															className: "btn-label",
-															children: "Documento PDF"
-														}),
-														"\n"
-													]
-												}),
-												"\n",
-												/* @__PURE__ */ (0, T.jsxs)("button", {
-													id: "btn-export-word",
-													className: "btn btn-word",
-													title: "Exportar sesión a Word",
-													"aria-label": "Exportar sesión a Word",
-													children: [
-														"\n",
-														/* @__PURE__ */ (0, T.jsx)("svg", {
-															className: "ui-icon",
-															"aria-hidden": "true",
-															children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-file" })
-														}),
-														"\n",
-														/* @__PURE__ */ (0, T.jsx)("span", {
-															className: "btn-label",
-															children: "Documento Word"
-														}),
-														"\n"
-													]
-												}),
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("span", {
-													className: "command-menu-separator",
-													"aria-hidden": "true"
-												}),
-												"\n",
-												/* @__PURE__ */ (0, T.jsxs)("a", {
-													id: "btn-download-engine",
-													href: "https://descargas.sypablitodp.site",
-													target: "_blank",
-													rel: "noopener noreferrer",
-													className: "btn btn-ghost",
-													title: "Descargar Motor de Exportación Local (.exe)",
-													children: [
-														"\n",
-														/* @__PURE__ */ (0, T.jsx)("svg", {
-															className: "ui-icon",
-															"aria-hidden": "true",
-															children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-download" })
-														}),
-														"\n",
-														/* @__PURE__ */ (0, T.jsx)("span", {
-															className: "btn-label",
-															children: "Obtener motor local"
-														}),
-														"\n"
-													]
-												}),
-												"\n"
-											]
-										}),
-										"\n"
-									]
-								}),
-								"\n",
-								/* @__PURE__ */ (0, T.jsx)("div", {
-									id: "auth-header-container",
-									className: "auth-header-container",
-									children: /* @__PURE__ */ (0, T.jsx)(vs, {})
-								}),
-								"\n",
-								/* @__PURE__ */ (0, T.jsxs)("button", {
-									id: "btn-menu-mobile",
-									className: "btn btn-ghost btn-icon mobile-only",
-									title: "Abrir planificación",
-									"aria-label": "Abrir planificación",
-									"aria-expanded": "false",
-									"aria-controls": "sidebar",
-									children: [
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("svg", {
-											className: "ui-icon",
-											"aria-hidden": "true",
-											children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-menu" })
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("span", {
-											className: "btn-label",
-											children: "Planificar"
-										}),
-										"\n"
-									]
-								}),
-								"\n"
-							]
-						}),
-						"\n"
-					]
-				}),
-				"\n",
-				"\n",
+				/* @__PURE__ */ (0, T.jsx)(_c, {}),
 				/* @__PURE__ */ (0, T.jsxs)("main", {
 					className: "app-main",
 					children: [
@@ -19559,220 +17843,234 @@ function Ms() {
 									]
 								}),
 								"\n",
-								/* @__PURE__ */ (0, T.jsx)("button", {
-									type: "button",
-									id: "quick-open-planner",
-									className: "btn btn-ghost",
-									"aria-controls": "sidebar",
-									children: "Editar sesión"
-								}),
-								"\n",
 								/* @__PURE__ */ (0, T.jsxs)("div", {
-									id: "workflow-tabs",
-									className: "sidebar-tabs",
-									role: "group",
-									"aria-label": "Secciones de la sesión",
+									id: "workflow-controls",
 									children: [
-										"\n",
 										/* @__PURE__ */ (0, T.jsxs)("button", {
 											type: "button",
-											className: "sidebar-tab active",
-											"data-tab": "tab-ai",
-											"aria-label": "Copiloto, en curso",
-											"aria-current": "step",
-											"aria-controls": "tab-ai",
+											id: "quick-open-planner",
+											className: "btn btn-ghost",
+											"aria-controls": "sidebar",
+											"aria-label": "Editar datos",
+											title: "Editar datos",
+											children: [/* @__PURE__ */ (0, T.jsx)("svg", {
+												className: "ui-icon",
+												"aria-hidden": "true",
+												children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-edit" })
+											}), /* @__PURE__ */ (0, T.jsx)("span", {
+												className: "workflow-quick-label",
+												children: "Editar datos"
+											})]
+										}),
+										"\n",
+										/* @__PURE__ */ (0, T.jsxs)("div", {
+											id: "workflow-tabs",
+											className: "sidebar-tabs",
+											role: "group",
+											"aria-label": "Secciones de la sesión",
 											children: [
 												"\n",
-												/* @__PURE__ */ (0, T.jsx)("span", {
-													className: "tab-step",
-													children: "01"
+												/* @__PURE__ */ (0, T.jsxs)("button", {
+													type: "button",
+													className: "sidebar-tab active",
+													"data-tab": "tab-ai",
+													"aria-label": "Copiloto, en curso",
+													"aria-current": "step",
+													"aria-controls": "tab-ai",
+													children: [
+														"\n",
+														/* @__PURE__ */ (0, T.jsx)("span", {
+															className: "tab-step",
+															children: "01"
+														}),
+														"\n",
+														/* @__PURE__ */ (0, T.jsx)("svg", {
+															className: "ui-icon tab-icon",
+															"aria-hidden": "true",
+															children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-sparkles" })
+														}),
+														"\n",
+														/* @__PURE__ */ (0, T.jsxs)("span", {
+															className: "tab-copy",
+															children: [/* @__PURE__ */ (0, T.jsx)("span", {
+																className: "tab-text",
+																children: "Copiloto"
+															}), /* @__PURE__ */ (0, T.jsx)("span", {
+																className: "tab-state",
+																children: "En curso"
+															})]
+														}),
+														"\n"
+													]
 												}),
 												"\n",
-												/* @__PURE__ */ (0, T.jsx)("svg", {
-													className: "ui-icon tab-icon",
-													"aria-hidden": "true",
-													children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-sparkles" })
+												/* @__PURE__ */ (0, T.jsxs)("button", {
+													type: "button",
+													className: "sidebar-tab",
+													"data-tab": "tab-general",
+													"aria-label": "Datos, pendiente",
+													"aria-controls": "tab-general",
+													children: [
+														"\n",
+														/* @__PURE__ */ (0, T.jsx)("span", {
+															className: "tab-step",
+															children: "02"
+														}),
+														"\n",
+														/* @__PURE__ */ (0, T.jsx)("svg", {
+															className: "ui-icon tab-icon",
+															"aria-hidden": "true",
+															children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-building" })
+														}),
+														"\n",
+														/* @__PURE__ */ (0, T.jsxs)("span", {
+															className: "tab-copy",
+															children: [/* @__PURE__ */ (0, T.jsx)("span", {
+																className: "tab-text",
+																children: "Datos"
+															}), /* @__PURE__ */ (0, T.jsx)("span", {
+																className: "tab-state",
+																children: "Pendiente"
+															})]
+														}),
+														"\n"
+													]
 												}),
 												"\n",
-												/* @__PURE__ */ (0, T.jsxs)("span", {
-													className: "tab-copy",
-													children: [/* @__PURE__ */ (0, T.jsx)("span", {
-														className: "tab-text",
-														children: "Copiloto"
-													}), /* @__PURE__ */ (0, T.jsx)("span", {
-														className: "tab-state",
-														children: "En curso"
-													})]
+												/* @__PURE__ */ (0, T.jsxs)("button", {
+													type: "button",
+													className: "sidebar-tab",
+													"data-tab": "tab-propositos",
+													"aria-label": "Propósitos, pendiente",
+													"aria-controls": "tab-propositos",
+													children: [
+														"\n",
+														/* @__PURE__ */ (0, T.jsx)("span", {
+															className: "tab-step",
+															children: "03"
+														}),
+														"\n",
+														/* @__PURE__ */ (0, T.jsx)("svg", {
+															className: "ui-icon tab-icon",
+															"aria-hidden": "true",
+															children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-target" })
+														}),
+														"\n",
+														/* @__PURE__ */ (0, T.jsxs)("span", {
+															className: "tab-copy",
+															children: [/* @__PURE__ */ (0, T.jsx)("span", {
+																className: "tab-text",
+																children: "Propósitos"
+															}), /* @__PURE__ */ (0, T.jsx)("span", {
+																className: "tab-state",
+																children: "Pendiente"
+															})]
+														}),
+														"\n"
+													]
+												}),
+												"\n",
+												/* @__PURE__ */ (0, T.jsxs)("button", {
+													type: "button",
+													className: "sidebar-tab",
+													"data-tab": "tab-design",
+													"aria-label": "Diseño, pendiente",
+													"aria-controls": "tab-design",
+													children: [
+														"\n",
+														/* @__PURE__ */ (0, T.jsx)("span", {
+															className: "tab-step",
+															children: "04"
+														}),
+														"\n",
+														/* @__PURE__ */ (0, T.jsx)("svg", {
+															className: "ui-icon tab-icon",
+															"aria-hidden": "true",
+															children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-sliders" })
+														}),
+														"\n",
+														/* @__PURE__ */ (0, T.jsxs)("span", {
+															className: "tab-copy",
+															children: [/* @__PURE__ */ (0, T.jsx)("span", {
+																className: "tab-text",
+																children: "Diseño"
+															}), /* @__PURE__ */ (0, T.jsx)("span", {
+																className: "tab-state",
+																children: "Pendiente"
+															})]
+														}),
+														"\n"
+													]
+												}),
+												"\n",
+												/* @__PURE__ */ (0, T.jsxs)("button", {
+													type: "button",
+													className: "sidebar-tab",
+													"data-tab": "tab-alumnos",
+													"aria-label": "Alumnos, pendiente",
+													"aria-controls": "tab-alumnos",
+													children: [
+														"\n",
+														/* @__PURE__ */ (0, T.jsx)("span", {
+															className: "tab-step",
+															children: "05"
+														}),
+														"\n",
+														/* @__PURE__ */ (0, T.jsx)("svg", {
+															className: "ui-icon tab-icon",
+															"aria-hidden": "true",
+															children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-users" })
+														}),
+														"\n",
+														/* @__PURE__ */ (0, T.jsxs)("span", {
+															className: "tab-copy",
+															children: [/* @__PURE__ */ (0, T.jsx)("span", {
+																className: "tab-text",
+																children: "Alumnos"
+															}), /* @__PURE__ */ (0, T.jsx)("span", {
+																className: "tab-state",
+																children: "Pendiente"
+															})]
+														}),
+														"\n"
+													]
+												}),
+												"\n",
+												/* @__PURE__ */ (0, T.jsxs)("button", {
+													type: "button",
+													className: "sidebar-tab",
+													"data-tab": "tab-fichas",
+													"aria-label": "Fichas, pendiente",
+													"aria-controls": "tab-fichas",
+													children: [
+														"\n",
+														/* @__PURE__ */ (0, T.jsx)("span", {
+															className: "tab-step",
+															children: "06"
+														}),
+														"\n",
+														/* @__PURE__ */ (0, T.jsx)("svg", {
+															className: "ui-icon tab-icon",
+															"aria-hidden": "true",
+															children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-file" })
+														}),
+														"\n",
+														/* @__PURE__ */ (0, T.jsxs)("span", {
+															className: "tab-copy",
+															children: [/* @__PURE__ */ (0, T.jsx)("span", {
+																className: "tab-text",
+																children: "Fichas"
+															}), /* @__PURE__ */ (0, T.jsx)("span", {
+																className: "tab-state",
+																children: "Pendiente"
+															})]
+														}),
+														"\n"
+													]
 												}),
 												"\n"
 											]
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsxs)("button", {
-											type: "button",
-											className: "sidebar-tab",
-											"data-tab": "tab-general",
-											"aria-label": "Datos, pendiente",
-											"aria-controls": "tab-general",
-											children: [
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("span", {
-													className: "tab-step",
-													children: "02"
-												}),
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("svg", {
-													className: "ui-icon tab-icon",
-													"aria-hidden": "true",
-													children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-building" })
-												}),
-												"\n",
-												/* @__PURE__ */ (0, T.jsxs)("span", {
-													className: "tab-copy",
-													children: [/* @__PURE__ */ (0, T.jsx)("span", {
-														className: "tab-text",
-														children: "Datos"
-													}), /* @__PURE__ */ (0, T.jsx)("span", {
-														className: "tab-state",
-														children: "Pendiente"
-													})]
-												}),
-												"\n"
-											]
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsxs)("button", {
-											type: "button",
-											className: "sidebar-tab",
-											"data-tab": "tab-propositos",
-											"aria-label": "Propósitos, pendiente",
-											"aria-controls": "tab-propositos",
-											children: [
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("span", {
-													className: "tab-step",
-													children: "03"
-												}),
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("svg", {
-													className: "ui-icon tab-icon",
-													"aria-hidden": "true",
-													children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-target" })
-												}),
-												"\n",
-												/* @__PURE__ */ (0, T.jsxs)("span", {
-													className: "tab-copy",
-													children: [/* @__PURE__ */ (0, T.jsx)("span", {
-														className: "tab-text",
-														children: "Propósitos"
-													}), /* @__PURE__ */ (0, T.jsx)("span", {
-														className: "tab-state",
-														children: "Pendiente"
-													})]
-												}),
-												"\n"
-											]
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsxs)("button", {
-											type: "button",
-											className: "sidebar-tab",
-											"data-tab": "tab-design",
-											"aria-label": "Diseño, pendiente",
-											"aria-controls": "tab-design",
-											children: [
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("span", {
-													className: "tab-step",
-													children: "04"
-												}),
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("svg", {
-													className: "ui-icon tab-icon",
-													"aria-hidden": "true",
-													children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-sliders" })
-												}),
-												"\n",
-												/* @__PURE__ */ (0, T.jsxs)("span", {
-													className: "tab-copy",
-													children: [/* @__PURE__ */ (0, T.jsx)("span", {
-														className: "tab-text",
-														children: "Diseño"
-													}), /* @__PURE__ */ (0, T.jsx)("span", {
-														className: "tab-state",
-														children: "Pendiente"
-													})]
-												}),
-												"\n"
-											]
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsxs)("button", {
-											type: "button",
-											className: "sidebar-tab",
-											"data-tab": "tab-alumnos",
-											"aria-label": "Alumnos, pendiente",
-											"aria-controls": "tab-alumnos",
-											children: [
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("span", {
-													className: "tab-step",
-													children: "05"
-												}),
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("svg", {
-													className: "ui-icon tab-icon",
-													"aria-hidden": "true",
-													children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-users" })
-												}),
-												"\n",
-												/* @__PURE__ */ (0, T.jsxs)("span", {
-													className: "tab-copy",
-													children: [/* @__PURE__ */ (0, T.jsx)("span", {
-														className: "tab-text",
-														children: "Alumnos"
-													}), /* @__PURE__ */ (0, T.jsx)("span", {
-														className: "tab-state",
-														children: "Pendiente"
-													})]
-												}),
-												"\n"
-											]
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsxs)("button", {
-											type: "button",
-											className: "sidebar-tab",
-											"data-tab": "tab-fichas",
-											"aria-label": "Fichas, pendiente",
-											"aria-controls": "tab-fichas",
-											children: [
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("span", {
-													className: "tab-step",
-													children: "06"
-												}),
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("svg", {
-													className: "ui-icon tab-icon",
-													"aria-hidden": "true",
-													children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-file" })
-												}),
-												"\n",
-												/* @__PURE__ */ (0, T.jsxs)("span", {
-													className: "tab-copy",
-													children: [/* @__PURE__ */ (0, T.jsx)("span", {
-														className: "tab-text",
-														children: "Fichas"
-													}), /* @__PURE__ */ (0, T.jsx)("span", {
-														className: "tab-state",
-														children: "Pendiente"
-													})]
-												}),
-												"\n"
-											]
-										}),
-										"\n"
+										})
 									]
 								}),
 								"\n"
@@ -19790,11 +18088,6 @@ function Ms() {
 									children: [
 										"\n",
 										/* @__PURE__ */ (0, T.jsxs)("div", { children: [
-											"\n",
-											/* @__PURE__ */ (0, T.jsx)("span", {
-												className: "sidebar-eyebrow",
-												children: "Planificador docente"
-											}),
 											"\n",
 											/* @__PURE__ */ (0, T.jsx)("h2", {
 												className: "sidebar-title",
@@ -19828,7 +18121,7 @@ function Ms() {
 											autoComplete: "off",
 											children: [
 												"\n",
-												/* @__PURE__ */ (0, T.jsx)(As, {}),
+												/* @__PURE__ */ (0, T.jsx)(vc, {}),
 												"\n",
 												"\n",
 												/* @__PURE__ */ (0, T.jsxs)("div", {
@@ -19876,11 +18169,6 @@ function Ms() {
 																	children: [
 																		"\n",
 																		/* @__PURE__ */ (0, T.jsxs)("div", { children: [
-																			"\n",
-																			/* @__PURE__ */ (0, T.jsx)("span", {
-																				className: "ai-model-eyebrow",
-																				children: "Copiloto Space AI"
-																			}),
 																			"\n",
 																			/* @__PURE__ */ (0, T.jsx)("strong", { children: "Enrutamiento inteligente" }),
 																			"\n"
@@ -20792,26 +19080,6 @@ function Ms() {
 																	]
 																}),
 																"\n",
-																/* @__PURE__ */ (0, T.jsxs)("button", {
-																	type: "button",
-																	id: "btn-new",
-																	className: "btn btn-ghost btn-sm",
-																	title: "Limpiar formulario e iniciar nueva sesión",
-																	style: {
-																		flex: "1",
-																		fontSize: "0.76rem",
-																		padding: "8px"
-																	},
-																	children: [
-																		"\n",
-																		/* @__PURE__ */ (0, T.jsx)("svg", {
-																			className: "ui-icon",
-																			"aria-hidden": "true",
-																			children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-trash" })
-																		}),
-																		" Limpiar Todo\n                            "
-																	]
-																}),
 																"\n"
 															]
 														}),
@@ -20890,13 +19158,7 @@ function Ms() {
 																						"\n",
 																						/* @__PURE__ */ (0, T.jsx)("select", {
 																							id: "select-cneb-competencia",
-																							className: "form-select hidden",
-																							style: {
-																								marginBottom: "6px",
-																								fontSize: "0.8rem",
-																								backgroundColor: "rgba(0, 212, 255, 0.08)",
-																								borderColor: "var(--border-accent)"
-																							}
+																							className: "form-select hidden"
 																						}),
 																						"\n",
 																						/* @__PURE__ */ (0, T.jsx)("textarea", {
@@ -20921,13 +19183,7 @@ function Ms() {
 																						"\n",
 																						/* @__PURE__ */ (0, T.jsx)("select", {
 																							id: "select-cneb-capacidad",
-																							className: "form-select hidden",
-																							style: {
-																								marginBottom: "6px",
-																								fontSize: "0.8rem",
-																								backgroundColor: "rgba(0, 212, 255, 0.08)",
-																								borderColor: "var(--border-accent)"
-																							}
+																							className: "form-select hidden"
 																						}),
 																						"\n",
 																						/* @__PURE__ */ (0, T.jsx)("textarea", {
@@ -21020,13 +19276,7 @@ function Ms() {
 																		"\n",
 																		/* @__PURE__ */ (0, T.jsx)("select", {
 																			id: "select-cneb-enfoque",
-																			className: "form-select",
-																			style: {
-																				marginBottom: "6px",
-																				fontSize: "0.8rem",
-																				backgroundColor: "rgba(0, 212, 255, 0.08)",
-																				borderColor: "var(--border-accent)"
-																			}
+																			className: "form-select"
 																		}),
 																		"\n",
 																		/* @__PURE__ */ (0, T.jsx)("input", {
@@ -21051,13 +19301,7 @@ function Ms() {
 																		"\n",
 																		/* @__PURE__ */ (0, T.jsx)("select", {
 																			id: "select-cneb-enfoque2",
-																			className: "form-select",
-																			style: {
-																				marginBottom: "6px",
-																				fontSize: "0.8rem",
-																				backgroundColor: "rgba(0, 212, 255, 0.08)",
-																				borderColor: "var(--border-accent)"
-																			}
+																			className: "form-select"
 																		}),
 																		"\n",
 																		/* @__PURE__ */ (0, T.jsx)("input", {
@@ -21153,7 +19397,7 @@ function Ms() {
 																}),
 																/* @__PURE__ */ (0, T.jsx)("h3", {
 																	id: "planner-title-design",
-																	children: "Dale tu estilo"
+																	children: "Diseño A4"
 																}),
 																/* @__PURE__ */ (0, T.jsx)("p", { children: "Ajusta cómo se verá tu documento en el editor y al exportarlo." })
 															]
@@ -21161,194 +19405,24 @@ function Ms() {
 														"\n",
 														"\n",
 														/* @__PURE__ */ (0, T.jsxs)("div", {
-															className: "form-card",
+															id: "design-a4-fields",
 															children: [
-																"\n",
 																/* @__PURE__ */ (0, T.jsxs)("div", {
-																	className: "form-card-title",
+																	className: "form-card",
 																	children: [
 																		"\n",
-																		/* @__PURE__ */ (0, T.jsx)("svg", {
-																			className: "ui-icon",
-																			"aria-hidden": "true",
-																			children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-sliders" })
-																		}),
-																		"\n                                Presentación del Documento\n                            "
-																	]
-																}),
-																"\n",
-																/* @__PURE__ */ (0, T.jsxs)("div", {
-																	className: "form-group",
-																	children: [
-																		"\n",
-																		/* @__PURE__ */ (0, T.jsx)("label", {
-																			className: "form-label",
-																			htmlFor: "select-design-preset",
-																			children: "Estilo Prediseñado"
-																		}),
-																		"\n",
-																		/* @__PURE__ */ (0, T.jsxs)("select", {
-																			defaultValue: "minedu",
-																			id: "select-design-preset",
-																			className: "form-select",
-																			children: [
-																				"\n",
-																				/* @__PURE__ */ (0, T.jsx)("option", {
-																					value: "minedu",
-																					children: "MINEDU oficial"
-																				}),
-																				"\n",
-																				/* @__PURE__ */ (0, T.jsx)("option", {
-																					value: "institucional",
-																					children: "Institucional azul"
-																				}),
-																				"\n",
-																				/* @__PURE__ */ (0, T.jsx)("option", {
-																					value: "moderno",
-																					children: "Moderno verde"
-																				}),
-																				"\n",
-																				/* @__PURE__ */ (0, T.jsx)("option", {
-																					value: "clasico",
-																					children: "Clásico editorial"
-																				}),
-																				"\n",
-																				/* @__PURE__ */ (0, T.jsx)("option", {
-																					value: "accesible",
-																					children: "Accesible alto contraste"
-																				}),
-																				"\n"
-																			]
-																		}),
-																		"\n"
-																	]
-																}),
-																"\n"
-															]
-														}),
-														"\n",
-														"\n",
-														/* @__PURE__ */ (0, T.jsxs)("div", {
-															className: "form-card",
-															children: [
-																"\n",
-																/* @__PURE__ */ (0, T.jsxs)("div", {
-																	className: "form-card-title",
-																	children: [
-																		"\n",
-																		/* @__PURE__ */ (0, T.jsx)("svg", {
-																			className: "ui-icon",
-																			"aria-hidden": "true",
-																			children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-image" })
-																		}),
-																		"\n                                Logos del Encabezado\n                            "
-																	]
-																}),
-																"\n",
-																/* @__PURE__ */ (0, T.jsxs)("div", {
-																	style: {
-																		display: "flex",
-																		gap: "8px",
-																		marginBottom: "10px"
-																	},
-																	children: [
-																		"\n",
-																		/* @__PURE__ */ (0, T.jsx)("input", {
-																			type: "file",
-																			id: "input-upload-logo",
-																			accept: "image/png,image/jpeg,image/webp",
-																			className: "hidden"
-																		}),
-																		"\n",
-																		/* @__PURE__ */ (0, T.jsxs)("button", {
-																			type: "button",
-																			id: "btn-trigger-upload-logo",
-																			className: "btn btn-ghost btn-sm",
-																			style: {
-																				flex: "1",
-																				fontSize: "0.74rem",
-																				padding: "6px"
-																			},
+																		/* @__PURE__ */ (0, T.jsxs)("div", {
+																			className: "form-card-title",
 																			children: [
 																				"\n",
 																				/* @__PURE__ */ (0, T.jsx)("svg", {
 																					className: "ui-icon",
 																					"aria-hidden": "true",
-																					children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-upload" })
+																					children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-sliders" })
 																				}),
-																				" Subir logo\n                                "
+																				"\n                                Presentación del Documento\n                            "
 																			]
 																		}),
-																		"\n",
-																		/* @__PURE__ */ (0, T.jsxs)("button", {
-																			type: "button",
-																			id: "btn-refresh-logos",
-																			className: "btn btn-ghost btn-icon",
-																			style: {
-																				minWidth: "34px",
-																				minHeight: "34px",
-																				fontSize: "0.8rem",
-																				padding: "2px"
-																			},
-																			title: "Actualizar lista",
-																			"aria-label": "Actualizar galería de logos",
-																			children: [
-																				"\n",
-																				/* @__PURE__ */ (0, T.jsx)("svg", {
-																					className: "ui-icon",
-																					"aria-hidden": "true",
-																					children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-refresh" })
-																				}),
-																				"\n"
-																			]
-																		}),
-																		"\n"
-																	]
-																}),
-																"\n",
-																/* @__PURE__ */ (0, T.jsxs)("div", {
-																	id: "logos-container",
-																	style: {
-																		display: "grid",
-																		gridTemplateColumns: "repeat(4, 1fr)",
-																		gap: "6px",
-																		maxHeight: "120px",
-																		overflowY: "auto",
-																		padding: "6px",
-																		background: "rgba(0,0,0,0.25)",
-																		borderRadius: "8px",
-																		border: "1px solid var(--border)"
-																	},
-																	children: [
-																		"\n",
-																		/* @__PURE__ */ (0, T.jsx)("span", {
-																			style: {
-																				gridColumn: "span 4",
-																				fontSize: "0.7rem",
-																				textAlign: "center",
-																				color: "var(--text-muted)",
-																				padding: "4px"
-																			},
-																			children: "Inicia\n                                    sesión para ver logos"
-																		}),
-																		"\n"
-																	]
-																}),
-																"\n"
-															]
-														}),
-														"\n",
-														"\n",
-														/* @__PURE__ */ (0, T.jsxs)("details", {
-															className: "form-disclosure",
-															children: [
-																"\n",
-																/* @__PURE__ */ (0, T.jsx)("summary", { children: "Ajustes avanzados" }),
-																"\n",
-																/* @__PURE__ */ (0, T.jsxs)("div", {
-																	className: "form-disclosure-content",
-																	children: [
-																		"\n",
 																		"\n",
 																		/* @__PURE__ */ (0, T.jsxs)("div", {
 																			className: "form-group",
@@ -21356,292 +19430,468 @@ function Ms() {
 																				"\n",
 																				/* @__PURE__ */ (0, T.jsx)("label", {
 																					className: "form-label",
-																					htmlFor: "input-design-theme-color",
-																					children: "Color de Bordes y Recuadros"
+																					htmlFor: "select-design-preset",
+																					children: "Estilo de la hoja"
 																				}),
 																				"\n",
-																				/* @__PURE__ */ (0, T.jsxs)("div", {
+																				/* @__PURE__ */ (0, T.jsxs)("select", {
+																					defaultValue: "minedu",
+																					id: "select-design-preset",
+																					className: "form-select",
+																					children: [
+																						"\n",
+																						/* @__PURE__ */ (0, T.jsx)("option", {
+																							value: "minedu",
+																							children: "MINEDU oficial"
+																						}),
+																						"\n",
+																						/* @__PURE__ */ (0, T.jsx)("option", {
+																							value: "institucional",
+																							children: "Institucional azul"
+																						}),
+																						"\n",
+																						/* @__PURE__ */ (0, T.jsx)("option", {
+																							value: "moderno",
+																							children: "Moderno verde"
+																						}),
+																						"\n",
+																						/* @__PURE__ */ (0, T.jsx)("option", {
+																							value: "clasico",
+																							children: "Clásico editorial"
+																						}),
+																						"\n",
+																						/* @__PURE__ */ (0, T.jsx)("option", {
+																							value: "accesible",
+																							children: "Accesible alto contraste"
+																						}),
+																						"\n"
+																					]
+																				}),
+																				"\n"
+																			]
+																		}),
+																		"\n"
+																	]
+																}),
+																"\n",
+																"\n",
+																/* @__PURE__ */ (0, T.jsxs)("div", {
+																	className: "form-card",
+																	children: [
+																		"\n",
+																		/* @__PURE__ */ (0, T.jsxs)("div", {
+																			className: "form-card-title",
+																			children: [
+																				"\n",
+																				/* @__PURE__ */ (0, T.jsx)("svg", {
+																					className: "ui-icon",
+																					"aria-hidden": "true",
+																					children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-image" })
+																				}),
+																				"\n                                Logos del Encabezado\n                            "
+																			]
+																		}),
+																		"\n",
+																		/* @__PURE__ */ (0, T.jsxs)("div", {
+																			style: {
+																				display: "flex",
+																				gap: "8px",
+																				marginBottom: "10px"
+																			},
+																			children: [
+																				"\n",
+																				/* @__PURE__ */ (0, T.jsx)("input", {
+																					type: "file",
+																					id: "input-upload-logo",
+																					accept: "image/png,image/jpeg,image/webp",
+																					className: "hidden"
+																				}),
+																				"\n",
+																				/* @__PURE__ */ (0, T.jsxs)("button", {
+																					type: "button",
+																					id: "btn-trigger-upload-logo",
+																					className: "btn btn-ghost btn-sm",
 																					style: {
-																						display: "flex",
-																						gap: "8px",
-																						alignItems: "center"
+																						flex: "1",
+																						fontSize: "0.74rem",
+																						padding: "6px"
 																					},
 																					children: [
 																						"\n",
+																						/* @__PURE__ */ (0, T.jsx)("svg", {
+																							className: "ui-icon",
+																							"aria-hidden": "true",
+																							children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-upload" })
+																						}),
+																						" Subir logo\n                                "
+																					]
+																				}),
+																				"\n",
+																				/* @__PURE__ */ (0, T.jsxs)("button", {
+																					type: "button",
+																					id: "btn-refresh-logos",
+																					className: "btn btn-ghost btn-icon",
+																					style: {
+																						minWidth: "34px",
+																						minHeight: "34px",
+																						fontSize: "0.8rem",
+																						padding: "2px"
+																					},
+																					title: "Actualizar lista",
+																					"aria-label": "Actualizar galería de logos",
+																					children: [
+																						"\n",
+																						/* @__PURE__ */ (0, T.jsx)("svg", {
+																							className: "ui-icon",
+																							"aria-hidden": "true",
+																							children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-refresh" })
+																						}),
+																						"\n"
+																					]
+																				}),
+																				"\n"
+																			]
+																		}),
+																		"\n",
+																		/* @__PURE__ */ (0, T.jsxs)("div", {
+																			id: "logos-container",
+																			style: {
+																				display: "grid",
+																				gridTemplateColumns: "repeat(4, 1fr)",
+																				gap: "6px",
+																				maxHeight: "120px",
+																				overflowY: "auto",
+																				padding: "6px",
+																				background: "var(--color-card-surface)",
+																				borderRadius: "8px",
+																				border: "1px solid var(--border)"
+																			},
+																			children: [
+																				"\n",
+																				/* @__PURE__ */ (0, T.jsx)("span", {
+																					style: {
+																						gridColumn: "span 4",
+																						fontSize: "0.7rem",
+																						textAlign: "center",
+																						color: "var(--text-muted)",
+																						padding: "4px"
+																					},
+																					children: "Inicia\n                                    sesión para ver logos"
+																				}),
+																				"\n"
+																			]
+																		}),
+																		"\n"
+																	]
+																}),
+																"\n",
+																"\n",
+																/* @__PURE__ */ (0, T.jsxs)("details", {
+																	className: "form-disclosure",
+																	children: [
+																		"\n",
+																		/* @__PURE__ */ (0, T.jsx)("summary", { children: "Ajustes avanzados" }),
+																		"\n",
+																		/* @__PURE__ */ (0, T.jsxs)("div", {
+																			className: "form-disclosure-content",
+																			children: [
+																				"\n",
+																				"\n",
+																				/* @__PURE__ */ (0, T.jsxs)("div", {
+																					className: "form-group",
+																					children: [
+																						"\n",
+																						/* @__PURE__ */ (0, T.jsx)("label", {
+																							className: "form-label",
+																							htmlFor: "input-design-theme-color",
+																							children: "Color de Bordes y Recuadros"
+																						}),
+																						"\n",
+																						/* @__PURE__ */ (0, T.jsxs)("div", {
+																							style: {
+																								display: "flex",
+																								gap: "8px",
+																								alignItems: "center"
+																							},
+																							children: [
+																								"\n",
+																								/* @__PURE__ */ (0, T.jsx)("input", {
+																									type: "color",
+																									id: "input-design-theme-color",
+																									className: "form-input",
+																									style: {
+																										padding: "2px",
+																										width: "45px",
+																										height: "35px",
+																										borderRadius: "6px",
+																										cursor: "pointer",
+																										background: "transparent",
+																										border: "1px solid var(--border)"
+																									},
+																									defaultValue: "#000000"
+																								}),
+																								"\n",
+																								/* @__PURE__ */ (0, T.jsx)("input", {
+																									type: "text",
+																									id: "input-design-theme-color-hex",
+																									className: "form-input",
+																									placeholder: "#000000",
+																									"aria-label": "Código hexadecimal del color de bordes",
+																									style: {
+																										flex: "1",
+																										fontFamily: "monospace"
+																									},
+																									defaultValue: "#000000"
+																								}),
+																								"\n"
+																							]
+																						}),
+																						"\n"
+																					]
+																				}),
+																				"\n",
+																				/* @__PURE__ */ (0, T.jsxs)("div", {
+																					className: "form-group",
+																					children: [
+																						"\n",
+																						/* @__PURE__ */ (0, T.jsx)("label", {
+																							className: "form-label",
+																							htmlFor: "input-design-accent-color",
+																							children: "Color de títulos y acentos"
+																						}),
+																						"\n",
 																						/* @__PURE__ */ (0, T.jsx)("input", {
 																							type: "color",
-																							id: "input-design-theme-color",
+																							id: "input-design-accent-color",
 																							className: "form-input",
+																							defaultValue: "#C0392B",
 																							style: {
 																								padding: "2px",
-																								width: "45px",
+																								width: "100%",
 																								height: "35px",
-																								borderRadius: "6px",
 																								cursor: "pointer",
 																								background: "transparent",
 																								border: "1px solid var(--border)"
-																							},
-																							defaultValue: "#000000"
+																							}
+																						}),
+																						"\n"
+																					]
+																				}),
+																				"\n",
+																				"\n",
+																				/* @__PURE__ */ (0, T.jsxs)("div", {
+																					className: "form-group",
+																					children: [
+																						"\n",
+																						/* @__PURE__ */ (0, T.jsx)("label", {
+																							className: "form-label",
+																							htmlFor: "select-design-font-family",
+																							children: "Tipo de Letra (Fuente)"
+																						}),
+																						"\n",
+																						/* @__PURE__ */ (0, T.jsxs)("select", {
+																							defaultValue: "Arial, sans-serif",
+																							id: "select-design-font-family",
+																							className: "form-select",
+																							children: [
+																								"\n",
+																								/* @__PURE__ */ (0, T.jsx)("option", {
+																									value: "Arial, sans-serif",
+																									children: "Arial (Sans-serif estándar)"
+																								}),
+																								"\n",
+																								/* @__PURE__ */ (0, T.jsx)("option", {
+																									value: "Calibri, Arial, sans-serif",
+																									children: "Calibri (Word moderna)"
+																								}),
+																								"\n",
+																								/* @__PURE__ */ (0, T.jsx)("option", {
+																									value: "'Times New Roman', serif",
+																									children: "Times New Roman (Serif clásica)"
+																								}),
+																								"\n",
+																								/* @__PURE__ */ (0, T.jsx)("option", {
+																									value: "Georgia, serif",
+																									children: "Georgia (Serif de pantalla)"
+																								}),
+																								"\n",
+																								/* @__PURE__ */ (0, T.jsx)("option", {
+																									value: "'Courier New', monospace",
+																									children: "Courier New (Monospaced)"
+																								}),
+																								"\n",
+																								/* @__PURE__ */ (0, T.jsx)("option", {
+																									value: "'Space Grotesk', sans-serif",
+																									children: "Space Grotesk (Moderna)"
+																								}),
+																								"\n"
+																							]
+																						}),
+																						"\n"
+																					]
+																				}),
+																				"\n",
+																				"\n",
+																				/* @__PURE__ */ (0, T.jsxs)("div", {
+																					className: "form-group",
+																					children: [
+																						"\n",
+																						/* @__PURE__ */ (0, T.jsx)("label", {
+																							className: "form-label",
+																							htmlFor: "select-design-font-size",
+																							children: "Tamaño de Letra"
+																						}),
+																						"\n",
+																						/* @__PURE__ */ (0, T.jsxs)("select", {
+																							defaultValue: "10pt",
+																							id: "select-design-font-size",
+																							className: "form-select",
+																							children: [
+																								"\n",
+																								/* @__PURE__ */ (0, T.jsx)("option", {
+																									value: "8pt",
+																									children: "Pequeño (8pt)"
+																								}),
+																								"\n",
+																								/* @__PURE__ */ (0, T.jsx)("option", {
+																									value: "9pt",
+																									children: "Estándar MINEDU (9pt)"
+																								}),
+																								"\n",
+																								/* @__PURE__ */ (0, T.jsx)("option", {
+																									value: "10pt",
+																									children: "Normal (10pt)"
+																								}),
+																								"\n",
+																								/* @__PURE__ */ (0, T.jsx)("option", {
+																									value: "11pt",
+																									children: "Grande (11pt)"
+																								}),
+																								"\n",
+																								/* @__PURE__ */ (0, T.jsx)("option", {
+																									value: "12pt",
+																									children: "Muy Grande (12pt)"
+																								}),
+																								"\n"
+																							]
+																						}),
+																						"\n"
+																					]
+																				}),
+																				"\n",
+																				"\n",
+																				/* @__PURE__ */ (0, T.jsxs)("div", {
+																					className: "form-group",
+																					children: [
+																						"\n",
+																						/* @__PURE__ */ (0, T.jsx)("label", {
+																							className: "form-label",
+																							htmlFor: "select-design-padding",
+																							children: "Espaciado de celdas"
+																						}),
+																						"\n",
+																						/* @__PURE__ */ (0, T.jsxs)("select", {
+																							defaultValue: "4px 6px",
+																							id: "select-design-padding",
+																							className: "form-select",
+																							children: [
+																								"\n",
+																								/* @__PURE__ */ (0, T.jsx)("option", {
+																									value: "2px 4px",
+																									children: "Compacto (2px)"
+																								}),
+																								"\n",
+																								/* @__PURE__ */ (0, T.jsx)("option", {
+																									value: "4px 6px",
+																									children: "Estándar (4px)"
+																								}),
+																								"\n",
+																								/* @__PURE__ */ (0, T.jsx)("option", {
+																									value: "6px 8px",
+																									children: "Amplio (6px)"
+																								}),
+																								"\n",
+																								/* @__PURE__ */ (0, T.jsx)("option", {
+																									value: "8px 10px",
+																									children: "Espacioso (8px)"
+																								}),
+																								"\n"
+																							]
+																						}),
+																						"\n"
+																					]
+																				}),
+																				"\n",
+																				"\n",
+																				/* @__PURE__ */ (0, T.jsxs)("div", {
+																					className: "form-group",
+																					children: [
+																						"\n",
+																						/* @__PURE__ */ (0, T.jsx)("label", {
+																							className: "form-label",
+																							htmlFor: "select-design-line-height",
+																							children: "Interlineado (Line Height)"
+																						}),
+																						"\n",
+																						/* @__PURE__ */ (0, T.jsxs)("select", {
+																							defaultValue: "1.4",
+																							id: "select-design-line-height",
+																							className: "form-select",
+																							children: [
+																								"\n",
+																								/* @__PURE__ */ (0, T.jsx)("option", {
+																									value: "1.2",
+																									children: "Compacto (1.2)"
+																								}),
+																								"\n",
+																								/* @__PURE__ */ (0, T.jsx)("option", {
+																									value: "1.3",
+																									children: "Sutil (1.3)"
+																								}),
+																								"\n",
+																								/* @__PURE__ */ (0, T.jsx)("option", {
+																									value: "1.4",
+																									children: "Estándar (1.4)"
+																								}),
+																								"\n",
+																								/* @__PURE__ */ (0, T.jsx)("option", {
+																									value: "1.5",
+																									children: "Amplio (1.5)"
+																								}),
+																								"\n"
+																							]
+																						}),
+																						"\n"
+																					]
+																				}),
+																				"\n",
+																				"\n",
+																				/* @__PURE__ */ (0, T.jsxs)("div", {
+																					className: "form-group",
+																					children: [
+																						"\n",
+																						/* @__PURE__ */ (0, T.jsx)("label", {
+																							className: "form-label",
+																							htmlFor: "select-design-header-bg",
+																							children: "Estilo de Cabeceras de Momentos"
 																						}),
 																						"\n",
 																						/* @__PURE__ */ (0, T.jsx)("input", {
-																							type: "text",
-																							id: "input-design-theme-color-hex",
+																							type: "color",
+																							id: "select-design-header-bg",
 																							className: "form-input",
-																							placeholder: "#000000",
-																							"aria-label": "Código hexadecimal del color de bordes",
+																							defaultValue: "#BDD6EE",
 																							style: {
-																								flex: "1",
-																								fontFamily: "monospace"
-																							},
-																							defaultValue: "#000000"
+																								padding: "2px",
+																								width: "100%",
+																								height: "35px",
+																								cursor: "pointer",
+																								background: "transparent",
+																								border: "1px solid var(--border)"
+																							}
 																						}),
 																						"\n"
 																					]
-																				}),
-																				"\n"
-																			]
-																		}),
-																		"\n",
-																		/* @__PURE__ */ (0, T.jsxs)("div", {
-																			className: "form-group",
-																			children: [
-																				"\n",
-																				/* @__PURE__ */ (0, T.jsx)("label", {
-																					className: "form-label",
-																					htmlFor: "input-design-accent-color",
-																					children: "Color de títulos y acentos"
-																				}),
-																				"\n",
-																				/* @__PURE__ */ (0, T.jsx)("input", {
-																					type: "color",
-																					id: "input-design-accent-color",
-																					className: "form-input",
-																					defaultValue: "#C0392B",
-																					style: {
-																						padding: "2px",
-																						width: "100%",
-																						height: "35px",
-																						cursor: "pointer",
-																						background: "transparent",
-																						border: "1px solid var(--border)"
-																					}
-																				}),
-																				"\n"
-																			]
-																		}),
-																		"\n",
-																		"\n",
-																		/* @__PURE__ */ (0, T.jsxs)("div", {
-																			className: "form-group",
-																			children: [
-																				"\n",
-																				/* @__PURE__ */ (0, T.jsx)("label", {
-																					className: "form-label",
-																					htmlFor: "select-design-font-family",
-																					children: "Tipo de Letra (Fuente)"
-																				}),
-																				"\n",
-																				/* @__PURE__ */ (0, T.jsxs)("select", {
-																					defaultValue: "Arial, sans-serif",
-																					id: "select-design-font-family",
-																					className: "form-select",
-																					children: [
-																						"\n",
-																						/* @__PURE__ */ (0, T.jsx)("option", {
-																							value: "Arial, sans-serif",
-																							children: "Arial (Sans-serif estándar)"
-																						}),
-																						"\n",
-																						/* @__PURE__ */ (0, T.jsx)("option", {
-																							value: "Calibri, Arial, sans-serif",
-																							children: "Calibri (Word moderna)"
-																						}),
-																						"\n",
-																						/* @__PURE__ */ (0, T.jsx)("option", {
-																							value: "'Times New Roman', serif",
-																							children: "Times New Roman (Serif clásica)"
-																						}),
-																						"\n",
-																						/* @__PURE__ */ (0, T.jsx)("option", {
-																							value: "Georgia, serif",
-																							children: "Georgia (Serif de pantalla)"
-																						}),
-																						"\n",
-																						/* @__PURE__ */ (0, T.jsx)("option", {
-																							value: "'Courier New', monospace",
-																							children: "Courier New (Monospaced)"
-																						}),
-																						"\n",
-																						/* @__PURE__ */ (0, T.jsx)("option", {
-																							value: "'Space Grotesk', sans-serif",
-																							children: "Space Grotesk (Moderna)"
-																						}),
-																						"\n"
-																					]
-																				}),
-																				"\n"
-																			]
-																		}),
-																		"\n",
-																		"\n",
-																		/* @__PURE__ */ (0, T.jsxs)("div", {
-																			className: "form-group",
-																			children: [
-																				"\n",
-																				/* @__PURE__ */ (0, T.jsx)("label", {
-																					className: "form-label",
-																					htmlFor: "select-design-font-size",
-																					children: "Tamaño de Letra"
-																				}),
-																				"\n",
-																				/* @__PURE__ */ (0, T.jsxs)("select", {
-																					defaultValue: "10pt",
-																					id: "select-design-font-size",
-																					className: "form-select",
-																					children: [
-																						"\n",
-																						/* @__PURE__ */ (0, T.jsx)("option", {
-																							value: "8pt",
-																							children: "Pequeño (8pt)"
-																						}),
-																						"\n",
-																						/* @__PURE__ */ (0, T.jsx)("option", {
-																							value: "9pt",
-																							children: "Estándar MINEDU (9pt)"
-																						}),
-																						"\n",
-																						/* @__PURE__ */ (0, T.jsx)("option", {
-																							value: "10pt",
-																							children: "Normal (10pt)"
-																						}),
-																						"\n",
-																						/* @__PURE__ */ (0, T.jsx)("option", {
-																							value: "11pt",
-																							children: "Grande (11pt)"
-																						}),
-																						"\n",
-																						/* @__PURE__ */ (0, T.jsx)("option", {
-																							value: "12pt",
-																							children: "Muy Grande (12pt)"
-																						}),
-																						"\n"
-																					]
-																				}),
-																				"\n"
-																			]
-																		}),
-																		"\n",
-																		"\n",
-																		/* @__PURE__ */ (0, T.jsxs)("div", {
-																			className: "form-group",
-																			children: [
-																				"\n",
-																				/* @__PURE__ */ (0, T.jsx)("label", {
-																					className: "form-label",
-																					htmlFor: "select-design-padding",
-																					children: "Espaciado de Celdas (Padding)"
-																				}),
-																				"\n",
-																				/* @__PURE__ */ (0, T.jsxs)("select", {
-																					defaultValue: "4px 6px",
-																					id: "select-design-padding",
-																					className: "form-select",
-																					children: [
-																						"\n",
-																						/* @__PURE__ */ (0, T.jsx)("option", {
-																							value: "2px 4px",
-																							children: "Compacto (2px)"
-																						}),
-																						"\n",
-																						/* @__PURE__ */ (0, T.jsx)("option", {
-																							value: "4px 6px",
-																							children: "Estándar (4px)"
-																						}),
-																						"\n",
-																						/* @__PURE__ */ (0, T.jsx)("option", {
-																							value: "6px 8px",
-																							children: "Amplio (6px)"
-																						}),
-																						"\n",
-																						/* @__PURE__ */ (0, T.jsx)("option", {
-																							value: "8px 10px",
-																							children: "Espacioso (8px)"
-																						}),
-																						"\n"
-																					]
-																				}),
-																				"\n"
-																			]
-																		}),
-																		"\n",
-																		"\n",
-																		/* @__PURE__ */ (0, T.jsxs)("div", {
-																			className: "form-group",
-																			children: [
-																				"\n",
-																				/* @__PURE__ */ (0, T.jsx)("label", {
-																					className: "form-label",
-																					htmlFor: "select-design-line-height",
-																					children: "Interlineado (Line Height)"
-																				}),
-																				"\n",
-																				/* @__PURE__ */ (0, T.jsxs)("select", {
-																					defaultValue: "1.4",
-																					id: "select-design-line-height",
-																					className: "form-select",
-																					children: [
-																						"\n",
-																						/* @__PURE__ */ (0, T.jsx)("option", {
-																							value: "1.2",
-																							children: "Compacto (1.2)"
-																						}),
-																						"\n",
-																						/* @__PURE__ */ (0, T.jsx)("option", {
-																							value: "1.3",
-																							children: "Sutil (1.3)"
-																						}),
-																						"\n",
-																						/* @__PURE__ */ (0, T.jsx)("option", {
-																							value: "1.4",
-																							children: "Estándar (1.4)"
-																						}),
-																						"\n",
-																						/* @__PURE__ */ (0, T.jsx)("option", {
-																							value: "1.5",
-																							children: "Amplio (1.5)"
-																						}),
-																						"\n"
-																					]
-																				}),
-																				"\n"
-																			]
-																		}),
-																		"\n",
-																		"\n",
-																		/* @__PURE__ */ (0, T.jsxs)("div", {
-																			className: "form-group",
-																			children: [
-																				"\n",
-																				/* @__PURE__ */ (0, T.jsx)("label", {
-																					className: "form-label",
-																					htmlFor: "select-design-header-bg",
-																					children: "Estilo de Cabeceras de Momentos"
-																				}),
-																				"\n",
-																				/* @__PURE__ */ (0, T.jsx)("input", {
-																					type: "color",
-																					id: "select-design-header-bg",
-																					className: "form-input",
-																					defaultValue: "#BDD6EE",
-																					style: {
-																						padding: "2px",
-																						width: "100%",
-																						height: "35px",
-																						cursor: "pointer",
-																						background: "transparent",
-																						border: "1px solid var(--border)"
-																					}
 																				}),
 																				"\n"
 																			]
@@ -21651,8 +19901,7 @@ function Ms() {
 																}),
 																"\n"
 															]
-														}),
-														"\n"
+														})
 													]
 												}),
 												"\n",
@@ -21800,7 +20049,6 @@ function Ms() {
 																				/* @__PURE__ */ (0, T.jsx)("svg", {
 																					className: "ui-icon",
 																					"aria-hidden": "true",
-																					style: { color: "#00D4FF" },
 																					children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-sparkles" })
 																				}),
 																				"\n                                    Ficha Didáctica (Prompt IA)\n                                "
@@ -21950,7 +20198,7 @@ function Ms() {
 																		fontSize: "0.75rem",
 																		fontFamily: "ui-monospace, SFMono-Regular, Consolas, monospace",
 																		lineHeight: "1.35",
-																		background: "rgba(0,0,0,0.3)",
+																		background: "var(--color-card-surface)",
 																		resize: "vertical"
 																	},
 																	placeholder: "Primero genera la sesión para poder crear la ficha didáctica..."
@@ -22015,204 +20263,6 @@ function Ms() {
 												}),
 												"\n",
 												"\n",
-												/* @__PURE__ */ (0, T.jsxs)("details", {
-													className: "form-disclosure session-management-disclosure",
-													style: { marginTop: "1.25rem" },
-													children: [
-														"\n",
-														/* @__PURE__ */ (0, T.jsxs)("summary", {
-															style: { fontSize: "0.78rem" },
-															children: [
-																"\n",
-																/* @__PURE__ */ (0, T.jsx)("svg", {
-																	className: "ui-icon",
-																	"aria-hidden": "true",
-																	style: {
-																		color: "#00D4FF",
-																		marginRight: "6px"
-																	},
-																	children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-folder" })
-																}),
-																"\n                            Gestión de Sesiones y Archivos\n                        "
-															]
-														}),
-														"\n",
-														/* @__PURE__ */ (0, T.jsxs)("div", {
-															className: "form-disclosure-content",
-															children: [
-																"\n",
-																"\n",
-																/* @__PURE__ */ (0, T.jsxs)("div", {
-																	className: "form-actions",
-																	style: {
-																		borderTop: "none",
-																		paddingTop: "4px"
-																	},
-																	children: [
-																		"\n",
-																		/* @__PURE__ */ (0, T.jsxs)("div", {
-																			className: "form-actions-row",
-																			style: {
-																				display: "flex",
-																				gap: "6px",
-																				marginBottom: "6px"
-																			},
-																			children: [
-																				"\n",
-																				/* @__PURE__ */ (0, T.jsxs)("button", {
-																					type: "button",
-																					id: "btn-save",
-																					className: "btn btn-ghost btn-sm",
-																					style: { flex: "1" },
-																					title: "Guardar cambios en la sesión actual",
-																					children: [
-																						"\n",
-																						/* @__PURE__ */ (0, T.jsx)("svg", {
-																							className: "ui-icon",
-																							"aria-hidden": "true",
-																							children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-save" })
-																						}),
-																						" Guardar\n                                    "
-																					]
-																				}),
-																				"\n",
-																				/* @__PURE__ */ (0, T.jsxs)("button", {
-																					type: "button",
-																					id: "btn-load",
-																					className: "btn btn-ghost btn-sm",
-																					style: { flex: "1" },
-																					title: "Cargar sesión previamente guardada",
-																					children: [
-																						"\n",
-																						/* @__PURE__ */ (0, T.jsx)("svg", {
-																							className: "ui-icon",
-																							"aria-hidden": "true",
-																							children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-folder" })
-																						}),
-																						" Cargar\n                                    "
-																					]
-																				}),
-																				"\n"
-																			]
-																		}),
-																		"\n",
-																		/* @__PURE__ */ (0, T.jsxs)("button", {
-																			type: "button",
-																			id: "btn-save-as",
-																			className: "btn btn-ghost btn-sm",
-																			title: "Guardar una copia de esta sesión con un nuevo título",
-																			style: {
-																				width: "100%",
-																				marginBottom: "6px"
-																			},
-																			children: [
-																				"\n",
-																				/* @__PURE__ */ (0, T.jsx)("svg", {
-																					className: "ui-icon",
-																					"aria-hidden": "true",
-																					children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-save" })
-																				}),
-																				" Guardar como…\n                                "
-																			]
-																		}),
-																		"\n",
-																		/* @__PURE__ */ (0, T.jsxs)("div", {
-																			className: "form-actions-row",
-																			style: {
-																				display: "flex",
-																				gap: "6px"
-																			},
-																			children: [
-																				"\n",
-																				/* @__PURE__ */ (0, T.jsxs)("button", {
-																					type: "button",
-																					id: "btn-export-json",
-																					className: "btn btn-ghost btn-sm",
-																					style: {
-																						flex: "1",
-																						fontSize: "0.72rem"
-																					},
-																					title: "Exportar sesión a archivo JSON",
-																					children: [
-																						"\n",
-																						/* @__PURE__ */ (0, T.jsx)("svg", {
-																							className: "ui-icon",
-																							"aria-hidden": "true",
-																							children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-download" })
-																						}),
-																						" Exportar JSON\n                                    "
-																					]
-																				}),
-																				"\n",
-																				/* @__PURE__ */ (0, T.jsxs)("button", {
-																					type: "button",
-																					id: "btn-import-json",
-																					className: "btn btn-ghost btn-sm",
-																					style: {
-																						flex: "1",
-																						fontSize: "0.72rem"
-																					},
-																					title: "Importar sesión desde archivo JSON",
-																					children: [
-																						"\n",
-																						/* @__PURE__ */ (0, T.jsx)("svg", {
-																							className: "ui-icon",
-																							"aria-hidden": "true",
-																							children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-upload" })
-																						}),
-																						" Importar JSON\n                                    "
-																					]
-																				}),
-																				"\n"
-																			]
-																		}),
-																		"\n",
-																		/* @__PURE__ */ (0, T.jsx)("input", {
-																			type: "file",
-																			id: "input-import-file",
-																			className: "hidden",
-																			accept: ".json"
-																		}),
-																		"\n"
-																	]
-																}),
-																"\n",
-																"\n",
-																/* @__PURE__ */ (0, T.jsxs)("div", {
-																	className: "saved-sessions",
-																	style: { marginTop: "1rem" },
-																	children: [
-																		"\n",
-																		/* @__PURE__ */ (0, T.jsx)("h3", {
-																			className: "saved-title",
-																			style: {
-																				fontSize: "0.75rem",
-																				marginBottom: "6px"
-																			},
-																			children: "Sesiones guardadas"
-																		}),
-																		"\n",
-																		/* @__PURE__ */ (0, T.jsxs)("ul", {
-																			id: "saved-list",
-																			className: "saved-list",
-																			children: [
-																				"\n",
-																				/* @__PURE__ */ (0, T.jsx)("li", {
-																					className: "saved-empty",
-																					children: "No hay sesiones guardadas"
-																				}),
-																				"\n"
-																			]
-																		}),
-																		"\n"
-																	]
-																}),
-																"\n"
-															]
-														}),
-														"\n"
-													]
-												}),
 												"\n"
 											]
 										}),
@@ -22292,7 +20342,38 @@ function Ms() {
 							]
 						}),
 						"\n",
-						/* @__PURE__ */ (0, T.jsx)(js, {}),
+						/* @__PURE__ */ (0, T.jsx)(yc, {}),
+						/* @__PURE__ */ (0, T.jsxs)("div", {
+							id: "design-a4-popover",
+							popover: "auto",
+							"aria-labelledby": "design-a4-title",
+							role: "region",
+							children: [
+								/* @__PURE__ */ (0, T.jsxs)("div", {
+									className: "design-a4-popover-heading",
+									children: [/* @__PURE__ */ (0, T.jsx)("h2", {
+										id: "design-a4-title",
+										children: "Diseño A4"
+									}), /* @__PURE__ */ (0, T.jsx)("button", {
+										type: "button",
+										className: "btn btn-ghost",
+										popoverTarget: "design-a4-popover",
+										popoverTargetAction: "hide",
+										"aria-label": "Cerrar diseño A4",
+										children: "Cerrar"
+									})]
+								}),
+								/* @__PURE__ */ (0, T.jsx)("div", { id: "design-a4-popover-content" }),
+								/* @__PURE__ */ (0, T.jsx)("button", {
+									type: "button",
+									id: "btn-ribbon-add-logo",
+									className: "btn btn-ghost",
+									popoverTarget: "design-a4-popover",
+									popoverTargetAction: "hide",
+									children: "Añadir logo al encabezado"
+								})
+							]
+						}),
 						"\n"
 					]
 				}),
@@ -22303,7 +20384,7 @@ function Ms() {
 	] });
 }
 // react-ui/src/surfaces/LogoGallery.tsx
-function Ns() {
+function xc() {
 	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [
 		" ",
 		"\n",
@@ -22486,7 +20567,7 @@ function Ns() {
 	] });
 }
 // react-ui/src/surfaces/RefineText.tsx
-function Ps() {
+function Sc() {
 	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [
 		" ",
 		"\n",
@@ -22725,7 +20806,7 @@ function Ps() {
 	] });
 }
 // react-ui/src/surfaces/SessionLibraryDialog.tsx
-function Fs() {
+function Cc() {
 	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [
 		" ",
 		"\n",
@@ -22784,7 +20865,7 @@ function Fs() {
 	] });
 }
 // react-ui/src/surfaces/EditorOverlays.tsx
-function Is() {
+function wc() {
 	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [
 		" ",
 		"\n",
@@ -22795,19 +20876,412 @@ function Is() {
 				"\n",
 				"\n",
 				/* @__PURE__ */ (0, T.jsxs)("button", {
+					type: "button",
 					id: "chatbot-bubble",
-					className: "chatbot-bubble",
-					title: "Preguntar al copiloto",
-					"aria-label": "Preguntar al copiloto",
+					className: "chatbot-bubble chatbot-mascot-btn",
+					title: "Preguntar a Cosmito",
+					"aria-label": "Preguntar a Cosmito",
+					"aria-expanded": "false",
+					"aria-controls": "chatbot-window",
 					children: [
 						"\n",
-						/* @__PURE__ */ (0, T.jsx)("svg", {
-							className: "ui-icon",
+						/* @__PURE__ */ (0, T.jsx)("span", {
+							className: "chatbot-mascot-hint",
 							"aria-hidden": "true",
-							children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-chat" })
+							children: "Cosmito"
 						}),
 						"\n",
-						/* @__PURE__ */ (0, T.jsx)("span", { className: "pulse-ring" }),
+						/* @__PURE__ */ (0, T.jsxs)("svg", {
+							className: "chatbot-mascot-svg",
+							viewBox: "0 0 64 74",
+							width: "64",
+							height: "74",
+							fill: "none",
+							"aria-hidden": "true",
+							children: [/* @__PURE__ */ (0, T.jsx)("ellipse", {
+								className: "mascot-shadow",
+								cx: "32",
+								cy: "68",
+								rx: "13",
+								ry: "3.2",
+								fill: "#0F172A"
+							}), /* @__PURE__ */ (0, T.jsx)("g", {
+								className: "mascot-float",
+								children: /* @__PURE__ */ (0, T.jsxs)("g", {
+									className: "mascot-action",
+									children: [
+										/* @__PURE__ */ (0, T.jsxs)("g", {
+											className: "mascot-fx-zzz",
+											"aria-hidden": "true",
+											children: [/* @__PURE__ */ (0, T.jsx)("path", {
+												d: "M47 9h5l-5 5h5",
+												stroke: "#76F3FF",
+												strokeWidth: "1.9",
+												strokeLinecap: "round",
+												strokeLinejoin: "round"
+											}), /* @__PURE__ */ (0, T.jsx)("path", {
+												d: "M54 3h4l-4 4h4",
+												stroke: "#9EC0FF",
+												strokeWidth: "1.6",
+												strokeLinecap: "round",
+												strokeLinejoin: "round"
+											})]
+										}),
+										/* @__PURE__ */ (0, T.jsxs)("g", {
+											className: "mascot-fx-sparkles",
+											"aria-hidden": "true",
+											children: [
+												/* @__PURE__ */ (0, T.jsx)("path", {
+													className: "mascot-sparkle-1",
+													d: "M10 8l1.3 3.1 3.1 1.3-3.1 1.3L10 16.8l-1.3-3.1-3.1-1.3 3.1-1.3z",
+													fill: "#76F3FF"
+												}),
+												/* @__PURE__ */ (0, T.jsx)("path", {
+													className: "mascot-sparkle-2",
+													d: "M54 6l1.4 3.4 3.4 1.4-3.4 1.4L54 15.6l-1.4-3.4-3.4-1.4 3.4-1.4z",
+													fill: "#FDE047"
+												}),
+												/* @__PURE__ */ (0, T.jsx)("path", {
+													className: "mascot-sparkle-3",
+													d: "M57 24l1 2.4 2.4 1-2.4 1-1 2.4-1-2.4-2.4-1 2.4-1z",
+													fill: "#76F3FF"
+												})
+											]
+										}),
+										/* @__PURE__ */ (0, T.jsxs)("g", {
+											className: "mascot-rig",
+											children: [
+												/* @__PURE__ */ (0, T.jsx)("path", {
+													className: "mascot-arm-left",
+													d: "M18 46.5c-4.5 1-7.2 4.4-6.2 7.4.8 2.4 3.5 3.1 6.1 1.6 1.5-.9 2.4-2.5 2.7-4.5",
+													fill: "#4C7CF3",
+													stroke: "#0F172A",
+													strokeWidth: "2.4",
+													strokeLinecap: "round",
+													strokeLinejoin: "round"
+												}),
+												/* @__PURE__ */ (0, T.jsx)("g", {
+													className: "mascot-arm-right",
+													children: /* @__PURE__ */ (0, T.jsx)("path", {
+														d: "M46 46.5c4.5 1 7.2 4.4 6.2 7.4-.8 2.4-3.5 3.1-6.1 1.6-1.5-.9-2.4-2.5-2.7-4.5",
+														fill: "#4C7CF3",
+														stroke: "#0F172A",
+														strokeWidth: "2.4",
+														strokeLinecap: "round",
+														strokeLinejoin: "round"
+													})
+												}),
+												/* @__PURE__ */ (0, T.jsx)("path", {
+													className: "mascot-legs",
+													d: "M23.5 55.5v4.8c0 2.1 1.6 3.5 3.6 3.5s3.6-1.4 3.6-3.5v-3.8M33.3 56.5v3.8c0 2.1 1.6 3.5 3.6 3.5s3.6-1.4 3.6-3.5v-4.8",
+													fill: "#3B63D6",
+													stroke: "#0F172A",
+													strokeWidth: "2.4",
+													strokeLinecap: "round",
+													strokeLinejoin: "round"
+												}),
+												/* @__PURE__ */ (0, T.jsx)("rect", {
+													x: "20.5",
+													y: "42",
+													width: "23",
+													height: "16.5",
+													rx: "7.5",
+													fill: "#4C7CF3",
+													stroke: "#0F172A",
+													strokeWidth: "2.4"
+												}),
+												/* @__PURE__ */ (0, T.jsx)("path", {
+													d: "M24 46.5c2.2-1.8 6-2.4 10-2",
+													stroke: "#7AA4FF",
+													strokeWidth: "2",
+													strokeLinecap: "round",
+													opacity: "0.85"
+												}),
+												/* @__PURE__ */ (0, T.jsxs)("g", {
+													className: "mascot-chest",
+													children: [
+														/* @__PURE__ */ (0, T.jsx)("g", {
+															className: "mascot-chest-prompt",
+															children: /* @__PURE__ */ (0, T.jsx)("path", {
+																d: "M27.5 48.2l3.8 2.6-3.8 2.6M34.2 53.2h4.2",
+																stroke: "#FFFFFF",
+																strokeWidth: "2.2",
+																strokeLinecap: "round",
+																strokeLinejoin: "round"
+															})
+														}),
+														/* @__PURE__ */ (0, T.jsx)("g", {
+															className: "mascot-chest-heart",
+															children: /* @__PURE__ */ (0, T.jsx)("path", {
+																d: "M32 54.4s-4.4-2.6-4.4-5.2a2.4 2.4 0 0 1 4.4-1.3 2.4 2.4 0 0 1 4.4 1.3c0 2.6-4.4 5.2-4.4 5.2z",
+																fill: "#FF9ED2"
+															})
+														}),
+														/* @__PURE__ */ (0, T.jsx)("g", {
+															className: "mascot-chest-spark",
+															children: /* @__PURE__ */ (0, T.jsx)("path", {
+																d: "M32 46.8l1.2 2.8 2.8 1.2-2.8 1.2-1.2 2.8-1.2-2.8-2.8-1.2 2.8-1.2z",
+																fill: "#FDE047"
+															})
+														})
+													]
+												}),
+												/* @__PURE__ */ (0, T.jsx)("path", {
+													d: "M18.2 41.2c-5.6-.8-9.2-5.4-8.4-10.8.5-3.4 2.7-6.1 5.7-7.4-.4-5.9 3.7-11.2 9.7-11.9 2.3-.3 4.5.2 6.5 1.3 2.5-3.2 6.7-4.9 11-4.1 5.6 1 9.5 5.9 9.2 11.4 3.4 1.6 5.6 5 5.4 9-.3 5.7-5 10.6-10.8 11.4l-28.3 1.1z",
+													fill: "#5B8BFF",
+													stroke: "#0F172A",
+													strokeWidth: "2.4",
+													strokeLinejoin: "round"
+												}),
+												/* @__PURE__ */ (0, T.jsx)("path", {
+													d: "M19.8 18.4c1.3-3.1 4.1-5.1 7.4-5.3M32.4 11.9c3.2-1.4 6.8-1 9.5 1",
+													stroke: "#9EC0FF",
+													strokeWidth: "2.6",
+													strokeLinecap: "round",
+													opacity: "0.85"
+												}),
+												/* @__PURE__ */ (0, T.jsxs)("g", {
+													className: "mascot-visor",
+													children: [/* @__PURE__ */ (0, T.jsx)("rect", {
+														x: "17",
+														y: "19.5",
+														width: "30",
+														height: "19.5",
+														rx: "7",
+														fill: "#131F42",
+														stroke: "#0F172A",
+														strokeWidth: "2.4"
+													}), /* @__PURE__ */ (0, T.jsxs)("g", {
+														className: "mascot-gaze",
+														children: [
+															/* @__PURE__ */ (0, T.jsxs)("g", {
+																className: "mascot-eyes-idle",
+																children: [
+																	/* @__PURE__ */ (0, T.jsx)("rect", {
+																		x: "24.2",
+																		y: "25.8",
+																		width: "4.4",
+																		height: "6.8",
+																		rx: "2.2",
+																		fill: "#76F3FF"
+																	}),
+																	/* @__PURE__ */ (0, T.jsx)("rect", {
+																		x: "35.4",
+																		y: "25.8",
+																		width: "4.4",
+																		height: "6.8",
+																		rx: "2.2",
+																		fill: "#76F3FF"
+																	}),
+																	/* @__PURE__ */ (0, T.jsx)("circle", {
+																		cx: "25.6",
+																		cy: "27.4",
+																		r: "1",
+																		fill: "#E0FDFF"
+																	}),
+																	/* @__PURE__ */ (0, T.jsx)("circle", {
+																		cx: "36.8",
+																		cy: "27.4",
+																		r: "1",
+																		fill: "#E0FDFF"
+																	})
+																]
+															}),
+															/* @__PURE__ */ (0, T.jsxs)("g", {
+																className: "mascot-eyes-happy",
+																children: [
+																	/* @__PURE__ */ (0, T.jsx)("ellipse", {
+																		className: "mascot-blush",
+																		cx: "22.5",
+																		cy: "33.2",
+																		rx: "2.4",
+																		ry: "1.3",
+																		fill: "#FF8EC7",
+																		opacity: "0.82"
+																	}),
+																	/* @__PURE__ */ (0, T.jsx)("ellipse", {
+																		className: "mascot-blush",
+																		cx: "41.5",
+																		cy: "33.2",
+																		rx: "2.4",
+																		ry: "1.3",
+																		fill: "#FF8EC7",
+																		opacity: "0.82"
+																	}),
+																	/* @__PURE__ */ (0, T.jsx)("path", {
+																		d: "M23.5 30.2c1.2-2.8 4.4-2.8 5.6 0",
+																		stroke: "#76F3FF",
+																		strokeWidth: "2.6",
+																		strokeLinecap: "round"
+																	}),
+																	/* @__PURE__ */ (0, T.jsx)("path", {
+																		d: "M34.9 30.2c1.2-2.8 4.4-2.8 5.6 0",
+																		stroke: "#76F3FF",
+																		strokeWidth: "2.6",
+																		strokeLinecap: "round"
+																	})
+																]
+															}),
+															/* @__PURE__ */ (0, T.jsxs)("g", {
+																className: "mascot-eyes-wink",
+																children: [
+																	/* @__PURE__ */ (0, T.jsx)("ellipse", {
+																		className: "mascot-blush",
+																		cx: "22.5",
+																		cy: "33.2",
+																		rx: "2.4",
+																		ry: "1.3",
+																		fill: "#FF8EC7",
+																		opacity: "0.72"
+																	}),
+																	/* @__PURE__ */ (0, T.jsx)("ellipse", {
+																		className: "mascot-blush",
+																		cx: "41.5",
+																		cy: "33.2",
+																		rx: "2.4",
+																		ry: "1.3",
+																		fill: "#FF8EC7",
+																		opacity: "0.72"
+																	}),
+																	/* @__PURE__ */ (0, T.jsx)("rect", {
+																		x: "24.2",
+																		y: "25.8",
+																		width: "4.4",
+																		height: "6.8",
+																		rx: "2.2",
+																		fill: "#76F3FF"
+																	}),
+																	/* @__PURE__ */ (0, T.jsx)("circle", {
+																		cx: "25.6",
+																		cy: "27.4",
+																		r: "1",
+																		fill: "#E0FDFF"
+																	}),
+																	/* @__PURE__ */ (0, T.jsx)("path", {
+																		d: "M34.5 29.8c1.3-2.5 4.4-2.5 5.7 0",
+																		stroke: "#76F3FF",
+																		strokeWidth: "2.6",
+																		strokeLinecap: "round"
+																	})
+																]
+															}),
+															/* @__PURE__ */ (0, T.jsxs)("g", {
+																className: "mascot-eyes-sleepy",
+																children: [/* @__PURE__ */ (0, T.jsx)("path", {
+																	d: "M23.6 29.4c1.2 2.2 4.2 2.2 5.4 0",
+																	stroke: "#76F3FF",
+																	strokeWidth: "2.3",
+																	strokeLinecap: "round",
+																	opacity: "0.82"
+																}), /* @__PURE__ */ (0, T.jsx)("path", {
+																	d: "M35 29.4c1.2 2.2 4.2 2.2 5.4 0",
+																	stroke: "#76F3FF",
+																	strokeWidth: "2.3",
+																	strokeLinecap: "round",
+																	opacity: "0.82"
+																})]
+															}),
+															/* @__PURE__ */ (0, T.jsxs)("g", {
+																className: "mascot-eyes-surprised",
+																children: [
+																	/* @__PURE__ */ (0, T.jsx)("circle", {
+																		cx: "26.4",
+																		cy: "29.2",
+																		r: "3.4",
+																		fill: "#76F3FF"
+																	}),
+																	/* @__PURE__ */ (0, T.jsx)("circle", {
+																		cx: "37.6",
+																		cy: "29.2",
+																		r: "3.4",
+																		fill: "#76F3FF"
+																	}),
+																	/* @__PURE__ */ (0, T.jsx)("circle", {
+																		cx: "27.4",
+																		cy: "28",
+																		r: "1.2",
+																		fill: "#FFFFFF"
+																	}),
+																	/* @__PURE__ */ (0, T.jsx)("circle", {
+																		cx: "38.6",
+																		cy: "28",
+																		r: "1.2",
+																		fill: "#FFFFFF"
+																	})
+																]
+															}),
+															/* @__PURE__ */ (0, T.jsxs)("g", {
+																className: "mascot-eyes-tickled",
+																children: [
+																	/* @__PURE__ */ (0, T.jsx)("ellipse", {
+																		className: "mascot-blush",
+																		cx: "22.5",
+																		cy: "33.2",
+																		rx: "2.6",
+																		ry: "1.4",
+																		fill: "#FF8EC7",
+																		opacity: "0.95"
+																	}),
+																	/* @__PURE__ */ (0, T.jsx)("ellipse", {
+																		className: "mascot-blush",
+																		cx: "41.5",
+																		cy: "33.2",
+																		rx: "2.6",
+																		ry: "1.4",
+																		fill: "#FF8EC7",
+																		opacity: "0.95"
+																	}),
+																	/* @__PURE__ */ (0, T.jsx)("path", {
+																		d: "M23.8 26.8l4.4 2.4-4.4 2.4",
+																		stroke: "#76F3FF",
+																		strokeWidth: "2.5",
+																		strokeLinecap: "round",
+																		strokeLinejoin: "round"
+																	}),
+																	/* @__PURE__ */ (0, T.jsx)("path", {
+																		d: "M40.2 26.8l-4.4 2.4 4.4 2.4",
+																		stroke: "#76F3FF",
+																		strokeWidth: "2.5",
+																		strokeLinecap: "round",
+																		strokeLinejoin: "round"
+																	})
+																]
+															}),
+															/* @__PURE__ */ (0, T.jsxs)("g", {
+																className: "mascot-eyes-thinking",
+																children: [
+																	/* @__PURE__ */ (0, T.jsx)("circle", {
+																		className: "thinking-dot-1",
+																		cx: "24.5",
+																		cy: "29.2",
+																		r: "2.1",
+																		fill: "#76F3FF"
+																	}),
+																	/* @__PURE__ */ (0, T.jsx)("circle", {
+																		className: "thinking-dot-2",
+																		cx: "32",
+																		cy: "29.2",
+																		r: "2.1",
+																		fill: "#76F3FF"
+																	}),
+																	/* @__PURE__ */ (0, T.jsx)("circle", {
+																		className: "thinking-dot-3",
+																		cx: "39.5",
+																		cy: "29.2",
+																		r: "2.1",
+																		fill: "#76F3FF"
+																	})
+																]
+															})
+														]
+													})]
+												})
+											]
+										})
+									]
+								})
+							})]
+						}),
 						"\n"
 					]
 				}),
@@ -22826,18 +21300,52 @@ function Is() {
 									className: "chatbot-header-info",
 									children: [
 										"\n",
-										/* @__PURE__ */ (0, T.jsx)("span", { className: "chatbot-dot" }),
+										/* @__PURE__ */ (0, T.jsxs)("span", {
+											className: "chatbot-header-avatar",
+											"aria-hidden": "true",
+											children: [/* @__PURE__ */ (0, T.jsxs)("svg", {
+												viewBox: "0 0 40 36",
+												width: "28",
+												height: "26",
+												fill: "none",
+												children: [
+													/* @__PURE__ */ (0, T.jsx)("path", {
+														d: "M8.5 30.5c-4-.6-6.6-4-6-8 .4-2.5 2-4.4 4.2-5.4-.3-4.3 2.7-8.2 7.1-8.7 1.7-.2 3.3.2 4.8 1 1.8-2.4 4.9-3.6 8.1-3 4.1.7 7 4.3 6.7 8.4 2.5 1.2 4.1 3.7 4 6.6-.2 4.2-3.7 7.8-8 8.4l-20.9.7z",
+														fill: "#5B8BFF",
+														stroke: "#0F172A",
+														strokeWidth: "2.2",
+														strokeLinejoin: "round"
+													}),
+													/* @__PURE__ */ (0, T.jsx)("rect", {
+														x: "9.5",
+														y: "13.5",
+														width: "21",
+														height: "13.5",
+														rx: "5",
+														fill: "#131F42",
+														stroke: "#0F172A",
+														strokeWidth: "2"
+													}),
+													/* @__PURE__ */ (0, T.jsx)("path", {
+														d: "M14.5 20.6c.8-1.9 2.9-1.9 3.7 0M21.8 20.6c.8-1.9 2.9-1.9 3.7 0",
+														stroke: "#76F3FF",
+														strokeWidth: "2.2",
+														strokeLinecap: "round"
+													})
+												]
+											}), /* @__PURE__ */ (0, T.jsx)("span", { className: "chatbot-dot" })]
+										}),
 										"\n",
 										/* @__PURE__ */ (0, T.jsxs)("div", { children: [
 											"\n",
 											/* @__PURE__ */ (0, T.jsx)("h4", {
 												className: "chatbot-title",
-												children: "Space Assistant"
+												children: "Cosmito"
 											}),
 											"\n",
 											/* @__PURE__ */ (0, T.jsx)("span", {
 												className: "chatbot-subtitle",
-												children: "GPT-6 Luna Copilot"
+												children: "Copiloto pedagógico de Space Lab"
 											}),
 											"\n"
 										] }),
@@ -22846,6 +21354,7 @@ function Is() {
 								}),
 								"\n",
 								/* @__PURE__ */ (0, T.jsx)("button", {
+									type: "button",
 									id: "btn-close-chatbot",
 									className: "btn-close-chat",
 									"aria-label": "Cerrar copiloto",
@@ -22870,7 +21379,7 @@ function Is() {
 										"\n",
 										/* @__PURE__ */ (0, T.jsx)("div", {
 											className: "message-bubble",
-											children: "\n                        ¡Hola! Soy tu asistente pedagógico de Space Lab. ¿En qué puedo ayudarte hoy con tus sesiones o\n                        el Currículo Nacional?\n                    "
+											children: "\n                        ¡Hola! Soy Cosmito, tu copiloto pedagógico de Space Lab. ¿En qué puedo ayudarte hoy con tus sesiones o\n                        el Currículo Nacional?\n                    "
 										}),
 										"\n"
 									]
@@ -22891,6 +21400,7 @@ function Is() {
 								}),
 								"\n",
 								/* @__PURE__ */ (0, T.jsxs)("button", {
+									type: "button",
 									id: "btn-send-chat",
 									className: "btn btn-accent btn-icon-only",
 									"aria-label": "Enviar mensaje al copiloto",
@@ -22914,7 +21424,7 @@ function Is() {
 			]
 		}),
 		"\n",
-		/* @__PURE__ */ (0, T.jsx)(Fs, {}),
+		/* @__PURE__ */ (0, T.jsx)(Cc, {}),
 		"\n",
 		"\n",
 		/* @__PURE__ */ (0, T.jsxs)("div", {
@@ -22932,7 +21442,7 @@ function Is() {
 						display: "flex",
 						justifyContent: "space-between",
 						alignItems: "center",
-						borderBottom: "1px solid rgba(255,255,255,0.06)",
+						borderBottom: "1px solid var(--color-border)",
 						paddingBottom: "8px"
 					},
 					children: [
@@ -22941,7 +21451,7 @@ function Is() {
 							style: {
 								margin: "0",
 								fontSize: "0.9rem",
-								color: "#fff",
+								color: "var(--color-foreground)",
 								fontWeight: "600"
 							},
 							children: [/* @__PURE__ */ (0, T.jsx)("svg", {
@@ -22959,7 +21469,7 @@ function Is() {
 							style: {
 								background: "none",
 								border: "none",
-								color: "#a1a1aa",
+								color: "var(--color-muted-foreground)",
 								cursor: "pointer",
 								padding: "0",
 								lineHeight: "1"
@@ -23036,7 +21546,7 @@ function Is() {
 										flex: "1",
 										fontSize: "0.75rem",
 										padding: "4px 8px !important",
-										color: "#ef4444",
+										color: "var(--color-destructive)",
 										borderColor: "rgba(239, 68, 68, 0.2)"
 									},
 									children: [/* @__PURE__ */ (0, T.jsx)("svg", {
@@ -23064,7 +21574,7 @@ function Is() {
 										display: "flex",
 										justifyContent: "space-between",
 										fontSize: "0.75rem",
-										color: "#a1a1aa"
+										color: "var(--color-muted-foreground)"
 									},
 									children: [
 										"\n",
@@ -23074,7 +21584,7 @@ function Is() {
 											id: "logo-editor-width-val",
 											style: {
 												fontWeight: "600",
-												color: "#00d2ff"
+												color: "var(--color-primary)"
 											},
 											children: "65px"
 										}),
@@ -23092,7 +21602,7 @@ function Is() {
 										width: "100%",
 										height: "4px",
 										borderRadius: "2px",
-										accentColor: "#00d2ff",
+										accentColor: "var(--color-primary)",
 										cursor: "pointer"
 									}
 								}),
@@ -23118,7 +21628,7 @@ function Is() {
 										width: "14px",
 										height: "14px",
 										cursor: "pointer",
-										accentColor: "#00d2ff"
+										accentColor: "var(--color-primary)"
 									}
 								}),
 								"\n",
@@ -23126,7 +21636,7 @@ function Is() {
 									htmlFor: "logo-editor-aspect-ratio",
 									style: {
 										fontSize: "0.75rem",
-										color: "#a1a1aa",
+										color: "var(--color-muted-foreground)",
 										cursor: "pointer",
 										userSelect: "none"
 									},
@@ -23152,7 +21662,7 @@ function Is() {
 										display: "flex",
 										justifyContent: "space-between",
 										fontSize: "0.75rem",
-										color: "#a1a1aa"
+										color: "var(--color-muted-foreground)"
 									},
 									children: [
 										"\n",
@@ -23162,7 +21672,7 @@ function Is() {
 											id: "logo-editor-height-val",
 											style: {
 												fontWeight: "600",
-												color: "#00d2ff"
+												color: "var(--color-primary)"
 											},
 											children: "65px"
 										}),
@@ -23180,7 +21690,7 @@ function Is() {
 										width: "100%",
 										height: "4px",
 										borderRadius: "2px",
-										accentColor: "#00d2ff",
+										accentColor: "var(--color-primary)",
 										cursor: "pointer"
 									}
 								}),
@@ -23202,7 +21712,7 @@ function Is() {
 								/* @__PURE__ */ (0, T.jsx)("span", {
 									style: {
 										fontSize: "0.75rem",
-										color: "#a1a1aa"
+										color: "var(--color-muted-foreground)"
 									},
 									children: "Ajuste de imagen:"
 								}),
@@ -23260,7 +21770,7 @@ function Is() {
 						"\n",
 						/* @__PURE__ */ (0, T.jsxs)("div", {
 							style: {
-								borderTop: "1px solid rgba(255,255,255,0.06)",
+								borderTop: "1px solid var(--color-border)",
 								paddingTop: "10px",
 								marginTop: "2px"
 							},
@@ -23269,7 +21779,7 @@ function Is() {
 								/* @__PURE__ */ (0, T.jsx)("button", {
 									type: "button",
 									id: "logo-editor-reset",
-									className: "btn btn-accent btn-full",
+									className: "btn btn-ghost btn-full",
 									style: {
 										fontSize: "0.75rem",
 										padding: "6px 12px",
@@ -23287,9 +21797,9 @@ function Is() {
 			]
 		}),
 		"\n",
-		/* @__PURE__ */ (0, T.jsx)(Ps, {}),
+		/* @__PURE__ */ (0, T.jsx)(Sc, {}),
 		"\n",
-		/* @__PURE__ */ (0, T.jsx)(Ns, {}),
+		/* @__PURE__ */ (0, T.jsx)(xc, {}),
 		"\n",
 		"\n",
 		/* @__PURE__ */ (0, T.jsxs)("div", {
@@ -23412,7 +21922,7 @@ function Is() {
 	] });
 }
 // react-ui/src/FrontendShell.tsx
-var Ls = (0, _.memo)(function() {
+var Tc = (0, _.memo)(function() {
 	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [
 		/* @__PURE__ */ (0, T.jsx)("div", { id: "react-preview-root" }),
 		/* @__PURE__ */ (0, T.jsx)("a", {
@@ -23420,464 +21930,160 @@ var Ls = (0, _.memo)(function() {
 			href: "#session-form",
 			children: "Ir al formulario de sesión"
 		}),
-		/* @__PURE__ */ (0, T.jsx)(ts, {}),
-		/* @__PURE__ */ (0, T.jsx)(Es, {}),
-		/* @__PURE__ */ (0, T.jsx)(Ds, {}),
-		/* @__PURE__ */ (0, T.jsx)(Os, {}),
-		/* @__PURE__ */ (0, T.jsx)(ks, {}),
-		/* @__PURE__ */ (0, T.jsx)(Ms, {}),
-		/* @__PURE__ */ (0, T.jsx)(Is, {})
+		/* @__PURE__ */ (0, T.jsx)(As, {}),
+		/* @__PURE__ */ (0, T.jsx)(nc, {}),
+		/* @__PURE__ */ (0, T.jsx)(dc, {}),
+		/* @__PURE__ */ (0, T.jsx)(fc, {}),
+		/* @__PURE__ */ (0, T.jsx)(pc, {}),
+		/* @__PURE__ */ (0, T.jsx)(bc, {}),
+		/* @__PURE__ */ (0, T.jsx)(wc, {})
 	] });
 });
-function Rs({ onReady: e }) {
-	return (0, _.useEffect)(() => e?.(), [e]), /* @__PURE__ */ (0, T.jsx)(Ls, {});
+function Ec({ onReady: e }) {
+	return (0, _.useEffect)(() => e?.(), [e]), /* @__PURE__ */ (0, T.jsx)(Tc, {});
 }
-// react-ui/src/surfaces/Downloads.tsx
-function zs() {
-	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [
-		"\n",
-		/* @__PURE__ */ (0, T.jsxs)("label", {
-			className: "theme-picker standalone-theme-picker",
-			title: "Tema de la aplicación",
-			children: [
-				"\n",
-				/* @__PURE__ */ (0, T.jsx)("span", {
-					className: "sr-only",
-					children: "Tema de la aplicación"
-				}),
-				"\n",
-				/* @__PURE__ */ (0, T.jsxs)("select", {
-					id: "theme-preference",
-					"aria-label": "Tema de la aplicación",
-					children: [
-						"\n",
-						/* @__PURE__ */ (0, T.jsx)("option", {
-							value: "system",
-							children: "Sistema"
-						}),
-						"\n",
-						/* @__PURE__ */ (0, T.jsx)("option", {
-							value: "light",
-							children: "Claro"
-						}),
-						"\n",
-						/* @__PURE__ */ (0, T.jsx)("option", {
-							value: "dark",
-							children: "Oscuro"
-						}),
-						"\n"
-					]
-				}),
-				"\n"
-			]
-		}),
-		"\n",
-		/* @__PURE__ */ (0, T.jsx)("div", { className: "stars" }),
-		"\n",
-		/* @__PURE__ */ (0, T.jsx)("div", { className: "stars-anim" }),
-		"\n",
-		/* @__PURE__ */ (0, T.jsx)("div", { className: "glow-orb-1" }),
-		"\n",
-		/* @__PURE__ */ (0, T.jsx)("div", { className: "glow-orb-2" }),
-		"\n",
-		/* @__PURE__ */ (0, T.jsxs)("div", {
-			className: "container",
-			children: [
-				"\n",
-				/* @__PURE__ */ (0, T.jsxs)("div", {
-					className: "card",
-					children: [
-						"\n",
-						/* @__PURE__ */ (0, T.jsx)("h1", { children: "S.Y. PABLITO_DP" }),
-						"\n",
-						/* @__PURE__ */ (0, T.jsx)("div", {
-							className: "version",
-							children: "> Motor de Exportación Local v1.4.5"
-						}),
-						"\n",
-						/* @__PURE__ */ (0, T.jsx)("p", { children: "\n                Activa el motor de exportación local en Windows para generar PDF en A4 y documentos de Word (.docx) editables desde la web, con tablas y fórmulas matemáticas.\n            " }),
-						"\n",
-						"\n",
-						/* @__PURE__ */ (0, T.jsxs)("a", {
-							href: "https://github.com/dppablito4-oss/space-lab-sesiones-educ/releases/download/v1.4.5/pablitopyhost.exe",
-							className: "btn-download",
-							children: [
-								"\n",
-								/* @__PURE__ */ (0, T.jsxs)("svg", {
-									className: "download-icon",
-									viewBox: "0 0 24 24",
-									fill: "none",
-									stroke: "currentColor",
-									strokeWidth: "2.5",
-									children: [
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("path", { d: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" }),
-										"\n"
-									]
-								}),
-								"\n",
-								/* @__PURE__ */ (0, T.jsx)("span", { children: "DESCARGAR MOTOR DE EXPORTACIÓN" }),
-								"\n"
-							]
-						}),
-						"\n",
-						"\n",
-						/* @__PURE__ */ (0, T.jsxs)("div", {
-							className: "mockup-terminal",
-							children: [
-								"\n",
-								/* @__PURE__ */ (0, T.jsxs)("div", {
-									className: "terminal-header",
-									children: [
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("div", { className: "terminal-dot red" }),
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("div", { className: "terminal-dot yellow" }),
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("div", { className: "terminal-dot green" }),
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("span", {
-											className: "terminal-title",
-											children: "pablitopyhost.exe"
-										}),
-										"\n"
-									]
-								}),
-								"\n",
-								/* @__PURE__ */ (0, T.jsxs)("div", {
-									className: "terminal-body",
-									children: [
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("span", {
-											className: "t-cyan",
-											children: "S.Y. PABLITO_DP - Servidor Local v1.4.5"
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("span", {
-											className: "t-muted",
-											children: "Escaneando motor de renderizado Chromium..."
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("span", {
-											className: "t-green",
-											children: "[LISTO] Motor Chromium extraído y disponible en ./bin/chrome-win/"
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("span", {
-											className: "t-muted",
-											children: "Iniciando servidor local en el puerto 8000..."
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("span", {
-											className: "t-magenta",
-											children: "[MOTOR ONLINE] Servidor de exportación disponible en http://localhost:8000"
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("span", {
-											className: "t-yellow",
-											children: "[IMPORTANTE] Mantén esta ventana abierta en segundo plano."
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("span", {
-											className: "t-green",
-											children: "[CONECTADO] El enlace de seguridad fue establecido con la web."
-										}),
-										"\n"
-									]
-								}),
-								"\n"
-							]
-						}),
-						"\n",
-						/* @__PURE__ */ (0, T.jsx)("div", { className: "divider" }),
-						"\n",
-						/* @__PURE__ */ (0, T.jsxs)("div", {
-							className: "steps-container",
-							children: [
-								"\n",
-								/* @__PURE__ */ (0, T.jsx)("div", {
-									className: "steps-title",
-									children: "\n                    GUÍA DE INICIO RÁPIDO:\n                "
-								}),
-								"\n",
-								/* @__PURE__ */ (0, T.jsxs)("div", {
-									className: "install-steps",
-									children: [
-										"\n",
-										/* @__PURE__ */ (0, T.jsxs)("div", {
-											className: "install-step",
-											children: [
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("div", {
-													className: "step-num",
-													children: "1"
-												}),
-												"\n",
-												/* @__PURE__ */ (0, T.jsxs)("div", {
-													className: "step-text",
-													children: [
-														"Descarga el archivo ",
-														/* @__PURE__ */ (0, T.jsx)("strong", { children: "pablitopyhost.exe" }),
-														" desde el botón superior."
-													]
-												}),
-												"\n"
-											]
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsxs)("div", {
-											className: "install-step",
-											children: [
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("div", {
-													className: "step-num",
-													children: "2"
-												}),
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("div", {
-													className: "step-text",
-													children: "Ejecuta el archivo. Verás iniciarse la terminal hacker de color negro profundo."
-												}),
-												"\n"
-											]
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsxs)("div", {
-											className: "install-step",
-											children: [
-												"\n",
-												/* @__PURE__ */ (0, T.jsx)("div", {
-													className: "step-num",
-													children: "3"
-												}),
-												"\n",
-												/* @__PURE__ */ (0, T.jsxs)("div", {
-													className: "step-text",
-													children: [
-														"Haz clic en el enlace ",
-														/* @__PURE__ */ (0, T.jsx)("strong", { children: "[ CLIC AQUÍ PARA VINCULAR ]" }),
-														" dentro de la consola para emparejar tu navegador."
-													]
-												}),
-												"\n"
-											]
-										}),
-										"\n"
-									]
-								}),
-								"\n"
-							]
-						}),
-						"\n",
-						/* @__PURE__ */ (0, T.jsxs)("div", {
-							className: "warning-box",
-							children: [
-								"\n",
-								/* @__PURE__ */ (0, T.jsx)("div", {
-									className: "warning-title",
-									children: "NOTA DE SEGURIDAD (Windows SmartScreen):"
-								}),
-								"\n",
-								/* @__PURE__ */ (0, T.jsxs)("ul", {
-									className: "warning-steps-list",
-									children: [
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("li", { children: "Al ser una aplicación de desarrollo independiente (no firmada digitalmente), Windows podría lanzar una advertencia." }),
-										"\n",
-										/* @__PURE__ */ (0, T.jsxs)("li", { children: [
-											"Comprueba el origen y el hash de la descarga indicados abajo. Para continuar, haz clic en ",
-											/* @__PURE__ */ (0, T.jsx)("strong", { children: "\"Más información\"" }),
-											"."
-										] }),
-										"\n",
-										/* @__PURE__ */ (0, T.jsxs)("li", { children: [
-											"Presiona el botón ",
-											/* @__PURE__ */ (0, T.jsx)("strong", { children: "\"Ejecutar de todas formas\"" }),
-											" para iniciar el puente de exportación local."
-										] }),
-										"\n"
-									]
-								}),
-								"\n"
-							]
-						}),
-						"\n",
-						/* @__PURE__ */ (0, T.jsxs)("div", {
-							className: "verify-box",
-							style: {
-								background: "rgba(6, 182, 212, 0.03)",
-								border: "1px solid rgba(6, 182, 212, 0.2)",
-								borderRadius: "16px",
-								padding: "24px",
-								textAlign: "left",
-								marginTop: "25px"
-							},
-							children: [
-								"\n",
-								/* @__PURE__ */ (0, T.jsxs)("div", {
-									style: {
-										color: "var(--cyan)",
-										fontWeight: "700",
-										fontSize: "0.98rem",
-										marginBottom: "12px",
-										display: "flex",
-										alignItems: "center",
-										gap: "8px"
-									},
-									children: [
-										"\n",
-										/* @__PURE__ */ (0, T.jsxs)("svg", {
-											width: "20",
-											height: "20",
-											viewBox: "0 0 24 24",
-											fill: "none",
-											stroke: "currentColor",
-											strokeWidth: "2",
-											children: [/* @__PURE__ */ (0, T.jsx)("path", { d: "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" }), /* @__PURE__ */ (0, T.jsx)("polyline", { points: "9 12 11 14 15 10" })]
-										}),
-										"\n                    VERIFICACIÓN DE INTEGRIDAD Y SEGURIDAD\n                "
-									]
-								}),
-								"\n",
-								/* @__PURE__ */ (0, T.jsx)("div", {
-									style: {
-										fontSize: "0.88rem",
-										color: "#cbd5e1",
-										lineHeight: "1.6",
-										marginBottom: "12px"
-									},
-									children: "\n                    Comprueba que el SHA-256 de tu descarga coincida con el ejecutable publicado y compilado en GitHub Actions:\n                "
-								}),
-								"\n",
-								/* @__PURE__ */ (0, T.jsxs)("div", {
-									style: {
-										background: "rgba(0,0,0,0.5)",
-										padding: "12px",
-										borderRadius: "8px",
-										fontFamily: "'Fira Code', monospace",
-										fontSize: "0.78rem",
-										wordBreak: "break-all",
-										color: "#a5f3fc",
-										border: "1px solid rgba(6, 182, 212, 0.2)",
-										marginBottom: "14px"
-									},
-									children: [
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("span", {
-											style: {
-												color: "#64748b",
-												display: "block",
-												fontSize: "0.7rem",
-												textTransform: "uppercase"
-											},
-											children: "Hash SHA-256 Oficial:"
-										}),
-										"\n                    46F3CABDE6A5B58C8F59D5E15E811E33C7D66917DA84D9BA5A53BCD34620BDAB\n                "
-									]
-								}),
-								"\n",
-								/* @__PURE__ */ (0, T.jsxs)("div", {
-									style: {
-										fontSize: "0.82rem",
-										color: "#94a3b8",
-										display: "flex",
-										flexDirection: "column",
-										gap: "6px"
-									},
-									children: [
-										"\n",
-										/* @__PURE__ */ (0, T.jsxs)("div", { children: [
-											"• ",
-											/* @__PURE__ */ (0, T.jsx)("strong", { children: "Versión:" }),
-											" v1.4.5 | ",
-											/* @__PURE__ */ (0, T.jsx)("strong", { children: "Publicación:" }),
-											" 2026-10-24 02:24 UTC | ",
-											/* @__PURE__ */ (0, T.jsx)("strong", { children: "Tamaño:" }),
-											" 106.536.121 bytes"
-										] }),
-										"\n",
-										/* @__PURE__ */ (0, T.jsxs)("div", { children: [
-											"• ",
-											/* @__PURE__ */ (0, T.jsx)("strong", { children: "Código fuente público:" }),
-											" ",
-											/* @__PURE__ */ (0, T.jsx)("a", {
-												href: "https://github.com/dppablito4-oss/space-lab-sesiones-educ/tree/v1.4.5/backend",
-												target: "_blank",
-												rel: "noopener noreferrer",
-												style: {
-													color: "var(--cyan)",
-													textDecoration: "underline"
-												},
-												children: "Ver backend en GitHub"
-											})
-										] }),
-										"\n",
-										/* @__PURE__ */ (0, T.jsxs)("div", { children: [
-											"• ",
-											/* @__PURE__ */ (0, T.jsx)("strong", { children: "Auditoría técnica:" }),
-											" ",
-											/* @__PURE__ */ (0, T.jsx)("a", {
-												href: "https://github.com/dppablito4-oss/space-lab-sesiones-educ/blob/main/AUDITORIA_SEGURIDAD_MOTOR_LOCAL.md",
-												target: "_blank",
-												rel: "noopener noreferrer",
-												style: {
-													color: "var(--cyan)",
-													textDecoration: "underline"
-												},
-												children: "Reporte de Seguridad y Aislamiento"
-											})
-										] }),
-										"\n"
-									]
-								}),
-								"\n"
-							]
-						}),
-						"\n"
-					]
-				}),
-				"\n"
-			]
-		}),
-		"\n"
-	] });
-}
-// react-ui/src/ConnectionPage.tsx
-function Bs() {
-	let [e, t] = (0, _.useState)("system"), n = () => window.SpaceLabTheme;
-	return (0, _.useEffect)(() => {
-		t(n()?.getPreference() || "system");
-	}, []), /* @__PURE__ */ (0, T.jsxs)("label", {
-		className: "theme-picker standalone-theme-picker",
-		title: "Tema de la aplicación",
-		children: [/* @__PURE__ */ (0, T.jsx)("span", {
-			className: "sr-only",
-			children: "Tema de la aplicación"
-		}), /* @__PURE__ */ (0, T.jsxs)("select", {
-			id: "theme-preference",
-			"aria-label": "Tema de la aplicación",
-			value: e,
-			onChange: (e) => {
-				t(e.target.value), n()?.setPreference(e.target.value);
-			},
-			children: [
-				/* @__PURE__ */ (0, T.jsx)("option", {
-					value: "system",
-					children: "Sistema"
-				}),
-				/* @__PURE__ */ (0, T.jsx)("option", {
-					value: "light",
-					children: "Claro"
-				}),
-				/* @__PURE__ */ (0, T.jsx)("option", {
-					value: "dark",
-					children: "Oscuro"
-				})
-			]
+// react-ui/src/surfaces/EngineHeader.tsx
+function Dc() {
+	return /* @__PURE__ */ (0, T.jsxs)("header", {
+		className: "engine-header",
+		children: [/* @__PURE__ */ (0, T.jsxs)("a", {
+			className: "engine-brand",
+			href: "./",
+			children: [/* @__PURE__ */ (0, T.jsx)("img", {
+				src: "assets/favicon.svg",
+				alt: "",
+				width: "33",
+				height: "33"
+			}), /* @__PURE__ */ (0, T.jsx)("span", { children: "Space Lab" })]
+		}), /* @__PURE__ */ (0, T.jsxs)("label", {
+			className: "engine-theme",
+			children: [/* @__PURE__ */ (0, T.jsx)("span", { children: "Tema" }), /* @__PURE__ */ (0, T.jsxs)("select", {
+				id: "theme-preference",
+				"aria-label": "Tema de la aplicación",
+				children: [
+					/* @__PURE__ */ (0, T.jsx)("option", {
+						value: "system",
+						children: "Sistema"
+					}),
+					/* @__PURE__ */ (0, T.jsx)("option", {
+						value: "light",
+						children: "Claro"
+					}),
+					/* @__PURE__ */ (0, T.jsx)("option", {
+						value: "dark",
+						children: "Oscuro"
+					})
+				]
+			})]
 		})]
 	});
 }
-function Vs() {
+// react-ui/src/surfaces/Downloads.tsx
+var Oc = "v1.4.5", kc = "46F3CABDE6A5B58C8F59D5E15E811E33C7D66917DA84D9BA5A53BCD34620BDAB";
+function Ac() {
+	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [/* @__PURE__ */ (0, T.jsx)(Dc, {}), /* @__PURE__ */ (0, T.jsxs)("main", {
+		className: "engine-main",
+		"aria-labelledby": "download-title",
+		children: [
+			/* @__PURE__ */ (0, T.jsxs)("section", {
+				className: "engine-card",
+				children: [
+					/* @__PURE__ */ (0, T.jsxs)("p", {
+						className: "version",
+						children: ["Windows · ", Oc]
+					}),
+					/* @__PURE__ */ (0, T.jsx)("h1", {
+						id: "download-title",
+						children: "Motor de exportación local"
+					}),
+					/* @__PURE__ */ (0, T.jsx)("p", { children: "Exporta sesiones a PDF en A4 y Word editable con sus tablas y fórmulas desde Space Lab." }),
+					/* @__PURE__ */ (0, T.jsxs)("div", {
+						className: "engine-actions",
+						children: [/* @__PURE__ */ (0, T.jsxs)("a", {
+							href: `https://github.com/dppablito4-oss/space-lab-sesiones-educ/releases/download/${Oc}/pablitopyhost.exe`,
+							className: "btn-download",
+							children: [/* @__PURE__ */ (0, T.jsx)(Mi, {
+								size: 19,
+								"aria-hidden": "true"
+							}), " Descargar para Windows"]
+						}), /* @__PURE__ */ (0, T.jsx)("a", {
+							className: "btn-alternate",
+							href: "#instalacion",
+							children: "Ver cómo instalar"
+						})]
+					})
+				]
+			}),
+			/* @__PURE__ */ (0, T.jsxs)("section", {
+				className: "engine-card",
+				id: "instalacion",
+				"aria-labelledby": "install-title",
+				children: [
+					/* @__PURE__ */ (0, T.jsx)("h2", {
+						id: "install-title",
+						children: "Instala y vincula el motor"
+					}),
+					/* @__PURE__ */ (0, T.jsxs)("ol", {
+						className: "engine-steps",
+						children: [
+							/* @__PURE__ */ (0, T.jsxs)("li", { children: [
+								"Descarga ",
+								/* @__PURE__ */ (0, T.jsx)("strong", { children: "pablitopyhost.exe" }),
+								" y comprueba su hash SHA-256 con el valor publicado abajo."
+							] }),
+							/* @__PURE__ */ (0, T.jsx)("li", { children: "Ejecuta el archivo y mantén abierta la ventana del motor durante la exportación." }),
+							/* @__PURE__ */ (0, T.jsxs)("li", { children: [
+								"Abre el enlace de vinculación que muestra el motor y elige ",
+								/* @__PURE__ */ (0, T.jsx)("strong", { children: "Vincular con Motor Local" }),
+								"."
+							] })
+						]
+					}),
+					/* @__PURE__ */ (0, T.jsxs)("details", {
+						className: "engine-details",
+						children: [/* @__PURE__ */ (0, T.jsx)("summary", { children: "Si Windows SmartScreen bloquea el archivo" }), /* @__PURE__ */ (0, T.jsxs)("p", { children: [
+							"Windows puede mostrar una advertencia porque el ejecutable no cuenta con firma digital. Tras verificar la descarga, elige ",
+							/* @__PURE__ */ (0, T.jsx)("strong", { children: "Más información" }),
+							" y luego ",
+							/* @__PURE__ */ (0, T.jsx)("strong", { children: "Ejecutar de todas formas" }),
+							"."
+						] })]
+					})
+				]
+			}),
+			/* @__PURE__ */ (0, T.jsxs)("section", {
+				className: "engine-card",
+				"aria-labelledby": "checksum-title",
+				children: [
+					/* @__PURE__ */ (0, T.jsx)("h2", {
+						id: "checksum-title",
+						children: "Verifica la descarga"
+					}),
+					/* @__PURE__ */ (0, T.jsxs)("dl", {
+						className: "engine-facts",
+						children: [
+							/* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsx)("dt", { children: "Hash SHA-256" }), /* @__PURE__ */ (0, T.jsx)("dd", { children: /* @__PURE__ */ (0, T.jsx)("code", { children: kc }) })] }),
+							/* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsx)("dt", { children: "Publicación" }), /* @__PURE__ */ (0, T.jsx)("dd", { children: "24 de octubre de 2026, 02:24 UTC" })] }),
+							/* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsx)("dt", { children: "Tamaño" }), /* @__PURE__ */ (0, T.jsx)("dd", { children: "106.536.121 bytes" })] })
+						]
+					}),
+					/* @__PURE__ */ (0, T.jsxs)("div", {
+						className: "engine-links",
+						children: [/* @__PURE__ */ (0, T.jsx)("a", {
+							href: `https://github.com/dppablito4-oss/space-lab-sesiones-educ/tree/${Oc}/backend`,
+							children: "Código fuente en GitHub"
+						}), /* @__PURE__ */ (0, T.jsx)("a", {
+							href: "https://github.com/dppablito4-oss/space-lab-sesiones-educ/blob/main/docs/reports/AUDITORIA_SEGURIDAD_MOTOR_LOCAL.md",
+							children: "Auditoría técnica"
+						})]
+					})
+				]
+			})
+		]
+	})] });
+}
+// react-ui/src/ConnectionPage.tsx
+function jc() {
 	let [e, t] = (0, _.useState)("ready"), [n, r] = (0, _.useState)(""), i = (0, _.useRef)(""), a = (0, _.useRef)(null);
 	(0, _.useEffect)(() => (i.current = new URLSearchParams(window.location.search).get("token") || "", i.current || (t("error"), r("Falta el token de enlace seguro. Asegúrate de abrir la URL enviada por el ejecutable.")), () => a.current?.abort()), []), (0, _.useEffect)(() => {
 		if (e !== "connected") return;
@@ -23906,92 +22112,58 @@ function Vs() {
 			t("error"), r(e instanceof Error && e.message === "TOKEN_EXPIRED" ? "El token de enlace está vencido. Abre de nuevo el enlace de vinculación en pablitopyhost.exe." : "No se pudo establecer la conexión segura. Mantén abierto pablitopyhost.exe y permite a este sitio conectarse al motor local antes de reintentar.");
 		}
 	}
-	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [
-		/* @__PURE__ */ (0, T.jsx)(Bs, {}),
-		/* @__PURE__ */ (0, T.jsx)("div", { className: "grid-bg" }),
-		/* @__PURE__ */ (0, T.jsx)("div", {
-			className: "container",
-			children: /* @__PURE__ */ (0, T.jsxs)("div", {
-				id: "card",
-				className: "glass-card",
-				children: [
-					/* @__PURE__ */ (0, T.jsxs)("div", {
-						id: "link-box",
-						className: `link-animation-box${e === "connected" ? " connected" : ""}`,
-						children: [
-							/* @__PURE__ */ (0, T.jsx)("div", {
-								className: "node node-left",
-								title: "Navegador web",
-								children: /* @__PURE__ */ (0, T.jsxs)("svg", {
-									viewBox: "0 0 24 24",
-									"aria-hidden": "true",
-									children: [/* @__PURE__ */ (0, T.jsx)("circle", {
-										cx: "12",
-										cy: "12",
-										r: "9"
-									}), /* @__PURE__ */ (0, T.jsx)("path", { d: "M3 12h18M12 3c3 3.5 3 14 0 18M12 3c-3 3.5-3 14 0 18" })]
-								})
-							}),
-							/* @__PURE__ */ (0, T.jsx)("div", {
-								className: "connection-beam",
-								children: /* @__PURE__ */ (0, T.jsx)("div", { className: "connection-pulse" })
-							}),
-							/* @__PURE__ */ (0, T.jsx)("div", {
-								className: "node node-right",
-								title: "Motor local",
-								children: /* @__PURE__ */ (0, T.jsxs)("svg", {
-									viewBox: "0 0 24 24",
-									"aria-hidden": "true",
-									children: [/* @__PURE__ */ (0, T.jsx)("rect", {
-										x: "4",
-										y: "5",
-										width: "16",
-										height: "14",
-										rx: "2"
-									}), /* @__PURE__ */ (0, T.jsx)("path", { d: "M8 9h8M8 13h5M8 17h3" })]
-								})
-							})
-						]
-					}),
-					/* @__PURE__ */ (0, T.jsx)("h1", {
-						id: "title",
-						children: e === "connected" ? "Motor Enlazado" : "Enlazar Motor Local"
-					}),
-					/* @__PURE__ */ (0, T.jsx)("p", {
-						id: "description",
-						children: e === "connected" ? "El motor de exportación local en Python ha sido vinculado correctamente. Redirigiéndote al editor..." : "Detectamos una solicitud de conexión segura para activar la exportación premium (PDF impecable y Word nativo)."
-					}),
-					/* @__PURE__ */ (0, T.jsx)("button", {
+	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [/* @__PURE__ */ (0, T.jsx)(Dc, {}), /* @__PURE__ */ (0, T.jsx)("main", {
+		className: "engine-main",
+		"aria-labelledby": "title",
+		children: /* @__PURE__ */ (0, T.jsxs)("section", {
+			id: "card",
+			className: "engine-card",
+			children: [
+				/* @__PURE__ */ (0, T.jsx)("h1", {
+					id: "title",
+					children: e === "connected" ? "Motor Enlazado" : "Enlazar motor local"
+				}),
+				/* @__PURE__ */ (0, T.jsx)("p", {
+					id: "description",
+					children: e === "connected" ? "El motor local está vinculado. El editor se abrirá en unos segundos." : "Mantén abierto el motor de exportación en Windows y vincúlalo con este navegador."
+				}),
+				/* @__PURE__ */ (0, T.jsx)("div", {
+					id: "status-message",
+					className: "engine-status",
+					role: "status",
+					children: n
+				}),
+				/* @__PURE__ */ (0, T.jsxs)("div", {
+					className: "engine-actions",
+					children: [/* @__PURE__ */ (0, T.jsx)("button", {
 						id: "btn-connect",
-						className: `btn-connect${e === "connected" ? " btn-success" : ""}`,
+						className: "btn-primary",
+						type: "button",
 						onClick: () => void o(),
 						disabled: e === "checking" || e === "connected" || e === "error" && !i.current,
 						children: /* @__PURE__ */ (0, T.jsx)("span", {
 							id: "btn-text",
-							children: e === "checking" ? "Comprobando conexión..." : e === "connected" ? "¡Enlace Exitoso!" : "Vincular con Motor Local"
+							children: e === "checking" ? "Comprobando conexión…" : e === "connected" ? "Conexión verificada" : "Vincular con Motor Local"
 						})
-					}),
-					/* @__PURE__ */ (0, T.jsx)("div", {
-						id: "status-message",
-						className: n ? "status-alert alert-error" : "status-alert",
-						role: "status",
-						style: n ? { display: "block" } : void 0,
-						children: n
-					}),
-					/* @__PURE__ */ (0, T.jsxs)("div", {
-						className: "footer-info",
-						children: ["Desarrollado por Samuel Pablo | ", /* @__PURE__ */ (0, T.jsx)("a", {
-							href: "./",
-							children: "Ir al Panel de Control"
-						})]
+					}), /* @__PURE__ */ (0, T.jsx)("a", {
+						className: "btn-alternate",
+						href: "descargas_landing.html",
+						children: "Descargar motor local"
+					})]
+				}),
+				/* @__PURE__ */ (0, T.jsx)("div", {
+					className: "engine-links",
+					children: /* @__PURE__ */ (0, T.jsx)("a", {
+						href: "./",
+						children: "Volver a Space Lab"
 					})
-				]
-			})
+				})
+			]
 		})
-	] });
+	})] });
 }
 // react-ui/src/runtime.ts
-async function Hs() {
+async function Mc() {
 	let e = window.SpaceLabFrontend;
 	if (!window.SpaceLabControllerBoot) throw Error("No se cargó el arranque de la aplicación.");
 	await window.SpaceLabControllerBoot.start(), document.querySelectorAll("[data-theme-selector],#theme-preference").forEach((e) => {
@@ -23999,7 +22171,7 @@ async function Hs() {
 		t && (e.value = t.getPreference(), e.addEventListener("change", () => t.setPreference(e.value)));
 	}), e.ready = !0, window.dispatchEvent(new CustomEvent("spacelab:frontend-ready"));
 }
-function Us() {
+function Nc() {
 	let e = window.matchMedia("(prefers-reduced-motion: reduce)"), t, n = (n) => {
 		if (e.matches) return;
 		let r = n.detail?.view, i = r === "app" ? document.querySelector("#app-view .preview-area") : r === "home" ? document.getElementById("home-main") : r ? document.getElementById(`${r}-view`) : document.querySelector(".sl-main");
@@ -24019,7 +22191,7 @@ function Us() {
 	};
 }
 // react-ui/src/main.tsx
-function Ws() {
+function Pc() {
 	let e = document.getElementById("react-preview-root");
 	if (!e || new URLSearchParams(location.search).get("ui") === "legacy") return;
 	[
@@ -24030,21 +22202,21 @@ function Ws() {
 	let t = performance.now();
 	function n() {
 		let r = window.SpaceLabReactBridge;
-		r ? (e.dataset.ready = "true", (0, v.createRoot)(e).render(/* @__PURE__ */ (0, T.jsx)(Qo, { bridge: r }))) : performance.now() - t > 15e3 ? (e.replaceChildren(), delete document.body.dataset.reactPreview) : window.setTimeout(n, 50);
+		r ? (e.dataset.ready = "true", (0, v.createRoot)(e).render(/* @__PURE__ */ (0, T.jsx)(Es, { bridge: r }))) : performance.now() - t > 15e3 ? (e.replaceChildren(), delete document.body.dataset.reactPreview) : window.setTimeout(n, 50);
 	}
 	n();
 }
-var Gs = document.getElementById("frontend-root"), Ks = document.getElementById("standalone-root");
-window.SpaceLabFrontend?.mode === "recovery" || (Ks ? (0, v.hydrateRoot)(Ks, Ks.dataset.page === "Downloads" ? /* @__PURE__ */ (0, T.jsx)(zs, {}) : /* @__PURE__ */ (0, T.jsx)(Vs, {})) : Gs ? (window.SpaceLabFrontend = {
+var Fc = document.getElementById("frontend-root"), Ic = document.getElementById("standalone-root");
+window.SpaceLabFrontend?.mode === "recovery" || (Ic ? (0, v.hydrateRoot)(Ic, Ic.dataset.page === "Downloads" ? /* @__PURE__ */ (0, T.jsx)(Ac, {}) : /* @__PURE__ */ (0, T.jsx)(jc, {})) : Fc ? (window.SpaceLabFrontend = {
 	hydrated: !1,
 	ready: !1,
 	failures: []
-}, (0, v.hydrateRoot)(Gs, /* @__PURE__ */ (0, T.jsx)(Rs, { onReady: () => {
-	window.SpaceLabFrontend.hydrated = !0, bs();
-	let e = Us(), t = V();
-	return Hs().then(Ws), () => {
+}, (0, v.hydrateRoot)(Fc, /* @__PURE__ */ (0, T.jsx)(Ec, { onReady: () => {
+	window.SpaceLabFrontend.hydrated = !0, Xs();
+	let e = Nc(), t = Rs();
+	return Mc().then(Pc), () => {
 		e(), t();
 	};
 } }), { onRecoverableError(e) {
 	window.SpaceLabFrontend.failures.push("hydration"), console.error("Frontend hydration failed", e);
-} })) : Ws());
+} })) : Pc());

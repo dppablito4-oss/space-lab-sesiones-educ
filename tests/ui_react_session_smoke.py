@@ -10,7 +10,7 @@ import zipfile
 
 from docx import Document
 import pymupdf
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -62,7 +62,7 @@ def verify_planning_and_routes(browser, base_url):
         page.on('dialog', lambda dialog: dialog.dismiss())
         if width < 800:
             page.get_by_role('button', name='Abrir navegación').click()
-        page.get_by_role('button', name='Crear sesión', exact=True).click()
+        page.get_by_role('button', name='Nueva sesión', exact=True).click()
         assert page.locator('.sl-planning-surface').is_visible()
         page.evaluate("window.location.hash='#/home'")
         page.wait_for_function("window.location.hash !== '#/home'")
@@ -154,15 +154,20 @@ def run():
 
                 page.get_by_role('button', name='Continuar', exact=True).click()
                 assert page.locator('.sl-notice').is_visible()
-                page.get_by_role('button', name='Inicial', exact=True).click()
+                page.get_by_role('radio', name='Inicial', exact=True).check()
                 page.locator('#react-grado').select_option('5 años')
-                page.get_by_role('button', name='Primaria', exact=True).click()
+                page.get_by_role('radio', name='Inicial', exact=True).press('ArrowRight')
+                expect(page.get_by_role('radio', name='Primaria', exact=True)).to_be_checked()
                 assert page.locator('#react-grado').input_value() == '5 años'
                 page.get_by_role('button', name='Continuar', exact=True).click()
                 assert page.locator('#react-grado').get_attribute('aria-invalid') == 'true'
                 page.locator('#react-grado').select_option('2°')
                 page.locator('#react-area').select_option('Matemática')
                 page.locator('#react-titulo').fill('Contamos semillas en el aula')
+                page.get_by_role('radio', name='60 min', exact=True).check()
+                assert page.locator('#react-duracion').input_value() == '60 min'
+                page.locator('#react-duracion').fill('80 min')
+                expect(page.get_by_role('radio', name='60 min', exact=True)).not_to_be_checked()
                 assert page.locator('#input-titulo').input_value() == 'Contamos semillas en el aula'
                 page.get_by_role('button', name='Continuar', exact=True).focus()
                 page.keyboard.press('Enter')
@@ -184,8 +189,10 @@ def run():
                 assert page.locator('#session-mode-advanced').get_attribute('aria-pressed') == 'true'
                 assert page.locator('#input-session-criteria').input_value() == 'Explica cómo contó las semillas'
                 assert page.locator('#input-source-file').evaluate('el => el.files[0].name') == 'semillas.txt'
-                page.get_by_role('button', name='Volver al generador').click()
-                assert page.locator('.sl-app').is_visible()
+                if width <= 800:
+                    page.get_by_role('button', name='Abrir navegación').click()
+                page.get_by_role('button', name='Volver al asistente').click()
+                page.locator('.sl-app').wait_for(state='visible')
                 assert page.locator('#react-step-heading').inner_text() == 'Tu sesión está tomando forma'
 
                 # A guest cannot reach the provider; the original Auth UI remains usable.
@@ -215,7 +222,7 @@ def run():
                 page.evaluate('window.__denyReact=false')
                 page.get_by_role('button', name='Generar mi sesión').click()
                 page.wait_for_function('window.getCurrentSession()?.schemaVersion === "1.0"')
-                page.locator('.sl-return-bar').wait_for()
+                page.locator('#app-view .editor-header').wait_for()
                 sent = page.evaluate('window.__reactCalls.at(-1)')
                 assert sent['nivel'] == 'PRIMARIA' and sent['grado'] == '2°'
                 assert sent['criterio'] == 'Explica cómo contó las semillas'
@@ -244,7 +251,7 @@ def run():
                 assert page.locator('#react-criteria').input_value() == 'Explica cómo contó las semillas y verifica el resultado'
                 assert page.evaluate('window.getCurrentSession() !== null')
                 page.get_by_role('button', name='Ayuda del generador').click()
-                assert page.get_by_role('dialog', name='De tu idea a tu próxima clase.').is_visible()
+                assert page.get_by_role('dialog', name='Ayuda del generador').is_visible()
                 page.keyboard.press('Escape')
                 page.get_by_role('button', name='Usar tema oscuro').click()
                 page.wait_for_function('document.documentElement.dataset.theme === "dark"')

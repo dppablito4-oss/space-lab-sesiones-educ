@@ -93,7 +93,7 @@ systemListener();
 assert.equal(documentElement.dataset.theme, 'light');
 assert.ok(events.some(event => event.type === 'spacelab:themechange'));
 
-const themeCss = fs.readFileSync('css/app-theme.css', 'utf8');
+const themeCss = fs.readFileSync('css/tokens.css', 'utf8');
 const lightTokens = cssVariables(cssBlock(themeCss, 'html[data-theme="light"]'));
 const darkTokens = cssVariables(cssBlock(themeCss, 'html[data-theme="dark"]'));
 
@@ -106,6 +106,23 @@ for (const [name, tokens] of [['claro', lightTokens], ['oscuro', darkTokens]]) {
     }
     assert.ok(contrast(tokens['color-primary'], tokens['color-background']) >= 4.5,
         `El acento del tema ${name} necesita contraste AA`);
+    assert.ok(contrast(tokens['color-primary-foreground'], tokens['color-primary']) >= 4.5,
+        `El botón primario del tema ${name} necesita contraste AA`);
+    assert.ok(contrast(tokens['color-foreground'], tokens['color-action-secondary']) >= 4.5,
+        `El botón secundario del tema ${name} necesita contraste AA`);
+    assert.ok(contrast(tokens['color-choice-selected-text'], tokens['color-choice-selected']) >= 4.5,
+        `La selección activa del tema ${name} necesita contraste AA`);
+    for (const surface of ['color-alternate', 'color-alternate-hover']) {
+        assert.ok(contrast(tokens['color-alternate-foreground'], tokens[surface]) >= 4.5,
+            `El botón terracota del tema ${name} necesita contraste AA en ${surface}`);
+    }
+    assert.ok(contrast(tokens['color-alternate'], tokens['color-background']) >= 4.5,
+        `El texto terracota del tema ${name} necesita contraste AA sobre el fondo`);
+    assert.ok(contrast(tokens['color-border-control'], tokens['color-card-surface']) >= 3.2,
+        `Los bordes de controles del tema ${name} deben distinguirse del panel`);
+    const expectedWarningContrast = name === 'claro' ? 6.1 : 9.2;
+    assert.ok(contrast(tokens['color-accent-warm'], tokens['color-accent-warm-bg']) >= expectedWarningContrast,
+        `El aviso de balance de tiempo del tema ${name} necesita contraste suficiente`);
 }
 
 const homeCss = fs.readFileSync('css/home.css', 'utf8');

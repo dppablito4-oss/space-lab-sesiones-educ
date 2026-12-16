@@ -1,0 +1,182 @@
+/* Fuente única de verdad de color y tipografía — Space Lab Sesiones Educativas */
+:root,
+html[data-theme="light"] {
+  color-scheme: light;
+  --sl-font-display: 'Bricolage Grotesque', 'Source Sans 3', system-ui, sans-serif;
+  --sl-font-body: 'Source Sans 3', system-ui, -apple-system, sans-serif;
+  --sl-font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --sl-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --sl-canvas-desk: #EBE7DE;
+  --color-background: #F7F5F0;
+  --color-card: #FFFFFF;
+  --color-card-surface: #EFECE4;
+  --color-elevated: #FCFBF8;
+  --color-popover: #FFFFFF;
+
+  --sl-sidebar-bg: #13221D;
+  --sl-sidebar-indicator: #79D8BE;
+  --sl-sidebar-hover: #1C312A;
+  --sl-sidebar-active: #233D34;
+  --sl-sidebar-text: #E8EDE9;
+  --sl-sidebar-muted: #9FB0A8;
+  --sl-sidebar-border: rgba(232, 237, 233, 0.12);
+
+  --color-foreground: #181A17;
+  --color-muted-foreground: #4B524A;
+  --color-subtle-foreground: #5E665D;
+
+  --color-border: #D8D3C8;
+  --color-border-control: #817B6F;
+  --color-border-focus: #0F5C4A;
+
+  --color-primary: #0F5C4A;
+  --color-primary-hover: #0A4235;
+  --color-primary-foreground: #FFFFFF;
+  --color-primary-dim: #E3F1EC;
+  --color-primary-dim-text: #0B4638;
+  --color-action-secondary: #E1E3DC;
+  --color-action-secondary-hover: #D1D6CD;
+  --color-choice-selected: #305343;
+  --color-choice-selected-text: #FFFFFF;
+  --color-alternate: #A34B2F;
+  --color-alternate-hover: #873A24;
+  --color-alternate-foreground: #FFFFFF;
+
+  --color-accent-warm: #8A4B08;
+  --color-accent-warm-bg: #FEF3E2;
+  --color-accent-warm-border: #E8C58E;
+
+  --color-success: #115E38;
+  --color-success-bg: #E6F4EC;
+  --color-destructive: #9E1C14;
+  --color-destructive-bg: #FDECEB;
+
+  --color-action-word: #1B5699;
+  --color-action-word-fg: #FFFFFF;
+  --color-action-pdf: #B42318;
+  --color-action-pdf-fg: #FFFFFF;
+
+  /* Aliases for the legacy editor, dialogs and standalone pages. */
+  --font: var(--sl-font-body);
+  --font-display: var(--sl-font-display);
+  --font-sans: var(--sl-font-body);
+  --font-heading: var(--sl-font-display);
+  --font-main: var(--sl-font-body);
+  --font-mono: var(--sl-font-mono);
+  --ease-editorial: var(--sl-ease);
+  --color-muted: var(--color-card-surface);
+  --color-label: var(--color-muted-foreground);
+  --color-border-subtle: var(--color-border);
+  --color-border-hover: var(--color-border-control);
+  --color-primary-subtle: var(--color-primary-dim);
+  --color-accent: var(--color-primary);
+  --color-accent-hover: var(--color-primary-hover);
+  --color-ring: var(--color-border-focus);
+  --color-violet: var(--color-primary);
+  --color-violet-dim: var(--color-primary-dim);
+  --color-violet-border: var(--color-primary-ring);
+  --color-warning: var(--color-accent-warm);
+  --status-warning-bg: var(--color-accent-warm-bg);
+  --surface-cyan: var(--color-primary-dim);
+  --surface-blue: var(--color-primary-dim);
+  --surface-amber: var(--color-accent-warm-bg);
+  --surface-green: var(--color-success-bg);
+  --surface-coral: var(--color-destructive-bg);
+  --color-step-cyan: var(--color-primary);
+  --color-step-blue: var(--color-primary);
+  --color-step-amber: var(--color-accent-warm);
+  --color-step-green: var(--color-success);
+  --color-step-coral: var(--color-destructive);
+  --bg-deep: var(--color-background);
+  --bg-primary: var(--color-card);
+  --bg-secondary: var(--color-card-surface);
+  --bg-elevated: var(--color-elevated);
+  --bg-card: var(--color-card);
+  --bg-card-hover: var(--color-card-surface);
+  --text-primary: var(--color-foreground);
+  --text-secondary: var(--color-muted-foreground);
+  --text-muted: var(--color-subtle-foreground);
+  --text-accent: var(--color-primary);
+  --border: var(--color-border);
+  --border-hover: var(--color-border-control);
+  --border-accent: var(--color-primary-ring);
+  --accent: var(--color-primary);
+  --accent-dark: var(--color-primary-hover);
+  --accent-gradient: var(--color-primary);
+  --accent-2: var(--color-accent-warm);
+  --accent-glow: var(--color-primary-ring);
+  --accent-glow-strong: var(--color-primary-ring);
+  --accent-2-glow: var(--color-accent-warm-bg);
+  --glass-bg: var(--color-card);
+  --glass-border: var(--color-border);
+  --warning: var(--color-accent-warm);
+  --warning-bg: var(--color-accent-warm-bg);
+  --success: var(--color-success);
+  --success-bg: var(--color-success-bg);
+  --danger: var(--color-destructive);
+  --danger-bg: var(--color-destructive-bg);
+  --color-primary-ring: color-mix(in srgb, var(--color-primary) 24%, transparent);
+  --glass-blur: none;
+  --glow-cyan: none;
+  --shadow-glow: none;
+  --shadow-inset: none;
+  --shadow-xs: 0 1px 2px rgb(0 0 0 / 8%);
+  --shadow-sm: 0 3px 12px rgb(0 0 0 / 9%);
+  --shadow-md: 0 8px 24px rgb(0 0 0 / 12%);
+  --shadow-lg: 0 14px 40px rgb(0 0 0 / 19%);
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --sl-canvas-desk: #0B0C0E;
+  --color-background: #101114;
+  --color-card: #17191D;
+  --color-card-surface: #1E2026;
+  --color-elevated: #24272D;
+  --color-popover: #26292E;
+
+  --sl-sidebar-bg: #111216;
+  --sl-sidebar-indicator: var(--color-primary);
+  --sl-sidebar-hover: #1B1D22;
+  --sl-sidebar-active: #23262B;
+  --sl-sidebar-text: #E8EAED;
+  --sl-sidebar-muted: #A5ABB4;
+  --sl-sidebar-border: rgba(232, 234, 237, 0.10);
+
+  --color-foreground: #F3F4F6;
+  --color-muted-foreground: #ACB1BA;
+  --color-subtle-foreground: #959BA5;
+
+  --color-border: rgba(232, 234, 237, 0.14);
+  --color-border-control: #747C87;
+  --color-border-focus: #32C86A;
+
+  --color-primary: #32C86A;
+  --color-primary-hover: #52DA81;
+  --color-primary-foreground: #0B1510;
+  --color-primary-dim: #25282D;
+  --color-primary-dim-text: #70DE95;
+  --color-action-secondary: #343A42;
+  --color-action-secondary-hover: #424A53;
+  --color-choice-selected: #235B40;
+  --color-choice-selected-text: #F5FBF7;
+  --color-alternate: #E49770;
+  --color-alternate-hover: #F3AE88;
+  --color-alternate-foreground: #27150F;
+
+  --color-accent-warm: #F0B45A;
+  --color-accent-warm-bg: #211A10;
+  --color-accent-warm-border: rgba(240, 180, 90, 0.35);
+
+  --color-success: #52DE87;
+  --color-success-bg: #122B1E;
+  --color-destructive: #F87979;
+  --color-destructive-bg: #2E1414;
+
+  --color-action-word: #60A5FA;
+  --color-action-word-fg: #081C33;
+  --color-action-pdf: #F87171;
+  --color-action-pdf-fg: #2B0808;
+}

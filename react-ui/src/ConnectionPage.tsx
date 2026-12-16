@@ -1,13 +1,6 @@
 import {useEffect,useRef,useState} from 'react';
 
-export function StandaloneTheme() {
-    const [value,setValue]=useState('system');
-    const theme=()=> (window as unknown as {SpaceLabTheme?:{getPreference:()=>string;setPreference:(value:string)=>void}}).SpaceLabTheme;
-    useEffect(()=>{setValue(theme()?.getPreference()||'system');},[]);
-    return <label className="theme-picker standalone-theme-picker" title="Tema de la aplicación"><span className="sr-only">Tema de la aplicación</span>
-        <select id="theme-preference" aria-label="Tema de la aplicación" value={value} onChange={event=>{setValue(event.target.value);theme()?.setPreference(event.target.value);}}>
-            <option value="system">Sistema</option><option value="light">Claro</option><option value="dark">Oscuro</option></select></label>;
-}
+import {EngineHeader} from './surfaces/EngineHeader';
 
 export function ConnectionPage() {
     const [phase,setPhase]=useState<'ready'|'checking'|'connected'|'error'>('ready');
@@ -49,16 +42,24 @@ export function ConnectionPage() {
                 : 'No se pudo establecer la conexión segura. Mantén abierto pablitopyhost.exe y permite a este sitio conectarse al motor local antes de reintentar.');
         }
     }
-    return <><StandaloneTheme/><div className="grid-bg"/><div className="container"><div id="card" className="glass-card">
-        <div id="link-box" className={`link-animation-box${phase==='connected'?' connected':''}`}>
-            <div className="node node-left" title="Navegador web"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14 0 18M12 3c-3 3.5-3 14 0 18"/></svg></div>
-            <div className="connection-beam"><div className="connection-pulse"/></div>
-            <div className="node node-right" title="Motor local"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 9h8M8 13h5M8 17h3"/></svg></div>
-        </div><h1 id="title">{phase==='connected'?'Motor Enlazado':'Enlazar Motor Local'}</h1>
-        <p id="description">{phase==='connected'?'El motor de exportación local en Python ha sido vinculado correctamente. Redirigiéndote al editor...':'Detectamos una solicitud de conexión segura para activar la exportación premium (PDF impecable y Word nativo).'}</p>
-        <button id="btn-connect" className={`btn-connect${phase==='connected'?' btn-success':''}`} onClick={()=>void connect()} disabled={phase==='checking'||phase==='connected'||(phase==='error'&&!token.current)}>
-            <span id="btn-text">{phase==='checking'?'Comprobando conexión...':phase==='connected'?'¡Enlace Exitoso!':'Vincular con Motor Local'}</span></button>
-        <div id="status-message" className={message?'status-alert alert-error':'status-alert'} role="status" style={message?{display:'block'}:undefined}>{message}</div>
-        <div className="footer-info">Desarrollado por Samuel Pablo | <a href="./">Ir al Panel de Control</a></div>
-    </div></div></>;
+    return <>
+        <EngineHeader/>
+        <main className="engine-main" aria-labelledby="title">
+            <section id="card" className="engine-card">
+                <h1 id="title">{phase==='connected' ? 'Motor Enlazado' : 'Enlazar motor local'}</h1>
+                <p id="description">{phase==='connected'
+                    ? 'El motor local está vinculado. El editor se abrirá en unos segundos.'
+                    : 'Mantén abierto el motor de exportación en Windows y vincúlalo con este navegador.'}</p>
+                <div id="status-message" className="engine-status" role="status">{message}</div>
+                <div className="engine-actions">
+                    <button id="btn-connect" className="btn-primary" type="button" onClick={()=>void connect()}
+                        disabled={phase==='checking'||phase==='connected'||(phase==='error'&&!token.current)}>
+                        <span id="btn-text">{phase==='checking' ? 'Comprobando conexión…' : phase==='connected' ? 'Conexión verificada' : 'Vincular con Motor Local'}</span>
+                    </button>
+                    <a className="btn-alternate" href="descargas_landing.html">Descargar motor local</a>
+                </div>
+                <div className="engine-links"><a href="./">Volver a Space Lab</a></div>
+            </section>
+        </main>
+    </>;
 }

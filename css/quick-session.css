@@ -2,17 +2,24 @@
 #quick-open-planner { display: none; }
 body.session-quick-mode #quick-open-planner { display: block; white-space: normal; min-height: 44px; margin: 10px 4px; padding: 8px 3px; font-size: .7rem; }
 #quick-session[hidden], #quick-session [hidden] { display: none !important; }
-.session-mode-switch { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
-.session-mode-switch button { flex: 1; white-space: normal; }
-#session-form .session-mode-switch [aria-pressed="true"] { color: var(--color-primary) !important; background: var(--color-primary-dim) !important; box-shadow: inset 0 0 0 1px var(--color-primary) !important; }
+.session-mode-switch {
+    display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 3px; margin-bottom: 16px;
+    padding: 3px; border: 1px solid var(--color-border-control); border-radius: 8px; background: var(--color-card-surface);
+}
+#session-form .session-mode-switch .btn { min-height: 44px; white-space: normal; border: 0 !important; border-radius: 5px !important; }
+#session-form .session-mode-switch [aria-pressed="false"]:hover { background: var(--color-action-secondary) !important; }
+#session-form .session-mode-switch [aria-pressed="true"] {
+    color: var(--color-choice-selected-text) !important; background: var(--color-choice-selected) !important;
+}
 #quick-session { color: var(--color-foreground); }
 #quick-session h3 { margin: 12px 0; font-size: 1.1rem; }
 #quick-session h4 { margin: 16px 0 8px; }
 #quick-session p, #quick-session li { font-size: .82rem; line-height: 1.6; }
 #quick-session p { color: var(--color-muted-foreground); margin-bottom: 12px; }
 .quick-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
-.quick-steps button { font: inherit; font-size: .78rem; padding: 10px 5px; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-card); color: var(--color-foreground); cursor: pointer; min-height: 44px; }
-.quick-steps [aria-current] { background: var(--color-primary-dim); border-color: var(--color-primary); color: var(--color-primary); font-weight: 700; }
+.quick-steps button { font: inherit; font-size: .78rem; padding: 10px 5px; border: 1px solid var(--color-border-control); border-radius: 8px; background: var(--color-elevated); color: var(--color-foreground); cursor: pointer; min-height: 44px; }
+.quick-steps button:not([aria-current]):hover { background: var(--color-action-secondary); }
+.quick-steps [aria-current] { background: var(--color-choice-selected); border-color: var(--color-border-focus); color: var(--color-choice-selected-text); font-weight: 700; }
 .quick-field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 16px 0; }
 .quick-field-grid .form-group:has(#input-titulo) { grid-column: 1 / -1; }
 .quick-notice { background: var(--status-warning-bg); border: 1px solid var(--color-warning); color: var(--color-foreground); padding: 12px 12px 12px 28px; border-radius: 8px; margin: 12px 0; }
@@ -26,7 +33,7 @@ body.session-quick-mode #quick-open-planner { display: block; white-space: norma
 body.session-quick-mode #select-cneb-competencia,
 body.session-quick-mode #select-cneb-capacidad,
 body.session-quick-mode #session-form > .tab-pane,
-body.session-quick-mode .workflow-rail .sidebar-tabs,
+body.session-quick-mode #workflow-tabs,
 body.session-quick-mode .session-planning-summary { display: none !important; }
 body.session-quick-mode:not(.session-quick-review) .sidebar-primary-action { display: none; }
 /* The advanced layout reserves a summary column. Quick mode owns the full row. */

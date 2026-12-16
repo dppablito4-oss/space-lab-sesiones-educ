@@ -49,34 +49,16 @@ window.SpaceLabExportController = (() => {
         }
         
         function updateBackendUI() {
-            const btn = document.getElementById('btn-download-engine');
-            if (!btn) return;
-        
-            if (AppState.backendOnline) {
-                btn.removeAttribute('href');
-                btn.removeAttribute('target');
-                btn.classList.add('btn-connected');
-                btn.title = 'Motor de Exportación Local Conectado';
-        
-                const iconUse = btn.querySelector('svg use');
-                if (iconUse) iconUse.setAttribute('href', '#icon-check');
-        
-                const label = btn.querySelector('.btn-label');
-                if (label) label.textContent = 'Motor Activo';
-            } else {
-                btn.href = 'https://descargas.sypablitodp.site';
-                btn.setAttribute('target', '_blank');
-                btn.classList.remove('btn-connected');
-                btn.title = 'Descargar Motor de Exportación Local (.exe)';
-        
-                const iconUse = btn.querySelector('svg use');
-                if (iconUse) iconUse.setAttribute('href', '#icon-download');
-        
-                const label = btn.querySelector('.btn-label');
-                if (label) label.textContent = 'Descargar Motor';
-            }
+            const link = document.getElementById('btn-download-engine');
+            const status = document.getElementById('editor-engine-status');
+            if (!link || !status) return;
+
+            link.hidden = AppState.backendOnline;
+            link.classList.toggle('btn-connected', AppState.backendOnline);
+            status.textContent = AppState.backendOnline ? 'Motor local conectado'
+                : AppState.backendRunning ? 'Motor local sin vincular' : 'Motor local no conectado';
         }
-        
+
         let lastBackendState = null;
         async function checkBackendStatus() {
             const token = localStorage.getItem('connection_token');

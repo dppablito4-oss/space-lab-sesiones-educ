@@ -21,13 +21,12 @@ function Icon({name}:{name:string}) {return <svg className="ui-icon" aria-hidden
 export function SessionCards() {
     const items=useSyncExternalStore(sessions.subscribe,sessions.get,sessions.server);
     if(!items.length)return <div className="home-empty-sessions"><span><Icon name="folder"/></span>
-        <h3>Aún no tienes sesiones guardadas</h3><p>Crea tu primera planificación y aparecerá aquí automáticamente.</p>
-        <button type="button" className="btn btn-primary btn-sm" data-home-action="new-session">Crear mi primera sesión</button></div>;
+        <h3>Aún no tienes sesiones guardadas</h3><p>Las sesiones que guardes desde el editor aparecerán aquí.</p></div>;
     return <>{items.map(item=><article className="home-session-item" key={item.id}>
         <div className="home-session-main"><span className="home-session-symbol"><Icon name="file"/></span>
             <div className="home-session-copy"><strong>{item.title}</strong><span>{item.description}</span></div></div>
         <div className="home-session-actions"><time className="home-session-date" dateTime={item.lastSaved}>{item.date}</time>
-            <button type="button" className="btn btn-ghost btn-sm home-open-session" data-session-id={item.id}>Abrir <Icon name="arrow-right"/></button></div>
+            <button type="button" className="btn btn-secondary btn-sm home-open-session" data-session-id={item.id}>Abrir <Icon name="arrow-right"/></button></div>
     </article>)}</>;
 }
 

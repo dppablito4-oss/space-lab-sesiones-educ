@@ -1,4 +1,4 @@
-import {AccountActions} from '../live';
+import {EditorHeader} from './EditorHeader';
 import type {CSSProperties} from 'react';
 import {QuickSession} from './QuickSession';
 import {SessionPreview} from './SessionPreview';
@@ -10,278 +10,7 @@ export function SessionEditor() {
 <div id="app-view" className="app-wrapper hidden">
 {"\n"}
 {"\n"}
-<header className="app-header glass-card">
-{"\n"}
-<div className="header-leading">
-{"\n"}
-<div className="header-brand" data-action="view-landing" style={{"cursor": "pointer"} as CSSProperties} title="Volver al inicio / presentación" role="button" tabIndex={0} aria-label="Volver al inicio de Space Lab">
-{"\n"}
-<div className="brand-icon" style={{"background": "linear-gradient(135deg, rgba(0,212,255,0.2) 0%, rgba(123,97,255,0.2) 100%)", "borderColor": "rgba(0,212,255,0.35)"} as CSSProperties}>
-{"\n"}
-<img src="assets/favicon.svg" alt="Space Lab Logo" className="brand-logo-img"/>
-{"\n"}
-</div>
-{"\n"}
-<div>
-{"\n"}
-<h1 className="brand-title">
-{"Space Lab"}
-</h1>
-{"\n"}
-<span className="brand-subtitle">
-{"Sesiones Educativas"}
-</span>
-{"\n"}
-</div>
-{"\n"}
-</div>
-{"\n"}
-<div className="header-context" aria-label="Contexto de la sesión">
-{"\n"}
-<span className="header-context-label">
-{"Editor de sesión"}
-</span>
-{"\n"}
-<span id="session-context-title" className="header-context-title">
-{"Nueva sesión"}
-</span>
-{"\n"}
-</div>
-{"\n"}
-{"\n"}
-<div id="header-user-badge" className="header-user-badge" role="region" aria-label="Perfil y créditos del docente" hidden={true}>
-{"\n"}
-<div className="user-avatar-badge" id="header-user-avatar" aria-hidden="true">
-{"--"}
-</div>
-{"\n"}
-<div className="user-details-col">
-{"\n"}
-<div className="user-name-row">
-{"\n"}
-<span className="user-display-name" id="header-user-name">
-{"Docente"}
-</span>
-{"\n"}
-<span className="user-plan-tag" id="header-user-plan">
-{"Plan docente"}
-</span>
-{"\n"}
-</div>
-{"\n"}
-<div className="user-credits-sub">
-{"\n"}
-<svg className="ui-icon" aria-hidden="true">
-<use href="#icon-sparkles">
-
-</use>
-</svg>
-{"\n"}
-<span className="user-credits-text" id="header-user-credits">
-{"-- créditos IA"}
-</span>
-{"\n"}
-</div>
-{"\n"}
-</div>
-{"\n"}
-</div>
-{"\n"}
-</div>
-{"\n"}
-<div className="save-indicator" id="save-indicator" role="status" aria-live="polite">
-{"\n"}
-<span className="save-dot">
-
-</span>
-{"\n"}
-<span className="save-text">
-{"Sin cambios"}
-</span>
-{"\n"}
-</div>
-{"\n"}
-<nav className="header-actions">
-{"\n"}
-<a href="mailto:pabloclsa87@gmail.com" className="btn btn-ghost btn-sm" aria-label="Contactar con soporte por correo">
-{"Soporte"}
-</a>
-{"\n"}
-<span id="ai-credit-indicator" className="ai-credit-indicator" role="status" aria-live="polite" hidden={true}>
-{"IA · -- créditos"}
-</span>
-{"\n"}
-<button id="btn-home-nav" type="button" className="btn btn-ghost btn-sm" data-action="view-home" hidden={true}>
-{"\n"}
-<svg className="ui-icon" aria-hidden="true">
-<use href="#icon-folder">
-
-</use>
-</svg>
-{"\n"}
-<span className="btn-label">
-{"Mi espacio"}
-</span>
-{"\n"}
-</button>
-{"\n"}
-<label className="theme-picker" title="Tema de la aplicación">
-{"\n"}
-<svg className="ui-icon" aria-hidden="true">
-<use href="#icon-theme">
-
-</use>
-</svg>
-{"\n"}
-<span className="sr-only">
-{"Tema de la aplicación"}
-</span>
-{"\n"}
-<select id="theme-preference" aria-label="Tema de la aplicación">
-{"\n"}
-<option value="system">
-{"Sistema"}
-</option>
-{"\n"}
-<option value="light">
-{"Claro"}
-</option>
-{"\n"}
-<option value="dark">
-{"Oscuro"}
-</option>
-{"\n"}
-</select>
-{"\n"}
-</label>
-{"\n"}
-<button id="btn-toggle-edit" className="btn btn-ghost btn-icon" title="Modo edición / lectura" aria-label="Cambiar modo de edición">
-{"\n"}
-<svg className="ui-icon" aria-hidden="true">
-<use href="#icon-edit">
-
-</use>
-</svg>
-{"\n"}
-<span className="btn-label">
-{"Editar"}
-</span>
-{"\n"}
-</button>
-{"\n"}
-<button id="btn-preview" className="btn btn-ghost btn-icon" title="Vista previa de impresión" aria-label="Abrir vista previa">
-{"\n"}
-<svg className="ui-icon" aria-hidden="true">
-<use href="#icon-eye">
-
-</use>
-</svg>
-{"\n"}
-<span className="btn-label">
-{"Vista Previa"}
-</span>
-{"\n"}
-</button>
-{"\n"}
-<details id="export-command-menu" className="command-menu">
-{"\n"}
-<summary className="btn btn-primary" aria-label="Abrir opciones de exportación">
-{"\n"}
-<svg className="ui-icon" aria-hidden="true">
-<use href="#icon-download">
-
-</use>
-</svg>
-{"\n"}
-<span className="btn-label">
-{"Exportar"}
-</span>
-{"\n"}
-<svg className="ui-icon command-menu-chevron" aria-hidden="true">
-<use href="#icon-chevron-down">
-
-</use>
-</svg>
-{"\n"}
-</summary>
-{"\n"}
-<div className="command-menu-panel" role="group" aria-label="Opciones de exportación">
-{"\n"}
-<span className="command-menu-heading">
-{"Exportar sesión"}
-</span>
-{"\n"}
-<button id="btn-export-pdf" className="btn btn-pdf" title="Exportar sesión a PDF" aria-label="Exportar sesión a PDF">
-{"\n"}
-<svg className="ui-icon" aria-hidden="true">
-<use href="#icon-file">
-
-</use>
-</svg>
-{"\n"}
-<span className="btn-label">
-{"Documento PDF"}
-</span>
-{"\n"}
-</button>
-{"\n"}
-<button id="btn-export-word" className="btn btn-word" title="Exportar sesión a Word" aria-label="Exportar sesión a Word">
-{"\n"}
-<svg className="ui-icon" aria-hidden="true">
-<use href="#icon-file">
-
-</use>
-</svg>
-{"\n"}
-<span className="btn-label">
-{"Documento Word"}
-</span>
-{"\n"}
-</button>
-{"\n"}
-<span className="command-menu-separator" aria-hidden="true">
-
-</span>
-{"\n"}
-<a id="btn-download-engine" href="https://descargas.sypablitodp.site" target="_blank" rel="noopener noreferrer" className="btn btn-ghost" title="Descargar Motor de Exportación Local (.exe)">
-{"\n"}
-<svg className="ui-icon" aria-hidden="true">
-<use href="#icon-download">
-
-</use>
-</svg>
-{"\n"}
-<span className="btn-label">
-{"Obtener motor local"}
-</span>
-{"\n"}
-</a>
-{"\n"}
-</div>
-{"\n"}
-</details>
-{"\n"}
-<div id="auth-header-container" className="auth-header-container"><AccountActions/></div>
-{"\n"}
-<button id="btn-menu-mobile" className="btn btn-ghost btn-icon mobile-only" title="Abrir planificación" aria-label="Abrir planificación" aria-expanded="false" aria-controls="sidebar">
-{"\n"}
-<svg className="ui-icon" aria-hidden="true">
-<use href="#icon-menu">
-
-</use>
-</svg>
-{"\n"}
-<span className="btn-label">
-{"Planificar"}
-</span>
-{"\n"}
-</button>
-{"\n"}
-</nav>
-{"\n"}
-</header>
-{"\n"}
-{"\n"}
+<EditorHeader/>
 <main className="app-main">
 {"\n"}
 <nav id="workflow-rail" className="workflow-rail" aria-label="Flujo de creación">
@@ -300,8 +29,10 @@ export function SessionEditor() {
 {"\n"}
 </button>
 {"\n"}
-<button type="button" id="quick-open-planner" className="btn btn-ghost" aria-controls="sidebar">
-{"Editar sesión"}
+<div id="workflow-controls">
+<button type="button" id="quick-open-planner" className="btn btn-ghost" aria-controls="sidebar" aria-label="Editar datos" title="Editar datos">
+<svg className="ui-icon" aria-hidden="true"><use href="#icon-edit"/></svg>
+<span className="workflow-quick-label">Editar datos</span>
 </button>
 {"\n"}
 <div id="workflow-tabs" className="sidebar-tabs" role="group" aria-label="Secciones de la sesión">
@@ -445,6 +176,7 @@ export function SessionEditor() {
 </button>
 {"\n"}
 </div>
+</div>
 {"\n"}
 </nav>
 {"\n"}
@@ -454,10 +186,6 @@ export function SessionEditor() {
 <div className="sidebar-header">
 {"\n"}
 <div>
-{"\n"}
-<span className="sidebar-eyebrow">
-{"Planificador docente"}
-</span>
 {"\n"}
 <h2 className="sidebar-title">
 {"Diseña tu sesión"}
@@ -513,10 +241,6 @@ export function SessionEditor() {
 <div className="ai-model-header">
 {"\n"}
 <div>
-{"\n"}
-<span className="ai-model-eyebrow">
-{"Copiloto Space AI"}
-</span>
 {"\n"}
 <strong>
 {"Enrutamiento inteligente"}
@@ -1090,15 +814,7 @@ export function SessionEditor() {
 {" Predeterminados\n                            "}
 </button>
 {"\n"}
-<button type="button" id="btn-new" className="btn btn-ghost btn-sm" title="Limpiar formulario e iniciar nueva sesión" style={{"flex": "1", "fontSize": "0.76rem", "padding": "8px"} as CSSProperties}>
-{"\n"}
-<svg className="ui-icon" aria-hidden="true">
-<use href="#icon-trash">
 
-</use>
-</svg>
-{" Limpiar Todo\n                            "}
-</button>
 {"\n"}
 </div>
 {"\n"}
@@ -1150,7 +866,7 @@ export function SessionEditor() {
 {"Competencia Curricular"}
 </label>
 {"\n"}
-<select id="select-cneb-competencia" className="form-select hidden" style={{"marginBottom": "6px", "fontSize": "0.8rem", "backgroundColor": "rgba(0, 212, 255, 0.08)", "borderColor": "var(--border-accent)"} as CSSProperties}>
+<select id="select-cneb-competencia" className="form-select hidden" >
 
 </select>
 {"\n"}
@@ -1166,7 +882,7 @@ export function SessionEditor() {
 {"Capacidad a Desarrollar"}
 </label>
 {"\n"}
-<select id="select-cneb-capacidad" className="form-select hidden" style={{"marginBottom": "6px", "fontSize": "0.8rem", "backgroundColor": "rgba(0, 212, 255, 0.08)", "borderColor": "var(--border-accent)"} as CSSProperties}>
+<select id="select-cneb-capacidad" className="form-select hidden" >
 
 </select>
 {"\n"}
@@ -1228,7 +944,7 @@ export function SessionEditor() {
 {"Enfoque Transversal 1"}
 </label>
 {"\n"}
-<select id="select-cneb-enfoque" className="form-select" style={{"marginBottom": "6px", "fontSize": "0.8rem", "backgroundColor": "rgba(0, 212, 255, 0.08)", "borderColor": "var(--border-accent)"} as CSSProperties}>
+<select id="select-cneb-enfoque" className="form-select" >
 
 </select>
 {"\n"}
@@ -1242,7 +958,7 @@ export function SessionEditor() {
 {"Enfoque Transversal 2"}
 </label>
 {"\n"}
-<select id="select-cneb-enfoque2" className="form-select" style={{"marginBottom": "6px", "fontSize": "0.8rem", "backgroundColor": "rgba(0, 212, 255, 0.08)", "borderColor": "var(--border-accent)"} as CSSProperties}>
+<select id="select-cneb-enfoque2" className="form-select" >
 
 </select>
 {"\n"}
@@ -1302,7 +1018,7 @@ export function SessionEditor() {
 {"Paso 04 de 06"}
 </span>
 <h3 id="planner-title-design">
-{"Dale tu estilo"}
+{"Diseño A4"}
 </h3>
 <p>
 {"Ajusta cómo se verá tu documento en el editor y al exportarlo."}
@@ -1310,6 +1026,7 @@ export function SessionEditor() {
 </header>
 {"\n"}
 {"\n"}
+<div id="design-a4-fields">
 <div className="form-card">
 {"\n"}
 <div className="form-card-title">
@@ -1325,7 +1042,7 @@ export function SessionEditor() {
 <div className="form-group">
 {"\n"}
 <label className="form-label" htmlFor="select-design-preset">
-{"Estilo Prediseñado"}
+{"Estilo de la hoja"}
 </label>
 {"\n"}
 <select defaultValue="minedu" id="select-design-preset" className="form-select">
@@ -1395,7 +1112,7 @@ export function SessionEditor() {
 {"\n"}
 </div>
 {"\n"}
-<div id="logos-container" style={{"display": "grid", "gridTemplateColumns": "repeat(4, 1fr)", "gap": "6px", "maxHeight": "120px", "overflowY": "auto", "padding": "6px", "background": "rgba(0,0,0,0.25)", "borderRadius": "8px", "border": "1px solid var(--border)"} as CSSProperties}>
+<div id="logos-container" style={{"display": "grid", "gridTemplateColumns": "repeat(4, 1fr)", "gap": "6px", "maxHeight": "120px", "overflowY": "auto", "padding": "6px", "background": "var(--color-card-surface)", "borderRadius": "8px", "border": "1px solid var(--border)"} as CSSProperties}>
 {"\n"}
 <span style={{"gridColumn": "span 4", "fontSize": "0.7rem", "textAlign": "center", "color": "var(--text-muted)", "padding": "4px"} as CSSProperties}>
 {"Inicia\n                                    sesión para ver logos"}
@@ -1515,7 +1232,7 @@ export function SessionEditor() {
 <div className="form-group">
 {"\n"}
 <label className="form-label" htmlFor="select-design-padding">
-{"Espaciado de Celdas (Padding)"}
+{"Espaciado de celdas"}
 </label>
 {"\n"}
 <select defaultValue="4px 6px" id="select-design-padding" className="form-select">
@@ -1584,6 +1301,7 @@ export function SessionEditor() {
 {"\n"}
 </details>
 {"\n"}
+</div>
 </div>
 {"\n"}
 {"\n"}
@@ -1659,7 +1377,7 @@ export function SessionEditor() {
 {"\n"}
 <label htmlFor="input-ficha-prompt" className="form-card-title" style={{"margin": "0", "fontSize": "0.82rem"} as CSSProperties}>
 {"\n"}
-<svg className="ui-icon" aria-hidden="true" style={{"color": "#00D4FF"} as CSSProperties}>
+<svg className="ui-icon" aria-hidden="true" >
 <use href="#icon-sparkles">
 
 </use>
@@ -1739,7 +1457,7 @@ export function SessionEditor() {
 {"\n"}
 </div>
 {"\n"}
-<textarea id="input-ficha-prompt" className="form-textarea" rows={7} readOnly={true} style={{"fontSize": "0.75rem", "fontFamily": "ui-monospace, SFMono-Regular, Consolas, monospace", "lineHeight": "1.35", "background": "rgba(0,0,0,0.3)", "resize": "vertical"} as CSSProperties} placeholder="Primero genera la sesión para poder crear la ficha didáctica...">
+<textarea id="input-ficha-prompt" className="form-textarea" rows={7} readOnly={true} style={{"fontSize": "0.75rem", "fontFamily": "ui-monospace, SFMono-Regular, Consolas, monospace", "lineHeight": "1.35", "background": "var(--color-card-surface)", "resize": "vertical"} as CSSProperties} placeholder="Primero genera la sesión para poder crear la ficha didáctica...">
 
 </textarea>
 {"\n"}
@@ -1772,105 +1490,7 @@ export function SessionEditor() {
 </div>
 {"\n"}
 {"\n"}
-<details className="form-disclosure session-management-disclosure" style={{"marginTop": "1.25rem"} as CSSProperties}>
-{"\n"}
-<summary style={{"fontSize": "0.78rem"} as CSSProperties}>
-{"\n"}
-<svg className="ui-icon" aria-hidden="true" style={{"color": "#00D4FF", "marginRight": "6px"} as CSSProperties}>
-<use href="#icon-folder">
 
-</use>
-</svg>
-{"\n                            Gestión de Sesiones y Archivos\n                        "}
-</summary>
-{"\n"}
-<div className="form-disclosure-content">
-{"\n"}
-{"\n"}
-<div className="form-actions" style={{"borderTop": "none", "paddingTop": "4px"} as CSSProperties}>
-{"\n"}
-<div className="form-actions-row" style={{"display": "flex", "gap": "6px", "marginBottom": "6px"} as CSSProperties}>
-{"\n"}
-<button type="button" id="btn-save" className="btn btn-ghost btn-sm" style={{"flex": "1"} as CSSProperties} title="Guardar cambios en la sesión actual">
-{"\n"}
-<svg className="ui-icon" aria-hidden="true">
-<use href="#icon-save">
-
-</use>
-</svg>
-{" Guardar\n                                    "}
-</button>
-{"\n"}
-<button type="button" id="btn-load" className="btn btn-ghost btn-sm" style={{"flex": "1"} as CSSProperties} title="Cargar sesión previamente guardada">
-{"\n"}
-<svg className="ui-icon" aria-hidden="true">
-<use href="#icon-folder">
-
-</use>
-</svg>
-{" Cargar\n                                    "}
-</button>
-{"\n"}
-</div>
-{"\n"}
-<button type="button" id="btn-save-as" className="btn btn-ghost btn-sm" title="Guardar una copia de esta sesión con un nuevo título" style={{"width": "100%", "marginBottom": "6px"} as CSSProperties}>
-{"\n"}
-<svg className="ui-icon" aria-hidden="true">
-<use href="#icon-save">
-
-</use>
-</svg>
-{" Guardar como…\n                                "}
-</button>
-{"\n"}
-<div className="form-actions-row" style={{"display": "flex", "gap": "6px"} as CSSProperties}>
-{"\n"}
-<button type="button" id="btn-export-json" className="btn btn-ghost btn-sm" style={{"flex": "1", "fontSize": "0.72rem"} as CSSProperties} title="Exportar sesión a archivo JSON">
-{"\n"}
-<svg className="ui-icon" aria-hidden="true">
-<use href="#icon-download">
-
-</use>
-</svg>
-{" Exportar JSON\n                                    "}
-</button>
-{"\n"}
-<button type="button" id="btn-import-json" className="btn btn-ghost btn-sm" style={{"flex": "1", "fontSize": "0.72rem"} as CSSProperties} title="Importar sesión desde archivo JSON">
-{"\n"}
-<svg className="ui-icon" aria-hidden="true">
-<use href="#icon-upload">
-
-</use>
-</svg>
-{" Importar JSON\n                                    "}
-</button>
-{"\n"}
-</div>
-{"\n"}
-<input type="file" id="input-import-file" className="hidden" accept=".json"/>
-{"\n"}
-</div>
-{"\n"}
-{"\n"}
-<div className="saved-sessions" style={{"marginTop": "1rem"} as CSSProperties}>
-{"\n"}
-<h3 className="saved-title" style={{"fontSize": "0.75rem", "marginBottom": "6px"} as CSSProperties}>
-{"Sesiones guardadas"}
-</h3>
-{"\n"}
-<ul id="saved-list" className="saved-list">
-{"\n"}
-<li className="saved-empty">
-{"No hay sesiones guardadas"}
-</li>
-{"\n"}
-</ul>
-{"\n"}
-</div>
-{"\n"}
-</div>
-{"\n"}
-</details>
 {"\n"}
 </form>
 {"\n"}
@@ -1935,6 +1555,15 @@ export function SessionEditor() {
 </aside>
 {"\n"}
 <SessionPreview/>
+<div id="design-a4-popover" popover="auto" aria-labelledby="design-a4-title" role="region">
+    <div className="design-a4-popover-heading">
+        <h2 id="design-a4-title">Diseño A4</h2>
+        <button type="button" className="btn btn-ghost" popoverTarget="design-a4-popover" popoverTargetAction="hide" aria-label="Cerrar diseño A4">Cerrar</button>
+    </div>
+    <div id="design-a4-popover-content"/>
+    <button type="button" id="btn-ribbon-add-logo" className="btn btn-ghost" popoverTarget="design-a4-popover" popoverTargetAction="hide">Añadir logo al encabezado</button>
+</div>
+
 {"\n"}
 </main>
 {"\n"}

@@ -14,8 +14,10 @@ window.SpaceLabReactSessionBridge = (() => {
         const isReady = () => byId('react-preview-root')?.dataset.ready === 'true';
         const listeners = new Set();
         let busy = false, generated = 0, snapshot, planningRoute = '';
-        let legacyDestination = ['#/home','#/sessions'].includes(window.location.hash)
+        const initialHash = window.location.hash;
+        let legacyDestination = ['#/home','#/sessions'].includes(initialHash)
             || !byId('home-view')?.classList.contains('hidden') ? 'home' : 'landing';
+        if (/^#\/sessions\/[^/]+\/edit$/.test(initialHash)) legacyDestination = 'document';
         const options = id => Array.from(byId(id)?.options || []).filter(option => !option.hidden || option.selected)
             .map(option => ({value:option.value, label:option.textContent.trim(), disabled:option.disabled}));
         function read() {
@@ -35,8 +37,31 @@ window.SpaceLabReactSessionBridge = (() => {
                 sourceFile:getSourceFile()?.name || '',
                 hasDocument:Boolean(getSession()?.id),
                 linked:Boolean(getSession()?.planning?.mode === 'linked' || window.getPendingPlanningLink?.()),
-                account:{signedIn:Boolean(user), name:user ? byId('header-user-name')?.textContent?.trim() || 'Mi cuenta' : 'Ingresar',
-                    credits:user ? byId('header-user-credits')?.textContent?.trim() || '' : ''},
+                account:(() => {
+                    const authState = window.AuthUi?.getAccountState?.() || {};
+                    const signedIn = Boolean(user || authState.signedIn);
+                    const name = signedIn
+                        ? (authState.displayName || byId('header-user-name')?.textContent?.trim() || 'Mi cuenta')
+                        : 'Ingresar';
+                    const initials = signedIn
+                        ? (authState.initials || byId('header-user-avatar')?.textContent?.trim() || name.slice(0, 2).toUpperCase())
+                        : '';
+                    const plan = signedIn
+                        ? (byId('header-user-plan')?.textContent?.trim() || byId('home-account-plan')?.textContent?.trim() || 'Plan docente')
+                        : '';
+                    const creditsRaw = signedIn
+                        ? (byId('ai-credit-indicator-text')?.textContent?.trim() || byId('header-user-credits')?.textContent?.trim() || '')
+                        : '';
+                    return {
+                        signedIn,
+                        isAdmin: Boolean(signedIn && authState.isAdmin),
+                        name,
+                        initials,
+                        plan,
+                        credits: creditsRaw,
+                        email: signedIn ? (user?.email || authState.user?.email || '') : ''
+                    };
+                })(),
                 theme:window.SpaceLabTheme?.getResolvedTheme?.() || 'light'
             };
         }
@@ -98,6 +123,9 @@ window.SpaceLabReactSessionBridge = (() => {
                 legacyDestination = event.detail.view;
                 document.body.dataset.reactPreview = 'legacy';
                 emit();
+            } else if (event.detail.view === 'app' && document.body.dataset.reactPreview !== 'wizard' && legacyDestination !== 'advanced') {
+                legacyDestination = 'document';
+                emit();
             }
         });
         byId('planning-dialog')?.addEventListener('close', () => {
@@ -106,7 +134,8 @@ window.SpaceLabReactSessionBridge = (() => {
         form.addEventListener('input', emit);
         form.addEventListener('change', emit);
         const events = ['spacelab:session-loaded','spacelab:session-cleared','spacelab:profile-defaults-loaded',
-            'spacelab:account-changed','spacelab:quick-curriculum-updated','spacelab:themechange'];
+            'spacelab:account-changed','spacelab:auth-state','spacelab:profile-updated','spacelab:aicredits',
+            'spacelab:credits-rendered','spacelab:quick-curriculum-updated','spacelab:themechange'];
         events.forEach(name => window.addEventListener(name, emit));
         window.addEventListener('spacelab:session-generated', () => { generated++; showLegacy(); });
         const observer = new MutationObserver(emit);
@@ -144,6 +173,9 @@ window.SpaceLabReactSessionBridge = (() => {
             },
             removeAttachment() { byId('btn-remove-source-file').click(); emit(); },
             signIn() { window.AuthUi.openModal(); },
+            signOut() { window.AuthUi?.logout?.(); },
+            openProfile() { window.AuthUi?.openProfileModal?.(); },
+            openPlans() { window.SpaceLabHome?.openPlansDialog?.(); },
             toggleTheme() { window.SpaceLabTheme.setPreference(snapshot.theme === 'dark' ? 'light' : 'dark'); }
         });
     }

@@ -43,7 +43,11 @@ def run() -> None:
 
                 assert response and response.status == 200
 
-                page.locator('[data-action="open-login"]').first.click()
+                if width <= 720:
+                    page.locator('.landing-mobile-menu > summary').click()
+                    page.locator('.landing-mobile-menu [data-action="open-login"]').click()
+                else:
+                    page.locator('.landing-login').click()
                 assert not has_hidden_class(page, "#auth-modal")
                 page.locator("#btn-close-auth").click()
                 assert has_hidden_class(page, "#auth-modal")

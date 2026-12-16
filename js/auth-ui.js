@@ -33,6 +33,108 @@ window.AuthUi = (() => {
     let toggleText = null;
 
     let isLoginMode = true;
+    let currentUser = null;
+    let currentRole = 'user';
+    let currentProfile = null;
+    let currentIsAdmin = false;
+    let currentDisplayName = 'Docente';
+    let currentInitials = 'D';
+    let globalActionsBound = false;
+
+    function syncAccountDomVisibility(signedIn, isAdmin) {
+        document.querySelectorAll('[data-admin-only]').forEach(el => {
+            el.hidden = !isAdmin;
+        });
+        ['btn-editor-profile', 'btn-editor-plans'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.hidden = !signedIn;
+        });
+    }
+
+    function emitAuthState() {
+        if (typeof window.dispatchEvent === 'function' && typeof CustomEvent === 'function') {
+            window.dispatchEvent(new CustomEvent('spacelab:auth-state', {
+                detail: getAccountState()
+            }));
+        }
+    }
+
+    function getAccountState() {
+        return {
+            signedIn: Boolean(currentUser),
+            user: currentUser,
+            role: currentRole,
+            isAdmin: currentIsAdmin,
+            profile: currentProfile,
+            displayName: currentDisplayName,
+            initials: currentInitials
+        };
+    }
+
+    function openProfileModal() {
+        document.querySelectorAll('details.command-menu[open]').forEach(el => { el.open = false; });
+        window.SpaceLabProfileModal?.open?.();
+    }
+
+    function applyProfileUpdate(updatedFields) {
+        if (!currentUser || !updatedFields) return;
+        currentProfile = { ...(currentProfile || {}), ...updatedFields };
+        const formattedName = formatDisplayName(currentUser, currentProfile);
+        currentDisplayName = formattedName;
+        currentInitials = getInitials(formattedName);
+
+        const headerAvatar = document.getElementById('header-user-avatar');
+        const headerName = document.getElementById('header-user-name');
+        if (headerAvatar) headerAvatar.textContent = currentInitials;
+        if (headerName) headerName.textContent = formattedName;
+
+        if (typeof window.dispatchEvent === 'function' && typeof CustomEvent === 'function') {
+            window.dispatchEvent(new CustomEvent('spacelab:profile-updated', {
+                detail: { user: currentUser, profile: currentProfile, displayName: currentDisplayName, initials: currentInitials }
+            }));
+        }
+        emitAuthState();
+    }
+
+    async function logout() {
+        const confirmed = typeof ConfirmDialog !== 'undefined'
+            ? await ConfirmDialog.show({
+                title: '¿Cerrar sesión?',
+                message: 'Volverás a trabajar en modo offline con almacenamiento local.',
+                confirmText: 'Cerrar Sesión'
+            })
+            : true;
+
+        if (confirmed) {
+            try {
+                await SupabaseClient.logout();
+                Toast.info('Sesión cerrada');
+                checkSessionState();
+                if (window.appReloadSessions) {
+                    window.appReloadSessions();
+                }
+                window.LandingRouter?.onLogout?.();
+            } catch (e) {
+                Toast.error('Error al cerrar sesión: ' + e.message);
+            }
+        }
+    }
+
+    function bindGlobalAccountActions() {
+        if (globalActionsBound) return;
+        globalActionsBound = true;
+        document.addEventListener('click', event => {
+            const trigger = event.target.closest('[data-action="open-profile"], [data-action="open-plans"]');
+            if (!trigger) return;
+            const menu = trigger.closest('details.command-menu');
+            if (menu) menu.open = false;
+            if (trigger.dataset.action === 'open-profile') {
+                openProfileModal();
+            } else if (trigger.dataset.action === 'open-plans') {
+                window.SpaceLabHome?.openPlansDialog?.();
+            }
+        });
+    }
     let recoveryMode = null;
     let sessionStateRequest = 0;
 
@@ -451,12 +553,22 @@ window.AuthUi = (() => {
         const user = existingUser || window.SupabaseClient?.getSessionUserSync?.() || await SupabaseClient.getCurrentUser();
         if (requestId !== sessionStateRequest) return;
         
+        bindGlobalAccountActions();
         if (user) {
+            const accountChanged = currentUser?.id !== user.id;
+            currentUser = user;
+            if (accountChanged) {
+                currentRole = 'user';
+                currentProfile = null;
+                currentIsAdmin = false;
+            }
             // Renderizar inmediatamente la identidad con la información local sin esperar la red
-            const earlyFormattedName = formatDisplayName(user, null);
-            const earlyDisplayName = escapeHTML(earlyFormattedName);
-            const earlyInitials = getInitials(earlyFormattedName);
-            const safeEmail = escapeHTML(user.email || '');
+            const earlyFormattedName = formatDisplayName(user, currentProfile);
+            currentDisplayName = earlyFormattedName;
+            currentInitials = getInitials(earlyFormattedName);
+            const emailTitle = user.email || '';
+            syncAccountDomVisibility(true, currentIsAdmin);
+            if (accountChanged) emitAuthState();
 
             const headerBadge = document.getElementById('header-user-badge');
             const headerAvatar = document.getElementById('header-user-avatar');
@@ -464,10 +576,10 @@ window.AuthUi = (() => {
             const homeNavButton = document.getElementById('btn-home-nav');
             if (headerBadge) {
                 headerBadge.hidden = false;
-                if (headerAvatar) headerAvatar.textContent = earlyInitials;
+                if (headerAvatar) headerAvatar.textContent = currentInitials;
                 if (headerName) {
-                    headerName.textContent = earlyDisplayName;
-                    headerName.title = safeEmail;
+                    headerName.textContent = earlyFormattedName;
+                    headerName.title = emailTitle;
                 }
             }
             if (homeNavButton) homeNavButton.hidden = false;
@@ -479,46 +591,38 @@ window.AuthUi = (() => {
             ]);
             if (requestId !== sessionStateRequest) return;
             const isAdmin = role === 'superadmin' || role === 'admin';
+            currentRole = role || 'user';
+            currentProfile = profile || null;
+            currentIsAdmin = isAdmin;
             const formattedName = formatDisplayName(user, profile);
-            const displayName = escapeHTML(formattedName);
-            const initials = getInitials(formattedName);
+            currentDisplayName = formattedName;
+            currentInitials = getInitials(formattedName);
+            syncAccountDomVisibility(true, isAdmin);
+            emitAuthState();
 
             // Actualizar Badge en la parte superior izquierda con el perfil final
             if (headerBadge) {
                 headerBadge.hidden = false;
-                if (headerAvatar) headerAvatar.textContent = initials;
+                if (headerAvatar) headerAvatar.textContent = currentInitials;
                 if (headerName) {
-                    headerName.textContent = displayName;
-                    headerName.title = safeEmail;
+                    headerName.textContent = formattedName;
+                    headerName.title = emailTitle;
                 }
             }
             if (homeNavButton) homeNavButton.hidden = false;
 
-            window.SpaceLabReactUI?.auth({signedIn: true, isAdmin, onLogin: openModal, onLogout: async () => {
-                const confirmed = await ConfirmDialog.show({
-                    title: '¿Cerrar sesión?',
-                    message: 'Volverás a trabajar en modo offline con almacenamiento local.',
-                    confirmText: 'Cerrar Sesión'
-                });
-                
-                if (confirmed) {
-                    try {
-                        await SupabaseClient.logout();
-                        Toast.info('Sesión cerrada');
-                        checkSessionState();
-                        
-                        // Recargar lista de sesiones
-                        if (window.appReloadSessions) {
-                            window.appReloadSessions();
-                        }
-                        window.LandingRouter?.onLogout?.();
-                    } catch (e) {
-                        Toast.error('Error al cerrar sesión: ' + e.message);
-                    }
-                }
-            }});
+            window.SpaceLabReactUI?.auth({signedIn: true, isAdmin, onLogin: openModal, onLogout: logout});
 
         } else {
+            currentUser = null;
+            currentRole = 'user';
+            currentProfile = null;
+            currentIsAdmin = false;
+            currentDisplayName = 'Docente';
+            currentInitials = 'D';
+            syncAccountDomVisibility(false, false);
+            emitAuthState();
+
             const headerBadge = document.getElementById('header-user-badge');
             const homeNavButton = document.getElementById('btn-home-nav');
             if (headerBadge) headerBadge.hidden = true;
@@ -561,6 +665,10 @@ window.AuthUi = (() => {
         openModal,
         openRegister,
         openTermsModal,
+        openProfileModal,
+        applyProfileUpdate,
+        getAccountState,
+        logout,
         closeModal,
         checkSessionState
     };

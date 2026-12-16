@@ -1,5 +1,7 @@
 # DESIGN.md — Space Lab Sesiones Educativas
 
+`css/tokens.css` define la paleta efectiva del producto.
+
 ## Visual World: Taller Editorial Curricular
 
 Reemplaza el tema heredado (azul corporativo Fluent en claro y negro neón cian/violeta con partículas galácticas en oscuro) por un sistema editorial-pedagógico coherente en las cuatro superficies web (`index.html`, `descargas_landing.html`, `conexion.html` y `admin.html`).
@@ -7,22 +9,24 @@ Reemplaza el tema heredado (azul corporativo Fluent en claro y negro neón cian/
 ### Escena física de uso
 Docentes peruanos (Inicial, Primaria y Secundaria) preparando sesiones de aprendizaje alineadas al CNEB de noche en casa, en sala de profesores con luz fluorescente o desde móvil entre clases. Prioriza legibilidad sostenida, contraste alto y jerarquía inmediata sin ruido decorativo.
 
-### Estrategia de color (Committed Botanical Emerald + Alabaster / Slate Forest)
+### Estrategia de color (Committed Botanical Emerald + Alabaster / Graphite)
 
 | Token | Modo Claro (Default) | Modo Oscuro (Nocturno) | Uso |
 | --- | --- | --- | --- |
-| `--color-background` | `#F7F5F0` | `#101513` | Lienzo principal (papel alabastro / pizarra bosque) |
-| `--color-card` | `#FFFFFF` | `#161D1A` | Superficies elevadas y tarjetas |
-| `--color-card-surface` | `#EFECE4` | `#1C2521` | Paneles secundarios y barras |
-| `--color-foreground` | `#181A17` | `#F2F0EA` | Texto principal (contraste > 14:1) |
-| `--color-muted-foreground` | `#4F544C` | `#A6AFA8` | Texto secundario y etiquetas (contraste ≥ 7:1) |
-| `--color-border` | `#DDD8CE` | `rgba(226, 232, 224, 0.14)` | Bordes minerales de 1px |
-| `--color-primary` | `#0F5C4A` | `#34B395` | Acción primaria (Verde Botánico / Salvia) |
-| `--color-primary-hover` | `#0B4638` | `#4CC7AA` | Hover primario |
-| `--color-primary-dim` | `#E4F2EE` | `#13342C` | Fondos tintados y estados activos |
-| `--color-accent-warm` | `#B86B11` | `#E5A94C` | Acento editorial cálido (badges CNEB, avisos) |
-| `--color-success` | `#157347` | `#4ADE80` | Confirmaciones y estado conectado |
-| `--color-destructive` | `#B42318` | `#F87171` | Errores y acciones destructivas |
+| `--color-background` | `#F7F5F0` | `#101114` | Lienzo principal (papel alabastro / grafito) |
+| `--color-card` | `#FFFFFF` | `#17191D` | Superficies elevadas y tarjetas |
+| `--color-card-surface` | `#EFECE4` | `#1E2026` | Paneles secundarios y barras |
+| `--color-foreground` | `#181A17` | `#F3F4F6` | Texto principal (contraste > 14:1) |
+| `--color-muted-foreground` | `#4B524A` | `#ACB1BA` | Texto secundario y etiquetas (contraste ≥ 7:1) |
+| `--color-border` | `#D8D3C8` | `rgba(232, 234, 237, 0.14)` | Bordes minerales de 1px |
+| `--color-primary` | `#0F5C4A` | `#32C86A` | Acción primaria (verde botánico / verde funcional) |
+| `--color-primary-hover` | `#0A4235` | `#52DA81` | Hover primario |
+| `--color-choice-selected` | `#305343` | `#235B40` | Opción, paso o sección activa |
+| `--color-action-secondary` | `#E1E3DC` | `#343A42` | Botones de apoyo |
+| `--color-alternate` | `#A34B2F` | `#E49770` | Terracota para rutas alternativas como continuar un borrador o ver la instalación |
+| `--color-accent-warm` | `#8A4B08` | `#F0B45A` | Advertencias |
+| `--color-success` | `#115E38` | `#52DE87` | Confirmaciones y estado conectado |
+| `--color-destructive` | `#9E1C14` | `#F87979` | Errores y acciones destructivas |
 
 ### Tipografía unificada (4 superficies)
 - **Display y encabezados:** `Bricolage Grotesque` (tracking `-0.025em`, `text-wrap: balance`).

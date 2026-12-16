@@ -5,13 +5,6 @@
    altering the printable A4 MINEDU session sheet (.session-sheet / print.css).
    ========================================================================== */
 
-:root {
-    --sl-font-display: 'Bricolage Grotesque', 'Source Sans 3', system-ui, sans-serif;
-    --sl-font-body: 'Source Sans 3', system-ui, -apple-system, sans-serif;
-    --sl-font-mono: 'JetBrains Mono', ui-monospace, monospace;
-    --sl-ease: cubic-bezier(0.16, 1, 0.3, 1);
-}
-
 /* Browser surfaces from the palette */
 html {
     scrollbar-color: var(--color-border-hover, #ABA497) var(--color-background, #F7F5F0);
@@ -38,7 +31,7 @@ body {
 }
 
 /* Editorial typography hierarchy (skip printable A4 session sheet) */
-h1, h2, h3, h4,
+:is(h1, h2, h3, h4):not(.session-sheet *, #session-context-title),
 .landing-title,
 .hero-title,
 .section-title,
@@ -109,17 +102,50 @@ button[type="submit"].primary:hover {
     transform: translateY(0);
 }
 
+/* Supporting actions use a neutral fill. Alternate paths use terracotta. */
+:is(.btn-secondary, .btn-alternate) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 1px solid var(--action-border) !important;
+    border-radius: 8px !important;
+    background: var(--action-fill) !important;
+    color: var(--action-ink) !important;
+    font-weight: 650;
+    text-decoration: none;
+    box-shadow: none !important;
+}
+.btn-secondary {
+    --action-fill: var(--color-action-secondary);
+    --action-hover: var(--color-action-secondary-hover);
+    --action-border: var(--color-border-control);
+    --action-ink: var(--color-foreground);
+}
+.btn-alternate {
+    --action-fill: var(--color-alternate);
+    --action-hover: var(--color-alternate-hover);
+    --action-border: var(--color-alternate);
+    --action-ink: var(--color-alternate-foreground);
+}
+:is(.btn-secondary, .btn-alternate):not(:disabled):hover {
+    background: var(--action-hover) !important;
+    color: var(--action-ink) !important;
+}
+:is(.btn-primary, .btn-secondary, .btn-alternate):disabled {
+    opacity: 1;
+    background: var(--color-card-surface) !important;
+    color: var(--color-subtle-foreground) !important;
+    border-color: var(--color-border) !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+
 /* Readable link underline offset */
 a {
     text-underline-offset: 3px;
-}
-
-/* Preserve official A4 MINEDU session document styling untouched */
-.session-sheet,
-.session-sheet * {
-    font-family: inherit;
-    letter-spacing: normal;
-    text-wrap: initial;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -139,13 +165,842 @@ a {
     font-family: var(--sl-font-mono, 'JetBrains Mono', monospace) !important;
 }
 
-/* Custom SVG Icon Integration */
-.sl-svg-icon {
-    display: inline-block;
-    flex-shrink: 0;
-    object-fit: contain;
-    vertical-align: middle;
+/* ── PR #22 Polish: viewport stability, semantic tokens, UX & composable motion ── */
+
+/* 1. Viewport stability (100dvh instead of 100vh across mobile browsers, screen only) */
+@media screen {
+    .home-view,
+    .ac-sidebar {
+        height: 100dvh;
+    }
+    .ac-layout {
+        min-height: 100dvh;
+    }
+    .home-plans-dialog {
+        max-height: calc(100dvh - 40px);
+    }
+    .home-plans-shell {
+        max-height: calc(100dvh - 42px);
+    }
+    .app-wrapper {
+        height: 100dvh;
+    }
+    .main-container {
+        height: calc(100dvh - var(--header-h));
+    }
 }
-.sl-create-button .sl-svg-icon {
-    filter: brightness(0) invert(1);
+@media screen and (max-width: 760px) {
+    .home-plans-dialog { max-height: calc(100dvh - 20px); }
+    .home-plans-shell { max-height: calc(100dvh - 22px); }
+}
+
+/* 2. Actionable empty state & clean hero spacing in Mi espacio */
+@media (min-width: 801px) {
+    body[data-workspace-nav] #home-view:has(.home-empty-sessions):not(:has(#home-resume-wizard:not(.hidden), #home-continue-session:not(.hidden))) .home-primary-button {
+        display: inline-flex;
+    }
+    body[data-workspace-nav] #home-view:not(:has(.home-empty-sessions)) .home-primary-actions:not(:has(> .btn:not(.hidden):not(.home-primary-button))) {
+        display: none;
+    }
+}
+
+/* 3. Single-line editor title truncation & floating control clearance */
+#app-view .editor-context #session-context-title {
+    max-width: none;
+    white-space: nowrap;
+    text-wrap: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+body[data-react-preview="wizard"] #chatbot-container {
+    bottom: calc(96px + env(safe-area-inset-bottom));
+}
+#zoom-indicator {
+    right: 72px;
+}
+
+/* 4. Semantic token alignment for residual legacy blue accents in React UI */
+.sl-nav-tip {
+    background: var(--sl-sidebar-hover);
+    border-color: var(--sl-sidebar-border);
+}
+.sl-tip-symbol {
+    color: var(--sl-sidebar-indicator);
+}
+.sl-tip-line {
+    background: var(--sl-sidebar-indicator);
+}
+.sl-nav-tip strong {
+    color: var(--sl-sidebar-text);
+}
+.sl-nav-tip p,
+.sl-sidebar-footer {
+    color: var(--sl-sidebar-muted);
+}
+.sl-status-dot {
+    background: var(--color-success);
+}
+#react-preview-root .sl-preview-pattern > svg {
+    color: var(--color-primary);
+    border-color: var(--color-border);
+    box-shadow: var(--shadow-sm);
+}
+.sl-preview-pattern > span {
+    border-color: var(--color-border);
+}
+.sl-preview-pattern > span:nth-child(3) {
+    background: var(--color-primary);
+    box-shadow: 145px 39px var(--color-accent-warm);
+}
+.sl-dialog-overlay {
+    background: color-mix(in srgb, var(--color-foreground) 48%, transparent);
+}
+
+/* 5. Composable, targeted transitions instead of transition: all */
+@media (prefers-reduced-motion: no-preference) {
+    body .btn,
+    body .btn-primary,
+    body .btn-secondary,
+    body .btn-alternate,
+    body .btn-ghost,
+    body .sidebar-tab {
+        transition: background-color 180ms var(--sl-ease), border-color 180ms var(--sl-ease), color 180ms var(--sl-ease), box-shadow 180ms var(--sl-ease), transform 180ms var(--sl-ease), opacity 180ms var(--sl-ease) !important;
+    }
+}
+
+
+/* ═════════════════════════════════════════════════════════════════════════════
+   PERFIL DOCENTE, ACCESO ADMIN UNIFICADO, CRÉDITOS E ICONOGRAFÍA (SIN CAMBIAR FONT-SIZE)
+   ═════════════════════════════════════════════════════════════════════════════ */
+
+/* 1. Etiquetas con ícono en resumen de Mi espacio */
+.home-summary-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+.home-summary-label svg {
+    color: var(--color-primary);
+    flex-shrink: 0;
+}
+
+/* 2. Pastilla de Créditos de IA visible en Asistente y Editor */
+.sl-credits-chip,
+.editor-commands .ai-credit-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--color-primary) 28%, var(--color-border));
+    background: color-mix(in srgb, var(--color-primary) 10%, var(--color-card));
+    color: var(--color-foreground);
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+.sl-credits-chip svg,
+.editor-commands .ai-credit-indicator svg {
+    color: var(--color-primary);
+    flex-shrink: 0;
+}
+.sl-credits-chip:hover,
+.editor-commands .ai-credit-indicator:hover {
+    background: color-mix(in srgb, var(--color-primary) 18%, var(--color-card));
+    border-color: var(--color-primary);
+}
+.editor-commands .ai-credit-indicator[hidden] {
+    display: none;
+}
+
+/* 3. Menú de cuenta unificado en Asistente y enlace Panel Admin */
+.sl-account-menu {
+    position: relative;
+}
+.sl-account-menu > summary {
+    list-style: none;
+    cursor: pointer;
+}
+.sl-account-menu > summary::-webkit-details-marker {
+    display: none;
+}
+.sl-account-menu .command-menu-panel {
+    right: 0;
+    left: auto;
+    min-width: 220px;
+}
+.account-admin-link {
+    color: var(--color-primary);
+    font-weight: 600;
+}
+.account-admin-link svg {
+    color: var(--color-primary);
+}
+.sl-nav a.workspace-admin-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    color: var(--sl-sidebar-indicator);
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 150ms ease, color 150ms ease;
+}
+.sl-nav a.workspace-admin-link svg {
+    flex-shrink: 0;
+}
+.workspace-sidebar.is-collapsed .sl-nav a.workspace-admin-link {
+    justify-content: center;
+    padding-inline: 0;
+}
+.sl-nav a.workspace-admin-link:hover {
+    background: var(--sl-sidebar-hover);
+    color: var(--sl-sidebar-text);
+}
+.sl-nav a.workspace-admin-link:focus-visible {
+    outline: 2px solid var(--sl-sidebar-indicator);
+    outline-offset: 2px;
+}
+
+/* 4. Modal "Mi perfil" (tokens del sistema, 100dvh seguro) */
+.profile-dialog {
+    padding: 0;
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    background: var(--color-card);
+    color: var(--color-foreground);
+    width: min(540px, calc(100vw - 24px));
+    max-height: min(88dvh, 760px);
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(10, 20, 16, 0.24);
+}
+.profile-dialog::backdrop {
+    background: rgba(10, 18, 15, 0.56);
+    backdrop-filter: blur(4px);
+}
+.profile-dialog-shell {
+    display: flex;
+    flex-direction: column;
+    max-height: min(88dvh, 760px);
+    overflow-y: auto;
+    padding: 24px;
+    gap: 18px;
+}
+.profile-dialog-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+.profile-dialog-identity {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+.profile-dialog-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    background: var(--color-primary);
+    color: var(--color-primary-foreground);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+.profile-dialog-identity h2 {
+    margin: 0;
+    color: var(--color-foreground);
+}
+.profile-dialog-email {
+    margin: 2px 0 0;
+    color: var(--color-muted-foreground);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.profile-dialog-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+.profile-meta-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--color-card-surface);
+    border: 1px solid var(--color-border);
+    color: var(--color-muted-foreground);
+}
+.profile-meta-admin {
+    border-color: color-mix(in srgb, var(--color-primary) 40%, var(--color-border));
+    background: color-mix(in srgb, var(--color-primary) 12%, var(--color-card));
+    color: var(--color-primary);
+    font-weight: 600;
+}
+.profile-dialog-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+.profile-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.profile-field label {
+    font-weight: 600;
+    color: var(--color-foreground);
+}
+.profile-field small {
+    color: var(--color-muted-foreground);
+}
+.profile-field input,
+.profile-field select {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--color-border);
+    background: var(--color-background);
+    color: var(--color-foreground);
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+.profile-field input:focus-visible,
+.profile-field select:focus-visible {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 22%, transparent);
+}
+.profile-field-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+.profile-form-error {
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid color-mix(in srgb, var(--color-destructive) 38%, transparent);
+    background: color-mix(in srgb, var(--color-destructive) 10%, transparent);
+    color: var(--color-destructive);
+}
+.profile-dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding-top: 6px;
+    border-top: 1px solid var(--color-border);
+}
+@media (max-width: 600px) {
+    .profile-field-grid {
+        grid-template-columns: 1fr;
+    }
+    .profile-dialog-shell {
+        padding: 18px;
+    }
+    .sl-credits-chip span {
+        max-width: 90px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+}
+
+
+/* 5. Mascota flotante Cosmito (arrastrable, seguimiento de cursor y giro 270°) */
+#chatbot-bubble.chatbot-mascot-btn {
+    position: relative;
+    width: 68px;
+    height: 76px;
+    padding: 0;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    overflow: visible;
+}
+#chatbot-container.is-dragging #chatbot-bubble.chatbot-mascot-btn {
+    cursor: grabbing;
+}
+#chatbot-container.is-dragging .mascot-float {
+    animation: none;
+    transform: scale(1.06);
+}
+#chatbot-container.is-dragging .mascot-shadow {
+    animation: none;
+    opacity: 0.14;
+    transform: scaleX(0.75);
+}
+#chatbot-container.is-dragging .chatbot-mascot-hint {
+    opacity: 0 !important;
+    pointer-events: none;
+}
+#chatbot-bubble.chatbot-mascot-btn:hover {
+    background: transparent !important;
+    box-shadow: none !important;
+    transform: translateY(-2px);
+}
+#chatbot-bubble.chatbot-mascot-btn:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 4px;
+}
+.chatbot-mascot-svg {
+    display: block;
+    width: 64px;
+    height: 74px;
+    overflow: visible;
+    filter: drop-shadow(0 6px 12px rgb(15 23 42 / 24%));
+}
+.mascot-rig {
+    transform-origin: 32px 37px;
+    transform: perspective(300px)
+        rotateZ(calc(var(--cosmito-turn, 0) * 1deg))
+        rotateY(calc(var(--cosmito-yaw, 0) * 1deg))
+        rotateX(calc(var(--cosmito-pitch, 0) * 1deg));
+    will-change: transform;
+}
+.mascot-visor,
+.mascot-chest {
+    transform: translate(calc(var(--cosmito-face-x, 0) * 1px), calc(var(--cosmito-face-y, 0) * 1px));
+}
+.mascot-gaze {
+    transform: translate(calc(var(--cosmito-eye-x, 0) * 1px), calc(var(--cosmito-eye-y, 0) * 1px));
+}
+.mascot-eyes-happy,
+.mascot-eyes-wink,
+.mascot-eyes-sleepy,
+.mascot-eyes-surprised,
+.mascot-eyes-tickled,
+.mascot-eyes-thinking,
+.mascot-chest-heart,
+.mascot-chest-spark,
+.mascot-fx-zzz,
+.mascot-fx-sparkles {
+    opacity: 0;
+}
+.mascot-action {
+    transform-origin: 32px 58px;
+}
+.mascot-legs {
+    transform-origin: 32px 56px;
+}
+.mascot-shadow {
+    transform-box: fill-box;
+    transform-origin: center;
+    opacity: 0.3;
+}
+.mascot-eyes-idle {
+    transform-box: fill-box;
+    transform-origin: center;
+}
+.mascot-arm-right {
+    transform-origin: 46px 47px;
+}
+
+/* Eye state cascade (highest priority last) */
+#chatbot-container.is-sleepy .mascot-eyes-idle { opacity: 0; }
+#chatbot-container.is-sleepy .mascot-eyes-sleepy { opacity: 1; }
+#chatbot-container.is-sleepy .mascot-fx-zzz { opacity: 1; }
+
+#chatbot-container.is-winking .mascot-eyes-idle,
+#chatbot-container.is-winking .mascot-eyes-sleepy { opacity: 0; }
+#chatbot-container.is-winking .mascot-eyes-wink { opacity: 1; }
+
+#chatbot-bubble.chatbot-mascot-btn:hover .mascot-eyes-idle,
+#chatbot-bubble.chatbot-mascot-btn:hover .mascot-eyes-sleepy,
+#chatbot-bubble.chatbot-mascot-btn:hover .mascot-eyes-wink,
+#chatbot-container.is-open #chatbot-bubble .mascot-eyes-idle,
+#chatbot-container.is-open #chatbot-bubble .mascot-eyes-wink,
+#chatbot-container.is-waving #chatbot-bubble .mascot-eyes-idle,
+#chatbot-container.is-waving #chatbot-bubble .mascot-eyes-wink,
+#chatbot-container.is-celebrating #chatbot-bubble .mascot-eyes-idle,
+#chatbot-container.is-celebrating #chatbot-bubble .mascot-eyes-wink {
+    opacity: 0;
+}
+#chatbot-bubble.chatbot-mascot-btn:hover .mascot-eyes-happy,
+#chatbot-container.is-open #chatbot-bubble .mascot-eyes-happy,
+#chatbot-container.is-waving #chatbot-bubble .mascot-eyes-happy,
+#chatbot-container.is-celebrating #chatbot-bubble .mascot-eyes-happy {
+    opacity: 1;
+}
+
+#chatbot-container.is-thinking .mascot-eyes-idle,
+#chatbot-container.is-thinking .mascot-eyes-happy,
+#chatbot-container.is-thinking .mascot-eyes-wink,
+#chatbot-container.is-thinking .mascot-eyes-sleepy { opacity: 0; }
+#chatbot-container.is-thinking .mascot-eyes-thinking { opacity: 1; }
+
+#chatbot-container.is-tickled .mascot-eyes-idle,
+#chatbot-container.is-tickled .mascot-eyes-happy,
+#chatbot-container.is-tickled .mascot-eyes-wink,
+#chatbot-container.is-tickled .mascot-eyes-sleepy,
+#chatbot-container.is-tickled .mascot-eyes-thinking { opacity: 0; }
+#chatbot-container.is-tickled .mascot-eyes-tickled { opacity: 1; }
+
+#chatbot-container.is-dragging .mascot-eyes-idle,
+#chatbot-container.is-dragging .mascot-eyes-happy,
+#chatbot-container.is-dragging .mascot-eyes-wink,
+#chatbot-container.is-dragging .mascot-eyes-sleepy,
+#chatbot-container.is-dragging .mascot-eyes-thinking,
+#chatbot-container.is-dragging .mascot-eyes-tickled { opacity: 0; }
+#chatbot-container.is-dragging .mascot-eyes-surprised { opacity: 1; }
+
+/* Dynamic chest emblem cascade */
+#chatbot-bubble.chatbot-mascot-btn:hover .mascot-chest-prompt,
+#chatbot-container.is-waving .mascot-chest-prompt,
+#chatbot-container.is-tickled .mascot-chest-prompt { opacity: 0; }
+#chatbot-bubble.chatbot-mascot-btn:hover .mascot-chest-heart,
+#chatbot-container.is-waving .mascot-chest-heart,
+#chatbot-container.is-tickled .mascot-chest-heart { opacity: 1; }
+
+#chatbot-container.is-thinking .mascot-chest-prompt,
+#chatbot-container.is-thinking .mascot-chest-heart,
+#chatbot-container.is-celebrating .mascot-chest-prompt,
+#chatbot-container.is-celebrating .mascot-chest-heart { opacity: 0; }
+#chatbot-container.is-thinking .mascot-chest-spark,
+#chatbot-container.is-celebrating .mascot-chest-spark { opacity: 1; }
+
+/* Sparkles visibility */
+#chatbot-container.is-winking .mascot-fx-sparkles,
+#chatbot-container.is-celebrating .mascot-fx-sparkles,
+#chatbot-container.is-thinking .mascot-fx-sparkles {
+    opacity: 1;
+}
+
+/* Edge peeking when parked at left or right border */
+#chatbot-container[data-edge-peek="left"]:not(.is-open):not(.is-dragging) #chatbot-bubble:not(:hover):not(:focus-visible) .chatbot-mascot-svg {
+    transform: translateX(-16px) rotate(10deg);
+}
+#chatbot-container[data-edge-peek="right"]:not(.is-open):not(.is-dragging) #chatbot-bubble:not(:hover):not(:focus-visible) .chatbot-mascot-svg {
+    transform: translateX(16px) rotate(-10deg);
+}
+.chatbot-mascot-hint {
+    position: absolute;
+    right: calc(100% + 8px);
+    top: 50%;
+    transform: translate(6px, -50%);
+    padding: 6px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--color-border);
+    background: var(--color-card);
+    color: var(--color-foreground);
+    box-shadow: var(--shadow-sm);
+    font: 650 0.78rem/1 var(--sl-font-body);
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+}
+#chatbot-bubble.chatbot-mascot-btn:hover .chatbot-mascot-hint,
+#chatbot-bubble.chatbot-mascot-btn:focus-visible .chatbot-mascot-hint {
+    opacity: 1;
+    transform: translate(0, -50%);
+}
+#chatbot-container[data-panel-h="right"] .chatbot-mascot-hint {
+    left: calc(100% + 8px);
+    right: auto;
+    transform: translate(-6px, -50%);
+}
+#chatbot-container[data-panel-h="right"] #chatbot-bubble.chatbot-mascot-btn:hover .chatbot-mascot-hint,
+#chatbot-container[data-panel-h="right"] #chatbot-bubble.chatbot-mascot-btn:focus-visible .chatbot-mascot-hint {
+    transform: translate(0, -50%);
+}
+#chatbot-container.is-open .chatbot-mascot-hint {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Panel de chat Cosmito */
+#chatbot-window.chatbot-window {
+    bottom: 84px;
+    width: min(380px, calc(100vw - 24px));
+    max-height: min(520px, calc(100dvh - 120px));
+    border-radius: 16px;
+    background: var(--color-card);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-lg);
+}
+#chatbot-container[data-panel-h="right"] #chatbot-window.chatbot-window {
+    left: 0;
+    right: auto;
+}
+#chatbot-container[data-panel-v="below"] #chatbot-window.chatbot-window {
+    top: 84px;
+    bottom: auto;
+}
+#chatbot-window .chatbot-header {
+    padding: 12px 14px;
+    background: var(--color-card);
+    border-bottom: 1px solid var(--color-border);
+}
+.chatbot-header-avatar {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: var(--color-card-surface);
+    border: 1px solid var(--color-border);
+    flex-shrink: 0;
+}
+.chatbot-header-avatar .chatbot-dot {
+    position: absolute;
+    right: -2px;
+    bottom: -2px;
+    width: 10px;
+    height: 10px;
+    border: 2px solid var(--color-card);
+    box-shadow: none;
+}
+#chatbot-window .chatbot-title {
+    color: var(--color-foreground);
+    font: 720 0.94rem/1.15 var(--sl-font-display);
+}
+#chatbot-window .chatbot-subtitle {
+    color: var(--color-muted-foreground);
+    font-size: 0.76rem;
+}
+#chatbot-window .chatbot-messages {
+    background: var(--color-background);
+    padding: 14px;
+    gap: 10px;
+}
+#chatbot-window .chat-message.bot .message-bubble {
+    background: var(--color-card);
+    color: var(--color-foreground);
+    border: 1px solid var(--color-border);
+    font-size: 0.88rem;
+    line-height: 1.45;
+}
+#chatbot-window .chat-message.user .message-bubble {
+    background: var(--color-primary);
+    color: var(--color-primary-foreground);
+    border: 0;
+    font-size: 0.88rem;
+    line-height: 1.45;
+}
+#chatbot-window .chatbot-input-container {
+    background: var(--color-card);
+    border-top: 1px solid var(--color-border);
+    padding: 10px 12px;
+    gap: 8px;
+}
+#chatbot-window .chatbot-input-container input {
+    background: var(--color-background);
+    color: var(--color-foreground);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    font-size: 0.88rem;
+    min-height: 40px;
+}
+#chatbot-window .chatbot-input-container input:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 22%, transparent);
+}
+#chatbot-window #btn-send-chat {
+    background: var(--color-primary);
+    color: var(--color-primary-foreground);
+    border: 0;
+    border-radius: 10px;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .mascot-float {
+        animation: mascot-float 2.8s ease-in-out infinite;
+    }
+    .mascot-shadow {
+        animation: mascot-shadow-pulse 2.8s ease-in-out infinite;
+    }
+    .mascot-eyes-idle {
+        animation: mascot-blink 4.6s infinite;
+    }
+    .mascot-eyes-idle,
+    .mascot-eyes-happy,
+    .mascot-eyes-wink,
+    .mascot-eyes-sleepy,
+    .mascot-eyes-surprised,
+    .mascot-eyes-tickled,
+    .mascot-eyes-thinking,
+    .mascot-chest-prompt,
+    .mascot-chest-heart,
+    .mascot-chest-spark,
+    .mascot-fx-zzz,
+    .mascot-fx-sparkles,
+    .chatbot-mascot-hint {
+        transition: opacity 180ms var(--sl-ease), transform 180ms var(--sl-ease);
+    }
+    .chatbot-mascot-svg {
+        transition: transform 260ms var(--sl-ease);
+    }
+    #chatbot-container.is-sleepy .mascot-float {
+        animation-duration: 4.4s;
+    }
+    #chatbot-container.is-sleepy .mascot-fx-zzz {
+        animation: mascot-zzz 2.6s ease-in-out infinite;
+    }
+    #chatbot-bubble.chatbot-mascot-btn:hover .mascot-arm-right {
+        animation: mascot-wave 520ms ease-in-out infinite alternate;
+    }
+    #chatbot-container.is-jumping .mascot-action {
+        animation: mascot-jump 760ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    #chatbot-container.is-jumping .mascot-shadow {
+        animation: mascot-shadow-jump 760ms ease-in-out both;
+    }
+    #chatbot-container.is-jumping .mascot-legs,
+    #chatbot-container.is-dragging .mascot-legs {
+        animation: mascot-leg-kick 320ms ease-in-out infinite alternate;
+    }
+    #chatbot-container.is-waving .mascot-arm-right {
+        animation: mascot-wave 380ms ease-in-out infinite alternate;
+    }
+    #chatbot-container.is-waving .mascot-action {
+        animation: mascot-wave-tilt 1250ms ease-in-out both;
+    }
+    #chatbot-container.is-winking .mascot-action {
+        animation: mascot-wink-tilt 1000ms ease-in-out both;
+    }
+    #chatbot-container.is-celebrating .mascot-action {
+        animation: mascot-celebrate 1150ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    #chatbot-container.is-celebrating .mascot-shadow {
+        animation: mascot-shadow-jump 1150ms ease-in-out both;
+    }
+    #chatbot-container.is-tickled .mascot-action {
+        animation: mascot-giggle 420ms ease-in-out 2;
+    }
+    #chatbot-container.is-celebrating .mascot-sparkle-1,
+    #chatbot-container.is-winking .mascot-sparkle-1,
+    #chatbot-container.is-thinking .mascot-sparkle-1 {
+        animation: mascot-sparkle 900ms ease-in-out infinite;
+    }
+    #chatbot-container.is-celebrating .mascot-sparkle-2,
+    #chatbot-container.is-winking .mascot-sparkle-2,
+    #chatbot-container.is-thinking .mascot-sparkle-2 {
+        animation: mascot-sparkle 900ms ease-in-out 220ms infinite;
+    }
+    #chatbot-container.is-celebrating .mascot-sparkle-3,
+    #chatbot-container.is-winking .mascot-sparkle-3,
+    #chatbot-container.is-thinking .mascot-sparkle-3 {
+        animation: mascot-sparkle 900ms ease-in-out 440ms infinite;
+    }
+    #chatbot-container.is-thinking .thinking-dot-1 {
+        animation: mascot-think-dot 1s ease-in-out infinite;
+    }
+    #chatbot-container.is-thinking .thinking-dot-2 {
+        animation: mascot-think-dot 1s ease-in-out 180ms infinite;
+    }
+    #chatbot-container.is-thinking .thinking-dot-3 {
+        animation: mascot-think-dot 1s ease-in-out 360ms infinite;
+    }
+    #chatbot-window.chatbot-window:not(.hidden) {
+        animation: chatbot-panel-enter 220ms var(--sl-ease) both;
+    }
+    @keyframes mascot-zzz {
+        0%   { transform: translate(0, 2px); opacity: 0; }
+        30%  { opacity: 1; }
+        100% { transform: translate(4px, -7px); opacity: 0; }
+    }
+    @keyframes mascot-celebrate {
+        0%   { transform: translateY(0) rotate(0deg) scale(1, 1); }
+        18%  { transform: translateY(2px) rotate(-6deg) scale(1.06, 0.92); }
+        48%  { transform: translateY(-18px) rotate(185deg) scale(0.96, 1.06); }
+        76%  { transform: translateY(-3px) rotate(360deg) scale(1.04, 0.95); }
+        100% { transform: translateY(0) rotate(360deg) scale(1, 1); }
+    }
+    @keyframes mascot-giggle {
+        0%, 100% { transform: rotate(0deg) translateY(0); }
+        25%      { transform: rotate(-9deg) translateY(-3px); }
+        50%      { transform: rotate(9deg) translateY(-1px); }
+        75%      { transform: rotate(-6deg) translateY(-3px); }
+    }
+    @keyframes mascot-sparkle {
+        0%, 100% { transform: scale(0.65); opacity: 0.45; }
+        50%      { transform: scale(1.22); opacity: 1; }
+    }
+    @keyframes mascot-think-dot {
+        0%, 100% { opacity: 0.35; }
+        50%      { opacity: 1; }
+    }
+    @keyframes mascot-jump {
+        0%   { transform: translateY(0) scale(1, 1); }
+        14%  { transform: translateY(3px) scale(1.08, 0.9); }
+        46%  { transform: translateY(-16px) scale(0.94, 1.08); }
+        74%  { transform: translateY(2px) scale(1.06, 0.93); }
+        88%  { transform: translateY(-4px) scale(0.99, 1.02); }
+        100% { transform: translateY(0) scale(1, 1); }
+    }
+    @keyframes mascot-shadow-jump {
+        0%, 100% { transform: scaleX(1); opacity: 0.3; }
+        14%      { transform: scaleX(1.18); opacity: 0.36; }
+        46%      { transform: scaleX(0.55); opacity: 0.12; }
+        74%      { transform: scaleX(1.12); opacity: 0.34; }
+    }
+    @keyframes mascot-leg-kick {
+        from { transform: rotate(-7deg); }
+        to   { transform: rotate(7deg); }
+    }
+    @keyframes mascot-wave-tilt {
+        0%, 100% { transform: rotate(0deg); }
+        25%      { transform: rotate(-6deg) translateY(-2px); }
+        55%      { transform: rotate(5deg) translateY(-3px); }
+        80%      { transform: rotate(-3deg); }
+    }
+    @keyframes mascot-wink-tilt {
+        0%, 100% { transform: rotate(0deg); }
+        25%, 70% { transform: rotate(7deg) translateY(-2px); }
+    }
+    @keyframes mascot-float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-6px); }
+    }
+    @keyframes mascot-shadow-pulse {
+        0%, 100% { transform: scaleX(1); opacity: 0.32; }
+        50% { transform: scaleX(0.8); opacity: 0.18; }
+    }
+    @keyframes mascot-blink {
+        0%, 92%, 100% { transform: scaleY(1); }
+        96% { transform: scaleY(0.12); }
+    }
+    @keyframes mascot-wave {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(-20deg); }
+    }
+    @keyframes chatbot-panel-enter {
+        from { opacity: 0; transform: translateY(10px) scale(0.97); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+}
+@media (max-width: 480px) {
+    .chatbot-mascot-hint {
+        display: none;
+    }
+    #chatbot-bubble.chatbot-mascot-btn {
+        width: 58px;
+        height: 66px;
+    }
+    .chatbot-mascot-svg {
+        width: 56px;
+        height: 64px;
+    }
+    #chatbot-window.chatbot-window {
+        bottom: 74px;
+    }
 }

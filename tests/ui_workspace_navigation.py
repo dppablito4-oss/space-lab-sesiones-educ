@@ -88,10 +88,27 @@ def run():
                     page.wait_for_function('document.querySelector(".workspace-sidebar").getBoundingClientRect().width<80')
                     check_layout()
                     expect(page.locator('.workspace-sidebar').get_by_role('button', name='Mi espacio', exact=True)).to_have_attribute('aria-current', 'page')
-                navigate('Crear sesión')
+                expect(page.locator('.workspace-sidebar button.sl-create-button')).to_have_count(1)
+                page.get_by_role('button', name='Continuar planificación', exact=True).click()
                 expect(page.locator('.sl-main')).to_be_visible()
                 expect(page.locator('#react-titulo')).to_have_value('Borrador que permanece al navegar')
                 check_layout()
+                page.get_by_role('button', name='Modo avanzado').click()
+                expect(page.locator('#sidebar')).to_be_visible()
+                expect(page.locator('#workflow-rail')).to_be_hidden()
+                check_layout()
+                if width <= 800:
+                    page.get_by_role('button', name='Abrir navegación').click()
+                    nav = page.locator('.sl-mobile-drawer')
+                else:
+                    nav = page.locator('.workspace-sidebar')
+                expect(nav.locator('#workflow-tabs')).to_be_visible()
+                expect(nav.get_by_role('button', name='Mi biblioteca')).to_be_visible()
+                nav.locator('[data-tab="tab-general"]').click()
+                expect(page.locator('#input-titulo')).to_have_value('Borrador que permanece al navegar')
+                expect(page.locator('.sl-mobile-drawer')).to_have_count(0)
+                navigate('Volver al asistente')
+                expect(page.locator('#react-titulo')).to_have_value('Borrador que permanece al navegar')
                 navigate('Mi biblioteca')
                 expect(page.locator('#home-sessions-section')).to_be_in_viewport()
                 assert page.evaluate('location.hash') == '#/sessions'
@@ -106,11 +123,21 @@ def run():
                 fixture = deepcopy(SESSION)
                 fixture['id'] = 'workspace-navigation-document'
                 fixture['metadata']['titulo'] = 'Documento conservado'
-                page.evaluate('session=>{StorageManager.saveSession(session);appOpenSession(session.id);SpaceLabReactBridge.showLegacy("document");}', fixture)
+                page.evaluate('session=>{StorageManager.saveSession(session);LandingRouter.openSession(session.id);}', fixture)
                 expect(page.locator('#app-view')).to_be_visible()
+                page.wait_for_function('window.getCurrentSession()?.id === "workspace-navigation-document"')
+                if width <= 800:
+                    check_layout()
+                    page.reload(wait_until='load')
+                    page.wait_for_function('window.getCurrentSession?.()?.id === "workspace-navigation-document"')
+                    page.get_by_role('button', name='Abrir navegación').click()
+                    expect(page.locator('.sl-mobile-drawer #workflow-controls')).to_be_visible()
+                    page.get_by_role('button', name='Cerrar navegación').click()
+                    page.evaluate('window.persistentNavigation=document.querySelector(".workspace-navigation")')
+                else:
+                    expect(page.locator('.workspace-sidebar #workflow-controls')).to_be_visible()
                 check_layout()
-                assert page.evaluate('''()=>Math.abs(document.querySelector('#workflow-rail').getBoundingClientRect().left
-                    - document.querySelector('#app-view').getBoundingClientRect().left)<1'''), 'The editor tools must stay beside the shared navigation'
+                expect(page.locator('#workflow-rail')).to_be_hidden()
                 page.screenshot(path=str(output / f'{report["browser"]}-editor-{width}.png'), animations='disabled')
                 page.locator('#session-sheet').evaluate('e=>e.dataset.retained="yes"')
                 navigate('Mi espacio')

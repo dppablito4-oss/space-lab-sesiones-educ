@@ -107,9 +107,10 @@ def run():
             assert page.evaluate("async()=>!(await SupabaseClient.client.rpc('admin_cc_read',{p_resource:'runtime',p_query:{}})).data.aiEnabled")
             page.get_by_label('Tema', exact=True).select_option('dark')
             assert page.locator('html').get_attribute('data-theme') == 'dark'
-            assert page.locator('.ac-layout').evaluate("el=>getComputedStyle(el).backgroundColor") == 'rgb(5, 5, 6)'
+            expect(page.locator('.ac-layout')).to_have_css('background-color', 'rgb(16, 17, 20)')
             page.screenshot(path=str(output / 'desktop-dark.png'), full_page=True)
             page.get_by_label('Tema', exact=True).select_option('light')
+            expect(page.locator('.ac-layout')).to_have_css('background-color', 'rgb(247, 245, 240)')
             page.screenshot(path=str(output / 'desktop-light.png'), full_page=True)
             page.set_viewport_size({'width': 390, 'height': 844})
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
@@ -118,6 +119,8 @@ def run():
             page.get_by_role('link', name='Usuarios y créditos').click()
             expect(page.get_by_role('heading', name='Usuarios y créditos')).to_be_visible()
             page.screenshot(path=str(output / 'mobile-light.png'), full_page=True)
+            page.set_viewport_size({'width': 320, 'height': 810})
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
             page.get_by_role('button', name='Salir', exact=True).click()
             expect(page.get_by_role('heading', name='Acceso protegido')).to_be_visible()
             expect(page.locator('.ac-table')).to_have_count(0)

@@ -59,13 +59,13 @@ def run() -> None:
                     return ['--color-background', '--color-card', '--color-card-surface', '--color-elevated', '--color-popover']
                         .map(token => styles.getPropertyValue(token).trim());
                 }""")
-                assert hierarchy_colors[0] in ('#fff','#000')
+                assert hierarchy_colors[0] in ('#F7F5F0', '#101114')
                 if width > 1100:
                     assert page.evaluate("""() => {
-                        const leading = document.querySelector('.header-leading').getBoundingClientRect();
-                        const save = document.querySelector('.save-indicator').getBoundingClientRect();
-                        const actions = document.querySelector('.header-actions').getBoundingClientRect();
-                        return leading.right <= save.left && save.right <= actions.left;
+                        const context = document.querySelector('.editor-context').getBoundingClientRect();
+                        const modes = document.querySelector('.editor-mode-switch').getBoundingClientRect();
+                        const commands = document.querySelector('.editor-commands').getBoundingClientRect();
+                        return context.right <= modes.left && modes.right <= commands.left;
                     }""")
 
                 page.click('[data-tab="tab-ai"]')

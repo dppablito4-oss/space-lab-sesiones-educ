@@ -9850,6 +9850,8 @@ function Qe() {
 										]
 									})]
 								}), t && /* @__PURE__ */ (0, A.jsxs)("button", {
+									className: "ac-sign-out",
+									"aria-label": "Salir",
 									onClick: async () => {
 										try {
 											let t = await e?.auth.signOut();
@@ -9858,7 +9860,10 @@ function Qe() {
 											g(Fe(e));
 										}
 									},
-									children: [/* @__PURE__ */ (0, A.jsx)(_e, { size: 16 }), "Salir"]
+									children: [/* @__PURE__ */ (0, A.jsx)(_e, {
+										size: 16,
+										"aria-hidden": "true"
+									}), /* @__PURE__ */ (0, A.jsx)("span", { children: "Salir" })]
 								})]
 							})
 						]
@@ -9878,6 +9883,7 @@ function Qe() {
 									children: "Controla tu plataforma con datos verificables y cambios registrados."
 								})
 							] }), t && /* @__PURE__ */ (0, A.jsxs)("button", {
+								className: "btn-alternate",
 								onClick: () => {
 									x((e) => e + 1), d && Se(String(d.id));
 								},
@@ -10009,7 +10015,10 @@ function Qe() {
 												placeholder: "Correo, nombre o identificador",
 												maxLength: 128
 											}),
-											/* @__PURE__ */ (0, A.jsxs)("button", { children: [/* @__PURE__ */ (0, A.jsx)(E, { size: 16 }), "Buscar"] })
+											/* @__PURE__ */ (0, A.jsxs)("button", {
+												className: "ac-primary",
+												children: [/* @__PURE__ */ (0, A.jsx)(E, { size: 16 }), "Buscar"]
+											})
 										]
 									}),
 									l && /* @__PURE__ */ (0, A.jsx)("section", {
@@ -10611,6 +10620,7 @@ function et({ client: e, active: t, onVerified: n }) {
 		children: [
 			/* @__PURE__ */ (0, A.jsxs)("div", { children: [/* @__PURE__ */ (0, A.jsx)(De, { size: 20 }), /* @__PURE__ */ (0, A.jsxs)("span", { children: [/* @__PURE__ */ (0, A.jsx)("strong", { children: t ? "Segundo factor verificado" : "Las consultas están disponibles; los cambios requieren MFA" }), /* @__PURE__ */ (0, A.jsx)("small", { children: t ? "Las operaciones siguen sujetas a tus permisos." : "Usa una aplicación autenticadora para autorizar operaciones administrativas." })] })] }),
 			!t && /* @__PURE__ */ (0, A.jsx)("button", {
+				className: "ac-primary",
 				disabled: l,
 				onClick: () => void m(),
 				children: "Verificar segundo factor"
@@ -10631,6 +10641,7 @@ function et({ client: e, active: t, onVerified: n }) {
 						autoComplete: "one-time-code",
 						required: !0
 					})] }), /* @__PURE__ */ (0, A.jsx)("button", {
+						className: "ac-primary",
 						disabled: l,
 						children: "Verificar código"
 					})] }),

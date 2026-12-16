@@ -321,7 +321,7 @@ const PlanningWizard = (() => {
             }, draft);
             target[last] = value;
         };
-        const button = (action, label, extra = '') => `<button type="button" class="btn btn-ghost" data-planning-action="${action}" ${extra}>${label}</button>`;
+        const button = (action, label, extra = '', variant = 'secondary') => `<button type="button" class="btn btn-${variant}" data-planning-action="${action}" ${extra}>${label}</button>`;
         function field(path, label, kind = 'text', choices = null) {
             const value = read(path);
             const id = `planning-${path.replaceAll('.', '-')}`;
@@ -492,9 +492,9 @@ const PlanningWizard = (() => {
             case 3:
                 return sectionCard('Metodología principal', 'Elige el enfoque que guiará la secuencia. Los códigos internos se conservan sin cambios.',
                     `<label class="planning-field planning-methodology-select"><span>Metodología</span><select id="planning-methodology"><option value="">Por definir</option>${profiles.methodologies.map(profile => `<option value="${profile.code}" ${draft.methodologyConfig.primary?.code === profile.code ? 'selected' : ''}>${esc(profile.displayName)}</option>`).join('')}</select></label>
-                    <div class="planning-methodology-grid" role="list" aria-label="Metodologías disponibles">${profiles.methodologies.map(profile => {
+                    <div class="planning-methodology-grid" role="group" aria-label="Metodologías disponibles">${profiles.methodologies.map(profile => {
                         const selected = draft.methodologyConfig.primary?.code === profile.code;
-                        return `<button type="button" class="planning-methodology-option ${selected ? 'is-selected' : ''}" data-planning-action="methodology" data-code="${esc(profile.code)}" role="listitem" aria-pressed="${selected}"><span class="planning-methodology-mark" aria-hidden="true">${selected ? '✓' : '○'}</span><strong>${esc(profile.displayName)}</strong></button>`;
+                        return `<button type="button" class="planning-methodology-option ${selected ? 'is-selected' : ''}" data-planning-action="methodology" data-code="${esc(profile.code)}" aria-pressed="${selected}"><span class="planning-methodology-mark" aria-hidden="true">${selected ? '✓' : '○'}</span><strong>${esc(profile.displayName)}</strong></button>`;
                     }).join('')}</div>${draft.methodologyConfig.primary?.code === 'custom' ? field('methodologyConfig.custom.name', 'Nombre de la metodología') : ''}`);
             case 4:
                 return `<div class="planning-product-grid">${sectionCard('Producto final', 'Resultado integrador que presentará el grupo.',
@@ -525,7 +525,7 @@ const PlanningWizard = (() => {
             return `<article class="planning-summary-preview"><span class="planning-document-kicker">${esc(types[draft.identity.planningType]).toUpperCase()}</span><h3>${title}</h3><p class="planning-document-meta">${meta}</p><dl><div><dt>Situación significativa</dt><dd>${situation}</dd></div><div><dt>Propósito</dt><dd>${purpose}</dd></div><div><dt>Producto final</dt><dd>${product}</dd></div><div><dt>Secuencia</dt><dd>${draft.sequence.length} ${draft.sequence.length === 1 ? 'sesión' : 'sesiones'}</dd></div></dl></article>`;
         }
         function modeChoice() {
-            return `<section class="planning-ai-choice" aria-labelledby="planning-mode-title"><h3 id="planning-mode-title" tabindex="-1">¿Cómo quieres comenzar?</h3><p>${esc(types[draft.identity.planningType])}. Puedes construirla paso a paso o preparar el contexto mínimo para recibir una propuesta con IA.</p><div class="planning-actions">${button('mode-manual', 'Crear manualmente')}<button type="button" class="btn btn-primary" data-planning-action="mode-ai">Generar propuesta con IA</button></div><p class="planning-action-help">La IA siempre crea un borrador editable y nunca marca la planificación como revisada.</p></section>`;
+            return `<section class="planning-ai-choice" aria-labelledby="planning-mode-title"><h3 id="planning-mode-title" tabindex="-1">¿Cómo quieres comenzar?</h3><p>${esc(types[draft.identity.planningType])}. Puedes construirla paso a paso o preparar el contexto mínimo para recibir una propuesta con IA.</p><div class="planning-actions">${button('mode-manual', 'Crear manualmente', '', 'alternate')}<button type="button" class="btn btn-primary" data-planning-action="mode-ai">Generar propuesta con IA</button></div><p class="planning-action-help">La IA siempre crea un borrador editable y nunca marca la planificación como revisada.</p></section>`;
         }
         function aiPanel() {
             if (creationMode !== 'ai') {
@@ -579,7 +579,7 @@ const PlanningWizard = (() => {
             shell(`${aiPanel()}<div class="planning-mobile-heading"><span>Paso ${step + 1} de 7</span>${button('preview', 'Vista previa', 'aria-controls="planning-preview" aria-expanded="false"')}</div>
                 <div class="planning-studio-layout"><aside class="planning-stepper"><div class="planning-stepper-heading"><span class="home-eyebrow">Planificación</span><strong>Tu ruta de trabajo</strong></div><nav class="planning-steps" aria-label="Pasos de planificación">${stepper}</nav><div class="planning-progress"><div><span>Planificación completada</span><strong data-progress-label>${completion.percentage} %</strong></div><progress max="100" value="${completion.percentage}" aria-label="Planificación completada al ${completion.percentage} por ciento"></progress><small>${completion.completed} de ${completion.total} campos requeridos</small></div>${button('library', 'Mis planificaciones')}</aside>
                 <main class="planning-form-pane"><header class="planning-section-heading"><div><span class="planning-step-overline">Paso ${step + 1} de 7</span><h3 id="planning-step-title" tabindex="-1">${esc(steps[step])}</h3><p>${esc(stepDescriptions[step])}</p></div>${button('preview', 'Vista previa', 'aria-controls="planning-preview" aria-expanded="false"')}</header><div class="planning-content">${content()}</div></main>${preview}</div>
-                <footer class="planning-studio-actions"><div class="planning-save-state" role="status"><span aria-hidden="true">${dirty ? '●' : '✓'}</span><span data-save-state>${dirty ? 'Cambios sin guardar' : previous ? 'Guardado' : 'Borrador nuevo'}</span></div><div class="planning-footer-buttons">${button('previous', '← Anterior', step === 0 ? 'disabled' : '')}<button type="button" class="btn btn-ghost" data-planning-action="save" ${dirty ? '' : 'disabled'}>Guardar borrador</button>${step < 6 ? button('next', 'Siguiente →') : ''}${reviewAction}</div></footer>`);
+                <footer class="planning-studio-actions"><div class="planning-save-state" role="status"><span aria-hidden="true">${dirty ? '●' : '✓'}</span><span data-save-state>${dirty ? 'Cambios sin guardar' : previous ? 'Guardado' : 'Borrador nuevo'}</span></div><div class="planning-footer-buttons">${button('previous', '← Anterior', step === 0 ? 'disabled' : '')}<button type="button" class="btn btn-secondary" data-planning-action="save" ${dirty ? '' : 'disabled'}>Guardar borrador</button>${step < 6 ? button('next', 'Siguiente →', '', 'primary') : ''}${reviewAction}</div></footer>`);
         }
         function scheduleStudioUpdate() {
             clearTimeout(previewTimer);

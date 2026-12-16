@@ -73,7 +73,7 @@ def run() -> None:
             assert page.locator("#landing-view").is_visible()
 
             page.locator('[data-action="open-login"]').first.click()
-            assert page.locator("#auth-modal").is_visible()
+            page.locator("#auth-modal").wait_for(state="visible")
 
             # Una lectura local de autenticación bloqueada no debe ocultar ni
             # congelar el workspace provisional.
@@ -129,6 +129,7 @@ def run() -> None:
             )
             page.locator("#home-account-name").get_by_text("María Quispe", exact=True).wait_for()
             assert page.locator("#home-credit-count").inner_text() == "87"
+            page.locator(".home-account-menu > summary").click()
             assert page.locator("#home-account-plan").inner_text() == "Plan Docente Beta"
             assert page.evaluate("window.__homeSummaryUsers") == [
                 ["profile", "teacher-session-1"],

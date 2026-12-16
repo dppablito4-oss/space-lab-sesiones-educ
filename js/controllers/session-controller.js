@@ -41,7 +41,6 @@ window.SpaceLabSessionController = (() => {
             if (DOM.inputTitulo) DOM.inputTitulo.value = copy.metadata.titulo;
             Storage.setCurrentSession(copy);
             Storage.saveSession(copy);
-            renderSavedList();
             window.dispatchEvent(new CustomEvent('spacelab:session-loaded', {detail: {session: copy}}));
         });
 
@@ -74,7 +73,6 @@ window.SpaceLabSessionController = (() => {
                 }
                 Storage.updateSaveIndicator('saved');
                 Toast.success('Sesión guardada en este dispositivo');
-                renderSavedList();
                 window.dispatchEvent(new CustomEvent('spacelab:session-saved', { detail: { session } }));
                 return true;
             } else {
@@ -151,7 +149,6 @@ window.SpaceLabSessionController = (() => {
                 // Regenerar visualmente con el nuevo título
                 renderSession(clon);
         
-                renderSavedList();
                 Toast.success('Copia de sesión creada correctamente');
                 window.dispatchEvent(new CustomEvent('spacelab:session-loaded', { detail: { session: clon } }));
             } else {
@@ -189,7 +186,6 @@ window.SpaceLabSessionController = (() => {
         
             if (Storage.getSession(AppState.currentSession.id)) {
                 const sessionSaved = Storage.saveSession(AppState.currentSession);
-                renderSavedList();
                 return draftSaved && sessionSaved;
             }
             return draftSaved;
@@ -223,7 +219,6 @@ window.SpaceLabSessionController = (() => {
             Storage.setCurrentSession(AppState.currentSession);
             if (Storage.getSession(AppState.currentSession.id)) {
                 Storage.saveSession(AppState.currentSession);
-                renderSavedList();
             }
         
             // Hide resize handle if active logo target is modified
@@ -263,7 +258,6 @@ window.SpaceLabSessionController = (() => {
             Storage.setCurrentSession(AppState.currentSession);
             if (Storage.getSession(AppState.currentSession.id)) {
                 Storage.saveSession(AppState.currentSession);
-                renderSavedList();
             }
         
             const resizeHandle = document.getElementById('logo-resize-handle');
@@ -369,12 +363,13 @@ window.SpaceLabSessionController = (() => {
             const sessions = Storage.getAllSessions();
         
             if (sessions.length === 0) {
+                DOM.loadModal.classList.add('hidden');
                 Toast.info('No hay sesiones guardadas');
                 return;
             }
         
             DOM.loadList.innerHTML = sessions.map(s => `
-                <li class="load-item" data-id="${s.id}">
+                <li class="load-item" data-id="${escHTML(s.id)}">
                     <div class="load-item-info">
                         <span class="load-item-title">${escHTML(s.metadata?.titulo || 'Sin título')}</span>
                         <span class="load-item-meta">
@@ -383,8 +378,8 @@ window.SpaceLabSessionController = (() => {
                         </span>
                     </div>
                     <div class="load-item-actions">
-                        <button class="btn btn-ghost btn-sm load-item-select" data-id="${s.id}" title="Cargar" aria-label="Cargar"><svg class="ui-icon" aria-hidden="true"><use href="#icon-folder"></use></svg></button>
-                        <button class="btn btn-ghost btn-sm load-item-delete" data-id="${s.id}" title="Eliminar" aria-label="Eliminar"><svg class="ui-icon" aria-hidden="true"><use href="#icon-trash"></use></svg></button>
+                        <button class="btn btn-ghost btn-sm load-item-select" data-id="${escHTML(s.id)}" title="Cargar" aria-label="Cargar"><svg class="ui-icon" aria-hidden="true"><use href="#icon-folder"></use></svg></button>
+                        <button class="btn btn-ghost btn-sm load-item-delete" data-id="${escHTML(s.id)}" title="Eliminar" aria-label="Eliminar"><svg class="ui-icon" aria-hidden="true"><use href="#icon-trash"></use></svg></button>
                     </div>
                 </li>
             `).join('');
@@ -401,16 +396,20 @@ window.SpaceLabSessionController = (() => {
                 btn.addEventListener('click', async (e) => {
                     e.stopPropagation();
                     const confirmed = await ConfirmDialog.show({
-                        title: '¿Eliminar sesión?',
-                        message: 'Esta acción no se puede deshacer.',
-                        confirmText: 'Eliminar'
+                        title: '¿Mover la sesión a la papelera?',
+                        message: 'La sesión permanecerá en la papelera durante 7 días.',
+                        confirmText: 'Mover a la papelera'
                     });
-                    if (confirmed) {
-                        Storage.deleteSession(btn.dataset.id);
-                        Toast.success('Sesión eliminada');
-                        handleShowLoadModal(); // Refresh
-                        renderSavedList();
+                    if (!confirmed) return;
+                    if (!Storage.deleteSession(btn.dataset.id)) {
+                        Toast.error('No se pudo mover la sesión a la papelera.');
+                        return;
                     }
+
+                    if (AppState.currentSession?.id === btn.dataset.id) await forceNewSession();
+                    Toast.success('Sesión enviada a la papelera');
+                    window.SpaceLabHome?.refresh?.();
+                    handleShowLoadModal();
                 });
             });
         
@@ -527,82 +526,17 @@ window.SpaceLabSessionController = (() => {
                 title: '¿Cerrar sesión del editor?',
                 message: '¿Deseas guardar los cambios de la sesión actual antes de cerrarla y comenzar otra?',
                 showDenyButton: true,
-                confirmText: 'Sí, guardar',
-                denyText: 'No guardar',
+                confirmText: 'Guardar y cerrar',
+                denyText: 'Descartar sesión',
                 cancelText: 'Cancelar'
             });
         
             if (choice === 'confirm') {
-                handleSave();
-                await forceNewSession();
+                if (handleSave()) await forceNewSession();
             } else if (choice === 'deny') {
                 await forceNewSession();
             }
         }
-        
-        // ═══════════════════════════════════════
-        // SAVED LIST (Sidebar)
-        // ═══════════════════════════════════════
-        
-        function renderSavedList() {
-            const sessions = Storage.getAllSessions();
-        
-            if (sessions.length === 0) {
-                DOM.savedList.innerHTML = '<li class="saved-empty">No hay sesiones guardadas</li>';
-                return;
-            }
-        
-            // Show only last 5
-            DOM.savedList.innerHTML = sessions.slice(0, 5).map(s => `
-                <li class="saved-item" data-id="${s.id}">
-                    <div class="saved-item-info">
-                        <span class="saved-item-title">${escHTML(s.metadata?.titulo || 'Sin título')}</span>
-                        <span class="saved-item-date">${formatDate(s.lastSaved)}</span>
-                    </div>
-                    <button class="saved-item-delete" data-id="${s.id}" title="Eliminar" aria-label="Eliminar"><svg class="ui-icon" aria-hidden="true"><use href="#icon-trash"></use></svg></button>
-                </li>
-            `).join('');
-        
-            // Bind events
-            DOM.savedList.querySelectorAll('.saved-item').forEach(item => {
-                item.addEventListener('click', (e) => {
-                    if (!e.target.classList.contains('saved-item-delete')) {
-                        loadSession(item.dataset.id);
-                    }
-                });
-            });
-        
-            DOM.savedList.querySelectorAll('.saved-item-delete').forEach(btn => {
-                btn.addEventListener('click', async (e) => {
-                    e.stopPropagation();
-                    const confirmed = await ConfirmDialog.show({
-                        title: '¿Mandar a la Papelera?',
-                        message: 'La sesión se guardará por 7 días en la papelera para que puedas restaurarla si la borras por error.',
-                        confirmText: 'Mandar a Papelera'
-                    });
-                    if (confirmed) {
-                        Storage.deleteSession(btn.dataset.id);
-        
-                        // Si la sesión activa es la que se eliminó, limpiar lienzo
-                        if (AppState.currentSession && AppState.currentSession.id === btn.dataset.id) {
-                            Storage.clearCurrentSession();
-                            AppState.currentSession = null;
-                            DOM.sessionSheet.innerHTML = '';
-                            DOM.emptyState.classList.remove('hidden');
-                            DOM.printPreview.classList.add('hidden');
-                        }
-        
-                        renderSavedList();
-                        Toast.success('Sesión enviada a la papelera');
-                    }
-                });
-            });
-        }
-        
-        // ═══════════════════════════════════════
-        // CLEAN PASTE
-        // ═══════════════════════════════════════
-        
         
         return {
             handleSave,
@@ -618,8 +552,7 @@ window.SpaceLabSessionController = (() => {
             loadSession,
             handleNew,
             forceNewSession,
-            handleCloseSession,
-            renderSavedList
+            handleCloseSession
         };
     }
 

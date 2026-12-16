@@ -13,6 +13,14 @@ window.SpaceLabAiCreditUi = (() => {
         pro: 'Docente Pro'
     };
 
+    function emitCreditsRendered(balance, planDisplay, planCode) {
+        if (typeof window.dispatchEvent === 'function' && typeof CustomEvent === 'function') {
+            window.dispatchEvent(new CustomEvent('spacelab:credits-rendered', {
+                detail: { balance, planDisplay, planCode }
+            }));
+        }
+    }
+
     function render(wallet, planCode) {
         const indicator = document.getElementById('ai-credit-indicator');
         const headerCredits = document.getElementById('header-user-credits');
@@ -22,30 +30,33 @@ window.SpaceLabAiCreditUi = (() => {
         const planDisplay = PLAN_LABELS[currentPlanCode] || 'Plan docente';
         if (headerPlan) headerPlan.textContent = planDisplay;
 
+        const indicatorText = document.getElementById('ai-credit-indicator-text');
         if (!wallet) {
             if (indicator) {
                 indicator.hidden = true;
-                indicator.textContent = 'IA · -- créditos';
+                if (indicatorText) indicatorText.textContent = '-- créditos';
+                else indicator.textContent = 'IA · -- créditos';
             }
             if (headerCredits) {
                 headerCredits.innerHTML = '-- créditos IA';
             }
+            emitCreditsRendered(null, planDisplay, currentPlanCode);
             return;
         }
 
         const balance = Number(wallet.balance) || 0;
 
-        const headerBadge = document.getElementById('header-user-badge');
         if (indicator) {
-            // Si el badge superior izquierdo está presente y activo, ocultar el indicador duplicado de la derecha
-            indicator.hidden = !!(headerBadge && !headerBadge.hidden);
-            indicator.textContent = `IA · ${balance} créditos`;
-            indicator.title = `Plan ${planDisplay} · saldo disponible`;
+            indicator.hidden = false;
+            if (indicatorText) indicatorText.textContent = `${balance} créditos`;
+            else indicator.textContent = `IA · ${balance} créditos`;
+            indicator.title = `Plan ${planDisplay} · ${balance} créditos disponibles`;
         }
         if (headerCredits) {
             headerCredits.innerHTML = `<strong>${balance}</strong> créditos IA disponibles`;
             headerCredits.parentElement.title = `Plan ${planDisplay} · ${balance} créditos disponibles`;
         }
+        emitCreditsRendered(balance, planDisplay, currentPlanCode);
     }
 
     async function refresh() {

@@ -68,7 +68,11 @@ def run():
                 assert page.locator('#session-form').count() == 1
                 assert page.locator('#landing-view').is_visible()
                 page.screenshot(path=str(output / f'{report["browser"]}-landing-{width}.png'))
-                page.locator('[data-action="open-login"]').first.click()
+                if width <= 720:
+                    page.locator('.landing-mobile-menu > summary').click()
+                    page.locator('.landing-mobile-menu [data-action="open-login"]').click()
+                else:
+                    page.locator('.landing-login').click()
                 expect(page.locator('#auth-modal')).to_be_visible()
                 if user:
                     page.locator('#auth-email').fill(user['email'])

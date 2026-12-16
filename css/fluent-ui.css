@@ -1,95 +1,7 @@
 /* Fluent-inspired application controls. Printable document styles are independent. */
 @media screen {
-    :root, html[data-theme="light"] {
-        --font: 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif;
-        --font-heading: var(--font);
-        --color-background: #fff;
-        --color-card: #fff;
-        --color-card-surface: #f5f5f5;
-        --color-muted: #ebebeb;
-        --color-elevated: #fafafa;
-        --color-popover: #fff;
-        --color-foreground: #1b1b1b;
-        --color-muted-foreground: #525252;
-        --color-subtle-foreground: #686868;
-        --color-label: #343434;
-        --color-border-subtle: #e5e5e5;
-        --color-border: #d6d6d6;
-        --color-border-hover: #8a8a8a;
-        --color-border-focus: #0067b8;
-        --color-primary: #0067b8;
-        --color-primary-hover: #005a9e;
-        --color-primary-foreground: #fff;
-        --color-primary-dim: #eaf3fc;
-        --color-primary-subtle: var(--color-primary-dim);
-        --color-primary-ring: #0067b833;
-        --color-accent: #0067b8;
-        --color-accent-hover: #004f8f;
-        --color-ring: #0067b8;
-        --color-violet: var(--color-accent);
-        --color-violet-dim: var(--color-primary-dim);
-        --color-violet-border: #0067b840;
-        --surface-cyan: var(--color-primary-dim);
-        --surface-blue: var(--color-primary-dim);
-        --color-step-cyan: var(--color-accent);
-        --color-step-blue: var(--color-accent);
-        --color-step-amber: var(--color-accent);
-        --color-step-green: var(--color-accent);
-        --color-step-coral: var(--color-accent);
-        --accent: var(--color-accent);
-        --accent-dark: var(--color-accent-hover);
-        --accent-gradient: linear-gradient(120deg,#0067b8,#0078d4);
-        --glass-bg: var(--color-card);
-        --glass-border: var(--color-border-subtle);
-        --shadow-xs: 0 1px 2px #00000006;
-        --shadow-sm: 0 2px 6px #0000000a;
-        --shadow-md: 0 4px 12px #0000000c;
-        --shadow-lg: 0 10px 32px #0000001a;
-        --radius-xs: 4px;
-        --radius-sm: 6px;
-        --radius-md: 8px;
-        --radius-lg: 12px;
-    }
-    html[data-theme="dark"] {
-        --color-background: #000;
-        --color-card: #0c0c0c;
-        --color-card-surface: #181818;
-        --color-muted: #242424;
-        --color-elevated: #202020;
-        --color-popover: #161616;
-        --color-foreground: #f5f5f5;
-        --color-muted-foreground: #bcbcbc;
-        --color-subtle-foreground: #a1a1a1;
-        --color-label: #d4d4d4;
-        --color-border-subtle: #252525;
-        --color-border: #383838;
-        --color-border-hover: #707070;
-        --color-border-focus: #69b7ff;
-        --color-primary: #0078d4;
-        --color-primary-hover: #0067b8;
-        --color-primary-foreground: #fff;
-        --color-primary-dim: #0b2438;
-        --color-primary-ring: #69b7ff40;
-        --color-accent: #75bdff;
-        --color-accent-hover: #a6d4ff;
-        --color-ring: #75bdff;
-        --color-violet-border: #75bdff44;
-        --color-success: #8ad9a2;
-        --color-warning: #f4cc7e;
-        --color-destructive: #ff9494;
-        --accent: var(--color-accent);
-        --accent-dark: var(--color-accent-hover);
-        --accent-gradient: linear-gradient(120deg,#0078d4,#0067b8);
-        --glass-bg: var(--color-card);
-        --glass-border: var(--color-border-subtle);
-        --shadow-xs: 0 1px 2px #0003;
-        --shadow-sm: 0 2px 6px #0004;
-        --shadow-md: 0 4px 12px #0005;
-        --shadow-lg: 0 10px 32px #0008;
-    }
-
     body::before, .landing-hero::before, #space-bg { display:none !important; }
-    .home-view, .landing-view, .preview-area { background:var(--color-background) !important; }
+    .home-view, .landing-view { background:var(--color-background) !important; }
     body, .landing-view, .home-view, .app-wrapper { font-family:var(--font) !important; }
     .btn {
         min-height:36px;
@@ -153,7 +65,7 @@
     .theme-picker select { color:var(--color-foreground); font-family:var(--font); }
 
     /* One primary action, with links for the supporting paths. */
-    .landing-navbar, .home-header { background:var(--color-background); backdrop-filter:none; }
+    .home-header { backdrop-filter:none; }
     .landing-brand-title { color:var(--color-foreground); -webkit-text-fill-color:var(--color-foreground); background:none; }
     .landing-hero { max-width:1320px; margin-inline:auto; padding-block:72px; }
     .landing-hero-title { font-family:var(--font); font-size:clamp(36px,4.2vw,58px); line-height:1.13; font-weight:600; letter-spacing:-.035em; }
@@ -189,7 +101,6 @@
     .home-tool-action, .home-plan-link { background:transparent; border:0; box-shadow:none; }
     .home-tool-action:hover, .home-plan-link:hover { color:var(--color-accent-hover); text-decoration:underline; text-underline-offset:4px; }
     .home-tool-card-active:hover { border-color:var(--color-border-focus); box-shadow:var(--shadow-sm); }
-    .home-secondary-button { text-decoration:underline; text-underline-offset:4px; }
 
     /* Compact export menu uses the same real Word/PDF actions. */
     #export-command-menu>summary.btn {
@@ -202,7 +113,7 @@
         min-height:36px; box-shadow:none !important;
     }
     #export-command-menu .command-menu-panel .btn:hover { background:var(--color-muted) !important; }
-    #export-command-menu .command-menu-panel .ui-icon { color:var(--color-accent); }
+    #export-command-menu .command-menu-panel .ui-icon { color:currentColor; }
     .command-menu-panel { border-radius:6px; box-shadow:var(--shadow-lg); }
     .app-header, .workflow-rail { box-shadow:none !important; backdrop-filter:none !important; }
     .sidebar-tab { --step-color:var(--color-accent) !important; --step-tint:var(--color-primary-dim) !important; }
@@ -245,7 +156,7 @@
     .form-input, .form-select, .form-textarea, .planning-field input, .planning-field select, .planning-field textarea {
         min-height:40px; height:auto; padding:9px 11px;
         color:var(--color-foreground) !important; background:var(--color-card) !important;
-        border:1px solid var(--color-border) !important; border-bottom-color:var(--color-border-hover) !important;
+        border:1px solid var(--color-border-control);
         border-radius:4px !important; font-size:14px; font-family:var(--font);
     }
     .form-textarea { min-height:84px; line-height:1.65; }
@@ -286,50 +197,6 @@
     .curriculum-select-all { padding:3px 0; background:none; border:0; color:var(--color-accent); font:600 12px var(--font); cursor:pointer; }
     .curriculum-select-all:hover { text-decoration:underline; text-underline-offset:3px; }
 
-    /* A quiet illustration of the planning flow, using the site's own icons. */
-    .landing-lesson-visual { min-width:0; padding:12px 32px 32px 10px; align-items:center; }
-    .lesson-scene { width:100%; max-width:485px; position:relative; padding-bottom:32px; }
-    .lesson-scene::before { content:''; position:absolute; inset:40px -20px 0 0; background:var(--color-primary-dim); border-radius:40% 45% 30% 35%; opacity:.55; }
-    .lesson-dot-grid { position:absolute; right:-17px; top:8px; width:90px; height:100px; opacity:.22; background-image:radial-gradient(var(--color-subtle-foreground) 1px,transparent 1px); background-size:12px 12px; }
-    .lesson-mini-app { position:relative; background:var(--color-card); border:1px solid var(--color-border-subtle); border-radius:16px; box-shadow:0 18px 48px #00000009; transform:rotate(-2deg); overflow:hidden; }
-    .lesson-mini-top { display:flex; justify-content:space-between; align-items:center; padding:17px 19px; border-bottom:1px solid var(--color-border-subtle); font-size:11px; }
-    .lesson-mini-top>span { display:flex; align-items:center; gap:7px; }
-    .lesson-mini-top .ui-icon { width:15px; height:15px; color:var(--color-accent); }
-    .lesson-mini-saved { color:var(--color-subtle-foreground); font-size:9px; }
-    .lesson-mini-saved i { width:4px; height:4px; background:var(--color-success); border-radius:50%; }
-    .lesson-mini-body { padding:24px; }
-    .lesson-mini-steps { display:flex; align-items:center; gap:22px; font-size:9px; color:var(--color-subtle-foreground); margin-bottom:30px; }
-    .lesson-mini-steps>span { display:flex; align-items:center; gap:4px; }
-    .lesson-mini-steps .ui-icon { width:12px; height:12px; }
-    .lesson-mini-steps strong { color:var(--color-accent); font-weight:600; }
-    .lesson-mini-context { display:block; color:var(--color-muted-foreground); font-size:8px; font-weight:600; letter-spacing:1px; }
-    .lesson-mini-body h2 { font-size:26px; line-height:1.23; letter-spacing:-.8px; font-weight:600; margin:14px 0 10px; }
-    .lesson-mini-body>p { color:var(--color-muted-foreground); font-size:11px; margin:0 0 18px; }
-    .lesson-mini-option { display:flex; align-items:center; gap:10px; padding:14px 12px; margin-top:10px; border:1px solid var(--color-border-subtle); border-radius:8px; font-size:10px; line-height:1.6; }
-    .lesson-mini-option.selected { background:var(--color-primary-dim); border-color:var(--color-border-focus); }
-    .lesson-mini-option small { display:block; font-size:8px; color:var(--color-muted-foreground); margin-top:3px; }
-    .lesson-mini-check,.lesson-mini-box { width:15px; height:15px; border:1px solid var(--color-border); border-radius:4px; flex-shrink:0; }
-    .lesson-mini-check { background:var(--color-primary); border-color:var(--color-primary); display:grid; place-items:center; color:white; }
-    .lesson-mini-check .ui-icon { width:11px; height:11px; }
-    .lesson-mini-capacity { display:flex; align-items:center; gap:7px; font-size:8px; margin:15px 0 0 27px; color:var(--color-muted-foreground); }
-    .lesson-mini-capacity .ui-icon { width:11px; height:11px; color:var(--color-accent); flex-shrink:0; }
-    .lesson-mini-bottom { margin-top:29px; padding-top:20px; border-top:1px solid var(--color-border-subtle); font-size:8px; color:var(--color-subtle-foreground); }
-    .lesson-floating-paper { position:absolute; right:-36px; bottom:0; width:185px; background:white; color:#3e5268; border:1px solid #e4e8ee; border-radius:12px; padding:18px; transform:rotate(5deg); box-shadow:0 6px 24px #0000000b; }
-    .lesson-paper-label { display:flex; align-items:center; gap:5px; font-size:5px; font-weight:600; letter-spacing:.6px; }
-    .lesson-paper-label .ui-icon { width:11px; height:11px; color:#087f70; }
-    .lesson-paper-lines { margin:12px 0; }
-    .lesson-paper-lines i { display:block; height:3px; margin-top:5px; background:#e5e9ef; }
-    .lesson-paper-lines i:nth-child(2) { width:85%; }
-    .lesson-paper-lines i:nth-child(3) { width:65%; }
-    .lesson-paper-table { display:grid; grid-template-columns:43px 1fr; gap:1px; border:1px solid #e1e8ed; background:#e1e8ed; }
-    .lesson-paper-table>span,.lesson-paper-table>i { padding:6px 4px; background:white; font-size:6px; }
-    .lesson-paper-table>span { background:#edf7f3; }
-    .lesson-paper-formats { display:flex; align-items:center; gap:8px; margin-top:14px; font-size:6px; letter-spacing:1px; }
-    .lesson-paper-formats .ui-icon { width:13px; height:13px; margin-left:auto; color:#087f70; }
-    .lesson-teacher-note { position:absolute; right:-28px; top:60px; display:flex; gap:9px; background:var(--color-card); border:1px solid var(--color-border-subtle); border-radius:10px; padding:13px 15px; transform:rotate(3deg); box-shadow:var(--shadow-sm); color:var(--color-muted-foreground); font-size:10px; line-height:1.8; }
-    .lesson-teacher-note .ui-icon { width:19px; height:19px; color:var(--color-accent); flex-shrink:0; }
-    .lesson-teacher-note strong { font-weight:600; color:var(--color-foreground); }
-
     /* Softer editor chrome and a single continuous form. */
     .app-wrapper { --radius-xs:10px; --radius-sm:12px; --radius-md:16px; --radius-lg:20px; }
     .app-wrapper .btn,.app-wrapper .btn-icon,.app-wrapper .btn-icon-only { border-radius:10px !important; }
@@ -351,7 +218,7 @@
     .planner-section-step,.planner-section-heading .inspector-step { display:inline-block; padding:5px 9px; border-radius:7px; color:var(--color-accent); background:var(--color-primary-dim); font-size:10px; font-weight:600; letter-spacing:.5px; text-transform:uppercase; }
     .planner-section-heading .planner-scroll-help { margin-top:11px; font-size:12px; color:var(--color-subtle-foreground); }
     .app-wrapper .form-card,.app-wrapper .ai-model-card { border-radius:18px !important; border-color:var(--color-border-subtle) !important; box-shadow:0 2px 9px #00000004 !important; }
-    .app-wrapper .form-input,.app-wrapper .form-select,.app-wrapper .form-textarea { border-radius:10px !important; border-bottom-color:var(--color-border) !important; }
+    .app-wrapper .form-input,.app-wrapper .form-select,.app-wrapper .form-textarea { border-radius:8px; }
     .app-wrapper .form-input:focus,.app-wrapper .form-select:focus,.app-wrapper .form-textarea:focus { border-color:var(--color-border-focus) !important; box-shadow:0 0 0 3px var(--color-primary-ring) !important; }
     .app-wrapper .form-disclosure,.app-wrapper .curriculum-item { border-radius:12px; }
     .app-wrapper .session-planning-summary { grid-row:1 / 3; align-self:start; height:fit-content; max-height:calc(100% - 40px); margin:20px 20px 20px 0; border:1px solid var(--color-border-subtle); border-radius:18px; padding:24px 20px; background:var(--color-card); }
@@ -364,10 +231,6 @@
         .session-planning-summary { padding-inline:20px; }
     }
     @media(max-width:800px) {
-        .landing-lesson-visual { width:min(100%,490px); margin:30px auto 0; padding-inline:10px 32px; }
-        .lesson-mini-body { padding:22px; }
-        .lesson-teacher-note { right:-23px; }
-        .lesson-floating-paper { right:-24px; }
         .sidebar-workflow { grid-template-columns:minmax(0,1fr); }
         .session-planning-summary { display:none; }
         .session-form { padding:24px; }
@@ -384,10 +247,6 @@
         .sidebar .form-row { grid-template-columns:minmax(0,1fr) !important; }
         .planner-section-heading h3 { font-size:24px; }
         .session-form>.tab-pane { padding-bottom:32px; margin-bottom:32px; }
-        .lesson-mini-body h2 { font-size:24px; }
-        .lesson-mini-steps { gap:15px; }
-        .lesson-teacher-note { font-size:9px; padding:10px; top:58px; }
-        .lesson-floating-paper { width:158px; padding:14px; }
         body.sidebar-open .toast-container { bottom:86px; }
         .sidebar { left:var(--rail-w); right:0; width:auto; max-width:none; }
         .sidebar-header { padding:12px 16px; min-height:70px; gap:12px; }

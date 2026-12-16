@@ -1,11 +1,11 @@
-import {BookOpenCheck, Lightbulb, PencilLine, Sparkles, TriangleAlert} from 'lucide-react';
+import {BookOpenCheck, Lightbulb, PencilLine, TriangleAlert} from 'lucide-react';
 import {Disclosure, FormField, SectionHeading} from './components';
 import {includes, type Bridge, type Snapshot} from './bridge';
 
 export function LearningStep({state,bridge}:{state:Snapshot;bridge:Bridge}) {
     const selected=state.profiles.filter(profile=>includes(state.fields.competencia,profile.competency.officialName));
     return <section className="sl-card sl-main-card" aria-labelledby="react-step-heading">
-        <SectionHeading icon={BookOpenCheck} eyebrow="CON INTENCIÓN PEDAGÓGICA" title="Define los aprendizajes" description="Elige qué trabajarán tus estudiantes y aporta tus ideas para la clase."/>
+        <SectionHeading icon={BookOpenCheck} title="Define los aprendizajes" description="Elige qué trabajarán tus estudiantes y aporta tus ideas para la clase."/>
         <div className="sl-form-body">
             <div className={state.profiles.length ? 'sl-inline-info' : 'sl-inline-info caution'}><TriangleAlert size={19}/><p>{state.profiles.length ? 'Referencias curriculares de perfiles piloto. Revisa su correspondencia con tu programa curricular.' : state.curriculumStatus || 'Comprobando la cobertura curricular…'}</p></div>
             <div className="sl-section-label"><h3>Competencias y capacidades</h3><span className="sl-count">{selected.length} seleccionadas</span></div>
@@ -24,7 +24,7 @@ export function LearningStep({state,bridge}:{state:Snapshot;bridge:Bridge}) {
             {selected.length>0 && <Disclosure icon={BookOpenCheck} title="Consultar desempeños de referencia">
                 {selected.map(profile=><div className="sl-reference" key={profile.id}><strong>{profile.competency.officialName}</strong><p>{profile.provenance?.reviewNote || 'Referencia piloto sujeta a cotejo con el programa curricular del MINEDU.'}</p><ul>{(profile.performancesByGrade?.[state.fields.grado.match(/\d+/)?.[0] || ''] || []).map(item=><li key={item.description}>{item.description}</li>)}</ul></div>)}
             </Disclosure>}
-            <div className="sl-ideas-card"><div className="sl-ideas-heading"><span><Lightbulb size={21}/></span><div><h3>Tus ideas hacen la diferencia</h3><p>Propuestas editables, separadas de las referencias curriculares.</p></div><Sparkles size={19}/></div>
+            <div className="sl-ideas-card"><div className="sl-ideas-heading"><span><Lightbulb size={21}/></span><h3>Propuestas para la clase</h3></div>
                 <FormField name="activities" label="Actividades que te gustaría incluir" state={state} bridge={bridge} rows={3} placeholder="Ej. Explorar precios del mercado y comparar cantidades en equipos"/>
                 <FormField name="criteria" label="Criterios de evaluación" state={state} bridge={bridge} rows={3} placeholder="¿Cómo reconocerás que están aprendiendo? Un criterio por línea."/>
                 <FormField name="evidence" label="Evidencia de aprendizaje" state={state} bridge={bridge} rows={2} placeholder="¿Qué producirán o demostrarán tus estudiantes?"/>
