@@ -7,6 +7,7 @@ window.CosmitoStudio = (() => {
     'use strict';
 
     const SVG_NS = 'http://www.w3.org/2000/svg';
+    const escapeAttr = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
     let activeContainer = null;
     let radialMenu = null;
@@ -502,7 +503,7 @@ window.CosmitoStudio = (() => {
                         <div class="cosmito-control-row-2">
                             <div class="cosmito-control-group">
                                 <label class="cosmito-control-label" for="cosmito-name-input">Nombre de tu mascota</label>
-                                <input type="text" id="cosmito-name-input" class="cosmito-text-input" maxlength="22" placeholder="Ej: Thorito, Profe Bot..." value="${cfg.name}"/>
+                                <input type="text" id="cosmito-name-input" class="cosmito-text-input" maxlength="22" placeholder="Ej: Thorito, Profe Bot..." value="${escapeAttr(cfg.name)}"/>
                             </div>
                             <div class="cosmito-control-group">
                                 <label class="cosmito-control-label">Personalidad IA</label>
