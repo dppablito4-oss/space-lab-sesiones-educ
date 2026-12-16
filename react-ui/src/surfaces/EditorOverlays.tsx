@@ -27,8 +27,8 @@ export function EditorOverlays() {
 {"\n"}
 <span className="chatbot-mascot-hint" aria-hidden="true">Cosmito</span>
 {"\n"}
-<svg className="chatbot-mascot-svg" viewBox="0 0 64 74" width="64" height="74" fill="none" aria-hidden="true">
-    <ellipse className="mascot-shadow" cx="32" cy="68" rx="13" ry="3.2" fill="#0F172A"/>
+<svg className="chatbot-mascot-svg" viewBox="0 0 64 80" width="82" height="94" fill="none" aria-hidden="true">
+    <ellipse className="mascot-shadow" cx="32" cy="74.5" rx="15" ry="3.6" fill="#0F172A"/>
     <g className="mascot-float">
         <g className="mascot-action">
             <g className="mascot-fx-zzz" aria-hidden="true">
@@ -47,7 +47,11 @@ export function EditorOverlays() {
                 <g className="mascot-arm-right">
                     <path d="M46 46.5c4.5 1 7.2 4.4 6.2 7.4-.8 2.4-3.5 3.1-6.1 1.6-1.5-.9-2.4-2.5-2.7-4.5" fill="#4C7CF3" stroke="#0F172A" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"/>
                 </g>
-                <path className="mascot-legs" d="M23.5 55.5v4.8c0 2.1 1.6 3.5 3.6 3.5s3.6-1.4 3.6-3.5v-3.8M33.3 56.5v3.8c0 2.1 1.6 3.5 3.6 3.5s3.6-1.4 3.6-3.5v-4.8" fill="#3B63D6" stroke="#0F172A" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"/>
+                <g className="mascot-legs">
+                    <path className="mascot-leg-left" d="M22 54.5v9.2c0 2.7 2 4.6 4.6 4.6s4.4-1.8 4.4-4.6v-7.5" fill="#3B63D6" stroke="#0F172A" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
+                    <path className="mascot-leg-right" d="M33 56.2v7.5c0 2.8 1.9 4.6 4.4 4.6s4.6-1.9 4.6-4.6v-9.2" fill="#3B63D6" stroke="#0F172A" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
+                    <path d="M24.6 64.6h3.4M36 64.6h3.4" stroke="#8BB2FF" strokeWidth="1.6" strokeLinecap="round" opacity="0.8"/>
+                </g>
                 <rect x="20.5" y="42" width="23" height="16.5" rx="7.5" fill="#4C7CF3" stroke="#0F172A" strokeWidth="2.4"/>
                 <path d="M24 46.5c2.2-1.8 6-2.4 10-2" stroke="#7AA4FF" strokeWidth="2" strokeLinecap="round" opacity="0.85"/>
                 <g className="mascot-chest">

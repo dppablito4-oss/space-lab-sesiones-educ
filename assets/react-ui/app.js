@@ -20932,17 +20932,17 @@ function wc() {
 						"\n",
 						/* @__PURE__ */ (0, T.jsxs)("svg", {
 							className: "chatbot-mascot-svg",
-							viewBox: "0 0 64 74",
-							width: "64",
-							height: "74",
+							viewBox: "0 0 64 80",
+							width: "82",
+							height: "94",
 							fill: "none",
 							"aria-hidden": "true",
 							children: [/* @__PURE__ */ (0, T.jsx)("ellipse", {
 								className: "mascot-shadow",
 								cx: "32",
-								cy: "68",
-								rx: "13",
-								ry: "3.2",
+								cy: "74.5",
+								rx: "15",
+								ry: "3.6",
 								fill: "#0F172A"
 							}), /* @__PURE__ */ (0, T.jsx)("g", {
 								className: "mascot-float",
@@ -21013,14 +21013,35 @@ function wc() {
 														strokeLinejoin: "round"
 													})
 												}),
-												/* @__PURE__ */ (0, T.jsx)("path", {
+												/* @__PURE__ */ (0, T.jsxs)("g", {
 													className: "mascot-legs",
-													d: "M23.5 55.5v4.8c0 2.1 1.6 3.5 3.6 3.5s3.6-1.4 3.6-3.5v-3.8M33.3 56.5v3.8c0 2.1 1.6 3.5 3.6 3.5s3.6-1.4 3.6-3.5v-4.8",
-													fill: "#3B63D6",
-													stroke: "#0F172A",
-													strokeWidth: "2.4",
-													strokeLinecap: "round",
-													strokeLinejoin: "round"
+													children: [
+														/* @__PURE__ */ (0, T.jsx)("path", {
+															className: "mascot-leg-left",
+															d: "M22 54.5v9.2c0 2.7 2 4.6 4.6 4.6s4.4-1.8 4.4-4.6v-7.5",
+															fill: "#3B63D6",
+															stroke: "#0F172A",
+															strokeWidth: "2.5",
+															strokeLinecap: "round",
+															strokeLinejoin: "round"
+														}),
+														/* @__PURE__ */ (0, T.jsx)("path", {
+															className: "mascot-leg-right",
+															d: "M33 56.2v7.5c0 2.8 1.9 4.6 4.4 4.6s4.6-1.9 4.6-4.6v-9.2",
+															fill: "#3B63D6",
+															stroke: "#0F172A",
+															strokeWidth: "2.5",
+															strokeLinecap: "round",
+															strokeLinejoin: "round"
+														}),
+														/* @__PURE__ */ (0, T.jsx)("path", {
+															d: "M24.6 64.6h3.4M36 64.6h3.4",
+															stroke: "#8BB2FF",
+															strokeWidth: "1.6",
+															strokeLinecap: "round",
+															opacity: "0.8"
+														})
+													]
 												}),
 												/* @__PURE__ */ (0, T.jsx)("rect", {
 													x: "20.5",

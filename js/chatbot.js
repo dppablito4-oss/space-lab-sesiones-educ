@@ -32,8 +32,8 @@ window.Chatbot = (() => {
     function applyCosmitoPosition(left, top) {
         if (!container || !bubble) return;
         const rect = bubble.getBoundingClientRect();
-        const width = rect.width || 68;
-        const height = rect.height || 76;
+        const width = rect.width || 84;
+        const height = rect.height || 96;
         const maxLeft = Math.max(10, window.innerWidth - width - 10);
         const maxTop = Math.max(10, window.innerHeight - height - 10);
         const clampedLeft = clamp(left, 10, maxLeft);
@@ -199,7 +199,7 @@ window.Chatbot = (() => {
         let sleepTimer = 0;
         let lastActivityCheck = 0;
         let hoverStamps = [];
-        const ACTION_CLASSES = ['is-jumping', 'is-waving', 'is-winking', 'is-celebrating', 'is-tickled'];
+        const ACTION_CLASSES = ['is-jumping', 'is-waving', 'is-winking', 'is-celebrating', 'is-tickled', 'is-stretching', 'is-exercising', 'is-burpees'];
 
         triggerCosmitoAction = (action, durationMs) => {
             if (!container || dragging) return;
@@ -221,10 +221,8 @@ window.Chatbot = (() => {
             ['waving', 1300],
             ['stretching', 1900],
             ['exercising', 2100],
+            ['burpees', 2850],
         ];
-        // Extend action classes for stretching and exercising
-        if (!ACTION_CLASSES.includes('is-stretching')) ACTION_CLASSES.push('is-stretching');
-        if (!ACTION_CLASSES.includes('is-exercising')) ACTION_CLASSES.push('is-exercising');
 
         // ─── Cosmito Orchestrator Speech Bubble ───
         const speechBox = document.getElementById('cosmito-speech');
@@ -270,7 +268,7 @@ window.Chatbot = (() => {
             updatePanelPlacement();
             speechBox.classList.remove('hidden');
             if (action) {
-                const durMap = { jumping: 780, winking: 1050, waving: 1300, stretching: 1900, exercising: 2100, celebrating: 1200 };
+                const durMap = { jumping: 780, winking: 1050, waving: 1300, stretching: 1900, exercising: 2100, burpees: 2850, celebrating: 1200 };
                 triggerCosmitoAction(action, durMap[action] || 1100);
             }
             scheduleSpeechHide(duration);
@@ -352,6 +350,11 @@ window.Chatbot = (() => {
 
         function getOrchestratorPrompts() {
             const signedIn = isSignedIn();
+            const hour = new Date().getHours();
+            const isNight = hour >= 20 || hour < 5;
+            const nightPrompt = isNight
+                ? [{ text: 'Planificando de noche, ¡ánimo! Recuerda estirar un ratito.', action: 'stretching' }]
+                : [];
             if (document.body.classList.contains('landing-active')) {
                 if (!signedIn) {
                     return [
@@ -368,6 +371,10 @@ window.Chatbot = (() => {
                             action: 'jumping',
                         },
                         {
+                            text: 'Puedes arrastrarme a cualquier esquina y te espero ahí.',
+                            action: 'winking',
+                        },
+                        {
                             text: '¿Prefieres probar el editor primero? Te llevo directo en un clic.',
                             ctaLabel: 'Ir al editor',
                             onCta: () => window.LandingRouter?.showApp?.(true),
@@ -377,6 +384,7 @@ window.Chatbot = (() => {
                             text: 'Prueba las pestañas Secundaria, Primaria e Inicial arriba para ver sesiones A4 reales.',
                             action: 'stretching',
                         },
+                        ...nightPrompt,
                         {
                             text: '¿Tienes dudas sobre el CNEB o Space Lab? Haz clic en mí y conversamos.',
                             ctaLabel: 'Abrir chat',
@@ -398,6 +406,11 @@ window.Chatbot = (() => {
                         onCta: () => window.LandingRouter?.openNewSession?.(),
                         action: 'jumping',
                     },
+                    {
+                        text: 'Puedes arrastrarme a cualquier esquina y te espero ahí.',
+                        action: 'winking',
+                    },
+                    ...nightPrompt,
                 ];
             }
             if (document.body.classList.contains('home-active')) {
@@ -410,6 +423,11 @@ window.Chatbot = (() => {
                             onCta: () => window.LandingRouter?.openNewSession?.(),
                             action: 'waving',
                         },
+                        {
+                            text: '¿Te ayudo a planificar tu próxima clase? Estoy aquí si me necesitas.',
+                            action: 'jumping',
+                        },
+                        ...nightPrompt,
                     ];
                 }
                 return [
@@ -419,6 +437,11 @@ window.Chatbot = (() => {
                         onCta: () => window.LandingRouter?.openNewSession?.(),
                         action: 'jumping',
                     },
+                    {
+                        text: 'Puedes arrastrarme a cualquier esquina y te espero ahí.',
+                        action: 'winking',
+                    },
+                    ...nightPrompt,
                 ];
             }
             if (document.body.dataset.reactPreview === 'wizard') {
@@ -429,6 +452,11 @@ window.Chatbot = (() => {
                         onCta: () => toggleChat(),
                         action: 'waving',
                     },
+                    {
+                        text: '¿Te ayudo a planificar tu próxima clase?',
+                        action: 'jumping',
+                    },
+                    ...nightPrompt,
                 ];
                 if (!signedIn) {
                     list.unshift({
@@ -457,12 +485,13 @@ window.Chatbot = (() => {
                     ctaLabel: 'Ver planes',
                     onCta: () => window.SpaceLabHome?.openPlansDialog?.(),
                 },
+                ...nightPrompt,
             ];
         }
 
         function runOrchestrator() {
             if (container.offsetParent === null || dragging || isHovering) return;
-            if (container.classList.contains('is-guiding-auth') || container.classList.contains('is-thinking')) return;
+            if (container.classList.contains('is-guiding-auth') || container.classList.contains('is-thinking') || container.classList.contains('is-sleepy')) return;
             if (windowChat && !windowChat.classList.contains('hidden')) return;
             const list = getOrchestratorPrompts();
             if (!list.length) return;
@@ -476,32 +505,42 @@ window.Chatbot = (() => {
             });
         }
 
+        let sequenceTimers = [];
+        let sequenceActive = false;
+
+        function clearSequence() {
+            sequenceTimers.forEach(id => window.clearTimeout(id));
+            sequenceTimers = [];
+            sequenceActive = false;
+        }
+
+        function queueStep(delayMs, fn) {
+            const id = window.setTimeout(fn, delayMs);
+            sequenceTimers.push(id);
+        }
+
         const scheduleIdleAction = () => {
-            const delay = 5500 + Math.random() * 3500;
+            const delay = 10000 + Math.random() * 4000;
             window.setTimeout(() => {
                 const isClosed = !windowChat || windowChat.classList.contains('hidden');
-                const isBusy = container.classList.contains('is-sleepy') || container.classList.contains('is-thinking');
+                const isBusy = sequenceActive || container.classList.contains('is-sleepy') || container.classList.contains('is-thinking');
                 if (container.offsetParent !== null && !dragging && !isHovering && isClosed && !isBusy) {
-                    const pool = actions.filter(([name]) => name !== lastAction);
-                    const [name, dur] = pool[Math.floor(Math.random() * pool.length)];
-                    if (name === 'stretching') {
-                        speak('¡Pausa activa! A estirar esos brazos bien arriba...', { duration: 4200, action: 'stretching' });
-                    } else if (name === 'exercising') {
-                        speak('¡1, 2, 3... sentadillas rápidas para recargar energía!', { duration: 4500, action: 'exercising' });
-                    } else {
-                        triggerCosmitoAction(name, dur);
-                    }
+                    const pool = ['jumping', 'winking', 'waving'];
+                    const candidates = pool.filter(name => name !== lastAction);
+                    const name = candidates[Math.floor(Math.random() * candidates.length)];
+                    const durMap = { jumping: 780, winking: 1050, waving: 1300 };
+                    triggerCosmitoAction(name, durMap[name]);
                 }
                 scheduleIdleAction();
             }, delay);
         };
 
+        // Proactive speech every 20 seconds without requiring hover/touch
         const scheduleOrchestrator = () => {
-            const delay = 22000 + Math.random() * 8000;
             window.setTimeout(() => {
-                runOrchestrator();
+                if (!sequenceActive) runOrchestrator();
                 scheduleOrchestrator();
-            }, delay);
+            }, 20000);
         };
 
         window.addEventListener('spacelab:view-changed', () => {
@@ -532,31 +571,98 @@ window.Chatbot = (() => {
             }
         });
 
-        // Sleepy mode after 45s of inactivity
-        const SLEEP_DELAY_MS = 45000;
+        // 30-second inactivity cycle: alternates Nap (sleep -> jump wake -> stretch -> wave) & Workout (burpees/squats -> stretch -> wave)
+        const IDLE_CYCLE_MS = 30000;
+        let idleCycleMode = 'nap';
+        let workoutToggle = false;
         let target = { eyeX: 0, eyeY: 0, faceX: 0, faceY: 0, turn: 0, yaw: 0, pitch: 0 };
         let current = { eyeX: 0, eyeY: 0, faceX: 0, faceY: 0, turn: 0, yaw: 0, pitch: 0 };
         let rafId = 0;
+
+        function wakeUpRoutine() {
+            clearSequence();
+            sequenceActive = true;
+            container.classList.remove('is-sleepy');
+            pickCosmitoHint();
+            speak('¡Desperté de un salto!', { duration: 2200, action: 'jumping' });
+            queueStep(850, () => {
+                speak('¡Qué rico estirarse después de la siesta!', { duration: 2400, action: 'stretching' });
+            });
+            queueStep(2850, () => {
+                speak('¡Hola de nuevo! ¿Seguimos trabajando?', { duration: 3500, action: 'waving' });
+            });
+            queueStep(4300, () => {
+                sequenceActive = false;
+            });
+        }
+
+        function workoutRoutine() {
+            clearSequence();
+            sequenceActive = true;
+            const useBurpees = !workoutToggle;
+            workoutToggle = !workoutToggle;
+            if (useBurpees) {
+                speak('¡1, 2, 3... burpees cósmicos!', { duration: 2800, action: 'burpees' });
+                queueStep(3000, () => {
+                    speak('¡A estirar los brazos bien arriba!', { duration: 2400, action: 'stretching' });
+                });
+                queueStep(5050, () => {
+                    speak('¡Listo! ¿Qué planificamos ahora?', { duration: 3500, action: 'waving' });
+                });
+                queueStep(6500, () => {
+                    sequenceActive = false;
+                    resetActivity(true);
+                });
+            } else {
+                speak('¡1, 2, 3... sentadillas rápidas para recargar energía!', { duration: 2400, action: 'exercising' });
+                queueStep(2250, () => {
+                    speak('¡A estirar los brazos bien arriba!', { duration: 2400, action: 'stretching' });
+                });
+                queueStep(4300, () => {
+                    speak('¡Listo! ¿Qué planificamos ahora?', { duration: 3500, action: 'waving' });
+                });
+                queueStep(5750, () => {
+                    sequenceActive = false;
+                    resetActivity(true);
+                });
+            }
+        }
+
+        function napRoutine() {
+            clearSequence();
+            sequenceActive = true;
+            container.classList.add('is-sleepy');
+            pickCosmitoHint('Zzz...');
+            speak('Zzz... descansando un ratito.', { duration: 3200 });
+            target = { eyeX: 0, eyeY: 0, faceX: 0, faceY: 0, turn: 0, yaw: 0, pitch: 0 };
+            scheduleTick();
+            queueStep(13000, () => {
+                if (container.classList.contains('is-sleepy')) {
+                    wakeUpRoutine();
+                    resetActivity(true);
+                }
+            });
+        }
 
         function resetActivity(immediate = false) {
             const now = Date.now();
             if (!immediate && now - lastActivityCheck < 400) return;
             lastActivityCheck = now;
             if (container.classList.contains('is-sleepy')) {
-                container.classList.remove('is-sleepy');
-                pickCosmitoHint();
-                speak('¡Ups, me quedé dormidito! Ya estoy listo para ayudarte.', { duration: 4000, action: 'jumping' });
+                wakeUpRoutine();
             }
             window.clearTimeout(sleepTimer);
             sleepTimer = window.setTimeout(() => {
                 const isClosed = !windowChat || windowChat.classList.contains('hidden');
-                if (container.offsetParent !== null && !dragging && !isHovering && isClosed && !container.classList.contains('is-thinking')) {
-                    container.classList.add('is-sleepy');
-                    pickCosmitoHint('Zzz...');
-                    target = { eyeX: 0, eyeY: 0, faceX: 0, faceY: 0, turn: 0, yaw: 0, pitch: 0 };
-                    scheduleTick();
+                if (container.offsetParent !== null && !dragging && !isHovering && isClosed && !container.classList.contains('is-thinking') && !container.classList.contains('is-guiding-auth')) {
+                    const mode = idleCycleMode;
+                    idleCycleMode = idleCycleMode === 'nap' ? 'workout' : 'nap';
+                    if (mode === 'nap') napRoutine();
+                    else workoutRoutine();
+                } else {
+                    resetActivity(true);
                 }
-            }, SLEEP_DELAY_MS);
+            }, IDLE_CYCLE_MS);
         }
 
         window.addEventListener('pointerdown', () => resetActivity(true), { passive: true });
