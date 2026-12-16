@@ -219,7 +219,263 @@ window.Chatbot = (() => {
             ['jumping', 780],
             ['winking', 1050],
             ['waving', 1300],
+            ['stretching', 1900],
+            ['exercising', 2100],
         ];
+        // Extend action classes for stretching and exercising
+        if (!ACTION_CLASSES.includes('is-stretching')) ACTION_CLASSES.push('is-stretching');
+        if (!ACTION_CLASSES.includes('is-exercising')) ACTION_CLASSES.push('is-exercising');
+
+        // ─── Cosmito Orchestrator Speech Bubble ───
+        const speechBox = document.getElementById('cosmito-speech');
+        const speechText = document.getElementById('cosmito-speech-text');
+        const speechActions = document.getElementById('cosmito-speech-actions');
+        const speechCta = document.getElementById('cosmito-speech-cta');
+        const speechClose = document.getElementById('cosmito-speech-close');
+        let speechTimer = 0;
+        let speechMutedUntil = 0;
+        let speechHovered = false;
+        let activeCta = null;
+        let orchestratorIndex = 0;
+
+        function isSignedIn() {
+            return Boolean(window.AuthUi?.getAccountState?.()?.signedIn || window.SupabaseClient?.getSessionUserSync?.());
+        }
+
+        function hideSpeech() {
+            window.clearTimeout(speechTimer);
+            speechBox?.classList.add('hidden');
+            activeCta = null;
+        }
+
+        function speak(message, options = {}) {
+            const { ctaLabel = null, onCta = null, duration = 7800, action = null, force = false } = options;
+            if (!speechBox || !speechText || !message) return;
+            if (container.offsetParent === null || dragging) return;
+            if (windowChat && !windowChat.classList.contains('hidden') && !force) return;
+            if (!force && Date.now() < speechMutedUntil) return;
+
+            window.clearTimeout(speechTimer);
+            speechText.textContent = message;
+            if (speechActions && speechCta) {
+                if (ctaLabel && typeof onCta === 'function') {
+                    speechCta.textContent = ctaLabel;
+                    activeCta = onCta;
+                    speechActions.classList.remove('hidden');
+                } else {
+                    activeCta = null;
+                    speechActions.classList.add('hidden');
+                }
+            }
+            updatePanelPlacement();
+            speechBox.classList.remove('hidden');
+            if (action) {
+                const durMap = { jumping: 780, winking: 1050, waving: 1300, stretching: 1900, exercising: 2100, celebrating: 1200 };
+                triggerCosmitoAction(action, durMap[action] || 1100);
+            }
+            scheduleSpeechHide(duration);
+        }
+
+        function scheduleSpeechHide(duration) {
+            window.clearTimeout(speechTimer);
+            if (speechHovered) return;
+            speechTimer = window.setTimeout(() => {
+                if (!speechHovered) hideSpeech();
+            }, duration);
+        }
+
+        speechBox?.addEventListener('pointerenter', () => {
+            speechHovered = true;
+            window.clearTimeout(speechTimer);
+        });
+        speechBox?.addEventListener('pointerleave', () => {
+            speechHovered = false;
+            scheduleSpeechHide(3500);
+        });
+        speechClose?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            speechMutedUntil = Date.now() + 90000;
+            hideSpeech();
+        });
+        speechCta?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const fn = activeCta;
+            hideSpeech();
+            if (typeof fn === 'function') fn();
+        });
+
+        // Observe #auth-modal so Cosmito guides account creation / login directly
+        const authModal = document.getElementById('auth-modal');
+        let lastAuthState = '';
+        function syncAuthGuide() {
+            if (!authModal) return;
+            const isOpen = !authModal.classList.contains('hidden');
+            container.classList.toggle('is-guiding-auth', isOpen);
+            if (!isOpen) {
+                if (lastAuthState) {
+                    lastAuthState = '';
+                    hideSpeech();
+                }
+                return;
+            }
+            const usernameGroup = document.getElementById('auth-group-username');
+            const registerTab = document.getElementById('auth-tab-register');
+            const isRegister = Boolean(
+                registerTab?.classList.contains('active') ||
+                (usernameGroup && !usernameGroup.classList.contains('hidden'))
+            );
+            const stateKey = isRegister ? 'register' : 'login';
+            if (stateKey === lastAuthState) return;
+            lastAuthState = stateKey;
+            if (isRegister) {
+                speak('¡Aquí puedes crear tu cuenta gratis! Ingresa tu correo y contraseña y tus sesiones se guardarán en la nube.', {
+                    duration: 9000,
+                    action: 'waving',
+                    force: true,
+                });
+            } else {
+                speak('¡Bienvenido de vuelta! Ingresa tus datos aquí para abrir Mi espacio y tus sesiones.', {
+                    duration: 7800,
+                    action: 'waving',
+                    force: true,
+                });
+            }
+        }
+        if (authModal && typeof MutationObserver === 'function') {
+            const authObserver = new MutationObserver(syncAuthGuide);
+            authObserver.observe(authModal, { attributes: true, attributeFilter: ['class'] });
+            const usernameGroup = document.getElementById('auth-group-username');
+            const registerTab = document.getElementById('auth-tab-register');
+            if (usernameGroup) authObserver.observe(usernameGroup, { attributes: true, attributeFilter: ['class'] });
+            if (registerTab) authObserver.observe(registerTab, { attributes: true, attributeFilter: ['class'] });
+        }
+
+        function getOrchestratorPrompts() {
+            const signedIn = isSignedIn();
+            if (document.body.classList.contains('landing-active')) {
+                if (!signedIn) {
+                    return [
+                        {
+                            text: '¡Hola! Soy Cosmito, tu guía en Space Lab. ¿Creamos tu cuenta gratis para guardar tus sesiones?',
+                            ctaLabel: 'Crear cuenta',
+                            onCta: () => window.AuthUi?.openRegister?.(),
+                            action: 'waving',
+                        },
+                        {
+                            text: '¿Aún sin cuenta? Aquí puedes crear una gratis y empezar con créditos de IA.',
+                            ctaLabel: 'Crear cuenta',
+                            onCta: () => window.AuthUi?.openRegister?.(),
+                            action: 'jumping',
+                        },
+                        {
+                            text: '¿Prefieres probar el editor primero? Te llevo directo en un clic.',
+                            ctaLabel: 'Ir al editor',
+                            onCta: () => window.LandingRouter?.showApp?.(true),
+                            action: 'winking',
+                        },
+                        {
+                            text: 'Prueba las pestañas Secundaria, Primaria e Inicial arriba para ver sesiones A4 reales.',
+                            action: 'stretching',
+                        },
+                        {
+                            text: '¿Tienes dudas sobre el CNEB o Space Lab? Haz clic en mí y conversamos.',
+                            ctaLabel: 'Abrir chat',
+                            onCta: () => toggleChat(),
+                            action: 'waving',
+                        },
+                    ];
+                }
+                return [
+                    {
+                        text: '¡Ya tienes tu cuenta lista! Vamos a Mi espacio o empecemos una nueva sesión.',
+                        ctaLabel: 'Ir a Mi espacio',
+                        onCta: () => window.LandingRouter?.showHome?.(true),
+                        action: 'waving',
+                    },
+                    {
+                        text: '¿Listo para tu próxima clase? Puedo ayudarte a diseñarla en minutos.',
+                        ctaLabel: 'Nueva sesión',
+                        onCta: () => window.LandingRouter?.openNewSession?.(),
+                        action: 'jumping',
+                    },
+                ];
+            }
+            if (document.body.classList.contains('home-active')) {
+                const countText = document.getElementById('home-session-count')?.textContent?.trim();
+                if (countText === '0') {
+                    return [
+                        {
+                            text: '¡Tu taller está listo! ¿Creamos tu primera sesión de aprendizaje juntos?',
+                            ctaLabel: 'Crear sesión',
+                            onCta: () => window.LandingRouter?.openNewSession?.(),
+                            action: 'waving',
+                        },
+                    ];
+                }
+                return [
+                    {
+                        text: '¿Retomamos tu última sesión o armamos una unidad de aprendizaje?',
+                        ctaLabel: 'Nueva sesión',
+                        onCta: () => window.LandingRouter?.openNewSession?.(),
+                        action: 'jumping',
+                    },
+                ];
+            }
+            if (document.body.dataset.reactPreview === 'wizard') {
+                const list = [
+                    {
+                        text: 'Dime el tema o grado y te ayudo a pulir criterios y actividades en el chat.',
+                        ctaLabel: 'Hablar con Cosmito',
+                        onCta: () => toggleChat(),
+                        action: 'waving',
+                    },
+                ];
+                if (!signedIn) {
+                    list.unshift({
+                        text: 'Consejo de Cosmito: crea tu cuenta gratis para no perder este borrador.',
+                        ctaLabel: 'Crear cuenta',
+                        onCta: () => window.AuthUi?.openRegister?.(),
+                        action: 'jumping',
+                    });
+                }
+                return list;
+            }
+            return [
+                {
+                    text: '¿Necesitas una rúbrica, lista de cotejo o mejorar un texto? Pídemelo por aquí.',
+                    ctaLabel: 'Abrir chat',
+                    onCta: () => toggleChat(),
+                    action: 'winking',
+                },
+                {
+                    text: 'Puedes ajustar tu nombre y colegio predeterminados en tu perfil docente.',
+                    ctaLabel: 'Mi perfil',
+                    onCta: () => window.AuthUi?.openProfileModal?.(),
+                },
+                {
+                    text: '¿Quieres revisar tus créditos de IA y planes disponibles?',
+                    ctaLabel: 'Ver planes',
+                    onCta: () => window.SpaceLabHome?.openPlansDialog?.(),
+                },
+            ];
+        }
+
+        function runOrchestrator() {
+            if (container.offsetParent === null || dragging || isHovering) return;
+            if (container.classList.contains('is-guiding-auth') || container.classList.contains('is-thinking')) return;
+            if (windowChat && !windowChat.classList.contains('hidden')) return;
+            const list = getOrchestratorPrompts();
+            if (!list.length) return;
+            const item = list[orchestratorIndex % list.length];
+            orchestratorIndex += 1;
+            speak(item.text, {
+                ctaLabel: item.ctaLabel,
+                onCta: item.onCta,
+                action: item.action,
+                duration: 8200,
+            });
+        }
+
         const scheduleIdleAction = () => {
             const delay = 5500 + Math.random() * 3500;
             window.setTimeout(() => {
@@ -228,26 +484,50 @@ window.Chatbot = (() => {
                 if (container.offsetParent !== null && !dragging && !isHovering && isClosed && !isBusy) {
                     const pool = actions.filter(([name]) => name !== lastAction);
                     const [name, dur] = pool[Math.floor(Math.random() * pool.length)];
-                    triggerCosmitoAction(name, dur);
+                    if (name === 'stretching') {
+                        speak('¡Pausa activa! A estirar esos brazos bien arriba...', { duration: 4200, action: 'stretching' });
+                    } else if (name === 'exercising') {
+                        speak('¡1, 2, 3... sentadillas rápidas para recargar energía!', { duration: 4500, action: 'exercising' });
+                    } else {
+                        triggerCosmitoAction(name, dur);
+                    }
                 }
                 scheduleIdleAction();
             }, delay);
         };
 
+        const scheduleOrchestrator = () => {
+            const delay = 22000 + Math.random() * 8000;
+            window.setTimeout(() => {
+                runOrchestrator();
+                scheduleOrchestrator();
+            }, delay);
+        };
+
+        window.addEventListener('spacelab:view-changed', () => {
+            orchestratorIndex = 0;
+            speechMutedUntil = 0;
+            window.setTimeout(runOrchestrator, 900);
+        });
+
         // Celebrations on real app events (save, generate, export Word/PDF)
-        ['spacelab:session-saved', 'spacelab:session-generated'].forEach(evName => {
-            window.addEventListener(evName, () => {
-                if (container.offsetParent !== null && !dragging) {
-                    pickCosmitoHint('¡Genial!');
-                    triggerCosmitoAction('celebrating', 1200);
-                }
-            });
+        window.addEventListener('spacelab:session-saved', () => {
+            if (container.offsetParent !== null && !dragging) {
+                pickCosmitoHint('¡Genial!');
+                speak('¡Sesión guardada! Qué buen trabajo, docente.', { duration: 4500, action: 'celebrating' });
+            }
+        });
+        window.addEventListener('spacelab:session-generated', () => {
+            if (container.offsetParent !== null && !dragging) {
+                pickCosmitoHint('¡Listo!');
+                speak('¡Sesión lista en hoja A4! Revísala y dale tu toque final.', { duration: 5200, action: 'celebrating' });
+            }
         });
         document.addEventListener('click', (e) => {
             if (e.target.closest?.('#btn-export-word, #btn-export-pdf')) {
                 if (container.offsetParent !== null && !dragging) {
                     pickCosmitoHint('¡Listo para el aula!');
-                    triggerCosmitoAction('celebrating', 1200);
+                    speak('¡Exportando tu documento! Ya casi está listo para el aula.', { duration: 4800, action: 'celebrating' });
                 }
             }
         });
@@ -265,7 +545,7 @@ window.Chatbot = (() => {
             if (container.classList.contains('is-sleepy')) {
                 container.classList.remove('is-sleepy');
                 pickCosmitoHint();
-                triggerCosmitoAction('jumping', 760);
+                speak('¡Ups, me quedé dormidito! Ya estoy listo para ayudarte.', { duration: 4000, action: 'jumping' });
             }
             window.clearTimeout(sleepTimer);
             sleepTimer = window.setTimeout(() => {
@@ -285,10 +565,11 @@ window.Chatbot = (() => {
 
         window.setTimeout(() => {
             if (container.offsetParent !== null && !dragging) {
-                triggerCosmitoAction('waving', 1300);
+                runOrchestrator();
             }
-        }, 1600);
+        }, 2400);
         scheduleIdleAction();
+        scheduleOrchestrator();
 
         bubble.addEventListener('pointerenter', () => {
             isHovering = true;
@@ -449,7 +730,10 @@ window.Chatbot = (() => {
 
     function toggleChat() {
         const willOpen = windowChat.classList.contains('hidden');
-        if (willOpen) updatePanelPlacement();
+        if (willOpen) {
+            updatePanelPlacement();
+            document.getElementById('cosmito-speech')?.classList.add('hidden');
+        }
         windowChat.classList.toggle('hidden', !willOpen);
         container?.classList.toggle('is-open', willOpen);
         bubble?.classList.toggle('is-open', willOpen);

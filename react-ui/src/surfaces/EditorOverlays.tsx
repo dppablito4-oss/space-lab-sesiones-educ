@@ -9,6 +9,19 @@ export function EditorOverlays() {
 {"\n"}
 <div id="chatbot-container" className="chatbot-container no-print">
 {"\n"}
+<div id="cosmito-speech" className="cosmito-speech hidden" role="status" aria-live="polite">
+    <div className="cosmito-speech-header">
+        <span className="cosmito-speech-name">Cosmito</span>
+        <button type="button" id="cosmito-speech-close" className="cosmito-speech-close" aria-label="Cerrar mensaje de Cosmito">
+            <svg className="ui-icon" aria-hidden="true"><use href="#icon-close"></use></svg>
+        </button>
+    </div>
+    <p id="cosmito-speech-text" className="cosmito-speech-text"></p>
+    <div id="cosmito-speech-actions" className="cosmito-speech-actions hidden">
+        <button type="button" id="cosmito-speech-cta" className="btn btn-primary btn-sm cosmito-speech-cta"></button>
+    </div>
+</div>
+{"\n"}
 {"\n"}
 <button type="button" id="chatbot-bubble" className="chatbot-bubble chatbot-mascot-btn" title="Preguntar a Cosmito" aria-label="Preguntar a Cosmito" aria-expanded="false" aria-controls="chatbot-window">
 {"\n"}
@@ -28,7 +41,9 @@ export function EditorOverlays() {
                 <path className="mascot-sparkle-3" d="M57 24l1 2.4 2.4 1-2.4 1-1 2.4-1-2.4-2.4-1 2.4-1z" fill="#76F3FF"/>
             </g>
             <g className="mascot-rig">
-                <path className="mascot-arm-left" d="M18 46.5c-4.5 1-7.2 4.4-6.2 7.4.8 2.4 3.5 3.1 6.1 1.6 1.5-.9 2.4-2.5 2.7-4.5" fill="#4C7CF3" stroke="#0F172A" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"/>
+                <g className="mascot-arm-left-wrap">
+                    <path className="mascot-arm-left" d="M18 46.5c-4.5 1-7.2 4.4-6.2 7.4.8 2.4 3.5 3.1 6.1 1.6 1.5-.9 2.4-2.5 2.7-4.5" fill="#4C7CF3" stroke="#0F172A" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"/>
+                </g>
                 <g className="mascot-arm-right">
                     <path d="M46 46.5c4.5 1 7.2 4.4 6.2 7.4-.8 2.4-3.5 3.1-6.1 1.6-1.5-.9-2.4-2.5-2.7-4.5" fill="#4C7CF3" stroke="#0F172A" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"/>
                 </g>

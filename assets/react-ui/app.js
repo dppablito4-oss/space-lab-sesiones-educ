@@ -20874,6 +20874,45 @@ function wc() {
 			className: "chatbot-container no-print",
 			children: [
 				"\n",
+				/* @__PURE__ */ (0, T.jsxs)("div", {
+					id: "cosmito-speech",
+					className: "cosmito-speech hidden",
+					role: "status",
+					"aria-live": "polite",
+					children: [
+						/* @__PURE__ */ (0, T.jsxs)("div", {
+							className: "cosmito-speech-header",
+							children: [/* @__PURE__ */ (0, T.jsx)("span", {
+								className: "cosmito-speech-name",
+								children: "Cosmito"
+							}), /* @__PURE__ */ (0, T.jsx)("button", {
+								type: "button",
+								id: "cosmito-speech-close",
+								className: "cosmito-speech-close",
+								"aria-label": "Cerrar mensaje de Cosmito",
+								children: /* @__PURE__ */ (0, T.jsx)("svg", {
+									className: "ui-icon",
+									"aria-hidden": "true",
+									children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-close" })
+								})
+							})]
+						}),
+						/* @__PURE__ */ (0, T.jsx)("p", {
+							id: "cosmito-speech-text",
+							className: "cosmito-speech-text"
+						}),
+						/* @__PURE__ */ (0, T.jsx)("div", {
+							id: "cosmito-speech-actions",
+							className: "cosmito-speech-actions hidden",
+							children: /* @__PURE__ */ (0, T.jsx)("button", {
+								type: "button",
+								id: "cosmito-speech-cta",
+								className: "btn btn-primary btn-sm cosmito-speech-cta"
+							})
+						})
+					]
+				}),
+				"\n",
 				"\n",
 				/* @__PURE__ */ (0, T.jsxs)("button", {
 					type: "button",
@@ -20951,14 +20990,17 @@ function wc() {
 										/* @__PURE__ */ (0, T.jsxs)("g", {
 											className: "mascot-rig",
 											children: [
-												/* @__PURE__ */ (0, T.jsx)("path", {
-													className: "mascot-arm-left",
-													d: "M18 46.5c-4.5 1-7.2 4.4-6.2 7.4.8 2.4 3.5 3.1 6.1 1.6 1.5-.9 2.4-2.5 2.7-4.5",
-													fill: "#4C7CF3",
-													stroke: "#0F172A",
-													strokeWidth: "2.4",
-													strokeLinecap: "round",
-													strokeLinejoin: "round"
+												/* @__PURE__ */ (0, T.jsx)("g", {
+													className: "mascot-arm-left-wrap",
+													children: /* @__PURE__ */ (0, T.jsx)("path", {
+														className: "mascot-arm-left",
+														d: "M18 46.5c-4.5 1-7.2 4.4-6.2 7.4.8 2.4 3.5 3.1 6.1 1.6 1.5-.9 2.4-2.5 2.7-4.5",
+														fill: "#4C7CF3",
+														stroke: "#0F172A",
+														strokeWidth: "2.4",
+														strokeLinecap: "round",
+														strokeLinejoin: "round"
+													})
 												}),
 												/* @__PURE__ */ (0, T.jsx)("g", {
 													className: "mascot-arm-right",
