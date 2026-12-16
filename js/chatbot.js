@@ -212,7 +212,7 @@ window.Chatbot = (() => {
         let sleepTimer = 0;
         let lastActivityCheck = 0;
         let hoverStamps = [];
-        const ACTION_CLASSES = ['is-jumping', 'is-waving', 'is-winking', 'is-celebrating', 'is-tickled', 'is-stretching', 'is-exercising', 'is-burpees'];
+        const ACTION_CLASSES = ['is-jumping', 'is-waving', 'is-winking', 'is-celebrating', 'is-tickled', 'is-stretching', 'is-exercising', 'is-burpees', 'is-pushups', 'is-skipping'];
 
         triggerCosmitoAction = (action, durationMs) => {
             if (!container || dragging) return;
@@ -281,7 +281,7 @@ window.Chatbot = (() => {
             updatePanelPlacement();
             speechBox.classList.remove('hidden');
             if (action) {
-                const durMap = { jumping: 780, winking: 1050, waving: 1300, stretching: 1900, exercising: 2100, burpees: 2850, celebrating: 1200 };
+                const durMap = { jumping: 780, winking: 1050, waving: 1300, stretching: 1900, exercising: 2100, burpees: 2850, pushups: 2400, skipping: 2200, celebrating: 1200 };
                 triggerCosmitoAction(action, durMap[action] || 1100);
             }
             scheduleSpeechHide(duration);
@@ -520,11 +520,14 @@ window.Chatbot = (() => {
 
         let sequenceTimers = [];
         let sequenceActive = false;
+        let isWorkingOut = false;
 
         clearSequence = function () {
             sequenceTimers.forEach(id => window.clearTimeout(id));
             sequenceTimers = [];
             sequenceActive = false;
+            isWorkingOut = false;
+            container.classList.remove('is-burpees', 'is-exercising', 'is-pushups', 'is-skipping', 'is-stretching');
         };
 
         function queueStep(delayMs, fn) {
@@ -610,36 +613,29 @@ window.Chatbot = (() => {
             });
         }
 
+        // Continuous 5-exercise workout circuit & indefinite nap until user moves/types
+        const WORKOUT_STEPS = [
+            { action: 'burpees', dur: 2850, text: '¡1, 2, 3... burpees cósmicos!' },
+            { action: 'exercising', dur: 2100, text: '¡Sentadillas rápidas! 1, 2, 3...' },
+            { action: 'pushups', dur: 2400, text: '¡Planchitas para agarrar fuerza!' },
+            { action: 'skipping', dur: 2200, text: '¡Saltando la soga! 1, 2, 3, 4...' },
+            { action: 'stretching', dur: 1900, text: '¡Estirando brazos y espalda!' },
+        ];
+        let workoutStepIndex = 0;
+
+        function runNextExercise() {
+            if (!isWorkingOut || dragging || (windowChat && !windowChat.classList.contains('hidden'))) return;
+            const step = WORKOUT_STEPS[workoutStepIndex % WORKOUT_STEPS.length];
+            workoutStepIndex += 1;
+            speak(step.text, { duration: step.dur + 400, action: step.action });
+            queueStep(step.dur + 900, runNextExercise);
+        }
+
         function workoutRoutine() {
             clearSequence();
             sequenceActive = true;
-            const useBurpees = !workoutToggle;
-            workoutToggle = !workoutToggle;
-            if (useBurpees) {
-                speak('¡1, 2, 3... burpees cósmicos!', { duration: 2800, action: 'burpees' });
-                queueStep(3000, () => {
-                    speak('¡A estirar los brazos bien arriba!', { duration: 2400, action: 'stretching' });
-                });
-                queueStep(5050, () => {
-                    speak('¡Listo! ¿Qué planificamos ahora?', { duration: 3500, action: 'waving' });
-                });
-                queueStep(6500, () => {
-                    sequenceActive = false;
-                    resetActivity(true);
-                });
-            } else {
-                speak('¡1, 2, 3... sentadillas rápidas para recargar energía!', { duration: 2400, action: 'exercising' });
-                queueStep(2250, () => {
-                    speak('¡A estirar los brazos bien arriba!', { duration: 2400, action: 'stretching' });
-                });
-                queueStep(4300, () => {
-                    speak('¡Listo! ¿Qué planificamos ahora?', { duration: 3500, action: 'waving' });
-                });
-                queueStep(5750, () => {
-                    sequenceActive = false;
-                    resetActivity(true);
-                });
-            }
+            isWorkingOut = true;
+            runNextExercise();
         }
 
         function napRoutine() {
@@ -650,12 +646,6 @@ window.Chatbot = (() => {
             speak('Zzz... descansando un ratito.', { duration: 3200 });
             target = { lookX: 0, lookY: 0, headTilt: 0, headX: 0, headY: 0 };
             scheduleTick();
-            queueStep(13000, () => {
-                if (container.classList.contains('is-sleepy')) {
-                    wakeUpRoutine();
-                    resetActivity(true);
-                }
-            });
         }
 
         function resetActivity(immediate = false) {
@@ -664,6 +654,9 @@ window.Chatbot = (() => {
             lastActivityCheck = now;
             if (container.classList.contains('is-sleepy')) {
                 wakeUpRoutine();
+            } else if (isWorkingOut) {
+                clearSequence();
+                speak('¡Listo! Ya entré en calor, ¿en qué te ayudo?', { duration: 3600, action: 'waving' });
             }
             window.clearTimeout(sleepTimer);
             sleepTimer = window.setTimeout(() => {
@@ -742,6 +735,17 @@ window.Chatbot = (() => {
             if (!rafId) rafId = window.requestAnimationFrame(tick);
         }
 
+        // Return gaze to straight ahead after 2.5s of stillness
+        let gazeResetTimer = 0;
+        function scheduleGazeReset() {
+            window.clearTimeout(gazeResetTimer);
+            gazeResetTimer = window.setTimeout(() => {
+                if (isHovering || container.classList.contains('is-sleepy')) return;
+                target = { lookX: 0, lookY: 0, headTilt: 0, headX: 0, headY: 0 };
+                scheduleTick();
+            }, 2500);
+        }
+
         // Watch text being typed in #chatbot-input like the Codex mascot
         if (inputField) {
             const lookAtTyping = () => {
@@ -757,6 +761,7 @@ window.Chatbot = (() => {
                     headY: 2.6,
                 };
                 scheduleTick();
+                scheduleGazeReset();
             };
             inputField.addEventListener('input', lookAtTyping);
             inputField.addEventListener('focus', lookAtTyping);
@@ -787,6 +792,7 @@ window.Chatbot = (() => {
                 headY: isHovering ? 0 : (ny > 0 ? ny * 2.8 : ny * 1.4),
             };
             scheduleTick();
+            scheduleGazeReset();
         }, { passive: true });
 
         document.documentElement.addEventListener('pointerleave', () => {

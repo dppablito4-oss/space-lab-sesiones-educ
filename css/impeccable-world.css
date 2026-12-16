@@ -761,7 +761,9 @@ body[data-react-preview="wizard"] #chatbot-container {
 #chatbot-container.is-celebrating #chatbot-bubble .mascot-eyes-happy,
 #chatbot-container.is-stretching #chatbot-bubble .mascot-eyes-happy,
 #chatbot-container.is-exercising #chatbot-bubble .mascot-eyes-happy,
-#chatbot-container.is-burpees #chatbot-bubble .mascot-eyes-happy {
+#chatbot-container.is-burpees #chatbot-bubble .mascot-eyes-happy,
+#chatbot-container.is-pushups #chatbot-bubble .mascot-eyes-happy,
+#chatbot-container.is-skipping #chatbot-bubble .mascot-eyes-happy {
     opacity: 1;
 }
 #chatbot-container.is-stretching .mascot-eyes-idle,
@@ -769,7 +771,11 @@ body[data-react-preview="wizard"] #chatbot-container {
 #chatbot-container.is-exercising .mascot-eyes-idle,
 #chatbot-container.is-exercising .mascot-eyes-wink,
 #chatbot-container.is-burpees .mascot-eyes-idle,
-#chatbot-container.is-burpees .mascot-eyes-wink {
+#chatbot-container.is-burpees .mascot-eyes-wink,
+#chatbot-container.is-pushups .mascot-eyes-idle,
+#chatbot-container.is-pushups .mascot-eyes-wink,
+#chatbot-container.is-skipping .mascot-eyes-idle,
+#chatbot-container.is-skipping .mascot-eyes-wink {
     opacity: 0;
 }
 
@@ -811,17 +817,25 @@ body[data-react-preview="wizard"] #chatbot-container {
 #chatbot-container.is-exercising .mascot-chest-prompt,
 #chatbot-container.is-exercising .mascot-chest-heart,
 #chatbot-container.is-burpees .mascot-chest-prompt,
-#chatbot-container.is-burpees .mascot-chest-heart { opacity: 0; }
+#chatbot-container.is-burpees .mascot-chest-heart,
+#chatbot-container.is-pushups .mascot-chest-prompt,
+#chatbot-container.is-pushups .mascot-chest-heart,
+#chatbot-container.is-skipping .mascot-chest-prompt,
+#chatbot-container.is-skipping .mascot-chest-heart { opacity: 0; }
 #chatbot-container.is-thinking .mascot-chest-spark,
 #chatbot-container.is-celebrating .mascot-chest-spark,
 #chatbot-container.is-exercising .mascot-chest-spark,
-#chatbot-container.is-burpees .mascot-chest-spark { opacity: 1; }
+#chatbot-container.is-burpees .mascot-chest-spark,
+#chatbot-container.is-pushups .mascot-chest-spark,
+#chatbot-container.is-skipping .mascot-chest-spark { opacity: 1; }
 
 /* Sparkles visibility */
 #chatbot-container.is-winking .mascot-fx-sparkles,
 #chatbot-container.is-celebrating .mascot-fx-sparkles,
 #chatbot-container.is-thinking .mascot-fx-sparkles,
-#chatbot-container.is-burpees .mascot-fx-sparkles {
+#chatbot-container.is-burpees .mascot-fx-sparkles,
+#chatbot-container.is-pushups .mascot-fx-sparkles,
+#chatbot-container.is-skipping .mascot-fx-sparkles {
     opacity: 1;
 }
 
@@ -1012,14 +1026,72 @@ body[data-react-preview="wizard"] #chatbot-container {
     #chatbot-container.is-jumping .mascot-leg-left,
     #chatbot-container.is-dragging .mascot-leg-left,
     #chatbot-container.is-exercising .mascot-leg-left,
-    #chatbot-container.is-burpees .mascot-leg-left {
+    #chatbot-container.is-burpees .mascot-leg-left,
+    #chatbot-container.is-skipping .mascot-leg-left {
         animation: mascot-kick-left 280ms ease-in-out infinite alternate;
     }
     #chatbot-container.is-jumping .mascot-leg-right,
     #chatbot-container.is-dragging .mascot-leg-right,
     #chatbot-container.is-exercising .mascot-leg-right,
-    #chatbot-container.is-burpees .mascot-leg-right {
+    #chatbot-container.is-burpees .mascot-leg-right,
+    #chatbot-container.is-skipping .mascot-leg-right {
         animation: mascot-kick-right 280ms ease-in-out infinite alternate;
+    }
+    #chatbot-container.is-pushups .mascot-action {
+        animation: mascot-pushup 600ms ease-in-out 4;
+    }
+    #chatbot-container.is-pushups .mascot-arm-left-wrap {
+        animation: mascot-pushup-arm-left 600ms ease-in-out 4;
+    }
+    #chatbot-container.is-pushups .mascot-arm-right {
+        animation: mascot-pushup-arm-right 600ms ease-in-out 4;
+    }
+    #chatbot-container.is-pushups .mascot-shadow {
+        animation: mascot-shadow-pushup 600ms ease-in-out 4;
+    }
+    #chatbot-container.is-skipping .mascot-action {
+        animation: mascot-skip 360ms ease-in-out 6;
+    }
+    #chatbot-container.is-skipping .mascot-arm-left-wrap {
+        animation: mascot-skip-arm-left 360ms ease-in-out 6;
+    }
+    #chatbot-container.is-skipping .mascot-arm-right {
+        animation: mascot-skip-arm-right 360ms ease-in-out 6;
+    }
+    #chatbot-container.is-skipping .mascot-shadow {
+        animation: mascot-shadow-skip 360ms ease-in-out 6;
+    }
+    @keyframes mascot-pushup {
+        0%, 100% { transform: translateY(5px) scale(1.04, 0.94); }
+        50%      { transform: translateY(13px) scale(1.14, 0.84); }
+    }
+    @keyframes mascot-pushup-arm-left {
+        0%, 100% { transform: rotate(-10deg); }
+        50%      { transform: rotate(-34deg); }
+    }
+    @keyframes mascot-pushup-arm-right {
+        0%, 100% { transform: rotate(10deg); }
+        50%      { transform: rotate(34deg); }
+    }
+    @keyframes mascot-shadow-pushup {
+        0%, 100% { transform: scaleX(1.08); opacity: 0.34; }
+        50%      { transform: scaleX(1.3); opacity: 0.44; }
+    }
+    @keyframes mascot-skip {
+        0%, 100% { transform: translateY(0) scale(1.04, 0.96); }
+        50%      { transform: translateY(-11px) scale(0.95, 1.06); }
+    }
+    @keyframes mascot-skip-arm-left {
+        0%, 100% { transform: rotate(18deg); }
+        50%      { transform: rotate(-16deg); }
+    }
+    @keyframes mascot-skip-arm-right {
+        0%, 100% { transform: rotate(-18deg); }
+        50%      { transform: rotate(16deg); }
+    }
+    @keyframes mascot-shadow-skip {
+        0%, 100% { transform: scaleX(1.06); opacity: 0.32; }
+        50%      { transform: scaleX(0.66); opacity: 0.14; }
     }
     #chatbot-container.is-burpees .mascot-action {
         animation: mascot-burpee 940ms ease-in-out 3;
