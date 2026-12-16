@@ -2054,14 +2054,14 @@ body {
 }
 
 .source-file-dropzone:hover, .source-file-dropzone.dragover {
-    border-color: var(--color-primary, #0F5C4A);
+    border-color: var(--color-primary, #1B3168);
     background: rgba(0, 212, 255, 0.05);
     box-shadow: 0 0 12px rgba(0, 212, 255, 0.15);
 }
 
 .source-file-dropzone .icon {
     font-size: 1.6rem;
-    color: var(--color-primary, #0F5C4A);
+    color: var(--color-primary, #1B3168);
     opacity: 0.8;
 }
 
@@ -2666,7 +2666,7 @@ body {
     cursor: not-allowed;
 }
 .pb-btn-generate {
-    background: var(--color-primary, #0F5C4A);
+    background: var(--color-primary, #1B3168);
     color: #fff;
     border: none;
     box-shadow: 0 4px 14px rgba(124,58,237,0.35);
@@ -2812,7 +2812,7 @@ body {
     width: 30px;
     height: 30px;
     border-radius: 50%;
-    background: var(--color-primary, #0F5C4A);
+    background: var(--color-primary, #1B3168);
     color: #fff;
     font-weight: 800;
     font-size: 0.85rem;

@@ -149,16 +149,16 @@
     opacity: 0.35;
     transform: translateY(4px);
 }
-.landing-document header { border-bottom: 2px solid #0F5C4A; padding-bottom: 14px; }
-.landing-document header p { color: #40574c; font-size: .86rem; font-weight: 650; margin-bottom: 6px; }
-.landing-document h2 { font-size: clamp(1.3rem, 2vw, 1.85rem); line-height: 1.14; color: #181A17; }
-.landing-document h3 { font-size: .95rem; margin-block: 14px 4px; color: #181A17; }
+.landing-document header { border-bottom: 2px solid #1B3168; padding-bottom: 14px; }
+.landing-document header p { color: #3E4B63; font-size: .86rem; font-weight: 650; margin-bottom: 6px; }
+.landing-document h2 { font-size: clamp(1.3rem, 2vw, 1.85rem); line-height: 1.14; color: #0F172A; }
+.landing-document h3 { font-size: .95rem; margin-block: 14px 4px; color: #0F172A; }
 .landing-document p, .landing-document dd { font-size: .93rem; line-height: 1.38; }
-.landing-document dt { font-weight: 700; color: #181A17; }
+.landing-document dt { font-weight: 700; color: #0F172A; }
 .landing-document-meta { display: grid; grid-template-columns: 1fr 1.5fr; gap: 12px; margin-top: 12px; }
-.landing-document-meta dt { font-size: .8rem; color: #40574c; }
-.landing-document-sequence { border-top: 1px solid #C9D5CC; }
-.landing-document-sequence > div { display: grid; grid-template-columns: 82px 1fr; gap: 6px; padding-block: 7px; border-bottom: 1px solid #C9D5CC; }
+.landing-document-meta dt { font-size: .8rem; color: #3E4B63; }
+.landing-document-sequence { border-top: 1px solid #CFD6E6; }
+.landing-document-sequence > div { display: grid; grid-template-columns: 82px 1fr; gap: 6px; padding-block: 7px; border-bottom: 1px solid #CFD6E6; }
 .landing-document-instrument {
     margin-top: 14px;
     display: inline-flex;
@@ -166,8 +166,8 @@
     gap: 7px;
     padding: 6px 10px;
     border-radius: 6px;
-    background: #E3F1EC;
-    color: #0B4638;
+    background: #E7EDF9;
+    color: #132145;
     font-size: .85rem;
 }
 .landing-desk-footer {
@@ -498,4 +498,77 @@
     .landing-brand { font-size: 1.12rem; gap: 7px; }
     .landing-brand small { font-size: .73rem; }
     .landing-nav-actions .theme-toggle { width: 38px; }
+}
+
+/* Índigo Académico — Landing architectural grid, proof cards & dark contrast band */
+.landing-view .landing-intro {
+    background-image:
+        linear-gradient(to right, var(--sl-grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--sl-grid-line) 1px, transparent 1px);
+    background-size: 36px 36px;
+}
+
+.landing-view .landing-proof-strip > div {
+    background: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    box-shadow: var(--shadow-xs);
+}
+
+.landing-view .landing-proof-strip dt {
+    color: var(--color-primary);
+}
+
+.landing-view .landing-document-desk {
+    background: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    box-shadow: var(--shadow-lg);
+}
+
+.landing-view #motor-local.landing-band {
+    background: var(--sl-band-dark);
+    color: var(--sl-band-dark-fg);
+    border-block: 1px solid var(--sl-band-dark-border);
+}
+
+.landing-view #motor-local h2,
+.landing-view #motor-local h3,
+.landing-view #motor-local strong {
+    color: var(--sl-band-dark-fg);
+}
+
+.landing-view #motor-local p {
+    color: var(--sl-band-dark-muted);
+}
+
+.landing-view #motor-local .landing-text-link {
+    color: #93B4FF;
+}
+
+.landing-view #motor-local .landing-text-link:hover {
+    color: #BFD3FF;
+}
+
+.landing-view #motor-local .landing-engine-card {
+    background: var(--sl-band-dark-card);
+    border-color: var(--sl-band-dark-border);
+}
+
+.landing-view #motor-local .landing-engine-card-title {
+    color: var(--sl-band-dark-fg);
+    border-bottom-color: var(--sl-band-dark-border);
+}
+
+.landing-view #motor-local .landing-engine-card-title svg {
+    color: #8BAEFF;
+}
+
+.landing-view #motor-local .landing-engine-specs li {
+    color: var(--sl-band-dark-fg);
+}
+
+.landing-view #motor-local .landing-engine-specs svg {
+    color: #34D399;
 }

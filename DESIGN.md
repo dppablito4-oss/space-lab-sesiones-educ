@@ -24,7 +24,7 @@ Docentes peruanos (Inicial, Primaria y Secundaria) preparando sesiones de aprend
 | `--color-choice-selected` | `#1B3168` | `#6C95FF` | Opción, paso o sección activa |
 | `--color-action-secondary` | `#FFFFFF` | `#141419` | Botones de apoyo |
 | `--color-alternate` | `#9A5B13` | `#F0B354` | Ámbar dorado editorial para rutas alternativas y créditos |
-| `--color-accent-warm` | `#B87119` | `#F0B354` | Advertencias y acentos cálidos |
+| `--color-accent-warm` | `#834906` | `#F0B354` | Advertencias y acentos cálidos |
 | `--color-success` | `#0F6A4A` | `#34D399` | Confirmaciones y estado conectado |
 | `--color-destructive` | `#B42318` | `#F87171` | Errores y acciones destructivas |
 

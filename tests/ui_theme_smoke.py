@@ -195,7 +195,7 @@ def run() -> None:
             page.locator('[data-curriculum-capacity="1:0"]').check()
             page.wait_for_function('''() => window.getCurrentSession().proposito.capacidades.some(
                 value => value.startsWith('Traduce datos y condiciones'))''')
-            for theme, expected in [('light','rgb(247, 245, 240)'),('dark','rgb(16, 17, 20)')]:
+            for theme, expected in [('light','rgb(247, 248, 252)'),('dark','rgb(0, 0, 0)')]:
                 page.evaluate('theme => window.SpaceLabTheme.setPreference(theme)', theme)
                 page.wait_for_function('expected => getComputedStyle(document.body).backgroundColor === expected', arg=expected)
                 assert page.locator('#sidebar').bounding_box()['width'] > 1000

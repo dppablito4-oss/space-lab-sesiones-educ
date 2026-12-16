@@ -25,10 +25,10 @@ html[data-theme="light"] {
 
   --color-foreground: #0F172A;
   --color-muted-foreground: #3E4B63;
-  --color-subtle-foreground: #64748B;
+  --color-subtle-foreground: #52607A;
 
   --color-border: #CFD6E6;
-  --color-border-control: #8A96B0;
+  --color-border-control: #6E7B94;
   --color-border-focus: #1B3168;
 
   --color-primary: #1B3168;
@@ -44,7 +44,7 @@ html[data-theme="light"] {
   --color-alternate-hover: #7D480C;
   --color-alternate-foreground: #FFFFFF;
 
-  --color-accent-warm: #B87119;
+  --color-accent-warm: #834906;
   --color-accent-warm-bg: #FDF4E6;
   --color-accent-warm-border: #E8C58E;
 
@@ -156,10 +156,10 @@ html[data-theme="dark"] {
 
   --color-foreground: #F8FAFC;
   --color-muted-foreground: #A1A1AA;
-  --color-subtle-foreground: #71717A;
+  --color-subtle-foreground: #8E95A5;
 
   --color-border: rgba(255, 255, 255, 0.14);
-  --color-border-control: rgba(255, 255, 255, 0.22);
+  --color-border-control: #717888;
   --color-border-focus: #6C95FF;
 
   --color-primary: #6C95FF;
@@ -176,7 +176,7 @@ html[data-theme="dark"] {
   --color-alternate-foreground: #120B02;
 
   --color-accent-warm: #F0B354;
-  --color-accent-warm-bg: rgba(240, 179, 84, 0.14);
+  --color-accent-warm-bg: #1D1508;
   --color-accent-warm-border: rgba(240, 179, 84, 0.34);
 
   --color-success: #34D399;

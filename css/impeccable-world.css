@@ -7,27 +7,43 @@
 
 /* Browser surfaces from the palette */
 html {
-    scrollbar-color: var(--color-border-hover, #ABA497) var(--color-background, #F7F5F0);
+    scrollbar-color: var(--color-border-hover, #6E7B94) var(--color-background, #F7F8FC);
     scrollbar-width: thin;
 }
 
 body {
     font-family: var(--sl-font-body) !important;
-    background-color: var(--color-background, #F7F5F0);
-    color: var(--color-foreground, #181A17);
+    background-color: var(--color-background, #F7F8FC);
+    color: var(--color-foreground, #0F172A);
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
-    caret-color: var(--color-primary, #0F5C4A);
+    caret-color: var(--color-primary, #1B3168);
 }
 
 ::selection {
-    background: var(--color-primary-dim, #E4F2EE);
-    color: var(--color-foreground, #181A17);
+    background: var(--color-primary-dim, #E7EDF9);
+    color: var(--color-foreground, #0F172A);
 }
 
 :focus-visible {
-    outline: 2px solid var(--color-border-focus, #0F5C4A) !important;
+    outline: 2px solid var(--color-border-focus, #1B3168) !important;
     outline-offset: 2px !important;
+}
+
+#react-step-heading:focus,
+#planning-title:focus {
+    outline: 0 !important;
+}
+
+select.form-select {
+    padding-right: 34px !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%233E4B63' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 10px center !important;
+    background-size: 16px 16px !important;
+}
+html[data-theme="dark"] select.form-select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23A1A1AA' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important;
 }
 
 /* Editorial typography hierarchy (skip printable A4 session sheet) */
@@ -59,7 +75,7 @@ table, .stat-value, .credit-count, #header-user-credits, .ai-credit-indicator, .
     -webkit-background-clip: initial !important;
     background-clip: initial !important;
     -webkit-text-fill-color: currentColor !important;
-    color: var(--color-primary, #0F5C4A);
+    color: var(--color-primary, #1B3168);
 }
 
 /* Crisp mineral surfaces instead of decorative glass blur */
@@ -72,7 +88,7 @@ table, .stat-value, .credit-count, #header-user-credits, .ai-credit-indicator, .
 .ai-model-card {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
-    border-color: var(--color-border, #DDD8CE);
+    border-color: var(--color-border, #CFD6E6);
 }
 
 /* Tactile primary actions with exponential ease-out */
@@ -80,10 +96,10 @@ table, .stat-value, .credit-count, #header-user-credits, .ai-credit-indicator, .
 #btn-generate,
 .btn-download,
 button[type="submit"].primary {
-    background: var(--color-primary, #0F5C4A) !important;
+    background: var(--color-primary, #1B3168) !important;
     color: var(--color-primary-foreground, #FFFFFF) !important;
     border: 1px solid transparent !important;
-    box-shadow: var(--shadow-xs, 0 1px 2px rgba(24, 26, 23, 0.08)) !important;
+    box-shadow: var(--shadow-xs, 0 1px 2px rgba(15, 23, 42, 0.06)) !important;
     transition: background-color 180ms var(--sl-ease), transform 180ms var(--sl-ease), box-shadow 180ms var(--sl-ease);
 }
 
@@ -91,9 +107,9 @@ button[type="submit"].primary {
 #btn-generate:hover,
 .btn-download:hover,
 button[type="submit"].primary:hover {
-    background: var(--color-primary-hover, #0B4638) !important;
+    background: var(--color-primary-hover, #132145) !important;
     transform: translateY(-1px);
-    box-shadow: var(--shadow-sm, 0 4px 12px rgba(24, 26, 23, 0.12)) !important;
+    box-shadow: var(--shadow-sm, 0 4px 12px -2px rgba(15, 23, 42, 0.08)) !important;
 }
 
 .btn-primary:active,
@@ -1489,4 +1505,54 @@ body:is([data-react-preview="wizard"], [data-react-preview="planning"]) #chatbot
     #chatbot-container.no-print {
         display: none !important;
     }
+}
+
+/* 6. Modo oscuro en Negro Puro (#000000) — compartido por las 4 superficies */
+html[data-theme="dark"] body,
+html[data-theme="dark"] .landing-view,
+html[data-theme="dark"] #home-view {
+    background-color: var(--color-background);
+}
+
+html[data-theme="dark"] .landing-navbar,
+html[data-theme="dark"] .home-header,
+html[data-theme="dark"] .app-header {
+    background-color: var(--color-card);
+    border-bottom: 1px solid var(--color-border);
+}
+
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .workspace-card,
+html[data-theme="dark"] .panel-card,
+html[data-theme="dark"] .ai-model-card,
+html[data-theme="dark"] .home-session-card,
+html[data-theme="dark"] .home-plan-card,
+html[data-theme="dark"] dialog {
+    background-color: var(--color-card);
+    border-color: var(--color-border);
+}
+
+html[data-theme="dark"] input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="range"]):not([type="file"]),
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea {
+    background-color: var(--color-card-surface);
+    border-color: var(--color-border-control);
+    color: var(--color-foreground);
+}
+
+html[data-theme="dark"] input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="range"]):not([type="file"]):focus,
+html[data-theme="dark"] select:focus,
+html[data-theme="dark"] textarea:focus {
+    border-color: var(--color-border-focus);
+}
+
+html[data-theme="dark"] .btn-secondary {
+    background: var(--color-action-secondary) !important;
+    border-color: var(--color-border-control) !important;
+    color: var(--color-foreground) !important;
+}
+
+html[data-theme="dark"] .btn-secondary:not(:disabled):hover {
+    background: var(--color-action-secondary-hover) !important;
+    border-color: var(--color-border-control) !important;
 }
