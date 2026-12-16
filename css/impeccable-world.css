@@ -512,3 +512,235 @@ body[data-react-preview="wizard"] #chatbot-container {
         text-overflow: ellipsis;
     }
 }
+
+
+/* 5. Mascota flotante estilo Codex y panel de chat Space Assistant */
+#chatbot-bubble.chatbot-mascot-btn {
+    position: relative;
+    width: 68px;
+    height: 76px;
+    padding: 0;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    overflow: visible;
+}
+#chatbot-bubble.chatbot-mascot-btn:hover {
+    background: transparent !important;
+    box-shadow: none !important;
+    transform: translateY(-2px);
+}
+#chatbot-bubble.chatbot-mascot-btn:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 4px;
+}
+.chatbot-mascot-svg {
+    display: block;
+    width: 64px;
+    height: 74px;
+    overflow: visible;
+    filter: drop-shadow(0 6px 12px rgb(15 23 42 / 24%));
+}
+.mascot-eyes-happy {
+    opacity: 0;
+}
+.mascot-shadow {
+    transform-box: fill-box;
+    transform-origin: center;
+    opacity: 0.3;
+}
+.mascot-eyes-idle {
+    transform-box: fill-box;
+    transform-origin: center;
+}
+.mascot-arm-right {
+    transform-origin: 46px 47px;
+}
+#chatbot-bubble.chatbot-mascot-btn:hover .mascot-eyes-idle,
+#chatbot-container.is-open #chatbot-bubble .mascot-eyes-idle {
+    opacity: 0;
+}
+#chatbot-bubble.chatbot-mascot-btn:hover .mascot-eyes-happy,
+#chatbot-container.is-open #chatbot-bubble .mascot-eyes-happy {
+    opacity: 1;
+}
+.chatbot-mascot-hint {
+    position: absolute;
+    right: calc(100% + 8px);
+    top: 50%;
+    transform: translate(6px, -50%);
+    padding: 6px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--color-border);
+    background: var(--color-card);
+    color: var(--color-foreground);
+    box-shadow: var(--shadow-sm);
+    font: 650 0.78rem/1 var(--sl-font-body);
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+}
+#chatbot-bubble.chatbot-mascot-btn:hover .chatbot-mascot-hint,
+#chatbot-bubble.chatbot-mascot-btn:focus-visible .chatbot-mascot-hint {
+    opacity: 1;
+    transform: translate(0, -50%);
+}
+#chatbot-container.is-open .chatbot-mascot-hint {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Panel de chat Space Assistant */
+#chatbot-window.chatbot-window {
+    bottom: 84px;
+    width: min(380px, calc(100vw - 24px));
+    max-height: min(520px, calc(100dvh - 120px));
+    border-radius: 16px;
+    background: var(--color-card);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-lg);
+}
+#chatbot-window .chatbot-header {
+    padding: 12px 14px;
+    background: var(--color-card);
+    border-bottom: 1px solid var(--color-border);
+}
+.chatbot-header-avatar {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: var(--color-card-surface);
+    border: 1px solid var(--color-border);
+    flex-shrink: 0;
+}
+.chatbot-header-avatar .chatbot-dot {
+    position: absolute;
+    right: -2px;
+    bottom: -2px;
+    width: 10px;
+    height: 10px;
+    border: 2px solid var(--color-card);
+    box-shadow: none;
+}
+#chatbot-window .chatbot-title {
+    color: var(--color-foreground);
+    font: 720 0.94rem/1.15 var(--sl-font-display);
+}
+#chatbot-window .chatbot-subtitle {
+    color: var(--color-muted-foreground);
+    font-size: 0.76rem;
+}
+#chatbot-window .chatbot-messages {
+    background: var(--color-background);
+    padding: 14px;
+    gap: 10px;
+}
+#chatbot-window .chat-message.bot .message-bubble {
+    background: var(--color-card);
+    color: var(--color-foreground);
+    border: 1px solid var(--color-border);
+    font-size: 0.88rem;
+    line-height: 1.45;
+}
+#chatbot-window .chat-message.user .message-bubble {
+    background: var(--color-primary);
+    color: var(--color-primary-foreground);
+    border: 0;
+    font-size: 0.88rem;
+    line-height: 1.45;
+}
+#chatbot-window .chatbot-input-container {
+    background: var(--color-card);
+    border-top: 1px solid var(--color-border);
+    padding: 10px 12px;
+    gap: 8px;
+}
+#chatbot-window .chatbot-input-container input {
+    background: var(--color-background);
+    color: var(--color-foreground);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    font-size: 0.88rem;
+    min-height: 40px;
+}
+#chatbot-window .chatbot-input-container input:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 22%, transparent);
+}
+#chatbot-window #btn-send-chat {
+    background: var(--color-primary);
+    color: var(--color-primary-foreground);
+    border: 0;
+    border-radius: 10px;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .mascot-body {
+        animation: mascot-float 2.8s ease-in-out infinite;
+    }
+    .mascot-shadow {
+        animation: mascot-shadow-pulse 2.8s ease-in-out infinite;
+    }
+    .mascot-eyes-idle {
+        animation: mascot-blink 4.6s infinite;
+    }
+    .mascot-eyes-idle,
+    .mascot-eyes-happy,
+    .chatbot-mascot-hint {
+        transition: opacity 180ms var(--sl-ease), transform 180ms var(--sl-ease);
+    }
+    #chatbot-bubble.chatbot-mascot-btn:hover .mascot-arm-right {
+        animation: mascot-wave 520ms ease-in-out infinite alternate;
+    }
+    #chatbot-window.chatbot-window:not(.hidden) {
+        animation: chatbot-panel-enter 220ms var(--sl-ease) both;
+    }
+    @keyframes mascot-float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-6px); }
+    }
+    @keyframes mascot-shadow-pulse {
+        0%, 100% { transform: scaleX(1); opacity: 0.32; }
+        50% { transform: scaleX(0.8); opacity: 0.18; }
+    }
+    @keyframes mascot-blink {
+        0%, 92%, 100% { transform: scaleY(1); }
+        96% { transform: scaleY(0.12); }
+    }
+    @keyframes mascot-wave {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(-20deg); }
+    }
+    @keyframes chatbot-panel-enter {
+        from { opacity: 0; transform: translateY(10px) scale(0.97); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+}
+@media (max-width: 480px) {
+    .chatbot-mascot-hint {
+        display: none;
+    }
+    #chatbot-bubble.chatbot-mascot-btn {
+        width: 58px;
+        height: 66px;
+    }
+    .chatbot-mascot-svg {
+        width: 56px;
+        height: 64px;
+    }
+    #chatbot-window.chatbot-window {
+        bottom: 74px;
+    }
+}

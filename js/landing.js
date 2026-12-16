@@ -35,6 +35,114 @@ window.LandingRouter = (() => {
         await checkRoute();
     }
 
+    const LANDING_SAMPLES = {
+        secundaria: {
+            meta: 'Ciencia y Tecnología · 2.º de Secundaria',
+            title: 'Diseñamos un huerto para nuestra escuela',
+            duration: '90 min',
+            evidence: 'Boceto del huerto',
+            purpose: 'Proponer una solución para cultivar plantas en un espacio de la escuela.',
+            inicio: 'Observamos los espacios disponibles.',
+            desarrollo: 'Comparamos alternativas y dibujamos el huerto.',
+            cierre: 'Explicamos qué necesita el diseño para funcionar.',
+            instrument: 'Rúbrica y lista de cotejo',
+        },
+        primaria: {
+            meta: 'Matemática · 4.º de Primaria',
+            title: 'Resolvemos problemas repartiendo en partes iguales',
+            duration: '90 min',
+            evidence: 'Ficha de problemas resueltos',
+            purpose: 'Aplicar estrategias de división para repartir materiales de aula de forma equitativa.',
+            inicio: 'Planteamos el reto de organizar los kits de lectura.',
+            desarrollo: 'Modelamos repartos con material concreto y simbólico.',
+            cierre: 'Socializamos estrategias y verificamos resultados.',
+            instrument: 'Lista de cotejo',
+        },
+        inicial: {
+            meta: 'Comunicación · 5 años',
+            title: 'Escuchamos y representamos un cuento de la comunidad',
+            duration: '45 min',
+            evidence: 'Dibujo y relato oral',
+            purpose: 'Expresar ideas y emociones al escuchar y recrear un relato de su entorno.',
+            inicio: 'Exploramos las imágenes de la portada en asamblea.',
+            desarrollo: 'Escuchamos el cuento y dibujamos nuestra escena favorita.',
+            cierre: 'Compartimos lo dibujado con el grupo.',
+            instrument: 'Registro anecdótico',
+        },
+    };
+
+    function initLandingSamples() {
+        const tabs = [...landingView.querySelectorAll('[data-landing-sample]')];
+        const sheet = document.getElementById('landing-sample-sheet');
+        if (!tabs.length || !sheet) return;
+        let swapTimer = null;
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const key = tab.dataset.landingSample;
+                const sample = LANDING_SAMPLES[key];
+                if (!sample || tab.classList.contains('is-active')) return;
+
+                tabs.forEach(btn => {
+                    const active = btn === tab;
+                    btn.classList.toggle('is-active', active);
+                    btn.setAttribute('aria-selected', String(active));
+                });
+
+                const applyFields = () => {
+                    Object.entries(sample).forEach(([field, value]) => {
+                        const target = sheet.querySelector(`[data-sample-field="${field}"]`);
+                        if (target) target.textContent = value;
+                    });
+                };
+
+                const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                if (reducedMotion) {
+                    applyFields();
+                    return;
+                }
+
+                window.clearTimeout(swapTimer);
+                sheet.classList.add('is-swapping');
+                swapTimer = window.setTimeout(() => {
+                    applyFields();
+                    sheet.classList.remove('is-swapping');
+                }, 140);
+            });
+        });
+    }
+
+    function initLandingReveal() {
+        const targets = [...landingView.querySelectorAll('[data-reveal]')];
+        if (!targets.length) return;
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reducedMotion || typeof IntersectionObserver !== 'function') {
+            targets.forEach(el => el.classList.add('is-visible'));
+            return;
+        }
+
+        landingView.classList.add('landing-reveal-ready');
+        const revealVisible = (el) => el.classList.add('is-visible');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    revealVisible(entry.target);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { root: landingView, threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+        const viewHeight = landingView.clientHeight || window.innerHeight;
+        targets.forEach(el => {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < viewHeight * 0.95) {
+                revealVisible(el);
+            } else {
+                observer.observe(el);
+            }
+        });
+    }
+
     function bindEvents() {
         // Enlaces de entrar a la plataforma / editor
         document.querySelectorAll('[data-action="enter-app"]').forEach(btn => {
@@ -79,12 +187,17 @@ window.LandingRouter = (() => {
                     if (targetEl) {
                         e.preventDefault();
                         if (targetEl.id === 'landing-main') targetEl.focus({preventScroll: true});
+                        targetEl.classList.add('is-visible');
+                        targetEl.querySelectorAll('[data-reveal]').forEach(el => el.classList.add('is-visible'));
                         const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
                         targetEl.scrollIntoView({behavior: reducedMotion ? 'instant' : 'smooth'});
                     }
                 }
             });
         });
+
+        initLandingSamples();
+        initLandingReveal();
 
         window.addEventListener('hashchange', checkRoute);
 

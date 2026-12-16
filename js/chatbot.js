@@ -48,6 +48,9 @@ window.Chatbot = (() => {
             messagesContainer.replaceChildren();
             inputField.value = '';
             windowChat.classList.add('hidden');
+            container.classList.remove('is-open');
+            bubble?.classList.remove('is-open');
+            bubble?.setAttribute('aria-expanded', 'false');
         });
     }
 
@@ -55,6 +58,15 @@ window.Chatbot = (() => {
         // Toggle ventana
         bubble.addEventListener('click', toggleChat);
         btnClose.addEventListener('click', toggleChat);
+
+        // Cerrar con Escape dentro del panel
+        windowChat.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !windowChat.classList.contains('hidden')) {
+                e.preventDefault();
+                toggleChat();
+                bubble.focus();
+            }
+        });
 
         // Enviar mensaje
         btnSend.addEventListener('click', handleSendMessage);
@@ -67,8 +79,12 @@ window.Chatbot = (() => {
     }
 
     function toggleChat() {
-        windowChat.classList.toggle('hidden');
-        if (!windowChat.classList.contains('hidden')) {
+        const willOpen = windowChat.classList.contains('hidden');
+        windowChat.classList.toggle('hidden', !willOpen);
+        container?.classList.toggle('is-open', willOpen);
+        bubble?.classList.toggle('is-open', willOpen);
+        bubble?.setAttribute('aria-expanded', String(willOpen));
+        if (willOpen) {
             inputField.focus();
             // Desplazar al último mensaje
             scrollBottom();
