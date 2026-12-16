@@ -10,33 +10,41 @@ export function EditorOverlays() {
 <div id="chatbot-container" className="chatbot-container no-print">
 {"\n"}
 {"\n"}
-<button type="button" id="chatbot-bubble" className="chatbot-bubble chatbot-mascot-btn" title="Preguntar al copiloto" aria-label="Preguntar al copiloto" aria-expanded="false" aria-controls="chatbot-window">
+<button type="button" id="chatbot-bubble" className="chatbot-bubble chatbot-mascot-btn" title="Preguntar a Cosmito" aria-label="Preguntar a Cosmito" aria-expanded="false" aria-controls="chatbot-window">
 {"\n"}
-<span className="chatbot-mascot-hint" aria-hidden="true">Asistente IA</span>
+<span className="chatbot-mascot-hint" aria-hidden="true">Cosmito</span>
 {"\n"}
 <svg className="chatbot-mascot-svg" viewBox="0 0 64 74" width="64" height="74" fill="none" aria-hidden="true">
     <ellipse className="mascot-shadow" cx="32" cy="68" rx="13" ry="3.2" fill="#0F172A"/>
-    <g className="mascot-body">
-        <path className="mascot-arm-left" d="M18 46.5c-4.5 1-7.2 4.4-6.2 7.4.8 2.4 3.5 3.1 6.1 1.6 1.5-.9 2.4-2.5 2.7-4.5" fill="#4C7CF3" stroke="#0F172A" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"/>
-        <g className="mascot-arm-right">
-            <path d="M46 46.5c4.5 1 7.2 4.4 6.2 7.4-.8 2.4-3.5 3.1-6.1 1.6-1.5-.9-2.4-2.5-2.7-4.5" fill="#4C7CF3" stroke="#0F172A" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"/>
-        </g>
-        <path className="mascot-legs" d="M23.5 55.5v4.8c0 2.1 1.6 3.5 3.6 3.5s3.6-1.4 3.6-3.5v-3.8M33.3 56.5v3.8c0 2.1 1.6 3.5 3.6 3.5s3.6-1.4 3.6-3.5v-4.8" fill="#3B63D6" stroke="#0F172A" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"/>
-        <rect x="20.5" y="42" width="23" height="16.5" rx="7.5" fill="#4C7CF3" stroke="#0F172A" strokeWidth="2.4"/>
-        <path d="M24 46.5c2.2-1.8 6-2.4 10-2" stroke="#7AA4FF" strokeWidth="2" strokeLinecap="round" opacity="0.85"/>
-        <path d="M27.5 48.2l3.8 2.6-3.8 2.6M34.2 53.2h4.2" stroke="#FFFFFF" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/>
-        <path d="M18.2 41.2c-5.6-.8-9.2-5.4-8.4-10.8.5-3.4 2.7-6.1 5.7-7.4-.4-5.9 3.7-11.2 9.7-11.9 2.3-.3 4.5.2 6.5 1.3 2.5-3.2 6.7-4.9 11-4.1 5.6 1 9.5 5.9 9.2 11.4 3.4 1.6 5.6 5 5.4 9-.3 5.7-5 10.6-10.8 11.4l-28.3 1.1z" fill="#5B8BFF" stroke="#0F172A" strokeWidth="2.4" strokeLinejoin="round"/>
-        <path d="M19.8 18.4c1.3-3.1 4.1-5.1 7.4-5.3M32.4 11.9c3.2-1.4 6.8-1 9.5 1" stroke="#9EC0FF" strokeWidth="2.6" strokeLinecap="round" opacity="0.85"/>
-        <rect x="17" y="19.5" width="30" height="19.5" rx="7" fill="#131F42" stroke="#0F172A" strokeWidth="2.4"/>
-        <g className="mascot-eyes-idle">
-            <rect x="24.2" y="25.8" width="4.4" height="6.8" rx="2.2" fill="#76F3FF"/>
-            <rect x="35.4" y="25.8" width="4.4" height="6.8" rx="2.2" fill="#76F3FF"/>
-            <circle cx="25.6" cy="27.4" r="1" fill="#E0FDFF"/>
-            <circle cx="36.8" cy="27.4" r="1" fill="#E0FDFF"/>
-        </g>
-        <g className="mascot-eyes-happy">
-            <path d="M23.5 30.2c1.2-2.8 4.4-2.8 5.6 0" stroke="#76F3FF" strokeWidth="2.6" strokeLinecap="round"/>
-            <path d="M34.9 30.2c1.2-2.8 4.4-2.8 5.6 0" stroke="#76F3FF" strokeWidth="2.6" strokeLinecap="round"/>
+    <g className="mascot-float">
+        <g className="mascot-rig">
+            <path className="mascot-arm-left" d="M18 46.5c-4.5 1-7.2 4.4-6.2 7.4.8 2.4 3.5 3.1 6.1 1.6 1.5-.9 2.4-2.5 2.7-4.5" fill="#4C7CF3" stroke="#0F172A" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"/>
+            <g className="mascot-arm-right">
+                <path d="M46 46.5c4.5 1 7.2 4.4 6.2 7.4-.8 2.4-3.5 3.1-6.1 1.6-1.5-.9-2.4-2.5-2.7-4.5" fill="#4C7CF3" stroke="#0F172A" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"/>
+            </g>
+            <path className="mascot-legs" d="M23.5 55.5v4.8c0 2.1 1.6 3.5 3.6 3.5s3.6-1.4 3.6-3.5v-3.8M33.3 56.5v3.8c0 2.1 1.6 3.5 3.6 3.5s3.6-1.4 3.6-3.5v-4.8" fill="#3B63D6" stroke="#0F172A" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"/>
+            <rect x="20.5" y="42" width="23" height="16.5" rx="7.5" fill="#4C7CF3" stroke="#0F172A" strokeWidth="2.4"/>
+            <path d="M24 46.5c2.2-1.8 6-2.4 10-2" stroke="#7AA4FF" strokeWidth="2" strokeLinecap="round" opacity="0.85"/>
+            <g className="mascot-chest">
+                <path d="M27.5 48.2l3.8 2.6-3.8 2.6M34.2 53.2h4.2" stroke="#FFFFFF" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/>
+            </g>
+            <path d="M18.2 41.2c-5.6-.8-9.2-5.4-8.4-10.8.5-3.4 2.7-6.1 5.7-7.4-.4-5.9 3.7-11.2 9.7-11.9 2.3-.3 4.5.2 6.5 1.3 2.5-3.2 6.7-4.9 11-4.1 5.6 1 9.5 5.9 9.2 11.4 3.4 1.6 5.6 5 5.4 9-.3 5.7-5 10.6-10.8 11.4l-28.3 1.1z" fill="#5B8BFF" stroke="#0F172A" strokeWidth="2.4" strokeLinejoin="round"/>
+            <path d="M19.8 18.4c1.3-3.1 4.1-5.1 7.4-5.3M32.4 11.9c3.2-1.4 6.8-1 9.5 1" stroke="#9EC0FF" strokeWidth="2.6" strokeLinecap="round" opacity="0.85"/>
+            <g className="mascot-visor">
+                <rect x="17" y="19.5" width="30" height="19.5" rx="7" fill="#131F42" stroke="#0F172A" strokeWidth="2.4"/>
+                <g className="mascot-gaze">
+                    <g className="mascot-eyes-idle">
+                        <rect x="24.2" y="25.8" width="4.4" height="6.8" rx="2.2" fill="#76F3FF"/>
+                        <rect x="35.4" y="25.8" width="4.4" height="6.8" rx="2.2" fill="#76F3FF"/>
+                        <circle cx="25.6" cy="27.4" r="1" fill="#E0FDFF"/>
+                        <circle cx="36.8" cy="27.4" r="1" fill="#E0FDFF"/>
+                    </g>
+                    <g className="mascot-eyes-happy">
+                        <path d="M23.5 30.2c1.2-2.8 4.4-2.8 5.6 0" stroke="#76F3FF" strokeWidth="2.6" strokeLinecap="round"/>
+                        <path d="M34.9 30.2c1.2-2.8 4.4-2.8 5.6 0" stroke="#76F3FF" strokeWidth="2.6" strokeLinecap="round"/>
+                    </g>
+                </g>
+            </g>
         </g>
     </g>
 </svg>
@@ -62,11 +70,11 @@ export function EditorOverlays() {
 <div>
 {"\n"}
 <h4 className="chatbot-title">
-{"Space Assistant"}
+{"Cosmito"}
 </h4>
 {"\n"}
 <span className="chatbot-subtitle">
-{"Copiloto pedagógico IA"}
+{"Copiloto pedagógico de Space Lab"}
 </span>
 {"\n"}
 </div>
@@ -88,7 +96,7 @@ export function EditorOverlays() {
 <div className="chat-message bot">
 {"\n"}
 <div className="message-bubble">
-{"\n                        ¡Hola! Soy tu asistente pedagógico de Space Lab. ¿En qué puedo ayudarte hoy con tus sesiones o\n                        el Currículo Nacional?\n                    "}
+{"\n                        ¡Hola! Soy Cosmito, tu copiloto pedagógico de Space Lab. ¿En qué puedo ayudarte hoy con tus sesiones o\n                        el Currículo Nacional?\n                    "}
 </div>
 {"\n"}
 </div>

@@ -514,7 +514,7 @@ body[data-react-preview="wizard"] #chatbot-container {
 }
 
 
-/* 5. Mascota flotante estilo Codex y panel de chat Space Assistant */
+/* 5. Mascota flotante Cosmito (arrastrable, seguimiento de cursor y giro 270°) */
 #chatbot-bubble.chatbot-mascot-btn {
     position: relative;
     width: 68px;
@@ -527,8 +527,26 @@ body[data-react-preview="wizard"] #chatbot-container {
     display: flex;
     align-items: center;
     justify-content: center;
-    cursor: pointer;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
     overflow: visible;
+}
+#chatbot-container.is-dragging #chatbot-bubble.chatbot-mascot-btn {
+    cursor: grabbing;
+}
+#chatbot-container.is-dragging .mascot-float {
+    animation: none;
+    transform: scale(1.06);
+}
+#chatbot-container.is-dragging .mascot-shadow {
+    animation: none;
+    opacity: 0.14;
+    transform: scaleX(0.75);
+}
+#chatbot-container.is-dragging .chatbot-mascot-hint {
+    opacity: 0 !important;
+    pointer-events: none;
 }
 #chatbot-bubble.chatbot-mascot-btn:hover {
     background: transparent !important;
@@ -545,6 +563,21 @@ body[data-react-preview="wizard"] #chatbot-container {
     height: 74px;
     overflow: visible;
     filter: drop-shadow(0 6px 12px rgb(15 23 42 / 24%));
+}
+.mascot-rig {
+    transform-origin: 32px 37px;
+    transform: perspective(300px)
+        rotateZ(calc(var(--cosmito-turn, 0) * 1deg))
+        rotateY(calc(var(--cosmito-yaw, 0) * 1deg))
+        rotateX(calc(var(--cosmito-pitch, 0) * 1deg));
+    will-change: transform;
+}
+.mascot-visor,
+.mascot-chest {
+    transform: translate(calc(var(--cosmito-face-x, 0) * 1px), calc(var(--cosmito-face-y, 0) * 1px));
+}
+.mascot-gaze {
+    transform: translate(calc(var(--cosmito-eye-x, 0) * 1px), calc(var(--cosmito-eye-y, 0) * 1px));
 }
 .mascot-eyes-happy {
     opacity: 0;
@@ -590,12 +623,21 @@ body[data-react-preview="wizard"] #chatbot-container {
     opacity: 1;
     transform: translate(0, -50%);
 }
+#chatbot-container[data-panel-h="right"] .chatbot-mascot-hint {
+    left: calc(100% + 8px);
+    right: auto;
+    transform: translate(-6px, -50%);
+}
+#chatbot-container[data-panel-h="right"] #chatbot-bubble.chatbot-mascot-btn:hover .chatbot-mascot-hint,
+#chatbot-container[data-panel-h="right"] #chatbot-bubble.chatbot-mascot-btn:focus-visible .chatbot-mascot-hint {
+    transform: translate(0, -50%);
+}
 #chatbot-container.is-open .chatbot-mascot-hint {
     opacity: 0;
     pointer-events: none;
 }
 
-/* Panel de chat Space Assistant */
+/* Panel de chat Cosmito */
 #chatbot-window.chatbot-window {
     bottom: 84px;
     width: min(380px, calc(100vw - 24px));
@@ -604,6 +646,14 @@ body[data-react-preview="wizard"] #chatbot-container {
     background: var(--color-card);
     border: 1px solid var(--color-border);
     box-shadow: var(--shadow-lg);
+}
+#chatbot-container[data-panel-h="right"] #chatbot-window.chatbot-window {
+    left: 0;
+    right: auto;
+}
+#chatbot-container[data-panel-v="below"] #chatbot-window.chatbot-window {
+    top: 84px;
+    bottom: auto;
 }
 #chatbot-window .chatbot-header {
     padding: 12px 14px;
@@ -687,7 +737,7 @@ body[data-react-preview="wizard"] #chatbot-container {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    .mascot-body {
+    .mascot-float {
         animation: mascot-float 2.8s ease-in-out infinite;
     }
     .mascot-shadow {

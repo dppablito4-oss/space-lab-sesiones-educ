@@ -187,10 +187,6 @@ export function SessionEditor() {
 {"\n"}
 <div>
 {"\n"}
-<span className="sidebar-eyebrow">
-{"Planificador docente"}
-</span>
-{"\n"}
 <h2 className="sidebar-title">
 {"Diseña tu sesión"}
 </h2>
@@ -245,10 +241,6 @@ export function SessionEditor() {
 <div className="ai-model-header">
 {"\n"}
 <div>
-{"\n"}
-<span className="ai-model-eyebrow">
-{"Copiloto Space AI"}
-</span>
 {"\n"}
 <strong>
 {"Enrutamiento inteligente"}

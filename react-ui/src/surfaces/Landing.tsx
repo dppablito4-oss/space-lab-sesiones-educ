@@ -147,10 +147,6 @@ export function Landing() {
         <main id="landing-main" tabIndex={-1}>
             <section className="landing-wrap landing-intro" aria-labelledby="landing-title">
                 <div className="landing-intro-copy">
-                    <p className="landing-curriculum">
-                        <span className="landing-live-dot" aria-hidden="true"/>
-                        Currículo Nacional de la Educación Básica · CNEB
-                    </p>
                     <h1 id="landing-title">Planifica tus sesiones de aprendizaje</h1>
                     <p className="landing-lede">Prepara clases para Inicial, Primaria y Secundaria. Trabaja con el CNEB, ajusta tu sesión en una hoja A4 y llévala a Word o PDF.</p>
                     <div className="landing-actions">
