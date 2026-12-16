@@ -13,8 +13,8 @@
 }
 
 /* Give Cosmito comfortable space below by default for the compact speech bubble */
-#chatbot-container {
-    bottom: 68px;
+#chatbot-container.chatbot-container {
+    bottom: max(148px, env(safe-area-inset-bottom));
 }
 
 /* Forehead name tag inside mascot SVG */
@@ -89,7 +89,9 @@
 }
 
 /* ─── Compact Conversation Bubble Below Mascot + Separate CTA Pill ─── */
-#chatbot-container .cosmito-speech {
+#chatbot-container.chatbot-container .cosmito-speech,
+#chatbot-container.chatbot-container[data-panel-v="below"] .cosmito-speech,
+#chatbot-container.chatbot-container[data-panel-v="above"] .cosmito-speech {
     position: absolute;
     top: calc(100% + 6px);
     bottom: auto;
@@ -108,14 +110,12 @@
     gap: 5px;
     z-index: 4;
 }
-#chatbot-container[data-panel-h="right"] .cosmito-speech {
+#chatbot-container.chatbot-container[data-panel-h="right"] .cosmito-speech,
+#chatbot-container.chatbot-container[data-panel-h="right"][data-panel-v="below"] .cosmito-speech,
+#chatbot-container.chatbot-container[data-panel-h="right"][data-panel-v="above"] .cosmito-speech {
     left: 0;
     right: auto;
     align-items: flex-start;
-}
-#chatbot-container[data-speech-v="above"] .cosmito-speech {
-    top: auto;
-    bottom: calc(100% + 6px);
 }
 #chatbot-container .cosmito-speech-header {
     position: absolute;
@@ -144,6 +144,7 @@
 #chatbot-container .cosmito-speech-text {
     position: relative;
     margin: 0;
+    max-width: 100%;
     padding: 6px 24px 6px 11px;
     border-radius: 14px;
     border: 1px solid var(--color-border, #D8D3C8);
@@ -226,7 +227,8 @@
 /* Anger Meter */
 .cosmito-anger-meter {
     position: absolute;
-    top: -10px;
+    top: auto;
+    bottom: calc(100% + 34px);
     left: 50%;
     transform: translateX(-50%) scale(0.9);
     width: 56px;
@@ -819,4 +821,31 @@
         60%      { transform: translate(-3px, -2px); }
         80%      { transform: translate(3px, 2px); }
     }
+}
+
+/* Permanent floating name tag above the mascot's head (dialogs go below, never over it) */
+#chatbot-container .cosmito-name-float {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: 140px;
+    padding: 2px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(15, 23, 42, 0.86);
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.24);
+    color: #FFFFFF;
+    font-family: var(--sl-font-display, "Bricolage Grotesque", system-ui, sans-serif);
+    font-weight: 800;
+    font-size: 0.7rem;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    pointer-events: none;
+    z-index: 3;
+}
+.chatbot-mascot-svg .mascot-forehead-tag {
+    display: none;
 }

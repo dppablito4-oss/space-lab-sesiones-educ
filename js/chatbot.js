@@ -59,9 +59,11 @@ window.Chatbot = (() => {
         const width = rect.width || 84;
         const height = rect.height || 96;
         const maxLeft = Math.max(10, window.innerWidth - width - 10);
-        const maxTop = Math.max(10, window.innerHeight - height - 10);
+        const SPEECH_ROOM = 148; // keep space below the mascot for dialogs
+        const HEAD_TAG_ROOM = 42; // keep space above the mascot for floating name tag
+        const maxTop = Math.max(HEAD_TAG_ROOM, window.innerHeight - height - SPEECH_ROOM);
         const clampedLeft = clamp(left, 10, maxLeft);
-        const clampedTop = clamp(top, 10, maxTop);
+        const clampedTop = clamp(top, HEAD_TAG_ROOM, maxTop);
         container.style.left = `${clampedLeft}px`;
         container.style.top = `${clampedTop}px`;
         container.style.right = 'auto';
@@ -84,7 +86,7 @@ window.Chatbot = (() => {
         const cy = rect.top + rect.height / 2;
         container.dataset.panelH = cx < window.innerWidth / 2 ? 'right' : 'left';
         container.dataset.panelV = cy < window.innerHeight * 0.45 ? 'below' : 'above';
-        container.dataset.speechV = (window.innerHeight - rect.bottom) >= 84 ? 'below' : 'above';
+        container.dataset.speechV = 'below'; // dialogs always sit under the mascot, never over it
     }
 
     function initCosmitoMotion() {
@@ -803,7 +805,14 @@ window.Chatbot = (() => {
                 { action: 'burpees', dur: 2850, text: '¡1, 2, 3... burpees cósmicos!' },
                 { action: 'stretching', dur: 1900, text: '¡Estirando brazos y espalda!' },
             ];
-            const step = steps[workoutStepIndex % steps.length];
+            if (workoutStepIndex >= steps.length) {
+                // One lap only: end the routine so the periodic orchestrator dialogs can speak again.
+                workoutStepIndex = 0;
+                clearSequence();
+                resetActivity(true);
+                return;
+            }
+            const step = steps[workoutStepIndex];
             workoutStepIndex += 1;
             if (step.fx) {
                 const c = getBubbleCenter();
@@ -819,6 +828,7 @@ window.Chatbot = (() => {
             clearSequence();
             sequenceActive = true;
             isWorkingOut = true;
+            workoutStepIndex = 0;
             runNextExercise();
         }
 

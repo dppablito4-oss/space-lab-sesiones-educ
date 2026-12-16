@@ -342,6 +342,14 @@ window.CosmitoStudio = (() => {
         activeContainer.classList.toggle('is-in-ship', Boolean(liveShipBoarded && cfg.vehicle !== 'none'));
 
         const label = window.CosmitoConfig?.getForeheadLabel?.(cfg) || `${cfg.name || 'Cosmo'} AI`;
+        let floatName = activeContainer.querySelector('.cosmito-name-float');
+        if (!floatName) {
+            floatName = document.createElement('div');
+            floatName.className = 'cosmito-name-float';
+            floatName.setAttribute('aria-hidden', 'true');
+            activeContainer.appendChild(floatName);
+        }
+        floatName.textContent = label;
         const speechName = activeContainer.querySelector('.cosmito-speech-name');
         if (speechName) speechName.textContent = label;
         const titleEl = activeContainer.querySelector('.chatbot-title');
