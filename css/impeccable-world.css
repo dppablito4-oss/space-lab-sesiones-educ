@@ -580,7 +580,15 @@ body[data-react-preview="wizard"] #chatbot-container {
     transform: translate(calc(var(--cosmito-eye-x, 0) * 1px), calc(var(--cosmito-eye-y, 0) * 1px));
 }
 .mascot-eyes-happy,
-.mascot-eyes-wink {
+.mascot-eyes-wink,
+.mascot-eyes-sleepy,
+.mascot-eyes-surprised,
+.mascot-eyes-tickled,
+.mascot-eyes-thinking,
+.mascot-chest-heart,
+.mascot-chest-spark,
+.mascot-fx-zzz,
+.mascot-fx-sparkles {
     opacity: 0;
 }
 .mascot-action {
@@ -601,24 +609,83 @@ body[data-react-preview="wizard"] #chatbot-container {
 .mascot-arm-right {
     transform-origin: 46px 47px;
 }
-#chatbot-container.is-winking .mascot-eyes-idle {
-    opacity: 0;
-}
-#chatbot-container.is-winking .mascot-eyes-wink {
-    opacity: 1;
-}
+
+/* Eye state cascade (highest priority last) */
+#chatbot-container.is-sleepy .mascot-eyes-idle { opacity: 0; }
+#chatbot-container.is-sleepy .mascot-eyes-sleepy { opacity: 1; }
+#chatbot-container.is-sleepy .mascot-fx-zzz { opacity: 1; }
+
+#chatbot-container.is-winking .mascot-eyes-idle,
+#chatbot-container.is-winking .mascot-eyes-sleepy { opacity: 0; }
+#chatbot-container.is-winking .mascot-eyes-wink { opacity: 1; }
+
 #chatbot-bubble.chatbot-mascot-btn:hover .mascot-eyes-idle,
-#chatbot-container.is-open #chatbot-bubble .mascot-eyes-idle,
-#chatbot-container.is-waving #chatbot-bubble .mascot-eyes-idle,
+#chatbot-bubble.chatbot-mascot-btn:hover .mascot-eyes-sleepy,
 #chatbot-bubble.chatbot-mascot-btn:hover .mascot-eyes-wink,
+#chatbot-container.is-open #chatbot-bubble .mascot-eyes-idle,
 #chatbot-container.is-open #chatbot-bubble .mascot-eyes-wink,
-#chatbot-container.is-waving #chatbot-bubble .mascot-eyes-wink {
+#chatbot-container.is-waving #chatbot-bubble .mascot-eyes-idle,
+#chatbot-container.is-waving #chatbot-bubble .mascot-eyes-wink,
+#chatbot-container.is-celebrating #chatbot-bubble .mascot-eyes-idle,
+#chatbot-container.is-celebrating #chatbot-bubble .mascot-eyes-wink {
     opacity: 0;
 }
 #chatbot-bubble.chatbot-mascot-btn:hover .mascot-eyes-happy,
 #chatbot-container.is-open #chatbot-bubble .mascot-eyes-happy,
-#chatbot-container.is-waving #chatbot-bubble .mascot-eyes-happy {
+#chatbot-container.is-waving #chatbot-bubble .mascot-eyes-happy,
+#chatbot-container.is-celebrating #chatbot-bubble .mascot-eyes-happy {
     opacity: 1;
+}
+
+#chatbot-container.is-thinking .mascot-eyes-idle,
+#chatbot-container.is-thinking .mascot-eyes-happy,
+#chatbot-container.is-thinking .mascot-eyes-wink,
+#chatbot-container.is-thinking .mascot-eyes-sleepy { opacity: 0; }
+#chatbot-container.is-thinking .mascot-eyes-thinking { opacity: 1; }
+
+#chatbot-container.is-tickled .mascot-eyes-idle,
+#chatbot-container.is-tickled .mascot-eyes-happy,
+#chatbot-container.is-tickled .mascot-eyes-wink,
+#chatbot-container.is-tickled .mascot-eyes-sleepy,
+#chatbot-container.is-tickled .mascot-eyes-thinking { opacity: 0; }
+#chatbot-container.is-tickled .mascot-eyes-tickled { opacity: 1; }
+
+#chatbot-container.is-dragging .mascot-eyes-idle,
+#chatbot-container.is-dragging .mascot-eyes-happy,
+#chatbot-container.is-dragging .mascot-eyes-wink,
+#chatbot-container.is-dragging .mascot-eyes-sleepy,
+#chatbot-container.is-dragging .mascot-eyes-thinking,
+#chatbot-container.is-dragging .mascot-eyes-tickled { opacity: 0; }
+#chatbot-container.is-dragging .mascot-eyes-surprised { opacity: 1; }
+
+/* Dynamic chest emblem cascade */
+#chatbot-bubble.chatbot-mascot-btn:hover .mascot-chest-prompt,
+#chatbot-container.is-waving .mascot-chest-prompt,
+#chatbot-container.is-tickled .mascot-chest-prompt { opacity: 0; }
+#chatbot-bubble.chatbot-mascot-btn:hover .mascot-chest-heart,
+#chatbot-container.is-waving .mascot-chest-heart,
+#chatbot-container.is-tickled .mascot-chest-heart { opacity: 1; }
+
+#chatbot-container.is-thinking .mascot-chest-prompt,
+#chatbot-container.is-thinking .mascot-chest-heart,
+#chatbot-container.is-celebrating .mascot-chest-prompt,
+#chatbot-container.is-celebrating .mascot-chest-heart { opacity: 0; }
+#chatbot-container.is-thinking .mascot-chest-spark,
+#chatbot-container.is-celebrating .mascot-chest-spark { opacity: 1; }
+
+/* Sparkles visibility */
+#chatbot-container.is-winking .mascot-fx-sparkles,
+#chatbot-container.is-celebrating .mascot-fx-sparkles,
+#chatbot-container.is-thinking .mascot-fx-sparkles {
+    opacity: 1;
+}
+
+/* Edge peeking when parked at left or right border */
+#chatbot-container[data-edge-peek="left"]:not(.is-open):not(.is-dragging) #chatbot-bubble:not(:hover):not(:focus-visible) .chatbot-mascot-svg {
+    transform: translateX(-16px) rotate(10deg);
+}
+#chatbot-container[data-edge-peek="right"]:not(.is-open):not(.is-dragging) #chatbot-bubble:not(:hover):not(:focus-visible) .chatbot-mascot-svg {
+    transform: translateX(16px) rotate(-10deg);
 }
 .chatbot-mascot-hint {
     position: absolute;
@@ -767,8 +834,26 @@ body[data-react-preview="wizard"] #chatbot-container {
     .mascot-eyes-idle,
     .mascot-eyes-happy,
     .mascot-eyes-wink,
+    .mascot-eyes-sleepy,
+    .mascot-eyes-surprised,
+    .mascot-eyes-tickled,
+    .mascot-eyes-thinking,
+    .mascot-chest-prompt,
+    .mascot-chest-heart,
+    .mascot-chest-spark,
+    .mascot-fx-zzz,
+    .mascot-fx-sparkles,
     .chatbot-mascot-hint {
         transition: opacity 180ms var(--sl-ease), transform 180ms var(--sl-ease);
+    }
+    .chatbot-mascot-svg {
+        transition: transform 260ms var(--sl-ease);
+    }
+    #chatbot-container.is-sleepy .mascot-float {
+        animation-duration: 4.4s;
+    }
+    #chatbot-container.is-sleepy .mascot-fx-zzz {
+        animation: mascot-zzz 2.6s ease-in-out infinite;
     }
     #chatbot-bubble.chatbot-mascot-btn:hover .mascot-arm-right {
         animation: mascot-wave 520ms ease-in-out infinite alternate;
@@ -792,8 +877,67 @@ body[data-react-preview="wizard"] #chatbot-container {
     #chatbot-container.is-winking .mascot-action {
         animation: mascot-wink-tilt 1000ms ease-in-out both;
     }
+    #chatbot-container.is-celebrating .mascot-action {
+        animation: mascot-celebrate 1150ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    #chatbot-container.is-celebrating .mascot-shadow {
+        animation: mascot-shadow-jump 1150ms ease-in-out both;
+    }
+    #chatbot-container.is-tickled .mascot-action {
+        animation: mascot-giggle 420ms ease-in-out 2;
+    }
+    #chatbot-container.is-celebrating .mascot-sparkle-1,
+    #chatbot-container.is-winking .mascot-sparkle-1,
+    #chatbot-container.is-thinking .mascot-sparkle-1 {
+        animation: mascot-sparkle 900ms ease-in-out infinite;
+    }
+    #chatbot-container.is-celebrating .mascot-sparkle-2,
+    #chatbot-container.is-winking .mascot-sparkle-2,
+    #chatbot-container.is-thinking .mascot-sparkle-2 {
+        animation: mascot-sparkle 900ms ease-in-out 220ms infinite;
+    }
+    #chatbot-container.is-celebrating .mascot-sparkle-3,
+    #chatbot-container.is-winking .mascot-sparkle-3,
+    #chatbot-container.is-thinking .mascot-sparkle-3 {
+        animation: mascot-sparkle 900ms ease-in-out 440ms infinite;
+    }
+    #chatbot-container.is-thinking .thinking-dot-1 {
+        animation: mascot-think-dot 1s ease-in-out infinite;
+    }
+    #chatbot-container.is-thinking .thinking-dot-2 {
+        animation: mascot-think-dot 1s ease-in-out 180ms infinite;
+    }
+    #chatbot-container.is-thinking .thinking-dot-3 {
+        animation: mascot-think-dot 1s ease-in-out 360ms infinite;
+    }
     #chatbot-window.chatbot-window:not(.hidden) {
         animation: chatbot-panel-enter 220ms var(--sl-ease) both;
+    }
+    @keyframes mascot-zzz {
+        0%   { transform: translate(0, 2px); opacity: 0; }
+        30%  { opacity: 1; }
+        100% { transform: translate(4px, -7px); opacity: 0; }
+    }
+    @keyframes mascot-celebrate {
+        0%   { transform: translateY(0) rotate(0deg) scale(1, 1); }
+        18%  { transform: translateY(2px) rotate(-6deg) scale(1.06, 0.92); }
+        48%  { transform: translateY(-18px) rotate(185deg) scale(0.96, 1.06); }
+        76%  { transform: translateY(-3px) rotate(360deg) scale(1.04, 0.95); }
+        100% { transform: translateY(0) rotate(360deg) scale(1, 1); }
+    }
+    @keyframes mascot-giggle {
+        0%, 100% { transform: rotate(0deg) translateY(0); }
+        25%      { transform: rotate(-9deg) translateY(-3px); }
+        50%      { transform: rotate(9deg) translateY(-1px); }
+        75%      { transform: rotate(-6deg) translateY(-3px); }
+    }
+    @keyframes mascot-sparkle {
+        0%, 100% { transform: scale(0.65); opacity: 0.45; }
+        50%      { transform: scale(1.22); opacity: 1; }
+    }
+    @keyframes mascot-think-dot {
+        0%, 100% { opacity: 0.35; }
+        50%      { opacity: 1; }
     }
     @keyframes mascot-jump {
         0%   { transform: translateY(0) scale(1, 1); }

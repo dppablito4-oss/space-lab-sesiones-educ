@@ -18,6 +18,15 @@ export function EditorOverlays() {
     <ellipse className="mascot-shadow" cx="32" cy="68" rx="13" ry="3.2" fill="#0F172A"/>
     <g className="mascot-float">
         <g className="mascot-action">
+            <g className="mascot-fx-zzz" aria-hidden="true">
+                <path d="M47 9h5l-5 5h5" stroke="#76F3FF" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"/>
+                <path d="M54 3h4l-4 4h4" stroke="#9EC0FF" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/>
+            </g>
+            <g className="mascot-fx-sparkles" aria-hidden="true">
+                <path className="mascot-sparkle-1" d="M10 8l1.3 3.1 3.1 1.3-3.1 1.3L10 16.8l-1.3-3.1-3.1-1.3 3.1-1.3z" fill="#76F3FF"/>
+                <path className="mascot-sparkle-2" d="M54 6l1.4 3.4 3.4 1.4-3.4 1.4L54 15.6l-1.4-3.4-3.4-1.4 3.4-1.4z" fill="#FDE047"/>
+                <path className="mascot-sparkle-3" d="M57 24l1 2.4 2.4 1-2.4 1-1 2.4-1-2.4-2.4-1 2.4-1z" fill="#76F3FF"/>
+            </g>
             <g className="mascot-rig">
                 <path className="mascot-arm-left" d="M18 46.5c-4.5 1-7.2 4.4-6.2 7.4.8 2.4 3.5 3.1 6.1 1.6 1.5-.9 2.4-2.5 2.7-4.5" fill="#4C7CF3" stroke="#0F172A" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"/>
                 <g className="mascot-arm-right">
@@ -27,7 +36,15 @@ export function EditorOverlays() {
                 <rect x="20.5" y="42" width="23" height="16.5" rx="7.5" fill="#4C7CF3" stroke="#0F172A" strokeWidth="2.4"/>
                 <path d="M24 46.5c2.2-1.8 6-2.4 10-2" stroke="#7AA4FF" strokeWidth="2" strokeLinecap="round" opacity="0.85"/>
                 <g className="mascot-chest">
-                    <path d="M27.5 48.2l3.8 2.6-3.8 2.6M34.2 53.2h4.2" stroke="#FFFFFF" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <g className="mascot-chest-prompt">
+                        <path d="M27.5 48.2l3.8 2.6-3.8 2.6M34.2 53.2h4.2" stroke="#FFFFFF" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/>
+                    </g>
+                    <g className="mascot-chest-heart">
+                        <path d="M32 54.4s-4.4-2.6-4.4-5.2a2.4 2.4 0 0 1 4.4-1.3 2.4 2.4 0 0 1 4.4 1.3c0 2.6-4.4 5.2-4.4 5.2z" fill="#FF9ED2"/>
+                    </g>
+                    <g className="mascot-chest-spark">
+                        <path d="M32 46.8l1.2 2.8 2.8 1.2-2.8 1.2-1.2 2.8-1.2-2.8-2.8-1.2 2.8-1.2z" fill="#FDE047"/>
+                    </g>
                 </g>
                 <path d="M18.2 41.2c-5.6-.8-9.2-5.4-8.4-10.8.5-3.4 2.7-6.1 5.7-7.4-.4-5.9 3.7-11.2 9.7-11.9 2.3-.3 4.5.2 6.5 1.3 2.5-3.2 6.7-4.9 11-4.1 5.6 1 9.5 5.9 9.2 11.4 3.4 1.6 5.6 5 5.4 9-.3 5.7-5 10.6-10.8 11.4l-28.3 1.1z" fill="#5B8BFF" stroke="#0F172A" strokeWidth="2.4" strokeLinejoin="round"/>
                 <path d="M19.8 18.4c1.3-3.1 4.1-5.1 7.4-5.3M32.4 11.9c3.2-1.4 6.8-1 9.5 1" stroke="#9EC0FF" strokeWidth="2.6" strokeLinecap="round" opacity="0.85"/>
@@ -52,6 +69,27 @@ export function EditorOverlays() {
                             <rect x="24.2" y="25.8" width="4.4" height="6.8" rx="2.2" fill="#76F3FF"/>
                             <circle cx="25.6" cy="27.4" r="1" fill="#E0FDFF"/>
                             <path d="M34.5 29.8c1.3-2.5 4.4-2.5 5.7 0" stroke="#76F3FF" strokeWidth="2.6" strokeLinecap="round"/>
+                        </g>
+                        <g className="mascot-eyes-sleepy">
+                            <path d="M23.6 29.4c1.2 2.2 4.2 2.2 5.4 0" stroke="#76F3FF" strokeWidth="2.3" strokeLinecap="round" opacity="0.82"/>
+                            <path d="M35 29.4c1.2 2.2 4.2 2.2 5.4 0" stroke="#76F3FF" strokeWidth="2.3" strokeLinecap="round" opacity="0.82"/>
+                        </g>
+                        <g className="mascot-eyes-surprised">
+                            <circle cx="26.4" cy="29.2" r="3.4" fill="#76F3FF"/>
+                            <circle cx="37.6" cy="29.2" r="3.4" fill="#76F3FF"/>
+                            <circle cx="27.4" cy="28" r="1.2" fill="#FFFFFF"/>
+                            <circle cx="38.6" cy="28" r="1.2" fill="#FFFFFF"/>
+                        </g>
+                        <g className="mascot-eyes-tickled">
+                            <ellipse className="mascot-blush" cx="22.5" cy="33.2" rx="2.6" ry="1.4" fill="#FF8EC7" opacity="0.95"/>
+                            <ellipse className="mascot-blush" cx="41.5" cy="33.2" rx="2.6" ry="1.4" fill="#FF8EC7" opacity="0.95"/>
+                            <path d="M23.8 26.8l4.4 2.4-4.4 2.4" stroke="#76F3FF" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
+                            <path d="M40.2 26.8l-4.4 2.4 4.4 2.4" stroke="#76F3FF" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
+                        </g>
+                        <g className="mascot-eyes-thinking">
+                            <circle className="thinking-dot-1" cx="24.5" cy="29.2" r="2.1" fill="#76F3FF"/>
+                            <circle className="thinking-dot-2" cx="32" cy="29.2" r="2.1" fill="#76F3FF"/>
+                            <circle className="thinking-dot-3" cx="39.5" cy="29.2" r="2.1" fill="#76F3FF"/>
                         </g>
                     </g>
                 </g>

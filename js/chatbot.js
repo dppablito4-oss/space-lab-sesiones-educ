@@ -43,6 +43,13 @@ window.Chatbot = (() => {
         container.style.right = 'auto';
         container.style.bottom = 'auto';
         cosmitoPos = { left: clampedLeft, top: clampedTop };
+        if (clampedLeft <= 24) {
+            container.dataset.edgePeek = 'left';
+        } else if (clampedLeft >= maxLeft - 24) {
+            container.dataset.edgePeek = 'right';
+        } else {
+            delete container.dataset.edgePeek;
+        }
         updatePanelPlacement();
     }
 
@@ -141,17 +148,62 @@ window.Chatbot = (() => {
         bubble.addEventListener('pointerup', endDrag);
         bubble.addEventListener('pointercancel', endDrag);
 
-        // Smooth eye gaze + 270° body rotation following cursor + playful idle actions
+        // Smooth eye gaze + 270° body rotation + full Cosmito personality states
+        const hintEl = bubble.querySelector('.chatbot-mascot-hint');
+        let hintIndex = 0;
+
+        function getContextualHints() {
+            const hour = new Date().getHours();
+            const isNight = hour >= 20 || hour < 5;
+            let base;
+            if (document.body.classList.contains('landing-active')) {
+                base = ['Cosmito', '¿Creamos una sesión?', 'Pregúntame lo que quieras'];
+            } else if (document.body.classList.contains('home-active')) {
+                base = ['Cosmito', '¿Retomamos una sesión?', '¿Te ayudo a planificar?'];
+            } else if (document.body.dataset.reactPreview === 'wizard') {
+                base = ['Cosmito', '¿Ideas de actividades?', 'Puedo afinar tus criterios'];
+            } else {
+                base = ['Cosmito', '¿Ajustamos tu hoja A4?', '¿Creamos una rúbrica?'];
+            }
+            if (isNight) base.push('Planificando de noche, ¡ánimo!');
+            return base;
+        }
+
+        function pickCosmitoHint(overrideText = null) {
+            if (!hintEl) return;
+            if (overrideText) {
+                hintEl.textContent = overrideText;
+                return;
+            }
+            if (container.classList.contains('is-sleepy')) {
+                hintEl.textContent = 'Zzz...';
+                return;
+            }
+            const pool = getContextualHints();
+            hintEl.textContent = pool[hintIndex % pool.length];
+            hintIndex += 1;
+        }
+
+        pickCosmitoHint('Cosmito');
+        window.addEventListener('spacelab:view-changed', () => {
+            hintIndex = 0;
+            pickCosmitoHint();
+        });
+
         const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (reducedMotion) return;
 
         let isHovering = false;
         let actionTimer = 0;
         let lastAction = '';
-        const ACTION_CLASSES = ['is-jumping', 'is-waving', 'is-winking'];
+        let sleepTimer = 0;
+        let lastActivityCheck = 0;
+        let hoverStamps = [];
+        const ACTION_CLASSES = ['is-jumping', 'is-waving', 'is-winking', 'is-celebrating', 'is-tickled'];
 
         triggerCosmitoAction = (action, durationMs) => {
             if (!container || dragging) return;
+            container.classList.remove('is-sleepy');
             window.clearTimeout(actionTimer);
             container.classList.remove(...ACTION_CLASSES);
             void container.offsetWidth;
@@ -159,6 +211,7 @@ window.Chatbot = (() => {
             lastAction = action;
             actionTimer = window.setTimeout(() => {
                 container.classList.remove(`is-${action}`);
+                if (action === 'tickled') pickCosmitoHint();
             }, durationMs);
         };
 
@@ -171,7 +224,8 @@ window.Chatbot = (() => {
             const delay = 5500 + Math.random() * 3500;
             window.setTimeout(() => {
                 const isClosed = !windowChat || windowChat.classList.contains('hidden');
-                if (container.offsetParent !== null && !dragging && !isHovering && isClosed) {
+                const isBusy = container.classList.contains('is-sleepy') || container.classList.contains('is-thinking');
+                if (container.offsetParent !== null && !dragging && !isHovering && isClosed && !isBusy) {
                     const pool = actions.filter(([name]) => name !== lastAction);
                     const [name, dur] = pool[Math.floor(Math.random() * pool.length)];
                     triggerCosmitoAction(name, dur);
@@ -180,6 +234,55 @@ window.Chatbot = (() => {
             }, delay);
         };
 
+        // Celebrations on real app events (save, generate, export Word/PDF)
+        ['spacelab:session-saved', 'spacelab:session-generated'].forEach(evName => {
+            window.addEventListener(evName, () => {
+                if (container.offsetParent !== null && !dragging) {
+                    pickCosmitoHint('¡Genial!');
+                    triggerCosmitoAction('celebrating', 1200);
+                }
+            });
+        });
+        document.addEventListener('click', (e) => {
+            if (e.target.closest?.('#btn-export-word, #btn-export-pdf')) {
+                if (container.offsetParent !== null && !dragging) {
+                    pickCosmitoHint('¡Listo para el aula!');
+                    triggerCosmitoAction('celebrating', 1200);
+                }
+            }
+        });
+
+        // Sleepy mode after 45s of inactivity
+        const SLEEP_DELAY_MS = 45000;
+        let target = { eyeX: 0, eyeY: 0, faceX: 0, faceY: 0, turn: 0, yaw: 0, pitch: 0 };
+        let current = { eyeX: 0, eyeY: 0, faceX: 0, faceY: 0, turn: 0, yaw: 0, pitch: 0 };
+        let rafId = 0;
+
+        function resetActivity(immediate = false) {
+            const now = Date.now();
+            if (!immediate && now - lastActivityCheck < 400) return;
+            lastActivityCheck = now;
+            if (container.classList.contains('is-sleepy')) {
+                container.classList.remove('is-sleepy');
+                pickCosmitoHint();
+                triggerCosmitoAction('jumping', 760);
+            }
+            window.clearTimeout(sleepTimer);
+            sleepTimer = window.setTimeout(() => {
+                const isClosed = !windowChat || windowChat.classList.contains('hidden');
+                if (container.offsetParent !== null && !dragging && !isHovering && isClosed && !container.classList.contains('is-thinking')) {
+                    container.classList.add('is-sleepy');
+                    pickCosmitoHint('Zzz...');
+                    target = { eyeX: 0, eyeY: 0, faceX: 0, faceY: 0, turn: 0, yaw: 0, pitch: 0 };
+                    scheduleTick();
+                }
+            }, SLEEP_DELAY_MS);
+        }
+
+        window.addEventListener('pointerdown', () => resetActivity(true), { passive: true });
+        window.addEventListener('keydown', () => resetActivity(true), { passive: true });
+        resetActivity(true);
+
         window.setTimeout(() => {
             if (container.offsetParent !== null && !dragging) {
                 triggerCosmitoAction('waving', 1300);
@@ -187,12 +290,20 @@ window.Chatbot = (() => {
         }, 1600);
         scheduleIdleAction();
 
-        let target = { eyeX: 0, eyeY: 0, faceX: 0, faceY: 0, turn: 0, yaw: 0, pitch: 0 };
-        let current = { eyeX: 0, eyeY: 0, faceX: 0, faceY: 0, turn: 0, yaw: 0, pitch: 0 };
-        let rafId = 0;
-
         bubble.addEventListener('pointerenter', () => {
             isHovering = true;
+            resetActivity(true);
+            const now = Date.now();
+            hoverStamps.push(now);
+            hoverStamps = hoverStamps.filter(ts => now - ts < 2200);
+            const isClosed = !windowChat || windowChat.classList.contains('hidden');
+            if (hoverStamps.length >= 3 && !dragging && isClosed) {
+                hoverStamps = [];
+                pickCosmitoHint('¡Jeje, cosquillas!');
+                triggerCosmitoAction('tickled', 1150);
+            } else {
+                pickCosmitoHint();
+            }
             target.turn = 0;
             target.yaw = 0;
             target.pitch = 0;
@@ -234,6 +345,8 @@ window.Chatbot = (() => {
 
         window.addEventListener('pointermove', (e) => {
             if (container.offsetParent === null) return;
+            resetActivity(false);
+            if (container.classList.contains('is-sleepy')) return;
             const rect = bubble.getBoundingClientRect();
             const cx = rect.left + rect.width / 2;
             const cy = rect.top + rect.height / 2;
@@ -379,6 +492,7 @@ window.Chatbot = (() => {
 
         // Añadir burbuja de cargando (typing indicator)
         const typingId = appendTypingIndicator();
+        container?.classList.add('is-thinking');
         scrollBottom();
 
         try {
@@ -435,13 +549,14 @@ window.Chatbot = (() => {
             appendMessage('bot', responseText);
             chatHistory.push({ sender: 'bot', text: responseText });
             scrollBottom();
-            triggerCosmitoAction(Math.random() < 0.5 ? 'jumping' : 'winking', 820);
+            triggerCosmitoAction('celebrating', 1100);
 
         } catch (e) {
             console.error('[Chatbot] Error:', e);
             appendMessage('bot', 'Lo siento, ocurrió un error al procesar tu consulta con IA: ' + e.message);
             scrollBottom();
         } finally {
+            container?.classList.remove('is-thinking');
             removeTypingIndicator(typingId);
         }
     }
