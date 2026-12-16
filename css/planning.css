@@ -233,3 +233,196 @@
     .linked-planning-context { align-items: stretch; flex-direction: column; }
     .linked-planning-context .btn { width: 100%; }
 }
+
+/* ============================================================================
+   Unidades y Experiencias — Integración a pantalla completa + Tarjetas con ícono
+   ============================================================================ */
+
+/* Aprovecha todo el lienzo del workspace en lugar de quedar encerrado en una ventana flotante */
+body[data-workspace-nav] #planning-dialog.planning-dialog {
+    width: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    background: var(--color-background);
+    box-shadow: none;
+}
+
+body[data-workspace-nav] #planning-dialog .planning-shell {
+    max-height: none;
+    overflow: visible;
+    padding: 0 0 48px;
+}
+
+body[data-workspace-nav] #planning-dialog .planning-header {
+    padding: 24px clamp(20px, 4vw, 48px);
+    background: var(--color-background);
+    border-bottom: 1px solid var(--color-border);
+}
+
+#planning-dialog .planning-shell > h3,
+#planning-dialog .planning-shell > p:not(#planning-notice),
+#planning-dialog .planning-shell > .planning-actions,
+#planning-dialog .planning-shell > .planning-library,
+#planning-dialog .planning-shell > [data-planning-action="sync"] {
+    width: min(1160px, calc(100% - clamp(32px, 6vw, 96px)));
+    margin-inline: auto;
+}
+
+#planning-dialog .planning-shell > h3 {
+    margin-top: 28px;
+    margin-bottom: 6px;
+    font-size: clamp(1.18rem, 1.8vw, 1.4rem);
+}
+
+#planning-dialog .planning-shell > p:not(#planning-notice) {
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: var(--color-muted-foreground);
+}
+
+/* Rejilla de 3 tarjetas editoriales con ícono y descripción para crear planificaciones */
+#planning-dialog .planning-shell > .planning-actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-block: 18px 36px;
+}
+
+#planning-dialog button[data-planning-action="create"] {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 10px;
+    min-height: 152px;
+    padding: 22px 22px 20px;
+    text-align: left;
+    border-radius: 14px !important;
+    border: 1px solid var(--color-border) !important;
+    background: var(--color-card) !important;
+    color: var(--color-foreground) !important;
+    font-family: var(--sl-font-display);
+    font-size: 1.08rem;
+    font-weight: 700;
+    line-height: 1.25;
+    box-shadow: var(--shadow-xs) !important;
+    transition: border-color 180ms var(--sl-ease), transform 180ms var(--sl-ease), box-shadow 180ms var(--sl-ease), background-color 180ms var(--sl-ease);
+}
+
+#planning-dialog button[data-planning-action="create"]:hover {
+    border-color: var(--color-primary) !important;
+    background: var(--color-elevated) !important;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md) !important;
+}
+
+/* Ícono vectorial nítido adaptado al color del tema claro/oscuro */
+#planning-dialog button[data-planning-action="create"]::before {
+    content: "";
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background-color: var(--color-primary-dim);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 20px 20px;
+    border: 1px solid var(--color-border);
+    flex-shrink: 0;
+}
+
+#planning-dialog button[data-planning-action="create"][data-type="learning_experience"]::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%236C95FF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpolygon points='16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76'/%3E%3C/svg%3E");
+}
+
+#planning-dialog button[data-planning-action="create"][data-type="unit"]::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%236C95FF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2L2 7l10 5 10-5-10-5z'/%3E%3Cpath d='M2 17l10 5 10-5'/%3E%3Cpath d='M2 12l10 5 10-5'/%3E%3C/svg%3E");
+}
+
+#planning-dialog button[data-planning-action="create"][data-type="project"]::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23F0B354' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z'/%3E%3Cpath d='M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z'/%3E%3C/svg%3E");
+}
+
+html[data-theme="light"] #planning-dialog button[data-planning-action="create"][data-type="learning_experience"]::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%231B3168' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpolygon points='16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76'/%3E%3C/svg%3E");
+}
+
+html[data-theme="light"] #planning-dialog button[data-planning-action="create"][data-type="unit"]::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%231B3168' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2L2 7l10 5 10-5-10-5z'/%3E%3Cpath d='M2 17l10 5 10-5'/%3E%3Cpath d='M2 12l10 5 10-5'/%3E%3C/svg%3E");
+}
+
+html[data-theme="light"] #planning-dialog button[data-planning-action="create"][data-type="project"]::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%239A5B13' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z'/%3E%3Cpath d='M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z'/%3E%3C/svg%3E");
+}
+
+/* Descripción breve bajo cada tipo de planificación */
+#planning-dialog button[data-planning-action="create"]::after {
+    font-family: var(--sl-font-body);
+    font-size: 0.87rem;
+    font-weight: 400;
+    line-height: 1.45;
+    color: var(--color-muted-foreground);
+}
+
+#planning-dialog button[data-planning-action="create"][data-type="learning_experience"]::after {
+    content: "Situación significativa, reto integrador y secuencia de sesiones articuladas.";
+}
+
+#planning-dialog button[data-planning-action="create"][data-type="unit"]::after {
+    content: "Organiza propósitos CNEB, criterios y sesiones por semanas con continuidad.";
+}
+
+#planning-dialog button[data-planning-action="create"][data-type="project"]::after {
+    content: "Construye un producto final con fases, hitos y evaluación formativa.";
+}
+
+/* Biblioteca de planificaciones y estado vacío editorial */
+#planning-dialog .planning-library {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+#planning-dialog .planning-library:not(:has(.planning-card)) {
+    padding: 36px 24px;
+    border: 1px dashed var(--color-border);
+    border-radius: 14px;
+    background: var(--color-card);
+    text-align: center;
+    justify-items: center;
+}
+
+#planning-dialog .planning-library:not(:has(.planning-card)) p {
+    margin: 0;
+    color: var(--color-muted-foreground);
+    font-size: 0.94rem;
+}
+
+#planning-dialog .planning-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-block: 0;
+    padding: 18px 20px;
+    background: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: 14px;
+}
+
+#planning-dialog .planning-shell > [data-planning-action="sync"] {
+    width: auto;
+    display: inline-flex;
+    margin-left: max(clamp(16px, 3vw, 48px), calc((100% - 1160px) / 2));
+}
+
+@media (max-width: 860px) {
+    #planning-dialog .planning-shell > .planning-actions {
+        grid-template-columns: 1fr;
+    }
+    #planning-dialog button[data-planning-action="create"] {
+        min-height: 118px;
+    }
+}
