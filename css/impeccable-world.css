@@ -579,8 +579,15 @@ body[data-react-preview="wizard"] #chatbot-container {
 .mascot-gaze {
     transform: translate(calc(var(--cosmito-eye-x, 0) * 1px), calc(var(--cosmito-eye-y, 0) * 1px));
 }
-.mascot-eyes-happy {
+.mascot-eyes-happy,
+.mascot-eyes-wink {
     opacity: 0;
+}
+.mascot-action {
+    transform-origin: 32px 58px;
+}
+.mascot-legs {
+    transform-origin: 32px 56px;
 }
 .mascot-shadow {
     transform-box: fill-box;
@@ -594,12 +601,23 @@ body[data-react-preview="wizard"] #chatbot-container {
 .mascot-arm-right {
     transform-origin: 46px 47px;
 }
+#chatbot-container.is-winking .mascot-eyes-idle {
+    opacity: 0;
+}
+#chatbot-container.is-winking .mascot-eyes-wink {
+    opacity: 1;
+}
 #chatbot-bubble.chatbot-mascot-btn:hover .mascot-eyes-idle,
-#chatbot-container.is-open #chatbot-bubble .mascot-eyes-idle {
+#chatbot-container.is-open #chatbot-bubble .mascot-eyes-idle,
+#chatbot-container.is-waving #chatbot-bubble .mascot-eyes-idle,
+#chatbot-bubble.chatbot-mascot-btn:hover .mascot-eyes-wink,
+#chatbot-container.is-open #chatbot-bubble .mascot-eyes-wink,
+#chatbot-container.is-waving #chatbot-bubble .mascot-eyes-wink {
     opacity: 0;
 }
 #chatbot-bubble.chatbot-mascot-btn:hover .mascot-eyes-happy,
-#chatbot-container.is-open #chatbot-bubble .mascot-eyes-happy {
+#chatbot-container.is-open #chatbot-bubble .mascot-eyes-happy,
+#chatbot-container.is-waving #chatbot-bubble .mascot-eyes-happy {
     opacity: 1;
 }
 .chatbot-mascot-hint {
@@ -748,14 +766,62 @@ body[data-react-preview="wizard"] #chatbot-container {
     }
     .mascot-eyes-idle,
     .mascot-eyes-happy,
+    .mascot-eyes-wink,
     .chatbot-mascot-hint {
         transition: opacity 180ms var(--sl-ease), transform 180ms var(--sl-ease);
     }
     #chatbot-bubble.chatbot-mascot-btn:hover .mascot-arm-right {
         animation: mascot-wave 520ms ease-in-out infinite alternate;
     }
+    #chatbot-container.is-jumping .mascot-action {
+        animation: mascot-jump 760ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    #chatbot-container.is-jumping .mascot-shadow {
+        animation: mascot-shadow-jump 760ms ease-in-out both;
+    }
+    #chatbot-container.is-jumping .mascot-legs,
+    #chatbot-container.is-dragging .mascot-legs {
+        animation: mascot-leg-kick 320ms ease-in-out infinite alternate;
+    }
+    #chatbot-container.is-waving .mascot-arm-right {
+        animation: mascot-wave 380ms ease-in-out infinite alternate;
+    }
+    #chatbot-container.is-waving .mascot-action {
+        animation: mascot-wave-tilt 1250ms ease-in-out both;
+    }
+    #chatbot-container.is-winking .mascot-action {
+        animation: mascot-wink-tilt 1000ms ease-in-out both;
+    }
     #chatbot-window.chatbot-window:not(.hidden) {
         animation: chatbot-panel-enter 220ms var(--sl-ease) both;
+    }
+    @keyframes mascot-jump {
+        0%   { transform: translateY(0) scale(1, 1); }
+        14%  { transform: translateY(3px) scale(1.08, 0.9); }
+        46%  { transform: translateY(-16px) scale(0.94, 1.08); }
+        74%  { transform: translateY(2px) scale(1.06, 0.93); }
+        88%  { transform: translateY(-4px) scale(0.99, 1.02); }
+        100% { transform: translateY(0) scale(1, 1); }
+    }
+    @keyframes mascot-shadow-jump {
+        0%, 100% { transform: scaleX(1); opacity: 0.3; }
+        14%      { transform: scaleX(1.18); opacity: 0.36; }
+        46%      { transform: scaleX(0.55); opacity: 0.12; }
+        74%      { transform: scaleX(1.12); opacity: 0.34; }
+    }
+    @keyframes mascot-leg-kick {
+        from { transform: rotate(-7deg); }
+        to   { transform: rotate(7deg); }
+    }
+    @keyframes mascot-wave-tilt {
+        0%, 100% { transform: rotate(0deg); }
+        25%      { transform: rotate(-6deg) translateY(-2px); }
+        55%      { transform: rotate(5deg) translateY(-3px); }
+        80%      { transform: rotate(-3deg); }
+    }
+    @keyframes mascot-wink-tilt {
+        0%, 100% { transform: rotate(0deg); }
+        25%, 70% { transform: rotate(7deg) translateY(-2px); }
     }
     @keyframes mascot-float {
         0%, 100% { transform: translateY(0); }

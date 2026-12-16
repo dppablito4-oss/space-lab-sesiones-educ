@@ -22,6 +22,7 @@ window.Chatbot = (() => {
     let chatHistory = [];
     let justDragged = false;
     let cosmitoPos = null;
+    let triggerCosmitoAction = () => {};
     const POS_KEY = 'spacelab_cosmito_pos';
 
     function clamp(value, min, max) {
@@ -133,19 +134,73 @@ window.Chatbot = (() => {
                     }
                 }
                 updatePanelPlacement();
+                triggerCosmitoAction('jumping', 780);
             }
         };
 
         bubble.addEventListener('pointerup', endDrag);
         bubble.addEventListener('pointercancel', endDrag);
 
-        // Smooth eye gaze + 270° body rotation following cursor
+        // Smooth eye gaze + 270° body rotation following cursor + playful idle actions
         const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (reducedMotion) return;
+
+        let isHovering = false;
+        let actionTimer = 0;
+        let lastAction = '';
+        const ACTION_CLASSES = ['is-jumping', 'is-waving', 'is-winking'];
+
+        triggerCosmitoAction = (action, durationMs) => {
+            if (!container || dragging) return;
+            window.clearTimeout(actionTimer);
+            container.classList.remove(...ACTION_CLASSES);
+            void container.offsetWidth;
+            container.classList.add(`is-${action}`);
+            lastAction = action;
+            actionTimer = window.setTimeout(() => {
+                container.classList.remove(`is-${action}`);
+            }, durationMs);
+        };
+
+        const actions = [
+            ['jumping', 780],
+            ['winking', 1050],
+            ['waving', 1300],
+        ];
+        const scheduleIdleAction = () => {
+            const delay = 5500 + Math.random() * 3500;
+            window.setTimeout(() => {
+                const isClosed = !windowChat || windowChat.classList.contains('hidden');
+                if (container.offsetParent !== null && !dragging && !isHovering && isClosed) {
+                    const pool = actions.filter(([name]) => name !== lastAction);
+                    const [name, dur] = pool[Math.floor(Math.random() * pool.length)];
+                    triggerCosmitoAction(name, dur);
+                }
+                scheduleIdleAction();
+            }, delay);
+        };
+
+        window.setTimeout(() => {
+            if (container.offsetParent !== null && !dragging) {
+                triggerCosmitoAction('waving', 1300);
+            }
+        }, 1600);
+        scheduleIdleAction();
 
         let target = { eyeX: 0, eyeY: 0, faceX: 0, faceY: 0, turn: 0, yaw: 0, pitch: 0 };
         let current = { eyeX: 0, eyeY: 0, faceX: 0, faceY: 0, turn: 0, yaw: 0, pitch: 0 };
         let rafId = 0;
+
+        bubble.addEventListener('pointerenter', () => {
+            isHovering = true;
+            target.turn = 0;
+            target.yaw = 0;
+            target.pitch = 0;
+            scheduleTick();
+        });
+        bubble.addEventListener('pointerleave', () => {
+            isHovering = false;
+        });
 
         function writeVars() {
             bubble.style.setProperty('--cosmito-eye-x', current.eyeX.toFixed(2));
@@ -191,19 +246,19 @@ window.Chatbot = (() => {
             const eyeX = (dx / norm) * 4.4 * strength;
             const eyeY = (dy / norm) * 3.0 * strength;
 
-            // 270° body sweep (-135° to +135°) weighted gently near center to prevent jitter
+            // 270° body sweep (-135° to +135°); stay upright when hovering so cute eyes face the user
             const rawDeg = Math.atan2(dx, -dy) * (180 / Math.PI);
             const turnWeight = Math.min(1, dist / 90);
-            const turn = clamp(rawDeg, -135, 135) * turnWeight;
+            const turn = isHovering ? 0 : clamp(rawDeg, -135, 135) * turnWeight;
 
             target = {
-                eyeX,
-                eyeY,
-                faceX: eyeX * 0.48,
-                faceY: eyeY * 0.42,
+                eyeX: isHovering ? eyeX * 0.45 : eyeX,
+                eyeY: isHovering ? eyeY * 0.45 : eyeY,
+                faceX: isHovering ? eyeX * 0.25 : eyeX * 0.48,
+                faceY: isHovering ? eyeY * 0.25 : eyeY * 0.42,
                 turn,
-                yaw: clamp((dx / 240) * 26, -26, 26),
-                pitch: clamp((-dy / 240) * 16, -16, 16),
+                yaw: isHovering ? 0 : clamp((dx / 240) * 26, -26, 26),
+                pitch: isHovering ? 0 : clamp((-dy / 240) * 16, -16, 16),
             };
             scheduleTick();
         }, { passive: true });
@@ -380,6 +435,7 @@ window.Chatbot = (() => {
             appendMessage('bot', responseText);
             chatHistory.push({ sender: 'bot', text: responseText });
             scrollBottom();
+            triggerCosmitoAction(Math.random() < 0.5 ? 'jumping' : 'winking', 820);
 
         } catch (e) {
             console.error('[Chatbot] Error:', e);
