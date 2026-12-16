@@ -9521,7 +9521,763 @@ var Le = (e) => Ie(e, "admin_cc_context"), Re = (e, t, n = {}) => Ie(e, "admin_c
 	e.Fragment = n, e.jsx = r, e.jsxs = r;
 })), A = (/* @__PURE__ */ o(((e, t) => {
 	t.exports = Be();
-})))(), Ve = [
+})))();
+function Ve() {
+	return (0, C.useEffect)(() => {
+		let e = window;
+		e.__spacelabCosmitoMounted = !0, e.Chatbot?.init?.();
+	}, []), /* @__PURE__ */ (0, A.jsxs)("div", {
+		id: "chatbot-container",
+		className: "chatbot-container no-print",
+		children: [
+			"\n",
+			/* @__PURE__ */ (0, A.jsxs)("div", {
+				id: "cosmito-speech",
+				className: "cosmito-speech hidden",
+				role: "status",
+				"aria-live": "polite",
+				children: [
+					/* @__PURE__ */ (0, A.jsxs)("div", {
+						className: "cosmito-speech-header",
+						children: [/* @__PURE__ */ (0, A.jsx)("span", {
+							className: "cosmito-speech-name",
+							children: "Cosmito"
+						}), /* @__PURE__ */ (0, A.jsx)("button", {
+							type: "button",
+							id: "cosmito-speech-close",
+							className: "cosmito-speech-close",
+							"aria-label": "Cerrar mensaje de Cosmito",
+							children: /* @__PURE__ */ (0, A.jsx)("svg", {
+								className: "ui-icon",
+								viewBox: "0 0 24 24",
+								fill: "none",
+								stroke: "currentColor",
+								strokeWidth: "2",
+								strokeLinecap: "round",
+								strokeLinejoin: "round",
+								"aria-hidden": "true",
+								children: /* @__PURE__ */ (0, A.jsx)("path", { d: "M18 6 6 18M6 6l12 12" })
+							})
+						})]
+					}),
+					/* @__PURE__ */ (0, A.jsx)("p", {
+						id: "cosmito-speech-text",
+						className: "cosmito-speech-text"
+					}),
+					/* @__PURE__ */ (0, A.jsx)("div", {
+						id: "cosmito-speech-actions",
+						className: "cosmito-speech-actions hidden",
+						children: /* @__PURE__ */ (0, A.jsx)("button", {
+							type: "button",
+							id: "cosmito-speech-cta",
+							className: "btn btn-primary btn-sm cosmito-speech-cta"
+						})
+					})
+				]
+			}),
+			"\n",
+			"\n",
+			/* @__PURE__ */ (0, A.jsxs)("button", {
+				type: "button",
+				id: "chatbot-bubble",
+				className: "chatbot-bubble chatbot-mascot-btn",
+				title: "Preguntar a Cosmito",
+				"aria-label": "Preguntar a Cosmito",
+				"aria-expanded": "false",
+				"aria-controls": "chatbot-window",
+				children: [
+					"\n",
+					/* @__PURE__ */ (0, A.jsx)("span", {
+						className: "chatbot-mascot-hint",
+						"aria-hidden": "true",
+						children: "Cosmito"
+					}),
+					"\n",
+					/* @__PURE__ */ (0, A.jsxs)("svg", {
+						className: "chatbot-mascot-svg",
+						viewBox: "0 0 64 80",
+						width: "82",
+						height: "94",
+						fill: "none",
+						"aria-hidden": "true",
+						children: [
+							/* @__PURE__ */ (0, A.jsxs)("defs", { children: [
+								/* @__PURE__ */ (0, A.jsxs)("radialGradient", {
+									id: "cosmito-head-grad",
+									cx: "42%",
+									cy: "26%",
+									r: "72%",
+									children: [
+										/* @__PURE__ */ (0, A.jsx)("stop", {
+											offset: "0%",
+											stopColor: "#A8CCFF"
+										}),
+										/* @__PURE__ */ (0, A.jsx)("stop", {
+											offset: "48%",
+											stopColor: "#5E8EFF"
+										}),
+										/* @__PURE__ */ (0, A.jsx)("stop", {
+											offset: "100%",
+											stopColor: "#2E56D6"
+										})
+									]
+								}),
+								/* @__PURE__ */ (0, A.jsxs)("radialGradient", {
+									id: "cosmito-body-grad",
+									cx: "42%",
+									cy: "24%",
+									r: "76%",
+									children: [
+										/* @__PURE__ */ (0, A.jsx)("stop", {
+											offset: "0%",
+											stopColor: "#86B1FF"
+										}),
+										/* @__PURE__ */ (0, A.jsx)("stop", {
+											offset: "52%",
+											stopColor: "#4C7CF3"
+										}),
+										/* @__PURE__ */ (0, A.jsx)("stop", {
+											offset: "100%",
+											stopColor: "#294BC0"
+										})
+									]
+								}),
+								/* @__PURE__ */ (0, A.jsxs)("linearGradient", {
+									id: "cosmito-visor-grad",
+									x1: "0%",
+									y1: "0%",
+									x2: "0%",
+									y2: "100%",
+									children: [/* @__PURE__ */ (0, A.jsx)("stop", {
+										offset: "0%",
+										stopColor: "#1E2E5E"
+									}), /* @__PURE__ */ (0, A.jsx)("stop", {
+										offset: "100%",
+										stopColor: "#0D1532"
+									})]
+								}),
+								/* @__PURE__ */ (0, A.jsx)("clipPath", {
+									id: "cosmito-visor-clip",
+									children: /* @__PURE__ */ (0, A.jsx)("rect", {
+										x: "17",
+										y: "19.5",
+										width: "30",
+										height: "19.5",
+										rx: "7"
+									})
+								})
+							] }),
+							/* @__PURE__ */ (0, A.jsx)("ellipse", {
+								className: "mascot-shadow",
+								cx: "32",
+								cy: "74.5",
+								rx: "15",
+								ry: "3.6",
+								fill: "#0F172A"
+							}),
+							/* @__PURE__ */ (0, A.jsx)("g", {
+								className: "mascot-float",
+								children: /* @__PURE__ */ (0, A.jsxs)("g", {
+									className: "mascot-action",
+									children: [
+										/* @__PURE__ */ (0, A.jsxs)("g", {
+											className: "mascot-fx-zzz",
+											"aria-hidden": "true",
+											children: [/* @__PURE__ */ (0, A.jsx)("path", {
+												d: "M47 9h5l-5 5h5",
+												stroke: "#76F3FF",
+												strokeWidth: "1.9",
+												strokeLinecap: "round",
+												strokeLinejoin: "round"
+											}), /* @__PURE__ */ (0, A.jsx)("path", {
+												d: "M54 3h4l-4 4h4",
+												stroke: "#9EC0FF",
+												strokeWidth: "1.6",
+												strokeLinecap: "round",
+												strokeLinejoin: "round"
+											})]
+										}),
+										/* @__PURE__ */ (0, A.jsxs)("g", {
+											className: "mascot-fx-sparkles",
+											"aria-hidden": "true",
+											children: [
+												/* @__PURE__ */ (0, A.jsx)("path", {
+													className: "mascot-sparkle-1",
+													d: "M10 8l1.3 3.1 3.1 1.3-3.1 1.3L10 16.8l-1.3-3.1-3.1-1.3 3.1-1.3z",
+													fill: "#76F3FF"
+												}),
+												/* @__PURE__ */ (0, A.jsx)("path", {
+													className: "mascot-sparkle-2",
+													d: "M54 6l1.4 3.4 3.4 1.4-3.4 1.4L54 15.6l-1.4-3.4-3.4-1.4 3.4-1.4z",
+													fill: "#FDE047"
+												}),
+												/* @__PURE__ */ (0, A.jsx)("path", {
+													className: "mascot-sparkle-3",
+													d: "M57 24l1 2.4 2.4 1-2.4 1-1 2.4-1-2.4-2.4-1 2.4-1z",
+													fill: "#76F3FF"
+												})
+											]
+										}),
+										/* @__PURE__ */ (0, A.jsxs)("g", {
+											className: "mascot-torso-group",
+											children: [
+												/* @__PURE__ */ (0, A.jsx)("g", {
+													className: "mascot-arm-left-wrap",
+													children: /* @__PURE__ */ (0, A.jsx)("path", {
+														className: "mascot-arm-left",
+														d: "M18 46.5c-4.5 1-7.2 4.4-6.2 7.4.8 2.4 3.5 3.1 6.1 1.6 1.5-.9 2.4-2.5 2.7-4.5",
+														fill: "url(#cosmito-body-grad)",
+														stroke: "#0F172A",
+														strokeWidth: "2.4",
+														strokeLinecap: "round",
+														strokeLinejoin: "round"
+													})
+												}),
+												/* @__PURE__ */ (0, A.jsx)("g", {
+													className: "mascot-arm-right",
+													children: /* @__PURE__ */ (0, A.jsx)("path", {
+														d: "M46 46.5c4.5 1 7.2 4.4 6.2 7.4-.8 2.4-3.5 3.1-6.1 1.6-1.5-.9-2.4-2.5-2.7-4.5",
+														fill: "url(#cosmito-body-grad)",
+														stroke: "#0F172A",
+														strokeWidth: "2.4",
+														strokeLinecap: "round",
+														strokeLinejoin: "round"
+													})
+												}),
+												/* @__PURE__ */ (0, A.jsxs)("g", {
+													className: "mascot-legs",
+													children: [
+														/* @__PURE__ */ (0, A.jsx)("path", {
+															className: "mascot-leg-left",
+															d: "M22 54.5v9.2c0 2.7 2 4.6 4.6 4.6s4.4-1.8 4.4-4.6v-7.5",
+															fill: "url(#cosmito-body-grad)",
+															stroke: "#0F172A",
+															strokeWidth: "2.5",
+															strokeLinecap: "round",
+															strokeLinejoin: "round"
+														}),
+														/* @__PURE__ */ (0, A.jsx)("path", {
+															className: "mascot-leg-right",
+															d: "M33 56.2v7.5c0 2.8 1.9 4.6 4.4 4.6s4.6-1.9 4.6-4.6v-9.2",
+															fill: "url(#cosmito-body-grad)",
+															stroke: "#0F172A",
+															strokeWidth: "2.5",
+															strokeLinecap: "round",
+															strokeLinejoin: "round"
+														}),
+														/* @__PURE__ */ (0, A.jsx)("path", {
+															d: "M24.6 64.6h3.4M36 64.6h3.4",
+															stroke: "#B6D3FF",
+															strokeWidth: "1.6",
+															strokeLinecap: "round",
+															opacity: "0.82"
+														})
+													]
+												}),
+												/* @__PURE__ */ (0, A.jsx)("rect", {
+													x: "20.5",
+													y: "42",
+													width: "23",
+													height: "16.5",
+													rx: "7.5",
+													fill: "url(#cosmito-body-grad)",
+													stroke: "#0F172A",
+													strokeWidth: "2.4"
+												}),
+												/* @__PURE__ */ (0, A.jsx)("ellipse", {
+													cx: "32",
+													cy: "43.5",
+													rx: "10",
+													ry: "2.6",
+													fill: "#172A6B",
+													opacity: "0.45"
+												}),
+												/* @__PURE__ */ (0, A.jsx)("path", {
+													d: "M24 46.8c2.2-1.6 6-2.2 10-1.8",
+													stroke: "#B6D3FF",
+													strokeWidth: "1.8",
+													strokeLinecap: "round",
+													opacity: "0.72"
+												}),
+												/* @__PURE__ */ (0, A.jsxs)("g", {
+													className: "mascot-chest",
+													children: [
+														/* @__PURE__ */ (0, A.jsx)("g", {
+															className: "mascot-chest-prompt",
+															children: /* @__PURE__ */ (0, A.jsx)("path", {
+																d: "M27.5 48.2l3.8 2.6-3.8 2.6M34.2 53.2h4.2",
+																stroke: "#FFFFFF",
+																strokeWidth: "2.2",
+																strokeLinecap: "round",
+																strokeLinejoin: "round"
+															})
+														}),
+														/* @__PURE__ */ (0, A.jsx)("g", {
+															className: "mascot-chest-heart",
+															children: /* @__PURE__ */ (0, A.jsx)("path", {
+																d: "M32 54.4s-4.4-2.6-4.4-5.2a2.4 2.4 0 0 1 4.4-1.3 2.4 2.4 0 0 1 4.4 1.3c0 2.6-4.4 5.2-4.4 5.2z",
+																fill: "#FF9ED2"
+															})
+														}),
+														/* @__PURE__ */ (0, A.jsx)("g", {
+															className: "mascot-chest-spark",
+															children: /* @__PURE__ */ (0, A.jsx)("path", {
+																d: "M32 46.8l1.2 2.8 2.8 1.2-2.8 1.2-1.2 2.8-1.2-2.8-2.8-1.2 2.8-1.2z",
+																fill: "#FDE047"
+															})
+														})
+													]
+												})
+											]
+										}),
+										/* @__PURE__ */ (0, A.jsxs)("g", {
+											className: "mascot-head",
+											children: [/* @__PURE__ */ (0, A.jsxs)("g", {
+												className: "mascot-cloud-back",
+												children: [
+													/* @__PURE__ */ (0, A.jsx)("path", {
+														d: "M18.2 41.2c-5.6-.8-9.2-5.4-8.4-10.8.5-3.4 2.7-6.1 5.7-7.4-.4-5.9 3.7-11.2 9.7-11.9 2.3-.3 4.5.2 6.5 1.3 2.5-3.2 6.7-4.9 11-4.1 5.6 1 9.5 5.9 9.2 11.4 3.4 1.6 5.6 5 5.4 9-.3 5.7-5 10.6-10.8 11.4l-28.3 1.1z",
+														fill: "url(#cosmito-head-grad)",
+														stroke: "#0F172A",
+														strokeWidth: "2.4",
+														strokeLinejoin: "round"
+													}),
+													/* @__PURE__ */ (0, A.jsx)("ellipse", {
+														cx: "26",
+														cy: "17.5",
+														rx: "7",
+														ry: "4.4",
+														fill: "#CBE0FF",
+														opacity: "0.52"
+													}),
+													/* @__PURE__ */ (0, A.jsx)("ellipse", {
+														cx: "42",
+														cy: "16.5",
+														rx: "6.2",
+														ry: "3.8",
+														fill: "#CBE0FF",
+														opacity: "0.45"
+													}),
+													/* @__PURE__ */ (0, A.jsx)("path", {
+														d: "M19.8 18.4c1.3-3.1 4.1-5.1 7.4-5.3M32.4 11.9c3.2-1.4 6.8-1 9.5 1",
+														stroke: "#DCEBFF",
+														strokeWidth: "2.4",
+														strokeLinecap: "round",
+														opacity: "0.82"
+													})
+												]
+											}), /* @__PURE__ */ (0, A.jsxs)("g", {
+												className: "mascot-visor",
+												children: [
+													/* @__PURE__ */ (0, A.jsx)("rect", {
+														x: "17",
+														y: "19.5",
+														width: "30",
+														height: "19.5",
+														rx: "7",
+														fill: "url(#cosmito-visor-grad)",
+														stroke: "#0F172A",
+														strokeWidth: "2.4"
+													}),
+													/* @__PURE__ */ (0, A.jsx)("path", {
+														d: "M21 22.2h16",
+														stroke: "#6488D8",
+														strokeWidth: "1.4",
+														strokeLinecap: "round",
+														opacity: "0.42"
+													}),
+													/* @__PURE__ */ (0, A.jsx)("g", {
+														clipPath: "url(#cosmito-visor-clip)",
+														children: /* @__PURE__ */ (0, A.jsxs)("g", {
+															className: "mascot-gaze",
+															children: [
+																/* @__PURE__ */ (0, A.jsxs)("g", {
+																	className: "mascot-eyes-idle",
+																	children: [
+																		/* @__PURE__ */ (0, A.jsx)("rect", {
+																			x: "24.2",
+																			y: "25.8",
+																			width: "4.4",
+																			height: "6.8",
+																			rx: "2.2",
+																			fill: "#76F3FF"
+																		}),
+																		/* @__PURE__ */ (0, A.jsx)("rect", {
+																			x: "35.4",
+																			y: "25.8",
+																			width: "4.4",
+																			height: "6.8",
+																			rx: "2.2",
+																			fill: "#76F3FF"
+																		}),
+																		/* @__PURE__ */ (0, A.jsx)("circle", {
+																			cx: "25.6",
+																			cy: "27.4",
+																			r: "1",
+																			fill: "#E0FDFF"
+																		}),
+																		/* @__PURE__ */ (0, A.jsx)("circle", {
+																			cx: "36.8",
+																			cy: "27.4",
+																			r: "1",
+																			fill: "#E0FDFF"
+																		})
+																	]
+																}),
+																/* @__PURE__ */ (0, A.jsxs)("g", {
+																	className: "mascot-eyes-happy",
+																	children: [
+																		/* @__PURE__ */ (0, A.jsx)("ellipse", {
+																			className: "mascot-blush",
+																			cx: "22.5",
+																			cy: "33.2",
+																			rx: "2.4",
+																			ry: "1.3",
+																			fill: "#FF8EC7",
+																			opacity: "0.82"
+																		}),
+																		/* @__PURE__ */ (0, A.jsx)("ellipse", {
+																			className: "mascot-blush",
+																			cx: "41.5",
+																			cy: "33.2",
+																			rx: "2.4",
+																			ry: "1.3",
+																			fill: "#FF8EC7",
+																			opacity: "0.82"
+																		}),
+																		/* @__PURE__ */ (0, A.jsx)("path", {
+																			d: "M23.5 30.2c1.2-2.8 4.4-2.8 5.6 0",
+																			stroke: "#76F3FF",
+																			strokeWidth: "2.6",
+																			strokeLinecap: "round"
+																		}),
+																		/* @__PURE__ */ (0, A.jsx)("path", {
+																			d: "M34.9 30.2c1.2-2.8 4.4-2.8 5.6 0",
+																			stroke: "#76F3FF",
+																			strokeWidth: "2.6",
+																			strokeLinecap: "round"
+																		})
+																	]
+																}),
+																/* @__PURE__ */ (0, A.jsxs)("g", {
+																	className: "mascot-eyes-wink",
+																	children: [
+																		/* @__PURE__ */ (0, A.jsx)("ellipse", {
+																			className: "mascot-blush",
+																			cx: "22.5",
+																			cy: "33.2",
+																			rx: "2.4",
+																			ry: "1.3",
+																			fill: "#FF8EC7",
+																			opacity: "0.72"
+																		}),
+																		/* @__PURE__ */ (0, A.jsx)("ellipse", {
+																			className: "mascot-blush",
+																			cx: "41.5",
+																			cy: "33.2",
+																			rx: "2.4",
+																			ry: "1.3",
+																			fill: "#FF8EC7",
+																			opacity: "0.72"
+																		}),
+																		/* @__PURE__ */ (0, A.jsx)("rect", {
+																			x: "24.2",
+																			y: "25.8",
+																			width: "4.4",
+																			height: "6.8",
+																			rx: "2.2",
+																			fill: "#76F3FF"
+																		}),
+																		/* @__PURE__ */ (0, A.jsx)("circle", {
+																			cx: "25.6",
+																			cy: "27.4",
+																			r: "1",
+																			fill: "#E0FDFF"
+																		}),
+																		/* @__PURE__ */ (0, A.jsx)("path", {
+																			d: "M34.5 29.8c1.3-2.5 4.4-2.5 5.7 0",
+																			stroke: "#76F3FF",
+																			strokeWidth: "2.6",
+																			strokeLinecap: "round"
+																		})
+																	]
+																}),
+																/* @__PURE__ */ (0, A.jsxs)("g", {
+																	className: "mascot-eyes-sleepy",
+																	children: [/* @__PURE__ */ (0, A.jsx)("path", {
+																		d: "M23.6 29.4c1.2 2.2 4.2 2.2 5.4 0",
+																		stroke: "#76F3FF",
+																		strokeWidth: "2.3",
+																		strokeLinecap: "round",
+																		opacity: "0.82"
+																	}), /* @__PURE__ */ (0, A.jsx)("path", {
+																		d: "M35 29.4c1.2 2.2 4.2 2.2 5.4 0",
+																		stroke: "#76F3FF",
+																		strokeWidth: "2.3",
+																		strokeLinecap: "round",
+																		opacity: "0.82"
+																	})]
+																}),
+																/* @__PURE__ */ (0, A.jsxs)("g", {
+																	className: "mascot-eyes-surprised",
+																	children: [
+																		/* @__PURE__ */ (0, A.jsx)("circle", {
+																			cx: "26.4",
+																			cy: "29.2",
+																			r: "3.4",
+																			fill: "#76F3FF"
+																		}),
+																		/* @__PURE__ */ (0, A.jsx)("circle", {
+																			cx: "37.6",
+																			cy: "29.2",
+																			r: "3.4",
+																			fill: "#76F3FF"
+																		}),
+																		/* @__PURE__ */ (0, A.jsx)("circle", {
+																			cx: "27.4",
+																			cy: "28",
+																			r: "1.2",
+																			fill: "#FFFFFF"
+																		}),
+																		/* @__PURE__ */ (0, A.jsx)("circle", {
+																			cx: "38.6",
+																			cy: "28",
+																			r: "1.2",
+																			fill: "#FFFFFF"
+																		})
+																	]
+																}),
+																/* @__PURE__ */ (0, A.jsxs)("g", {
+																	className: "mascot-eyes-tickled",
+																	children: [
+																		/* @__PURE__ */ (0, A.jsx)("ellipse", {
+																			className: "mascot-blush",
+																			cx: "22.5",
+																			cy: "33.2",
+																			rx: "2.6",
+																			ry: "1.4",
+																			fill: "#FF8EC7",
+																			opacity: "0.95"
+																		}),
+																		/* @__PURE__ */ (0, A.jsx)("ellipse", {
+																			className: "mascot-blush",
+																			cx: "41.5",
+																			cy: "33.2",
+																			rx: "2.6",
+																			ry: "1.4",
+																			fill: "#FF8EC7",
+																			opacity: "0.95"
+																		}),
+																		/* @__PURE__ */ (0, A.jsx)("path", {
+																			d: "M23.8 26.8l4.4 2.4-4.4 2.4",
+																			stroke: "#76F3FF",
+																			strokeWidth: "2.5",
+																			strokeLinecap: "round",
+																			strokeLinejoin: "round"
+																		}),
+																		/* @__PURE__ */ (0, A.jsx)("path", {
+																			d: "M40.2 26.8l-4.4 2.4 4.4 2.4",
+																			stroke: "#76F3FF",
+																			strokeWidth: "2.5",
+																			strokeLinecap: "round",
+																			strokeLinejoin: "round"
+																		})
+																	]
+																}),
+																/* @__PURE__ */ (0, A.jsxs)("g", {
+																	className: "mascot-eyes-thinking",
+																	children: [
+																		/* @__PURE__ */ (0, A.jsx)("circle", {
+																			className: "thinking-dot-1",
+																			cx: "24.5",
+																			cy: "29.2",
+																			r: "2.1",
+																			fill: "#76F3FF"
+																		}),
+																		/* @__PURE__ */ (0, A.jsx)("circle", {
+																			className: "thinking-dot-2",
+																			cx: "32",
+																			cy: "29.2",
+																			r: "2.1",
+																			fill: "#76F3FF"
+																		}),
+																		/* @__PURE__ */ (0, A.jsx)("circle", {
+																			className: "thinking-dot-3",
+																			cx: "39.5",
+																			cy: "29.2",
+																			r: "2.1",
+																			fill: "#76F3FF"
+																		})
+																	]
+																})
+															]
+														})
+													})
+												]
+											})]
+										})
+									]
+								})
+							})
+						]
+					}),
+					"\n"
+				]
+			}),
+			"\n",
+			"\n",
+			/* @__PURE__ */ (0, A.jsxs)("div", {
+				id: "chatbot-window",
+				className: "chatbot-window glass-card hidden",
+				children: [
+					"\n",
+					/* @__PURE__ */ (0, A.jsxs)("div", {
+						className: "chatbot-header",
+						children: [
+							"\n",
+							/* @__PURE__ */ (0, A.jsxs)("div", {
+								className: "chatbot-header-info",
+								children: [
+									"\n",
+									/* @__PURE__ */ (0, A.jsxs)("span", {
+										className: "chatbot-header-avatar",
+										"aria-hidden": "true",
+										children: [/* @__PURE__ */ (0, A.jsxs)("svg", {
+											viewBox: "0 0 40 36",
+											width: "28",
+											height: "26",
+											fill: "none",
+											children: [
+												/* @__PURE__ */ (0, A.jsx)("path", {
+													d: "M8.5 30.5c-4-.6-6.6-4-6-8 .4-2.5 2-4.4 4.2-5.4-.3-4.3 2.7-8.2 7.1-8.7 1.7-.2 3.3.2 4.8 1 1.8-2.4 4.9-3.6 8.1-3 4.1.7 7 4.3 6.7 8.4 2.5 1.2 4.1 3.7 4 6.6-.2 4.2-3.7 7.8-8 8.4l-20.9.7z",
+													fill: "#5B8BFF",
+													stroke: "#0F172A",
+													strokeWidth: "2.2",
+													strokeLinejoin: "round"
+												}),
+												/* @__PURE__ */ (0, A.jsx)("rect", {
+													x: "9.5",
+													y: "13.5",
+													width: "21",
+													height: "13.5",
+													rx: "5",
+													fill: "#131F42",
+													stroke: "#0F172A",
+													strokeWidth: "2"
+												}),
+												/* @__PURE__ */ (0, A.jsx)("path", {
+													d: "M14.5 20.6c.8-1.9 2.9-1.9 3.7 0M21.8 20.6c.8-1.9 2.9-1.9 3.7 0",
+													stroke: "#76F3FF",
+													strokeWidth: "2.2",
+													strokeLinecap: "round"
+												})
+											]
+										}), /* @__PURE__ */ (0, A.jsx)("span", { className: "chatbot-dot" })]
+									}),
+									"\n",
+									/* @__PURE__ */ (0, A.jsxs)("div", { children: [
+										"\n",
+										/* @__PURE__ */ (0, A.jsx)("h4", {
+											className: "chatbot-title",
+											children: "Cosmito"
+										}),
+										"\n",
+										/* @__PURE__ */ (0, A.jsx)("span", {
+											className: "chatbot-subtitle",
+											children: "Copiloto pedagógico de Space Lab"
+										}),
+										"\n"
+									] }),
+									"\n"
+								]
+							}),
+							"\n",
+							/* @__PURE__ */ (0, A.jsx)("button", {
+								type: "button",
+								id: "btn-close-chatbot",
+								className: "btn-close-chat",
+								"aria-label": "Cerrar copiloto",
+								children: /* @__PURE__ */ (0, A.jsx)("svg", {
+									className: "ui-icon",
+									viewBox: "0 0 24 24",
+									fill: "none",
+									stroke: "currentColor",
+									strokeWidth: "2",
+									strokeLinecap: "round",
+									strokeLinejoin: "round",
+									"aria-hidden": "true",
+									children: /* @__PURE__ */ (0, A.jsx)("path", { d: "M18 6 6 18M6 6l12 12" })
+								})
+							}),
+							"\n"
+						]
+					}),
+					"\n",
+					/* @__PURE__ */ (0, A.jsxs)("div", {
+						id: "chatbot-messages",
+						className: "chatbot-messages",
+						children: [
+							"\n",
+							/* @__PURE__ */ (0, A.jsxs)("div", {
+								className: "chat-message bot",
+								children: [
+									"\n",
+									/* @__PURE__ */ (0, A.jsx)("div", {
+										className: "message-bubble",
+										children: "\n                        ¡Hola! Soy Cosmito, tu copiloto pedagógico de Space Lab. ¿En qué puedo ayudarte hoy con tus sesiones o\n                        el Currículo Nacional?\n                    "
+									}),
+									"\n"
+								]
+							}),
+							"\n"
+						]
+					}),
+					"\n",
+					/* @__PURE__ */ (0, A.jsxs)("div", {
+						className: "chatbot-input-container",
+						children: [
+							"\n",
+							/* @__PURE__ */ (0, A.jsx)("input", {
+								type: "text",
+								id: "chatbot-input",
+								placeholder: "Pregunta algo sobre tu sesión...",
+								"aria-label": "Escribe tu pregunta para Cosmito",
+								autoComplete: "off"
+							}),
+							"\n",
+							/* @__PURE__ */ (0, A.jsxs)("button", {
+								type: "button",
+								id: "btn-send-chat",
+								className: "btn btn-accent btn-icon-only",
+								"aria-label": "Enviar mensaje al copiloto",
+								children: [
+									"\n",
+									/* @__PURE__ */ (0, A.jsx)("svg", {
+										className: "ui-icon",
+										viewBox: "0 0 24 24",
+										fill: "none",
+										stroke: "currentColor",
+										strokeWidth: "2",
+										strokeLinecap: "round",
+										strokeLinejoin: "round",
+										"aria-hidden": "true",
+										children: /* @__PURE__ */ (0, A.jsx)("path", { d: "M5 12h14m-6-6 6 6-6 6" })
+									}),
+									"\n"
+								]
+							}),
+							"\n"
+						]
+					}),
+					"\n"
+				]
+			}),
+			"\n"
+		]
+	});
+}
+// react-ui/src/admin/main.tsx
+var He = [
 	{
 		id: "overview",
 		label: "Vista general",
@@ -9570,7 +10326,7 @@ var Le = (e) => Ie(e, "admin_cc_context"), Re = (e, t, n = {}) => Ie(e, "admin_c
 		icon: De,
 		permission: "operators.manage"
 	}
-], He = [
+], Ue = [
 	"Pagos y facturación",
 	"Proveedores y modelos",
 	"Prompts versionados",
@@ -9580,32 +10336,32 @@ var Le = (e) => Ie(e, "admin_cc_context"), Re = (e, t, n = {}) => Ie(e, "admin_c
 	"Comunicaciones",
 	"Analítica de producto",
 	"Infraestructura"
-], Ue = (e) => e == null ? "Sin datos" : String(e), We = (e) => e ? new Date(String(e)).toLocaleString("es-PE") : "—", Ge = (e) => e == null ? "Sin datos" : Number(e).toLocaleString("es-PE");
-function Ke(e) {
+], We = (e) => e == null ? "Sin datos" : String(e), Ge = (e) => e ? new Date(String(e)).toLocaleString("es-PE") : "—", Ke = (e) => e == null ? "Sin datos" : Number(e).toLocaleString("es-PE");
+function qe(e) {
 	if (!e) return "";
 	let t = new Date(String(e));
 	return (/* @__PURE__ */ new Date(t.getTime() - t.getTimezoneOffset() * 6e4)).toISOString().slice(0, 16);
 }
-var qe = () => window.SpaceLabTheme?.getPreference() || "system";
-function Je(e) {
+var Je = () => window.SpaceLabTheme?.getPreference() || "system";
+function Ye(e) {
 	try {
 		return decodeURIComponent(e);
 	} catch {
 		return e;
 	}
 }
-function Ye({ rows: e, columns: t }) {
+function Xe({ rows: e, columns: t }) {
 	return /* @__PURE__ */ (0, A.jsx)("div", {
 		className: "ac-table",
 		tabIndex: 0,
 		"aria-label": "Tabla de registros; desplaza para ver todas las columnas",
-		children: /* @__PURE__ */ (0, A.jsxs)("table", { children: [/* @__PURE__ */ (0, A.jsx)("thead", { children: /* @__PURE__ */ (0, A.jsx)("tr", { children: t.map(([e, t]) => /* @__PURE__ */ (0, A.jsx)("th", { children: t }, e)) }) }), /* @__PURE__ */ (0, A.jsxs)("tbody", { children: [e.map((e, n) => /* @__PURE__ */ (0, A.jsx)("tr", { children: t.map(([t, , n]) => /* @__PURE__ */ (0, A.jsx)("td", { children: n ? n(e[t], e) : Ue(e[t]) }, t)) }, Ue(e.id || e.request_id || e.code || e.plan_code || n))), !e.length && /* @__PURE__ */ (0, A.jsx)("tr", { children: /* @__PURE__ */ (0, A.jsx)("td", {
+		children: /* @__PURE__ */ (0, A.jsxs)("table", { children: [/* @__PURE__ */ (0, A.jsx)("thead", { children: /* @__PURE__ */ (0, A.jsx)("tr", { children: t.map(([e, t]) => /* @__PURE__ */ (0, A.jsx)("th", { children: t }, e)) }) }), /* @__PURE__ */ (0, A.jsxs)("tbody", { children: [e.map((e, n) => /* @__PURE__ */ (0, A.jsx)("tr", { children: t.map(([t, , n]) => /* @__PURE__ */ (0, A.jsx)("td", { children: n ? n(e[t], e) : We(e[t]) }, t)) }, We(e.id || e.request_id || e.code || e.plan_code || n))), !e.length && /* @__PURE__ */ (0, A.jsx)("tr", { children: /* @__PURE__ */ (0, A.jsx)("td", {
 			colSpan: t.length,
 			children: "No hay registros para este filtro."
 		}) })] })] })
 	});
 }
-function Xe({ name: e, label: t, value: n, type: r = "text", min: i, max: a, required: o = !0 }) {
+function Ze({ name: e, label: t, value: n, type: r = "text", min: i, max: a, required: o = !0 }) {
 	return /* @__PURE__ */ (0, A.jsxs)("label", { children: [t, /* @__PURE__ */ (0, A.jsx)("input", {
 		name: e,
 		type: r,
@@ -9618,7 +10374,7 @@ function Xe({ name: e, label: t, value: n, type: r = "text", min: i, max: a, req
 		step: r === "number" && e !== "dailyEstimatedUsd" ? "1" : r === "number" ? "0.01" : void 0
 	})] });
 }
-function Ze({ name: e, label: t, value: n }) {
+function Qe({ name: e, label: t, value: n }) {
 	return /* @__PURE__ */ (0, A.jsxs)("label", {
 		className: "ac-check",
 		children: [/* @__PURE__ */ (0, A.jsx)("input", {
@@ -9628,7 +10384,7 @@ function Ze({ name: e, label: t, value: n }) {
 		}), t]
 	});
 }
-function Qe() {
+function $e() {
 	let e = Ne(), [t, n] = (0, C.useState)(null), [r, i] = (0, C.useState)("Comprobando acceso…"), [a, o] = (0, C.useState)(location.hash.slice(1) || "overview"), [s, c] = (0, C.useState)(!1), [l, u] = (0, C.useState)(null), [d, f] = (0, C.useState)(null), [p, m] = (0, C.useState)([]), [h, g] = (0, C.useState)(""), [_, v] = (0, C.useState)(""), [y, b] = (0, C.useState)(!1), [ee, x] = (0, C.useState)(0), [te, ne] = (0, C.useState)(""), [S, re] = (0, C.useState)(0), [ie, ae] = (0, C.useState)("30"), [oe, w] = (0, C.useState)(null), [se, le] = (0, C.useState)(!1), [de, pe] = (0, C.useState)(""), me = (0, C.useRef)(""), T = (0, C.useRef)(0), he = (0, C.useRef)(0), ge = (0, C.useRef)(null), ve = (e) => t?.permissions.includes(e) === !0, be = () => {
 		T.current++, he.current++;
 	};
@@ -9651,7 +10407,7 @@ function Qe() {
 				ge.current = a.session.user.id;
 				let s = await Le(e);
 				if (!t || r !== T.current) return;
-				n(s), i(""), location.hash || (location.hash = Ve.find((e) => s.permissions.includes(e.permission))?.id || "overview");
+				n(s), i(""), location.hash || (location.hash = He.find((e) => s.permissions.includes(e.permission))?.id || "overview");
 			} catch (e) {
 				t && r === T.current && (n(null), i(Fe(e)));
 			}
@@ -9672,7 +10428,7 @@ function Qe() {
 		return window.addEventListener("hashchange", e), () => window.removeEventListener("hashchange", e);
 	}, []), (0, C.useEffect)(() => {
 		if (!t || !e) return;
-		let n = Ve.find((e) => e.id === a);
+		let n = He.find((e) => e.id === a);
 		if (!n || !t.permissions.includes(n.permission)) return;
 		let r = ++T.current, i = !0;
 		return b(!0), u(null), g(""), Re(e, a, {
@@ -9738,12 +10494,12 @@ function Qe() {
 			le(!1);
 		}
 	}
-	let D = l, Te = D?.items || [], Ee = Ve.find((e) => e.id === a)?.label || a, Oe = !t?.mfa, O = (e = "Revisar cambio") => /* @__PURE__ */ (0, A.jsx)("button", {
+	let D = l, Te = D?.items || [], Ee = He.find((e) => e.id === a)?.label || a, Oe = !t?.mfa, O = (e = "Revisar cambio") => /* @__PURE__ */ (0, A.jsx)("button", {
 		className: "ac-primary",
 		disabled: Oe,
 		title: Oe ? "Verifica MFA antes de cambiar datos" : void 0,
 		children: e
-	}), k = /* @__PURE__ */ (0, A.jsx)(Xe, {
+	}), k = /* @__PURE__ */ (0, A.jsx)(Ze, {
 		name: "reason",
 		label: "Motivo del cambio (8 a 300 caracteres)",
 		value: ""
@@ -9777,7 +10533,7 @@ function Qe() {
 					}),
 					/* @__PURE__ */ (0, A.jsx)("nav", {
 						"aria-label": "Administración",
-						children: Ve.filter((e) => ve(e.permission)).map((e) => /* @__PURE__ */ (0, A.jsxs)("a", {
+						children: He.filter((e) => ve(e.permission)).map((e) => /* @__PURE__ */ (0, A.jsxs)("a", {
 							href: "#" + e.id,
 							"aria-current": a === e.id ? "page" : void 0,
 							children: [/* @__PURE__ */ (0, A.jsx)(e.icon, { size: 18 }), e.label]
@@ -9789,7 +10545,7 @@ function Qe() {
 					}),
 					/* @__PURE__ */ (0, A.jsx)("nav", {
 						"aria-label": "Próximos módulos",
-						children: He.map((e) => /* @__PURE__ */ (0, A.jsxs)("a", {
+						children: Ue.map((e) => /* @__PURE__ */ (0, A.jsxs)("a", {
 							href: "#" + encodeURIComponent(e),
 							children: [
 								/* @__PURE__ */ (0, A.jsx)(ue, { size: 15 }),
@@ -9832,7 +10588,7 @@ function Qe() {
 									children: [/* @__PURE__ */ (0, A.jsx)(ke, { size: 17 }), /* @__PURE__ */ (0, A.jsxs)("select", {
 										"aria-label": "Tema",
 										"data-theme-selector": !0,
-										defaultValue: qe(),
+										defaultValue: Je(),
 										onChange: (e) => window.SpaceLabTheme?.setPreference(e.target.value),
 										children: [
 											/* @__PURE__ */ (0, A.jsx)("option", {
@@ -9891,7 +10647,7 @@ function Qe() {
 								children: [/* @__PURE__ */ (0, A.jsx)(xe, { size: 16 }), "Actualizar"]
 							})]
 						}), t ? /* @__PURE__ */ (0, A.jsxs)(A.Fragment, { children: [
-							/* @__PURE__ */ (0, A.jsx)(et, {
+							/* @__PURE__ */ (0, A.jsx)(tt, {
 								client: e,
 								active: t.mfa,
 								onVerified: async () => {
@@ -9913,7 +10669,7 @@ function Qe() {
 								role: "alert",
 								children: h
 							}),
-							Ve.some((e) => e.id === a && ve(e.permission)) ? /* @__PURE__ */ (0, A.jsxs)(A.Fragment, { children: [
+							He.some((e) => e.id === a && ve(e.permission)) ? /* @__PURE__ */ (0, A.jsxs)(A.Fragment, { children: [
 								[
 									"overview",
 									"generations",
@@ -9959,7 +10715,7 @@ function Qe() {
 												className: "ac-muted",
 												children: e
 											}),
-											/* @__PURE__ */ (0, A.jsx)("strong", { children: Ge(l[t]) }),
+											/* @__PURE__ */ (0, A.jsx)("strong", { children: Ke(l[t]) }),
 											/* @__PURE__ */ (0, A.jsx)("small", { children: t === "users" ? "Total acumulado" : "En el período seleccionado" })
 										]
 									}, t))
@@ -9971,13 +10727,13 @@ function Qe() {
 											/* @__PURE__ */ (0, A.jsx)("h2", { children: "Salud de la generación" }),
 											/* @__PURE__ */ (0, A.jsxs)("dl", { children: [
 												/* @__PURE__ */ (0, A.jsx)("dt", { children: "Solicitudes registradas" }),
-												/* @__PURE__ */ (0, A.jsx)("dd", { children: Ge(l.generations) }),
+												/* @__PURE__ */ (0, A.jsx)("dd", { children: Ke(l.generations) }),
 												/* @__PURE__ */ (0, A.jsx)("dt", { children: "Rechazos o reembolsos" }),
-												/* @__PURE__ */ (0, A.jsx)("dd", { children: Ge(l.failed) }),
+												/* @__PURE__ */ (0, A.jsx)("dd", { children: Ke(l.failed) }),
 												/* @__PURE__ */ (0, A.jsx)("dt", { children: "Costo reportado por telemetría (USD)" }),
-												/* @__PURE__ */ (0, A.jsx)("dd", { children: Ge(l.reportedCostUsd) }),
+												/* @__PURE__ */ (0, A.jsx)("dd", { children: Ke(l.reportedCostUsd) }),
 												/* @__PURE__ */ (0, A.jsx)("dt", { children: "Muestras con tokens reportados" }),
-												/* @__PURE__ */ (0, A.jsx)("dd", { children: Ge(l.telemetrySamples) })
+												/* @__PURE__ */ (0, A.jsx)("dd", { children: Ke(l.telemetrySamples) })
 											] }),
 											/* @__PURE__ */ (0, A.jsx)("p", {
 												className: "ac-muted",
@@ -10023,7 +10779,7 @@ function Qe() {
 									}),
 									l && /* @__PURE__ */ (0, A.jsx)("section", {
 										className: "ac-card ac-flush",
-										children: /* @__PURE__ */ (0, A.jsx)(Ye, {
+										children: /* @__PURE__ */ (0, A.jsx)(Xe, {
 											rows: Te,
 											columns: a === "credits" ? [[
 												"email",
@@ -10031,7 +10787,7 @@ function Qe() {
 												(e, t) => /* @__PURE__ */ (0, A.jsx)("button", {
 													className: "ac-link",
 													onClick: () => void Se(String(t.id)),
-													children: Ue(e)
+													children: We(e)
 												})
 											], ["balance", "Cr?ditos disponibles"]] : [
 												[
@@ -10040,7 +10796,7 @@ function Qe() {
 													(e, t) => /* @__PURE__ */ (0, A.jsx)("button", {
 														className: "ac-link",
 														onClick: () => void Se(String(t.id)),
-														children: Ue(e)
+														children: We(e)
 													})
 												],
 												["role", "Rol"],
@@ -10050,7 +10806,7 @@ function Qe() {
 												[
 													"created_at",
 													"Registro",
-													(e) => We(e)
+													(e) => Ge(e)
 												]
 											]
 										})
@@ -10065,8 +10821,8 @@ function Qe() {
 														className: "ac-eyebrow",
 														children: "FICHA DEL USUARIO"
 													}),
-													/* @__PURE__ */ (0, A.jsx)("h2", { children: Ue(d.email) }),
-													/* @__PURE__ */ (0, A.jsx)("small", { children: Ue(d.id) })
+													/* @__PURE__ */ (0, A.jsx)("h2", { children: We(d.email) }),
+													/* @__PURE__ */ (0, A.jsx)("small", { children: We(d.id) })
 												] }), /* @__PURE__ */ (0, A.jsx)("button", {
 													onClick: () => {
 														he.current++, f(null);
@@ -10083,10 +10839,10 @@ function Qe() {
 															/* @__PURE__ */ (0, A.jsxs)("h3", { children: [/* @__PURE__ */ (0, A.jsx)(fe, { size: 18 }), "Ajustar créditos"] }),
 															/* @__PURE__ */ (0, A.jsxs)("p", { children: [
 																"Saldo actual: ",
-																/* @__PURE__ */ (0, A.jsx)("strong", { children: Ge(d.balance) }),
+																/* @__PURE__ */ (0, A.jsx)("strong", { children: Ke(d.balance) }),
 																". Un valor negativo retira créditos disponibles."
 															] }),
-															/* @__PURE__ */ (0, A.jsx)(Xe, {
+															/* @__PURE__ */ (0, A.jsx)(Ze, {
 																name: "delta",
 																label: "Cantidad a añadir o retirar",
 																value: "",
@@ -10120,21 +10876,21 @@ function Qe() {
 																	})
 																]
 															})] }),
-															/* @__PURE__ */ (0, A.jsx)(Ze, {
+															/* @__PURE__ */ (0, A.jsx)(Qe, {
 																name: "restrictAi",
 																label: "Restringir IA",
 																value: !Me && Ae.restrict_ai
 															}),
-															/* @__PURE__ */ (0, A.jsx)(Ze, {
+															/* @__PURE__ */ (0, A.jsx)(Qe, {
 																name: "freezeCredits",
 																label: "Congelar uso de créditos",
 																value: !Me && Ae.freeze_credits
 															}),
-															/* @__PURE__ */ (0, A.jsx)(Xe, {
+															/* @__PURE__ */ (0, A.jsx)(Ze, {
 																name: "expiresAt",
 																label: "Caducidad (opcional)",
 																type: "datetime-local",
-																value: Me ? "" : Ke(Ae.expires_at),
+																value: Me ? "" : qe(Ae.expires_at),
 																required: !1
 															}),
 															k,
@@ -10151,14 +10907,14 @@ function Qe() {
 																defaultValue: String(je.plan_code || "free"),
 																children: p.filter((e) => e.active).map((e) => /* @__PURE__ */ (0, A.jsx)("option", {
 																	value: String(e.code),
-																	children: Ue(e.name)
+																	children: We(e.name)
 																}, String(e.code)))
 															})] }),
-															/* @__PURE__ */ (0, A.jsx)(Xe, {
+															/* @__PURE__ */ (0, A.jsx)(Ze, {
 																name: "expiresAt",
 																label: "Fin del período (opcional)",
 																type: "datetime-local",
-																value: Ke(je.current_period_end),
+																value: qe(je.current_period_end),
 																required: !1
 															}),
 															k,
@@ -10169,13 +10925,13 @@ function Qe() {
 												]
 											}),
 											/* @__PURE__ */ (0, A.jsx)("h3", { children: "Últimos movimientos de créditos" }),
-											/* @__PURE__ */ (0, A.jsx)(Ye, {
+											/* @__PURE__ */ (0, A.jsx)(Xe, {
 												rows: d.ledger || [],
 												columns: [
 													[
 														"created_at",
 														"Fecha",
-														(e) => We(e)
+														(e) => Ge(e)
 													],
 													["event_type", "Movimiento"],
 													["credits_delta", "Variación"],
@@ -10188,7 +10944,7 @@ function Qe() {
 								] }),
 								l && a === "plans" && /* @__PURE__ */ (0, A.jsxs)(A.Fragment, { children: [/* @__PURE__ */ (0, A.jsx)("section", {
 									className: "ac-card ac-flush",
-									children: /* @__PURE__ */ (0, A.jsx)(Ye, {
+									children: /* @__PURE__ */ (0, A.jsx)(Xe, {
 										rows: Te,
 										columns: [
 											["name", "Plan"],
@@ -10196,7 +10952,7 @@ function Qe() {
 											[
 												"price_minor",
 												"Precio",
-												(e, t) => `${Number(e) / 100} ${Ue(t.currency)} / ${Ue(t.billing_period)}`
+												(e, t) => `${Number(e) / 100} ${We(t.currency)} / ${We(t.billing_period)}`
 											],
 											[
 												"active",
@@ -10210,7 +10966,7 @@ function Qe() {
 											]
 										]
 									})
-								}), /* @__PURE__ */ (0, A.jsx)(tt, {
+								}), /* @__PURE__ */ (0, A.jsx)(nt, {
 									client: e,
 									canWrite: ve("quotas.write") && !Oe,
 									refresh: ee,
@@ -10218,13 +10974,13 @@ function Qe() {
 								})] }),
 								l && a === "generations" && /* @__PURE__ */ (0, A.jsxs)("section", {
 									className: "ac-card ac-flush",
-									children: [/* @__PURE__ */ (0, A.jsx)(Ye, {
+									children: [/* @__PURE__ */ (0, A.jsx)(Xe, {
 										rows: Te,
 										columns: [
 											[
 												"created_at",
 												"Fecha",
-												(e) => We(e)
+												(e) => Ge(e)
 											],
 											["user_id", "Usuario"],
 											["action", "Acción"],
@@ -10242,13 +10998,13 @@ function Qe() {
 								}),
 								l && a === "audit" && /* @__PURE__ */ (0, A.jsx)("section", {
 									className: "ac-card ac-flush",
-									children: /* @__PURE__ */ (0, A.jsx)(Ye, {
+									children: /* @__PURE__ */ (0, A.jsx)(Xe, {
 										rows: Te,
 										columns: [
 											[
 												"created_at",
 												"Fecha",
-												(e) => We(e)
+												(e) => Ge(e)
 											],
 											["actor", "Operador"],
 											["action", "Acción"],
@@ -10278,17 +11034,17 @@ function Qe() {
 													children: [
 														/* @__PURE__ */ (0, A.jsxs)("div", { children: [
 															/* @__PURE__ */ (0, A.jsx)("h3", { children: "Disponibilidad" }),
-															/* @__PURE__ */ (0, A.jsx)(Ze, {
+															/* @__PURE__ */ (0, A.jsx)(Qe, {
 																name: "aiEnabled",
 																label: "Permitir nuevas generaciones de IA",
 																value: l.aiEnabled
 															}),
-															/* @__PURE__ */ (0, A.jsx)(Ze, {
+															/* @__PURE__ */ (0, A.jsx)(Qe, {
 																name: "signupsEnabled",
 																label: "Permitir nuevos registros",
 																value: l.signupsEnabled
 															}),
-															/* @__PURE__ */ (0, A.jsx)(Xe, {
+															/* @__PURE__ */ (0, A.jsx)(Ze, {
 																name: "message",
 																label: "Nota operativa interna",
 																value: l.message,
@@ -10297,7 +11053,7 @@ function Qe() {
 														] }),
 														/* @__PURE__ */ (0, A.jsxs)("div", { children: [
 															/* @__PURE__ */ (0, A.jsx)("h3", { children: "Presupuesto y concurrencia" }),
-															/* @__PURE__ */ (0, A.jsx)(Xe, {
+															/* @__PURE__ */ (0, A.jsx)(Ze, {
 																name: "dailyCredits",
 																label: "Créditos globales por día",
 																type: "number",
@@ -10305,7 +11061,7 @@ function Qe() {
 																min: 1,
 																max: 1e5
 															}),
-															/* @__PURE__ */ (0, A.jsx)(Xe, {
+															/* @__PURE__ */ (0, A.jsx)(Ze, {
 																name: "dailyEstimatedUsd",
 																label: "Presupuesto diario estimado (USD)",
 																type: "number",
@@ -10313,7 +11069,7 @@ function Qe() {
 																min: .01,
 																max: 1e3
 															}),
-															/* @__PURE__ */ (0, A.jsx)(Xe, {
+															/* @__PURE__ */ (0, A.jsx)(Ze, {
 																name: "maxConcurrent",
 																label: "Generaciones simultáneas",
 																type: "number",
@@ -10324,7 +11080,7 @@ function Qe() {
 														] }),
 														/* @__PURE__ */ (0, A.jsxs)("div", { children: [
 															/* @__PURE__ */ (0, A.jsx)("h3", { children: "Registros de beta" }),
-															/* @__PURE__ */ (0, A.jsx)(Xe, {
+															/* @__PURE__ */ (0, A.jsx)(Ze, {
 																name: "signupsPerHour",
 																label: "Por hora",
 																type: "number",
@@ -10332,7 +11088,7 @@ function Qe() {
 																min: 1,
 																max: 1e4
 															}),
-															/* @__PURE__ */ (0, A.jsx)(Xe, {
+															/* @__PURE__ */ (0, A.jsx)(Ze, {
 																name: "signupsPerDay",
 																label: "Por día",
 																type: "number",
@@ -10340,7 +11096,7 @@ function Qe() {
 																min: 1,
 																max: 1e5
 															}),
-															/* @__PURE__ */ (0, A.jsx)(Xe, {
+															/* @__PURE__ */ (0, A.jsx)(Ze, {
 																name: "signupsPerIpHour",
 																label: "Por IP y hora",
 																type: "number",
@@ -10362,7 +11118,7 @@ function Qe() {
 									children: [
 										/* @__PURE__ */ (0, A.jsx)("h2", { children: "Operadores delegados" }),
 										/* @__PURE__ */ (0, A.jsx)("p", { children: "Estos roles son de consulta. El propietario se configura por un procedimiento privilegiado y no se promueve desde el perfil." }),
-										/* @__PURE__ */ (0, A.jsx)(Ye, {
+										/* @__PURE__ */ (0, A.jsx)(Xe, {
 											rows: Te,
 											columns: [
 												["user_id", "Usuario"],
@@ -10370,7 +11126,7 @@ function Qe() {
 												[
 													"expires_at",
 													"Caducidad",
-													(e) => We(e)
+													(e) => Ge(e)
 												]
 											]
 										}),
@@ -10391,7 +11147,7 @@ function Qe() {
 												});
 											},
 											children: [
-												/* @__PURE__ */ (0, A.jsx)(Xe, {
+												/* @__PURE__ */ (0, A.jsx)(Ze, {
 													name: "target",
 													label: "UUID del usuario",
 													value: ""
@@ -10417,14 +11173,14 @@ function Qe() {
 														})
 													]
 												})] }),
-												/* @__PURE__ */ (0, A.jsx)(Xe, {
+												/* @__PURE__ */ (0, A.jsx)(Ze, {
 													name: "expiresAt",
 													label: "Caducidad opcional",
 													value: "",
 													type: "datetime-local",
 													required: !1
 												}),
-												/* @__PURE__ */ (0, A.jsx)(Ze, {
+												/* @__PURE__ */ (0, A.jsx)(Qe, {
 													name: "remove",
 													label: "Retirar este rol",
 													value: !1
@@ -10467,7 +11223,7 @@ function Qe() {
 										className: "ac-eyebrow",
 										children: "NO DISPONIBLE"
 									}),
-									/* @__PURE__ */ (0, A.jsx)("h2", { children: Je(a) }),
+									/* @__PURE__ */ (0, A.jsx)("h2", { children: Ye(a) }),
 									/* @__PURE__ */ (0, A.jsx)("p", { children: "Este módulo está pendiente o no está disponible para tu rol. Las operaciones disponibles están en el menú de operación, según tus permisos." })
 								]
 							})
@@ -10494,7 +11250,7 @@ function Qe() {
 					})
 				]
 			}),
-			oe && /* @__PURE__ */ (0, A.jsx)($e, {
+			oe && /* @__PURE__ */ (0, A.jsx)(et, {
 				proposal: oe,
 				busy: se,
 				error: de,
@@ -10502,11 +11258,12 @@ function Qe() {
 				cancel: () => {
 					se || w(null);
 				}
-			})
+			}),
+			/* @__PURE__ */ (0, A.jsx)(Ve, {})
 		]
 	});
 }
-function $e({ proposal: e, busy: t, error: n, submit: r, cancel: i }) {
+function et({ proposal: e, busy: t, error: n, submit: r, cancel: i }) {
 	let a = (0, C.useRef)(null), [o, s] = (0, C.useState)("");
 	return (0, C.useEffect)(() => {
 		let e = a.current;
@@ -10564,7 +11321,7 @@ function $e({ proposal: e, busy: t, error: n, submit: r, cancel: i }) {
 		})
 	});
 }
-function et({ client: e, active: t, onVerified: n }) {
+function tt({ client: e, active: t, onVerified: n }) {
 	let [r, i] = (0, C.useState)(""), [a, o] = (0, C.useState)(""), [s, c] = (0, C.useState)(""), [l, u] = (0, C.useState)(!1), [d, f] = (0, C.useState)(!1), p = (0, C.useRef)(!0);
 	(0, C.useEffect)(() => () => {
 		p.current = !1;
@@ -10655,7 +11412,7 @@ function et({ client: e, active: t, onVerified: n }) {
 		]
 	});
 }
-function tt({ client: e, canWrite: t, refresh: n, propose: r }) {
+function nt({ client: e, canWrite: t, refresh: n, propose: r }) {
 	let [i, a] = (0, C.useState)([]), [o, s] = (0, C.useState)("");
 	return (0, C.useEffect)(() => {
 		let t = !0;
@@ -10678,13 +11435,13 @@ function tt({ client: e, canWrite: t, refresh: n, propose: r }) {
 			/* @__PURE__ */ (0, A.jsx)("div", {
 				className: "ac-grid",
 				children: i.map((e) => /* @__PURE__ */ (0, A.jsxs)("form", {
-					onSubmit: (t) => r(t, "quotas.update", null, "Cambiar cuota de " + Ue(e.plan_code), {
+					onSubmit: (t) => r(t, "quotas.update", null, "Cambiar cuota de " + We(e.plan_code), {
 						planCode: e.plan_code,
 						expectedUpdatedAt: e.updated_at
 					}),
 					children: [
-						/* @__PURE__ */ (0, A.jsx)("h3", { children: Ue(e.plan_code) }),
-						/* @__PURE__ */ (0, A.jsx)(Xe, {
+						/* @__PURE__ */ (0, A.jsx)("h3", { children: We(e.plan_code) }),
+						/* @__PURE__ */ (0, A.jsx)(Ze, {
 							name: "requestsPerMinute",
 							label: "Solicitudes por minuto",
 							value: e.requests_per_minute,
@@ -10692,7 +11449,7 @@ function tt({ client: e, canWrite: t, refresh: n, propose: r }) {
 							min: 1,
 							max: 1e3
 						}),
-						/* @__PURE__ */ (0, A.jsx)(Xe, {
+						/* @__PURE__ */ (0, A.jsx)(Ze, {
 							name: "dailyCredits",
 							label: "Créditos diarios",
 							value: e.daily_credit_limit,
@@ -10700,7 +11457,7 @@ function tt({ client: e, canWrite: t, refresh: n, propose: r }) {
 							min: 1,
 							max: 1e4
 						}),
-						/* @__PURE__ */ (0, A.jsx)(Xe, {
+						/* @__PURE__ */ (0, A.jsx)(Ze, {
 							name: "maxConcurrent",
 							label: "Generaciones simultáneas",
 							value: e.max_concurrent_requests,
@@ -10708,7 +11465,7 @@ function tt({ client: e, canWrite: t, refresh: n, propose: r }) {
 							min: 1,
 							max: 20
 						}),
-						/* @__PURE__ */ (0, A.jsx)(Xe, {
+						/* @__PURE__ */ (0, A.jsx)(Ze, {
 							name: "reason",
 							label: "Motivo del cambio",
 							value: ""
@@ -10724,4 +11481,4 @@ function tt({ client: e, canWrite: t, refresh: n, propose: r }) {
 		]
 	});
 }
-(0, Me.createRoot)(document.getElementById("admin-root")).render(/* @__PURE__ */ (0, A.jsx)(Qe, {}));
+(0, Me.createRoot)(document.getElementById("admin-root")).render(/* @__PURE__ */ (0, A.jsx)($e, {}));

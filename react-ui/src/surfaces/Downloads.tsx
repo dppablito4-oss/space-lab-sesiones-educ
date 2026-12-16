@@ -1,4 +1,5 @@
 import {Download} from 'lucide-react';
+import {CosmitoWidget} from './CosmitoWidget';
 import {EngineHeader} from './EngineHeader';
 
 const release='v1.4.5';
@@ -46,5 +47,6 @@ export function Downloads() {
                 </div>
             </section>
         </main>
+        <CosmitoWidget/>
     </>;
 }

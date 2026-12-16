@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="app-build" content="1a511760a0d53747">
+    <meta name="app-build" content="5c4f53dc84b8f912">
     <script defer src="js/app-update.js?v=7eef37cfd0a2"></script>
     <title>Space Lab — Generador de Sesiones de Aprendizaje MINEDU con IA | CNEB Perú</title>
     <meta name="description"
@@ -92,10 +92,10 @@
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
     <link rel="stylesheet" href="css/tokens.css?v=5989d8fc822a">
     <link rel="stylesheet" href="css/style.css?v=77546f2eecd9">
-    <link rel="stylesheet" href="css/redesign.css?v=68098b5cdf3c">
+    <link rel="stylesheet" href="css/redesign.css?v=1342251b8c35">
     <link rel="stylesheet" href="css/mobile-app-theme.css?v=31bf4ff25b9d">
     <link rel="stylesheet" href="css/document-preview.css?v=d4eae174c2ac">
-    <link rel="stylesheet" href="css/app-theme.css?v=bdbd33244774">
+    <link rel="stylesheet" href="css/app-theme.css?v=d8b466c1d7bc">
     <link rel="stylesheet" href="css/landing.css?v=722d3f708773">
     <link rel="stylesheet" href="css/home.css?v=975ad3ee5e8e">
     <link rel="stylesheet" href="css/planning.css?v=b0ab04dfa4fc">
@@ -104,7 +104,7 @@
     <link rel="preload" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <link rel="stylesheet" href="css/quick-session.css?v=19acfc9a8cf9">
     <link rel="stylesheet" href="assets/react-ui/app.css?v=948167ed63fc">
-    <link rel="stylesheet" href="css/impeccable-world.css?v=488e8753b9a5">
+    <link rel="stylesheet" href="css/impeccable-world.css?v=20561eb4f6a8">
 </head>
 
 <body>
@@ -1086,7 +1086,7 @@
 </div>
 <!-- --> <!-- -->
 <div id="chatbot-container" class="chatbot-container no-print">
-<div id="cosmito-speech" class="cosmito-speech hidden" role="status" aria-live="polite"><div class="cosmito-speech-header"><span class="cosmito-speech-name">Cosmito</span><button type="button" id="cosmito-speech-close" class="cosmito-speech-close" aria-label="Cerrar mensaje de Cosmito"><svg class="ui-icon" aria-hidden="true"><use href="#icon-close"></use></svg></button></div><p id="cosmito-speech-text" class="cosmito-speech-text"></p><div id="cosmito-speech-actions" class="cosmito-speech-actions hidden"><button type="button" id="cosmito-speech-cta" class="btn btn-primary btn-sm cosmito-speech-cta"></button></div></div>
+<div id="cosmito-speech" class="cosmito-speech hidden" role="status" aria-live="polite"><div class="cosmito-speech-header"><span class="cosmito-speech-name">Cosmito</span><button type="button" id="cosmito-speech-close" class="cosmito-speech-close" aria-label="Cerrar mensaje de Cosmito"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></div><p id="cosmito-speech-text" class="cosmito-speech-text"></p><div id="cosmito-speech-actions" class="cosmito-speech-actions hidden"><button type="button" id="cosmito-speech-cta" class="btn btn-primary btn-sm cosmito-speech-cta"></button></div></div>
 <!-- -->
 <button type="button" id="chatbot-bubble" class="chatbot-bubble chatbot-mascot-btn" title="Preguntar a Cosmito" aria-label="Preguntar a Cosmito" aria-expanded="false" aria-controls="chatbot-window">
 <span class="chatbot-mascot-hint" aria-hidden="true">Cosmito</span>
@@ -1102,7 +1102,7 @@
 <span class="chatbot-subtitle">Copiloto pedagógico de Space Lab</span>
 </div>
 </div>
-<button type="button" id="btn-close-chatbot" class="btn-close-chat" aria-label="Cerrar copiloto"><svg class="ui-icon" aria-hidden="true"><use href="#icon-close"></use></svg></button>
+<button type="button" id="btn-close-chatbot" class="btn-close-chat" aria-label="Cerrar copiloto"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
 </div>
 <div id="chatbot-messages" class="chatbot-messages">
 <div class="chat-message bot">
@@ -1113,9 +1113,9 @@
 </div>
 </div>
 <div class="chatbot-input-container">
-<input type="text" id="chatbot-input" placeholder="Pregunta algo sobre tu sesión..." autoComplete="off"/>
+<input type="text" id="chatbot-input" placeholder="Pregunta algo sobre tu sesión..." aria-label="Escribe tu pregunta para Cosmito" autoComplete="off"/>
 <button type="button" id="btn-send-chat" class="btn btn-accent btn-icon-only" aria-label="Enviar mensaje al copiloto">
-<svg class="ui-icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg>
 </button>
 </div>
 </div>
@@ -1302,7 +1302,7 @@
     <script defer type="application/x-spacelab-controller" src="js/ai/session-validator.js?v=6c53616fb28f"></script>
     <script defer type="application/x-spacelab-controller" src="js/ai/session-adapter.js?v=0a5a9c3ea003"></script>
     <script defer type="application/x-spacelab-controller" src="js/ai/session-export.js?v=306d539bd991"></script>
-    <script defer type="application/x-spacelab-controller" src="js/chatbot.js?v=5fab2c6a6b68"></script>
+    <script defer type="application/x-spacelab-controller" src="js/chatbot.js?v=583922f37bd8"></script>
     <script defer type="application/x-spacelab-controller" src="js/pedagogy-brief.js?v=53a8549fd7a5"></script>
     <!-- KaTeX — renderizado matemático (debe cargarse antes de app.js) -->
     <script defer type="application/x-spacelab-controller" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
@@ -1317,7 +1317,7 @@
     <script defer type="application/x-spacelab-controller" src="js/components/react-session-bridge.js?v=d0c0ce3400de"></script>
     <script defer type="application/x-spacelab-controller" src="js/app.js?v=62c89a2a2d76"></script>
     <script defer type="application/x-spacelab-controller" src="js/ficha-external-prompt.js?v=366f306ecda5"></script>
-    <script type="module" src="assets/react-ui/app.js?v=7837ffee0fe1"></script>
+    <script type="module" src="assets/react-ui/app.js?v=104d8eea3587"></script>
 </body>
 
 </html>

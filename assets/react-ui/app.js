@@ -20383,8 +20383,763 @@ function bc() {
 		"\n"
 	] });
 }
-// react-ui/src/surfaces/LogoGallery.tsx
+// react-ui/src/surfaces/CosmitoWidget.tsx
 function xc() {
+	return (0, _.useEffect)(() => {
+		let e = window;
+		e.__spacelabCosmitoMounted = !0, e.Chatbot?.init?.();
+	}, []), /* @__PURE__ */ (0, T.jsxs)("div", {
+		id: "chatbot-container",
+		className: "chatbot-container no-print",
+		children: [
+			"\n",
+			/* @__PURE__ */ (0, T.jsxs)("div", {
+				id: "cosmito-speech",
+				className: "cosmito-speech hidden",
+				role: "status",
+				"aria-live": "polite",
+				children: [
+					/* @__PURE__ */ (0, T.jsxs)("div", {
+						className: "cosmito-speech-header",
+						children: [/* @__PURE__ */ (0, T.jsx)("span", {
+							className: "cosmito-speech-name",
+							children: "Cosmito"
+						}), /* @__PURE__ */ (0, T.jsx)("button", {
+							type: "button",
+							id: "cosmito-speech-close",
+							className: "cosmito-speech-close",
+							"aria-label": "Cerrar mensaje de Cosmito",
+							children: /* @__PURE__ */ (0, T.jsx)("svg", {
+								className: "ui-icon",
+								viewBox: "0 0 24 24",
+								fill: "none",
+								stroke: "currentColor",
+								strokeWidth: "2",
+								strokeLinecap: "round",
+								strokeLinejoin: "round",
+								"aria-hidden": "true",
+								children: /* @__PURE__ */ (0, T.jsx)("path", { d: "M18 6 6 18M6 6l12 12" })
+							})
+						})]
+					}),
+					/* @__PURE__ */ (0, T.jsx)("p", {
+						id: "cosmito-speech-text",
+						className: "cosmito-speech-text"
+					}),
+					/* @__PURE__ */ (0, T.jsx)("div", {
+						id: "cosmito-speech-actions",
+						className: "cosmito-speech-actions hidden",
+						children: /* @__PURE__ */ (0, T.jsx)("button", {
+							type: "button",
+							id: "cosmito-speech-cta",
+							className: "btn btn-primary btn-sm cosmito-speech-cta"
+						})
+					})
+				]
+			}),
+			"\n",
+			"\n",
+			/* @__PURE__ */ (0, T.jsxs)("button", {
+				type: "button",
+				id: "chatbot-bubble",
+				className: "chatbot-bubble chatbot-mascot-btn",
+				title: "Preguntar a Cosmito",
+				"aria-label": "Preguntar a Cosmito",
+				"aria-expanded": "false",
+				"aria-controls": "chatbot-window",
+				children: [
+					"\n",
+					/* @__PURE__ */ (0, T.jsx)("span", {
+						className: "chatbot-mascot-hint",
+						"aria-hidden": "true",
+						children: "Cosmito"
+					}),
+					"\n",
+					/* @__PURE__ */ (0, T.jsxs)("svg", {
+						className: "chatbot-mascot-svg",
+						viewBox: "0 0 64 80",
+						width: "82",
+						height: "94",
+						fill: "none",
+						"aria-hidden": "true",
+						children: [
+							/* @__PURE__ */ (0, T.jsxs)("defs", { children: [
+								/* @__PURE__ */ (0, T.jsxs)("radialGradient", {
+									id: "cosmito-head-grad",
+									cx: "42%",
+									cy: "26%",
+									r: "72%",
+									children: [
+										/* @__PURE__ */ (0, T.jsx)("stop", {
+											offset: "0%",
+											stopColor: "#A8CCFF"
+										}),
+										/* @__PURE__ */ (0, T.jsx)("stop", {
+											offset: "48%",
+											stopColor: "#5E8EFF"
+										}),
+										/* @__PURE__ */ (0, T.jsx)("stop", {
+											offset: "100%",
+											stopColor: "#2E56D6"
+										})
+									]
+								}),
+								/* @__PURE__ */ (0, T.jsxs)("radialGradient", {
+									id: "cosmito-body-grad",
+									cx: "42%",
+									cy: "24%",
+									r: "76%",
+									children: [
+										/* @__PURE__ */ (0, T.jsx)("stop", {
+											offset: "0%",
+											stopColor: "#86B1FF"
+										}),
+										/* @__PURE__ */ (0, T.jsx)("stop", {
+											offset: "52%",
+											stopColor: "#4C7CF3"
+										}),
+										/* @__PURE__ */ (0, T.jsx)("stop", {
+											offset: "100%",
+											stopColor: "#294BC0"
+										})
+									]
+								}),
+								/* @__PURE__ */ (0, T.jsxs)("linearGradient", {
+									id: "cosmito-visor-grad",
+									x1: "0%",
+									y1: "0%",
+									x2: "0%",
+									y2: "100%",
+									children: [/* @__PURE__ */ (0, T.jsx)("stop", {
+										offset: "0%",
+										stopColor: "#1E2E5E"
+									}), /* @__PURE__ */ (0, T.jsx)("stop", {
+										offset: "100%",
+										stopColor: "#0D1532"
+									})]
+								}),
+								/* @__PURE__ */ (0, T.jsx)("clipPath", {
+									id: "cosmito-visor-clip",
+									children: /* @__PURE__ */ (0, T.jsx)("rect", {
+										x: "17",
+										y: "19.5",
+										width: "30",
+										height: "19.5",
+										rx: "7"
+									})
+								})
+							] }),
+							/* @__PURE__ */ (0, T.jsx)("ellipse", {
+								className: "mascot-shadow",
+								cx: "32",
+								cy: "74.5",
+								rx: "15",
+								ry: "3.6",
+								fill: "#0F172A"
+							}),
+							/* @__PURE__ */ (0, T.jsx)("g", {
+								className: "mascot-float",
+								children: /* @__PURE__ */ (0, T.jsxs)("g", {
+									className: "mascot-action",
+									children: [
+										/* @__PURE__ */ (0, T.jsxs)("g", {
+											className: "mascot-fx-zzz",
+											"aria-hidden": "true",
+											children: [/* @__PURE__ */ (0, T.jsx)("path", {
+												d: "M47 9h5l-5 5h5",
+												stroke: "#76F3FF",
+												strokeWidth: "1.9",
+												strokeLinecap: "round",
+												strokeLinejoin: "round"
+											}), /* @__PURE__ */ (0, T.jsx)("path", {
+												d: "M54 3h4l-4 4h4",
+												stroke: "#9EC0FF",
+												strokeWidth: "1.6",
+												strokeLinecap: "round",
+												strokeLinejoin: "round"
+											})]
+										}),
+										/* @__PURE__ */ (0, T.jsxs)("g", {
+											className: "mascot-fx-sparkles",
+											"aria-hidden": "true",
+											children: [
+												/* @__PURE__ */ (0, T.jsx)("path", {
+													className: "mascot-sparkle-1",
+													d: "M10 8l1.3 3.1 3.1 1.3-3.1 1.3L10 16.8l-1.3-3.1-3.1-1.3 3.1-1.3z",
+													fill: "#76F3FF"
+												}),
+												/* @__PURE__ */ (0, T.jsx)("path", {
+													className: "mascot-sparkle-2",
+													d: "M54 6l1.4 3.4 3.4 1.4-3.4 1.4L54 15.6l-1.4-3.4-3.4-1.4 3.4-1.4z",
+													fill: "#FDE047"
+												}),
+												/* @__PURE__ */ (0, T.jsx)("path", {
+													className: "mascot-sparkle-3",
+													d: "M57 24l1 2.4 2.4 1-2.4 1-1 2.4-1-2.4-2.4-1 2.4-1z",
+													fill: "#76F3FF"
+												})
+											]
+										}),
+										/* @__PURE__ */ (0, T.jsxs)("g", {
+											className: "mascot-torso-group",
+											children: [
+												/* @__PURE__ */ (0, T.jsx)("g", {
+													className: "mascot-arm-left-wrap",
+													children: /* @__PURE__ */ (0, T.jsx)("path", {
+														className: "mascot-arm-left",
+														d: "M18 46.5c-4.5 1-7.2 4.4-6.2 7.4.8 2.4 3.5 3.1 6.1 1.6 1.5-.9 2.4-2.5 2.7-4.5",
+														fill: "url(#cosmito-body-grad)",
+														stroke: "#0F172A",
+														strokeWidth: "2.4",
+														strokeLinecap: "round",
+														strokeLinejoin: "round"
+													})
+												}),
+												/* @__PURE__ */ (0, T.jsx)("g", {
+													className: "mascot-arm-right",
+													children: /* @__PURE__ */ (0, T.jsx)("path", {
+														d: "M46 46.5c4.5 1 7.2 4.4 6.2 7.4-.8 2.4-3.5 3.1-6.1 1.6-1.5-.9-2.4-2.5-2.7-4.5",
+														fill: "url(#cosmito-body-grad)",
+														stroke: "#0F172A",
+														strokeWidth: "2.4",
+														strokeLinecap: "round",
+														strokeLinejoin: "round"
+													})
+												}),
+												/* @__PURE__ */ (0, T.jsxs)("g", {
+													className: "mascot-legs",
+													children: [
+														/* @__PURE__ */ (0, T.jsx)("path", {
+															className: "mascot-leg-left",
+															d: "M22 54.5v9.2c0 2.7 2 4.6 4.6 4.6s4.4-1.8 4.4-4.6v-7.5",
+															fill: "url(#cosmito-body-grad)",
+															stroke: "#0F172A",
+															strokeWidth: "2.5",
+															strokeLinecap: "round",
+															strokeLinejoin: "round"
+														}),
+														/* @__PURE__ */ (0, T.jsx)("path", {
+															className: "mascot-leg-right",
+															d: "M33 56.2v7.5c0 2.8 1.9 4.6 4.4 4.6s4.6-1.9 4.6-4.6v-9.2",
+															fill: "url(#cosmito-body-grad)",
+															stroke: "#0F172A",
+															strokeWidth: "2.5",
+															strokeLinecap: "round",
+															strokeLinejoin: "round"
+														}),
+														/* @__PURE__ */ (0, T.jsx)("path", {
+															d: "M24.6 64.6h3.4M36 64.6h3.4",
+															stroke: "#B6D3FF",
+															strokeWidth: "1.6",
+															strokeLinecap: "round",
+															opacity: "0.82"
+														})
+													]
+												}),
+												/* @__PURE__ */ (0, T.jsx)("rect", {
+													x: "20.5",
+													y: "42",
+													width: "23",
+													height: "16.5",
+													rx: "7.5",
+													fill: "url(#cosmito-body-grad)",
+													stroke: "#0F172A",
+													strokeWidth: "2.4"
+												}),
+												/* @__PURE__ */ (0, T.jsx)("ellipse", {
+													cx: "32",
+													cy: "43.5",
+													rx: "10",
+													ry: "2.6",
+													fill: "#172A6B",
+													opacity: "0.45"
+												}),
+												/* @__PURE__ */ (0, T.jsx)("path", {
+													d: "M24 46.8c2.2-1.6 6-2.2 10-1.8",
+													stroke: "#B6D3FF",
+													strokeWidth: "1.8",
+													strokeLinecap: "round",
+													opacity: "0.72"
+												}),
+												/* @__PURE__ */ (0, T.jsxs)("g", {
+													className: "mascot-chest",
+													children: [
+														/* @__PURE__ */ (0, T.jsx)("g", {
+															className: "mascot-chest-prompt",
+															children: /* @__PURE__ */ (0, T.jsx)("path", {
+																d: "M27.5 48.2l3.8 2.6-3.8 2.6M34.2 53.2h4.2",
+																stroke: "#FFFFFF",
+																strokeWidth: "2.2",
+																strokeLinecap: "round",
+																strokeLinejoin: "round"
+															})
+														}),
+														/* @__PURE__ */ (0, T.jsx)("g", {
+															className: "mascot-chest-heart",
+															children: /* @__PURE__ */ (0, T.jsx)("path", {
+																d: "M32 54.4s-4.4-2.6-4.4-5.2a2.4 2.4 0 0 1 4.4-1.3 2.4 2.4 0 0 1 4.4 1.3c0 2.6-4.4 5.2-4.4 5.2z",
+																fill: "#FF9ED2"
+															})
+														}),
+														/* @__PURE__ */ (0, T.jsx)("g", {
+															className: "mascot-chest-spark",
+															children: /* @__PURE__ */ (0, T.jsx)("path", {
+																d: "M32 46.8l1.2 2.8 2.8 1.2-2.8 1.2-1.2 2.8-1.2-2.8-2.8-1.2 2.8-1.2z",
+																fill: "#FDE047"
+															})
+														})
+													]
+												})
+											]
+										}),
+										/* @__PURE__ */ (0, T.jsxs)("g", {
+											className: "mascot-head",
+											children: [/* @__PURE__ */ (0, T.jsxs)("g", {
+												className: "mascot-cloud-back",
+												children: [
+													/* @__PURE__ */ (0, T.jsx)("path", {
+														d: "M18.2 41.2c-5.6-.8-9.2-5.4-8.4-10.8.5-3.4 2.7-6.1 5.7-7.4-.4-5.9 3.7-11.2 9.7-11.9 2.3-.3 4.5.2 6.5 1.3 2.5-3.2 6.7-4.9 11-4.1 5.6 1 9.5 5.9 9.2 11.4 3.4 1.6 5.6 5 5.4 9-.3 5.7-5 10.6-10.8 11.4l-28.3 1.1z",
+														fill: "url(#cosmito-head-grad)",
+														stroke: "#0F172A",
+														strokeWidth: "2.4",
+														strokeLinejoin: "round"
+													}),
+													/* @__PURE__ */ (0, T.jsx)("ellipse", {
+														cx: "26",
+														cy: "17.5",
+														rx: "7",
+														ry: "4.4",
+														fill: "#CBE0FF",
+														opacity: "0.52"
+													}),
+													/* @__PURE__ */ (0, T.jsx)("ellipse", {
+														cx: "42",
+														cy: "16.5",
+														rx: "6.2",
+														ry: "3.8",
+														fill: "#CBE0FF",
+														opacity: "0.45"
+													}),
+													/* @__PURE__ */ (0, T.jsx)("path", {
+														d: "M19.8 18.4c1.3-3.1 4.1-5.1 7.4-5.3M32.4 11.9c3.2-1.4 6.8-1 9.5 1",
+														stroke: "#DCEBFF",
+														strokeWidth: "2.4",
+														strokeLinecap: "round",
+														opacity: "0.82"
+													})
+												]
+											}), /* @__PURE__ */ (0, T.jsxs)("g", {
+												className: "mascot-visor",
+												children: [
+													/* @__PURE__ */ (0, T.jsx)("rect", {
+														x: "17",
+														y: "19.5",
+														width: "30",
+														height: "19.5",
+														rx: "7",
+														fill: "url(#cosmito-visor-grad)",
+														stroke: "#0F172A",
+														strokeWidth: "2.4"
+													}),
+													/* @__PURE__ */ (0, T.jsx)("path", {
+														d: "M21 22.2h16",
+														stroke: "#6488D8",
+														strokeWidth: "1.4",
+														strokeLinecap: "round",
+														opacity: "0.42"
+													}),
+													/* @__PURE__ */ (0, T.jsx)("g", {
+														clipPath: "url(#cosmito-visor-clip)",
+														children: /* @__PURE__ */ (0, T.jsxs)("g", {
+															className: "mascot-gaze",
+															children: [
+																/* @__PURE__ */ (0, T.jsxs)("g", {
+																	className: "mascot-eyes-idle",
+																	children: [
+																		/* @__PURE__ */ (0, T.jsx)("rect", {
+																			x: "24.2",
+																			y: "25.8",
+																			width: "4.4",
+																			height: "6.8",
+																			rx: "2.2",
+																			fill: "#76F3FF"
+																		}),
+																		/* @__PURE__ */ (0, T.jsx)("rect", {
+																			x: "35.4",
+																			y: "25.8",
+																			width: "4.4",
+																			height: "6.8",
+																			rx: "2.2",
+																			fill: "#76F3FF"
+																		}),
+																		/* @__PURE__ */ (0, T.jsx)("circle", {
+																			cx: "25.6",
+																			cy: "27.4",
+																			r: "1",
+																			fill: "#E0FDFF"
+																		}),
+																		/* @__PURE__ */ (0, T.jsx)("circle", {
+																			cx: "36.8",
+																			cy: "27.4",
+																			r: "1",
+																			fill: "#E0FDFF"
+																		})
+																	]
+																}),
+																/* @__PURE__ */ (0, T.jsxs)("g", {
+																	className: "mascot-eyes-happy",
+																	children: [
+																		/* @__PURE__ */ (0, T.jsx)("ellipse", {
+																			className: "mascot-blush",
+																			cx: "22.5",
+																			cy: "33.2",
+																			rx: "2.4",
+																			ry: "1.3",
+																			fill: "#FF8EC7",
+																			opacity: "0.82"
+																		}),
+																		/* @__PURE__ */ (0, T.jsx)("ellipse", {
+																			className: "mascot-blush",
+																			cx: "41.5",
+																			cy: "33.2",
+																			rx: "2.4",
+																			ry: "1.3",
+																			fill: "#FF8EC7",
+																			opacity: "0.82"
+																		}),
+																		/* @__PURE__ */ (0, T.jsx)("path", {
+																			d: "M23.5 30.2c1.2-2.8 4.4-2.8 5.6 0",
+																			stroke: "#76F3FF",
+																			strokeWidth: "2.6",
+																			strokeLinecap: "round"
+																		}),
+																		/* @__PURE__ */ (0, T.jsx)("path", {
+																			d: "M34.9 30.2c1.2-2.8 4.4-2.8 5.6 0",
+																			stroke: "#76F3FF",
+																			strokeWidth: "2.6",
+																			strokeLinecap: "round"
+																		})
+																	]
+																}),
+																/* @__PURE__ */ (0, T.jsxs)("g", {
+																	className: "mascot-eyes-wink",
+																	children: [
+																		/* @__PURE__ */ (0, T.jsx)("ellipse", {
+																			className: "mascot-blush",
+																			cx: "22.5",
+																			cy: "33.2",
+																			rx: "2.4",
+																			ry: "1.3",
+																			fill: "#FF8EC7",
+																			opacity: "0.72"
+																		}),
+																		/* @__PURE__ */ (0, T.jsx)("ellipse", {
+																			className: "mascot-blush",
+																			cx: "41.5",
+																			cy: "33.2",
+																			rx: "2.4",
+																			ry: "1.3",
+																			fill: "#FF8EC7",
+																			opacity: "0.72"
+																		}),
+																		/* @__PURE__ */ (0, T.jsx)("rect", {
+																			x: "24.2",
+																			y: "25.8",
+																			width: "4.4",
+																			height: "6.8",
+																			rx: "2.2",
+																			fill: "#76F3FF"
+																		}),
+																		/* @__PURE__ */ (0, T.jsx)("circle", {
+																			cx: "25.6",
+																			cy: "27.4",
+																			r: "1",
+																			fill: "#E0FDFF"
+																		}),
+																		/* @__PURE__ */ (0, T.jsx)("path", {
+																			d: "M34.5 29.8c1.3-2.5 4.4-2.5 5.7 0",
+																			stroke: "#76F3FF",
+																			strokeWidth: "2.6",
+																			strokeLinecap: "round"
+																		})
+																	]
+																}),
+																/* @__PURE__ */ (0, T.jsxs)("g", {
+																	className: "mascot-eyes-sleepy",
+																	children: [/* @__PURE__ */ (0, T.jsx)("path", {
+																		d: "M23.6 29.4c1.2 2.2 4.2 2.2 5.4 0",
+																		stroke: "#76F3FF",
+																		strokeWidth: "2.3",
+																		strokeLinecap: "round",
+																		opacity: "0.82"
+																	}), /* @__PURE__ */ (0, T.jsx)("path", {
+																		d: "M35 29.4c1.2 2.2 4.2 2.2 5.4 0",
+																		stroke: "#76F3FF",
+																		strokeWidth: "2.3",
+																		strokeLinecap: "round",
+																		opacity: "0.82"
+																	})]
+																}),
+																/* @__PURE__ */ (0, T.jsxs)("g", {
+																	className: "mascot-eyes-surprised",
+																	children: [
+																		/* @__PURE__ */ (0, T.jsx)("circle", {
+																			cx: "26.4",
+																			cy: "29.2",
+																			r: "3.4",
+																			fill: "#76F3FF"
+																		}),
+																		/* @__PURE__ */ (0, T.jsx)("circle", {
+																			cx: "37.6",
+																			cy: "29.2",
+																			r: "3.4",
+																			fill: "#76F3FF"
+																		}),
+																		/* @__PURE__ */ (0, T.jsx)("circle", {
+																			cx: "27.4",
+																			cy: "28",
+																			r: "1.2",
+																			fill: "#FFFFFF"
+																		}),
+																		/* @__PURE__ */ (0, T.jsx)("circle", {
+																			cx: "38.6",
+																			cy: "28",
+																			r: "1.2",
+																			fill: "#FFFFFF"
+																		})
+																	]
+																}),
+																/* @__PURE__ */ (0, T.jsxs)("g", {
+																	className: "mascot-eyes-tickled",
+																	children: [
+																		/* @__PURE__ */ (0, T.jsx)("ellipse", {
+																			className: "mascot-blush",
+																			cx: "22.5",
+																			cy: "33.2",
+																			rx: "2.6",
+																			ry: "1.4",
+																			fill: "#FF8EC7",
+																			opacity: "0.95"
+																		}),
+																		/* @__PURE__ */ (0, T.jsx)("ellipse", {
+																			className: "mascot-blush",
+																			cx: "41.5",
+																			cy: "33.2",
+																			rx: "2.6",
+																			ry: "1.4",
+																			fill: "#FF8EC7",
+																			opacity: "0.95"
+																		}),
+																		/* @__PURE__ */ (0, T.jsx)("path", {
+																			d: "M23.8 26.8l4.4 2.4-4.4 2.4",
+																			stroke: "#76F3FF",
+																			strokeWidth: "2.5",
+																			strokeLinecap: "round",
+																			strokeLinejoin: "round"
+																		}),
+																		/* @__PURE__ */ (0, T.jsx)("path", {
+																			d: "M40.2 26.8l-4.4 2.4 4.4 2.4",
+																			stroke: "#76F3FF",
+																			strokeWidth: "2.5",
+																			strokeLinecap: "round",
+																			strokeLinejoin: "round"
+																		})
+																	]
+																}),
+																/* @__PURE__ */ (0, T.jsxs)("g", {
+																	className: "mascot-eyes-thinking",
+																	children: [
+																		/* @__PURE__ */ (0, T.jsx)("circle", {
+																			className: "thinking-dot-1",
+																			cx: "24.5",
+																			cy: "29.2",
+																			r: "2.1",
+																			fill: "#76F3FF"
+																		}),
+																		/* @__PURE__ */ (0, T.jsx)("circle", {
+																			className: "thinking-dot-2",
+																			cx: "32",
+																			cy: "29.2",
+																			r: "2.1",
+																			fill: "#76F3FF"
+																		}),
+																		/* @__PURE__ */ (0, T.jsx)("circle", {
+																			className: "thinking-dot-3",
+																			cx: "39.5",
+																			cy: "29.2",
+																			r: "2.1",
+																			fill: "#76F3FF"
+																		})
+																	]
+																})
+															]
+														})
+													})
+												]
+											})]
+										})
+									]
+								})
+							})
+						]
+					}),
+					"\n"
+				]
+			}),
+			"\n",
+			"\n",
+			/* @__PURE__ */ (0, T.jsxs)("div", {
+				id: "chatbot-window",
+				className: "chatbot-window glass-card hidden",
+				children: [
+					"\n",
+					/* @__PURE__ */ (0, T.jsxs)("div", {
+						className: "chatbot-header",
+						children: [
+							"\n",
+							/* @__PURE__ */ (0, T.jsxs)("div", {
+								className: "chatbot-header-info",
+								children: [
+									"\n",
+									/* @__PURE__ */ (0, T.jsxs)("span", {
+										className: "chatbot-header-avatar",
+										"aria-hidden": "true",
+										children: [/* @__PURE__ */ (0, T.jsxs)("svg", {
+											viewBox: "0 0 40 36",
+											width: "28",
+											height: "26",
+											fill: "none",
+											children: [
+												/* @__PURE__ */ (0, T.jsx)("path", {
+													d: "M8.5 30.5c-4-.6-6.6-4-6-8 .4-2.5 2-4.4 4.2-5.4-.3-4.3 2.7-8.2 7.1-8.7 1.7-.2 3.3.2 4.8 1 1.8-2.4 4.9-3.6 8.1-3 4.1.7 7 4.3 6.7 8.4 2.5 1.2 4.1 3.7 4 6.6-.2 4.2-3.7 7.8-8 8.4l-20.9.7z",
+													fill: "#5B8BFF",
+													stroke: "#0F172A",
+													strokeWidth: "2.2",
+													strokeLinejoin: "round"
+												}),
+												/* @__PURE__ */ (0, T.jsx)("rect", {
+													x: "9.5",
+													y: "13.5",
+													width: "21",
+													height: "13.5",
+													rx: "5",
+													fill: "#131F42",
+													stroke: "#0F172A",
+													strokeWidth: "2"
+												}),
+												/* @__PURE__ */ (0, T.jsx)("path", {
+													d: "M14.5 20.6c.8-1.9 2.9-1.9 3.7 0M21.8 20.6c.8-1.9 2.9-1.9 3.7 0",
+													stroke: "#76F3FF",
+													strokeWidth: "2.2",
+													strokeLinecap: "round"
+												})
+											]
+										}), /* @__PURE__ */ (0, T.jsx)("span", { className: "chatbot-dot" })]
+									}),
+									"\n",
+									/* @__PURE__ */ (0, T.jsxs)("div", { children: [
+										"\n",
+										/* @__PURE__ */ (0, T.jsx)("h4", {
+											className: "chatbot-title",
+											children: "Cosmito"
+										}),
+										"\n",
+										/* @__PURE__ */ (0, T.jsx)("span", {
+											className: "chatbot-subtitle",
+											children: "Copiloto pedagógico de Space Lab"
+										}),
+										"\n"
+									] }),
+									"\n"
+								]
+							}),
+							"\n",
+							/* @__PURE__ */ (0, T.jsx)("button", {
+								type: "button",
+								id: "btn-close-chatbot",
+								className: "btn-close-chat",
+								"aria-label": "Cerrar copiloto",
+								children: /* @__PURE__ */ (0, T.jsx)("svg", {
+									className: "ui-icon",
+									viewBox: "0 0 24 24",
+									fill: "none",
+									stroke: "currentColor",
+									strokeWidth: "2",
+									strokeLinecap: "round",
+									strokeLinejoin: "round",
+									"aria-hidden": "true",
+									children: /* @__PURE__ */ (0, T.jsx)("path", { d: "M18 6 6 18M6 6l12 12" })
+								})
+							}),
+							"\n"
+						]
+					}),
+					"\n",
+					/* @__PURE__ */ (0, T.jsxs)("div", {
+						id: "chatbot-messages",
+						className: "chatbot-messages",
+						children: [
+							"\n",
+							/* @__PURE__ */ (0, T.jsxs)("div", {
+								className: "chat-message bot",
+								children: [
+									"\n",
+									/* @__PURE__ */ (0, T.jsx)("div", {
+										className: "message-bubble",
+										children: "\n                        ¡Hola! Soy Cosmito, tu copiloto pedagógico de Space Lab. ¿En qué puedo ayudarte hoy con tus sesiones o\n                        el Currículo Nacional?\n                    "
+									}),
+									"\n"
+								]
+							}),
+							"\n"
+						]
+					}),
+					"\n",
+					/* @__PURE__ */ (0, T.jsxs)("div", {
+						className: "chatbot-input-container",
+						children: [
+							"\n",
+							/* @__PURE__ */ (0, T.jsx)("input", {
+								type: "text",
+								id: "chatbot-input",
+								placeholder: "Pregunta algo sobre tu sesión...",
+								"aria-label": "Escribe tu pregunta para Cosmito",
+								autoComplete: "off"
+							}),
+							"\n",
+							/* @__PURE__ */ (0, T.jsxs)("button", {
+								type: "button",
+								id: "btn-send-chat",
+								className: "btn btn-accent btn-icon-only",
+								"aria-label": "Enviar mensaje al copiloto",
+								children: [
+									"\n",
+									/* @__PURE__ */ (0, T.jsx)("svg", {
+										className: "ui-icon",
+										viewBox: "0 0 24 24",
+										fill: "none",
+										stroke: "currentColor",
+										strokeWidth: "2",
+										strokeLinecap: "round",
+										strokeLinejoin: "round",
+										"aria-hidden": "true",
+										children: /* @__PURE__ */ (0, T.jsx)("path", { d: "M5 12h14m-6-6 6 6-6 6" })
+									}),
+									"\n"
+								]
+							}),
+							"\n"
+						]
+					}),
+					"\n"
+				]
+			}),
+			"\n"
+		]
+	});
+}
+// react-ui/src/surfaces/LogoGallery.tsx
+function Sc() {
 	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [
 		" ",
 		"\n",
@@ -20567,7 +21322,7 @@ function xc() {
 	] });
 }
 // react-ui/src/surfaces/RefineText.tsx
-function Sc() {
+function Cc() {
 	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [
 		" ",
 		"\n",
@@ -20806,7 +21561,7 @@ function Sc() {
 	] });
 }
 // react-ui/src/surfaces/SessionLibraryDialog.tsx
-function Cc() {
+function wc() {
 	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [
 		" ",
 		"\n",
@@ -20865,742 +21620,13 @@ function Cc() {
 	] });
 }
 // react-ui/src/surfaces/EditorOverlays.tsx
-function wc() {
+function Tc() {
 	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [
 		" ",
 		"\n",
-		/* @__PURE__ */ (0, T.jsxs)("div", {
-			id: "chatbot-container",
-			className: "chatbot-container no-print",
-			children: [
-				"\n",
-				/* @__PURE__ */ (0, T.jsxs)("div", {
-					id: "cosmito-speech",
-					className: "cosmito-speech hidden",
-					role: "status",
-					"aria-live": "polite",
-					children: [
-						/* @__PURE__ */ (0, T.jsxs)("div", {
-							className: "cosmito-speech-header",
-							children: [/* @__PURE__ */ (0, T.jsx)("span", {
-								className: "cosmito-speech-name",
-								children: "Cosmito"
-							}), /* @__PURE__ */ (0, T.jsx)("button", {
-								type: "button",
-								id: "cosmito-speech-close",
-								className: "cosmito-speech-close",
-								"aria-label": "Cerrar mensaje de Cosmito",
-								children: /* @__PURE__ */ (0, T.jsx)("svg", {
-									className: "ui-icon",
-									"aria-hidden": "true",
-									children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-close" })
-								})
-							})]
-						}),
-						/* @__PURE__ */ (0, T.jsx)("p", {
-							id: "cosmito-speech-text",
-							className: "cosmito-speech-text"
-						}),
-						/* @__PURE__ */ (0, T.jsx)("div", {
-							id: "cosmito-speech-actions",
-							className: "cosmito-speech-actions hidden",
-							children: /* @__PURE__ */ (0, T.jsx)("button", {
-								type: "button",
-								id: "cosmito-speech-cta",
-								className: "btn btn-primary btn-sm cosmito-speech-cta"
-							})
-						})
-					]
-				}),
-				"\n",
-				"\n",
-				/* @__PURE__ */ (0, T.jsxs)("button", {
-					type: "button",
-					id: "chatbot-bubble",
-					className: "chatbot-bubble chatbot-mascot-btn",
-					title: "Preguntar a Cosmito",
-					"aria-label": "Preguntar a Cosmito",
-					"aria-expanded": "false",
-					"aria-controls": "chatbot-window",
-					children: [
-						"\n",
-						/* @__PURE__ */ (0, T.jsx)("span", {
-							className: "chatbot-mascot-hint",
-							"aria-hidden": "true",
-							children: "Cosmito"
-						}),
-						"\n",
-						/* @__PURE__ */ (0, T.jsxs)("svg", {
-							className: "chatbot-mascot-svg",
-							viewBox: "0 0 64 80",
-							width: "82",
-							height: "94",
-							fill: "none",
-							"aria-hidden": "true",
-							children: [
-								/* @__PURE__ */ (0, T.jsxs)("defs", { children: [
-									/* @__PURE__ */ (0, T.jsxs)("radialGradient", {
-										id: "cosmito-head-grad",
-										cx: "42%",
-										cy: "26%",
-										r: "72%",
-										children: [
-											/* @__PURE__ */ (0, T.jsx)("stop", {
-												offset: "0%",
-												stopColor: "#A8CCFF"
-											}),
-											/* @__PURE__ */ (0, T.jsx)("stop", {
-												offset: "48%",
-												stopColor: "#5E8EFF"
-											}),
-											/* @__PURE__ */ (0, T.jsx)("stop", {
-												offset: "100%",
-												stopColor: "#2E56D6"
-											})
-										]
-									}),
-									/* @__PURE__ */ (0, T.jsxs)("radialGradient", {
-										id: "cosmito-body-grad",
-										cx: "42%",
-										cy: "24%",
-										r: "76%",
-										children: [
-											/* @__PURE__ */ (0, T.jsx)("stop", {
-												offset: "0%",
-												stopColor: "#86B1FF"
-											}),
-											/* @__PURE__ */ (0, T.jsx)("stop", {
-												offset: "52%",
-												stopColor: "#4C7CF3"
-											}),
-											/* @__PURE__ */ (0, T.jsx)("stop", {
-												offset: "100%",
-												stopColor: "#294BC0"
-											})
-										]
-									}),
-									/* @__PURE__ */ (0, T.jsxs)("linearGradient", {
-										id: "cosmito-visor-grad",
-										x1: "0%",
-										y1: "0%",
-										x2: "0%",
-										y2: "100%",
-										children: [/* @__PURE__ */ (0, T.jsx)("stop", {
-											offset: "0%",
-											stopColor: "#1E2E5E"
-										}), /* @__PURE__ */ (0, T.jsx)("stop", {
-											offset: "100%",
-											stopColor: "#0D1532"
-										})]
-									}),
-									/* @__PURE__ */ (0, T.jsx)("clipPath", {
-										id: "cosmito-visor-clip",
-										children: /* @__PURE__ */ (0, T.jsx)("rect", {
-											x: "17",
-											y: "19.5",
-											width: "30",
-											height: "19.5",
-											rx: "7"
-										})
-									})
-								] }),
-								/* @__PURE__ */ (0, T.jsx)("ellipse", {
-									className: "mascot-shadow",
-									cx: "32",
-									cy: "74.5",
-									rx: "15",
-									ry: "3.6",
-									fill: "#0F172A"
-								}),
-								/* @__PURE__ */ (0, T.jsx)("g", {
-									className: "mascot-float",
-									children: /* @__PURE__ */ (0, T.jsxs)("g", {
-										className: "mascot-action",
-										children: [
-											/* @__PURE__ */ (0, T.jsxs)("g", {
-												className: "mascot-fx-zzz",
-												"aria-hidden": "true",
-												children: [/* @__PURE__ */ (0, T.jsx)("path", {
-													d: "M47 9h5l-5 5h5",
-													stroke: "#76F3FF",
-													strokeWidth: "1.9",
-													strokeLinecap: "round",
-													strokeLinejoin: "round"
-												}), /* @__PURE__ */ (0, T.jsx)("path", {
-													d: "M54 3h4l-4 4h4",
-													stroke: "#9EC0FF",
-													strokeWidth: "1.6",
-													strokeLinecap: "round",
-													strokeLinejoin: "round"
-												})]
-											}),
-											/* @__PURE__ */ (0, T.jsxs)("g", {
-												className: "mascot-fx-sparkles",
-												"aria-hidden": "true",
-												children: [
-													/* @__PURE__ */ (0, T.jsx)("path", {
-														className: "mascot-sparkle-1",
-														d: "M10 8l1.3 3.1 3.1 1.3-3.1 1.3L10 16.8l-1.3-3.1-3.1-1.3 3.1-1.3z",
-														fill: "#76F3FF"
-													}),
-													/* @__PURE__ */ (0, T.jsx)("path", {
-														className: "mascot-sparkle-2",
-														d: "M54 6l1.4 3.4 3.4 1.4-3.4 1.4L54 15.6l-1.4-3.4-3.4-1.4 3.4-1.4z",
-														fill: "#FDE047"
-													}),
-													/* @__PURE__ */ (0, T.jsx)("path", {
-														className: "mascot-sparkle-3",
-														d: "M57 24l1 2.4 2.4 1-2.4 1-1 2.4-1-2.4-2.4-1 2.4-1z",
-														fill: "#76F3FF"
-													})
-												]
-											}),
-											/* @__PURE__ */ (0, T.jsxs)("g", {
-												className: "mascot-torso-group",
-												children: [
-													/* @__PURE__ */ (0, T.jsx)("g", {
-														className: "mascot-arm-left-wrap",
-														children: /* @__PURE__ */ (0, T.jsx)("path", {
-															className: "mascot-arm-left",
-															d: "M18 46.5c-4.5 1-7.2 4.4-6.2 7.4.8 2.4 3.5 3.1 6.1 1.6 1.5-.9 2.4-2.5 2.7-4.5",
-															fill: "url(#cosmito-body-grad)",
-															stroke: "#0F172A",
-															strokeWidth: "2.4",
-															strokeLinecap: "round",
-															strokeLinejoin: "round"
-														})
-													}),
-													/* @__PURE__ */ (0, T.jsx)("g", {
-														className: "mascot-arm-right",
-														children: /* @__PURE__ */ (0, T.jsx)("path", {
-															d: "M46 46.5c4.5 1 7.2 4.4 6.2 7.4-.8 2.4-3.5 3.1-6.1 1.6-1.5-.9-2.4-2.5-2.7-4.5",
-															fill: "url(#cosmito-body-grad)",
-															stroke: "#0F172A",
-															strokeWidth: "2.4",
-															strokeLinecap: "round",
-															strokeLinejoin: "round"
-														})
-													}),
-													/* @__PURE__ */ (0, T.jsxs)("g", {
-														className: "mascot-legs",
-														children: [
-															/* @__PURE__ */ (0, T.jsx)("path", {
-																className: "mascot-leg-left",
-																d: "M22 54.5v9.2c0 2.7 2 4.6 4.6 4.6s4.4-1.8 4.4-4.6v-7.5",
-																fill: "url(#cosmito-body-grad)",
-																stroke: "#0F172A",
-																strokeWidth: "2.5",
-																strokeLinecap: "round",
-																strokeLinejoin: "round"
-															}),
-															/* @__PURE__ */ (0, T.jsx)("path", {
-																className: "mascot-leg-right",
-																d: "M33 56.2v7.5c0 2.8 1.9 4.6 4.4 4.6s4.6-1.9 4.6-4.6v-9.2",
-																fill: "url(#cosmito-body-grad)",
-																stroke: "#0F172A",
-																strokeWidth: "2.5",
-																strokeLinecap: "round",
-																strokeLinejoin: "round"
-															}),
-															/* @__PURE__ */ (0, T.jsx)("path", {
-																d: "M24.6 64.6h3.4M36 64.6h3.4",
-																stroke: "#B6D3FF",
-																strokeWidth: "1.6",
-																strokeLinecap: "round",
-																opacity: "0.82"
-															})
-														]
-													}),
-													/* @__PURE__ */ (0, T.jsx)("rect", {
-														x: "20.5",
-														y: "42",
-														width: "23",
-														height: "16.5",
-														rx: "7.5",
-														fill: "url(#cosmito-body-grad)",
-														stroke: "#0F172A",
-														strokeWidth: "2.4"
-													}),
-													/* @__PURE__ */ (0, T.jsx)("ellipse", {
-														cx: "32",
-														cy: "43.5",
-														rx: "10",
-														ry: "2.6",
-														fill: "#172A6B",
-														opacity: "0.45"
-													}),
-													/* @__PURE__ */ (0, T.jsx)("path", {
-														d: "M24 46.8c2.2-1.6 6-2.2 10-1.8",
-														stroke: "#B6D3FF",
-														strokeWidth: "1.8",
-														strokeLinecap: "round",
-														opacity: "0.72"
-													}),
-													/* @__PURE__ */ (0, T.jsxs)("g", {
-														className: "mascot-chest",
-														children: [
-															/* @__PURE__ */ (0, T.jsx)("g", {
-																className: "mascot-chest-prompt",
-																children: /* @__PURE__ */ (0, T.jsx)("path", {
-																	d: "M27.5 48.2l3.8 2.6-3.8 2.6M34.2 53.2h4.2",
-																	stroke: "#FFFFFF",
-																	strokeWidth: "2.2",
-																	strokeLinecap: "round",
-																	strokeLinejoin: "round"
-																})
-															}),
-															/* @__PURE__ */ (0, T.jsx)("g", {
-																className: "mascot-chest-heart",
-																children: /* @__PURE__ */ (0, T.jsx)("path", {
-																	d: "M32 54.4s-4.4-2.6-4.4-5.2a2.4 2.4 0 0 1 4.4-1.3 2.4 2.4 0 0 1 4.4 1.3c0 2.6-4.4 5.2-4.4 5.2z",
-																	fill: "#FF9ED2"
-																})
-															}),
-															/* @__PURE__ */ (0, T.jsx)("g", {
-																className: "mascot-chest-spark",
-																children: /* @__PURE__ */ (0, T.jsx)("path", {
-																	d: "M32 46.8l1.2 2.8 2.8 1.2-2.8 1.2-1.2 2.8-1.2-2.8-2.8-1.2 2.8-1.2z",
-																	fill: "#FDE047"
-																})
-															})
-														]
-													})
-												]
-											}),
-											/* @__PURE__ */ (0, T.jsxs)("g", {
-												className: "mascot-head",
-												children: [/* @__PURE__ */ (0, T.jsxs)("g", {
-													className: "mascot-cloud-back",
-													children: [
-														/* @__PURE__ */ (0, T.jsx)("path", {
-															d: "M18.2 41.2c-5.6-.8-9.2-5.4-8.4-10.8.5-3.4 2.7-6.1 5.7-7.4-.4-5.9 3.7-11.2 9.7-11.9 2.3-.3 4.5.2 6.5 1.3 2.5-3.2 6.7-4.9 11-4.1 5.6 1 9.5 5.9 9.2 11.4 3.4 1.6 5.6 5 5.4 9-.3 5.7-5 10.6-10.8 11.4l-28.3 1.1z",
-															fill: "url(#cosmito-head-grad)",
-															stroke: "#0F172A",
-															strokeWidth: "2.4",
-															strokeLinejoin: "round"
-														}),
-														/* @__PURE__ */ (0, T.jsx)("ellipse", {
-															cx: "26",
-															cy: "17.5",
-															rx: "7",
-															ry: "4.4",
-															fill: "#CBE0FF",
-															opacity: "0.52"
-														}),
-														/* @__PURE__ */ (0, T.jsx)("ellipse", {
-															cx: "42",
-															cy: "16.5",
-															rx: "6.2",
-															ry: "3.8",
-															fill: "#CBE0FF",
-															opacity: "0.45"
-														}),
-														/* @__PURE__ */ (0, T.jsx)("path", {
-															d: "M19.8 18.4c1.3-3.1 4.1-5.1 7.4-5.3M32.4 11.9c3.2-1.4 6.8-1 9.5 1",
-															stroke: "#DCEBFF",
-															strokeWidth: "2.4",
-															strokeLinecap: "round",
-															opacity: "0.82"
-														})
-													]
-												}), /* @__PURE__ */ (0, T.jsxs)("g", {
-													className: "mascot-visor",
-													children: [
-														/* @__PURE__ */ (0, T.jsx)("rect", {
-															x: "17",
-															y: "19.5",
-															width: "30",
-															height: "19.5",
-															rx: "7",
-															fill: "url(#cosmito-visor-grad)",
-															stroke: "#0F172A",
-															strokeWidth: "2.4"
-														}),
-														/* @__PURE__ */ (0, T.jsx)("path", {
-															d: "M21 22.2h16",
-															stroke: "#6488D8",
-															strokeWidth: "1.4",
-															strokeLinecap: "round",
-															opacity: "0.42"
-														}),
-														/* @__PURE__ */ (0, T.jsx)("g", {
-															clipPath: "url(#cosmito-visor-clip)",
-															children: /* @__PURE__ */ (0, T.jsxs)("g", {
-																className: "mascot-gaze",
-																children: [
-																	/* @__PURE__ */ (0, T.jsxs)("g", {
-																		className: "mascot-eyes-idle",
-																		children: [
-																			/* @__PURE__ */ (0, T.jsx)("rect", {
-																				x: "24.2",
-																				y: "25.8",
-																				width: "4.4",
-																				height: "6.8",
-																				rx: "2.2",
-																				fill: "#76F3FF"
-																			}),
-																			/* @__PURE__ */ (0, T.jsx)("rect", {
-																				x: "35.4",
-																				y: "25.8",
-																				width: "4.4",
-																				height: "6.8",
-																				rx: "2.2",
-																				fill: "#76F3FF"
-																			}),
-																			/* @__PURE__ */ (0, T.jsx)("circle", {
-																				cx: "25.6",
-																				cy: "27.4",
-																				r: "1",
-																				fill: "#E0FDFF"
-																			}),
-																			/* @__PURE__ */ (0, T.jsx)("circle", {
-																				cx: "36.8",
-																				cy: "27.4",
-																				r: "1",
-																				fill: "#E0FDFF"
-																			})
-																		]
-																	}),
-																	/* @__PURE__ */ (0, T.jsxs)("g", {
-																		className: "mascot-eyes-happy",
-																		children: [
-																			/* @__PURE__ */ (0, T.jsx)("ellipse", {
-																				className: "mascot-blush",
-																				cx: "22.5",
-																				cy: "33.2",
-																				rx: "2.4",
-																				ry: "1.3",
-																				fill: "#FF8EC7",
-																				opacity: "0.82"
-																			}),
-																			/* @__PURE__ */ (0, T.jsx)("ellipse", {
-																				className: "mascot-blush",
-																				cx: "41.5",
-																				cy: "33.2",
-																				rx: "2.4",
-																				ry: "1.3",
-																				fill: "#FF8EC7",
-																				opacity: "0.82"
-																			}),
-																			/* @__PURE__ */ (0, T.jsx)("path", {
-																				d: "M23.5 30.2c1.2-2.8 4.4-2.8 5.6 0",
-																				stroke: "#76F3FF",
-																				strokeWidth: "2.6",
-																				strokeLinecap: "round"
-																			}),
-																			/* @__PURE__ */ (0, T.jsx)("path", {
-																				d: "M34.9 30.2c1.2-2.8 4.4-2.8 5.6 0",
-																				stroke: "#76F3FF",
-																				strokeWidth: "2.6",
-																				strokeLinecap: "round"
-																			})
-																		]
-																	}),
-																	/* @__PURE__ */ (0, T.jsxs)("g", {
-																		className: "mascot-eyes-wink",
-																		children: [
-																			/* @__PURE__ */ (0, T.jsx)("ellipse", {
-																				className: "mascot-blush",
-																				cx: "22.5",
-																				cy: "33.2",
-																				rx: "2.4",
-																				ry: "1.3",
-																				fill: "#FF8EC7",
-																				opacity: "0.72"
-																			}),
-																			/* @__PURE__ */ (0, T.jsx)("ellipse", {
-																				className: "mascot-blush",
-																				cx: "41.5",
-																				cy: "33.2",
-																				rx: "2.4",
-																				ry: "1.3",
-																				fill: "#FF8EC7",
-																				opacity: "0.72"
-																			}),
-																			/* @__PURE__ */ (0, T.jsx)("rect", {
-																				x: "24.2",
-																				y: "25.8",
-																				width: "4.4",
-																				height: "6.8",
-																				rx: "2.2",
-																				fill: "#76F3FF"
-																			}),
-																			/* @__PURE__ */ (0, T.jsx)("circle", {
-																				cx: "25.6",
-																				cy: "27.4",
-																				r: "1",
-																				fill: "#E0FDFF"
-																			}),
-																			/* @__PURE__ */ (0, T.jsx)("path", {
-																				d: "M34.5 29.8c1.3-2.5 4.4-2.5 5.7 0",
-																				stroke: "#76F3FF",
-																				strokeWidth: "2.6",
-																				strokeLinecap: "round"
-																			})
-																		]
-																	}),
-																	/* @__PURE__ */ (0, T.jsxs)("g", {
-																		className: "mascot-eyes-sleepy",
-																		children: [/* @__PURE__ */ (0, T.jsx)("path", {
-																			d: "M23.6 29.4c1.2 2.2 4.2 2.2 5.4 0",
-																			stroke: "#76F3FF",
-																			strokeWidth: "2.3",
-																			strokeLinecap: "round",
-																			opacity: "0.82"
-																		}), /* @__PURE__ */ (0, T.jsx)("path", {
-																			d: "M35 29.4c1.2 2.2 4.2 2.2 5.4 0",
-																			stroke: "#76F3FF",
-																			strokeWidth: "2.3",
-																			strokeLinecap: "round",
-																			opacity: "0.82"
-																		})]
-																	}),
-																	/* @__PURE__ */ (0, T.jsxs)("g", {
-																		className: "mascot-eyes-surprised",
-																		children: [
-																			/* @__PURE__ */ (0, T.jsx)("circle", {
-																				cx: "26.4",
-																				cy: "29.2",
-																				r: "3.4",
-																				fill: "#76F3FF"
-																			}),
-																			/* @__PURE__ */ (0, T.jsx)("circle", {
-																				cx: "37.6",
-																				cy: "29.2",
-																				r: "3.4",
-																				fill: "#76F3FF"
-																			}),
-																			/* @__PURE__ */ (0, T.jsx)("circle", {
-																				cx: "27.4",
-																				cy: "28",
-																				r: "1.2",
-																				fill: "#FFFFFF"
-																			}),
-																			/* @__PURE__ */ (0, T.jsx)("circle", {
-																				cx: "38.6",
-																				cy: "28",
-																				r: "1.2",
-																				fill: "#FFFFFF"
-																			})
-																		]
-																	}),
-																	/* @__PURE__ */ (0, T.jsxs)("g", {
-																		className: "mascot-eyes-tickled",
-																		children: [
-																			/* @__PURE__ */ (0, T.jsx)("ellipse", {
-																				className: "mascot-blush",
-																				cx: "22.5",
-																				cy: "33.2",
-																				rx: "2.6",
-																				ry: "1.4",
-																				fill: "#FF8EC7",
-																				opacity: "0.95"
-																			}),
-																			/* @__PURE__ */ (0, T.jsx)("ellipse", {
-																				className: "mascot-blush",
-																				cx: "41.5",
-																				cy: "33.2",
-																				rx: "2.6",
-																				ry: "1.4",
-																				fill: "#FF8EC7",
-																				opacity: "0.95"
-																			}),
-																			/* @__PURE__ */ (0, T.jsx)("path", {
-																				d: "M23.8 26.8l4.4 2.4-4.4 2.4",
-																				stroke: "#76F3FF",
-																				strokeWidth: "2.5",
-																				strokeLinecap: "round",
-																				strokeLinejoin: "round"
-																			}),
-																			/* @__PURE__ */ (0, T.jsx)("path", {
-																				d: "M40.2 26.8l-4.4 2.4 4.4 2.4",
-																				stroke: "#76F3FF",
-																				strokeWidth: "2.5",
-																				strokeLinecap: "round",
-																				strokeLinejoin: "round"
-																			})
-																		]
-																	}),
-																	/* @__PURE__ */ (0, T.jsxs)("g", {
-																		className: "mascot-eyes-thinking",
-																		children: [
-																			/* @__PURE__ */ (0, T.jsx)("circle", {
-																				className: "thinking-dot-1",
-																				cx: "24.5",
-																				cy: "29.2",
-																				r: "2.1",
-																				fill: "#76F3FF"
-																			}),
-																			/* @__PURE__ */ (0, T.jsx)("circle", {
-																				className: "thinking-dot-2",
-																				cx: "32",
-																				cy: "29.2",
-																				r: "2.1",
-																				fill: "#76F3FF"
-																			}),
-																			/* @__PURE__ */ (0, T.jsx)("circle", {
-																				className: "thinking-dot-3",
-																				cx: "39.5",
-																				cy: "29.2",
-																				r: "2.1",
-																				fill: "#76F3FF"
-																			})
-																		]
-																	})
-																]
-															})
-														})
-													]
-												})]
-											})
-										]
-									})
-								})
-							]
-						}),
-						"\n"
-					]
-				}),
-				"\n",
-				"\n",
-				/* @__PURE__ */ (0, T.jsxs)("div", {
-					id: "chatbot-window",
-					className: "chatbot-window glass-card hidden",
-					children: [
-						"\n",
-						/* @__PURE__ */ (0, T.jsxs)("div", {
-							className: "chatbot-header",
-							children: [
-								"\n",
-								/* @__PURE__ */ (0, T.jsxs)("div", {
-									className: "chatbot-header-info",
-									children: [
-										"\n",
-										/* @__PURE__ */ (0, T.jsxs)("span", {
-											className: "chatbot-header-avatar",
-											"aria-hidden": "true",
-											children: [/* @__PURE__ */ (0, T.jsxs)("svg", {
-												viewBox: "0 0 40 36",
-												width: "28",
-												height: "26",
-												fill: "none",
-												children: [
-													/* @__PURE__ */ (0, T.jsx)("path", {
-														d: "M8.5 30.5c-4-.6-6.6-4-6-8 .4-2.5 2-4.4 4.2-5.4-.3-4.3 2.7-8.2 7.1-8.7 1.7-.2 3.3.2 4.8 1 1.8-2.4 4.9-3.6 8.1-3 4.1.7 7 4.3 6.7 8.4 2.5 1.2 4.1 3.7 4 6.6-.2 4.2-3.7 7.8-8 8.4l-20.9.7z",
-														fill: "#5B8BFF",
-														stroke: "#0F172A",
-														strokeWidth: "2.2",
-														strokeLinejoin: "round"
-													}),
-													/* @__PURE__ */ (0, T.jsx)("rect", {
-														x: "9.5",
-														y: "13.5",
-														width: "21",
-														height: "13.5",
-														rx: "5",
-														fill: "#131F42",
-														stroke: "#0F172A",
-														strokeWidth: "2"
-													}),
-													/* @__PURE__ */ (0, T.jsx)("path", {
-														d: "M14.5 20.6c.8-1.9 2.9-1.9 3.7 0M21.8 20.6c.8-1.9 2.9-1.9 3.7 0",
-														stroke: "#76F3FF",
-														strokeWidth: "2.2",
-														strokeLinecap: "round"
-													})
-												]
-											}), /* @__PURE__ */ (0, T.jsx)("span", { className: "chatbot-dot" })]
-										}),
-										"\n",
-										/* @__PURE__ */ (0, T.jsxs)("div", { children: [
-											"\n",
-											/* @__PURE__ */ (0, T.jsx)("h4", {
-												className: "chatbot-title",
-												children: "Cosmito"
-											}),
-											"\n",
-											/* @__PURE__ */ (0, T.jsx)("span", {
-												className: "chatbot-subtitle",
-												children: "Copiloto pedagógico de Space Lab"
-											}),
-											"\n"
-										] }),
-										"\n"
-									]
-								}),
-								"\n",
-								/* @__PURE__ */ (0, T.jsx)("button", {
-									type: "button",
-									id: "btn-close-chatbot",
-									className: "btn-close-chat",
-									"aria-label": "Cerrar copiloto",
-									children: /* @__PURE__ */ (0, T.jsx)("svg", {
-										className: "ui-icon",
-										"aria-hidden": "true",
-										children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-close" })
-									})
-								}),
-								"\n"
-							]
-						}),
-						"\n",
-						/* @__PURE__ */ (0, T.jsxs)("div", {
-							id: "chatbot-messages",
-							className: "chatbot-messages",
-							children: [
-								"\n",
-								/* @__PURE__ */ (0, T.jsxs)("div", {
-									className: "chat-message bot",
-									children: [
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("div", {
-											className: "message-bubble",
-											children: "\n                        ¡Hola! Soy Cosmito, tu copiloto pedagógico de Space Lab. ¿En qué puedo ayudarte hoy con tus sesiones o\n                        el Currículo Nacional?\n                    "
-										}),
-										"\n"
-									]
-								}),
-								"\n"
-							]
-						}),
-						"\n",
-						/* @__PURE__ */ (0, T.jsxs)("div", {
-							className: "chatbot-input-container",
-							children: [
-								"\n",
-								/* @__PURE__ */ (0, T.jsx)("input", {
-									type: "text",
-									id: "chatbot-input",
-									placeholder: "Pregunta algo sobre tu sesión...",
-									autoComplete: "off"
-								}),
-								"\n",
-								/* @__PURE__ */ (0, T.jsxs)("button", {
-									type: "button",
-									id: "btn-send-chat",
-									className: "btn btn-accent btn-icon-only",
-									"aria-label": "Enviar mensaje al copiloto",
-									children: [
-										"\n",
-										/* @__PURE__ */ (0, T.jsx)("svg", {
-											className: "ui-icon",
-											"aria-hidden": "true",
-											children: /* @__PURE__ */ (0, T.jsx)("use", { href: "#icon-arrow-right" })
-										}),
-										"\n"
-									]
-								}),
-								"\n"
-							]
-						}),
-						"\n"
-					]
-				}),
-				"\n"
-			]
-		}),
+		/* @__PURE__ */ (0, T.jsx)(xc, {}),
 		"\n",
-		/* @__PURE__ */ (0, T.jsx)(Cc, {}),
+		/* @__PURE__ */ (0, T.jsx)(wc, {}),
 		"\n",
 		"\n",
 		/* @__PURE__ */ (0, T.jsxs)("div", {
@@ -21973,9 +21999,9 @@ function wc() {
 			]
 		}),
 		"\n",
-		/* @__PURE__ */ (0, T.jsx)(Sc, {}),
+		/* @__PURE__ */ (0, T.jsx)(Cc, {}),
 		"\n",
-		/* @__PURE__ */ (0, T.jsx)(xc, {}),
+		/* @__PURE__ */ (0, T.jsx)(Sc, {}),
 		"\n",
 		"\n",
 		/* @__PURE__ */ (0, T.jsxs)("div", {
@@ -22098,7 +22124,7 @@ function wc() {
 	] });
 }
 // react-ui/src/FrontendShell.tsx
-var Tc = (0, _.memo)(function() {
+var Ec = (0, _.memo)(function() {
 	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [
 		/* @__PURE__ */ (0, T.jsx)("div", { id: "react-preview-root" }),
 		/* @__PURE__ */ (0, T.jsx)("a", {
@@ -22112,14 +22138,14 @@ var Tc = (0, _.memo)(function() {
 		/* @__PURE__ */ (0, T.jsx)(fc, {}),
 		/* @__PURE__ */ (0, T.jsx)(pc, {}),
 		/* @__PURE__ */ (0, T.jsx)(bc, {}),
-		/* @__PURE__ */ (0, T.jsx)(wc, {})
+		/* @__PURE__ */ (0, T.jsx)(Tc, {})
 	] });
 });
-function Ec({ onReady: e }) {
-	return (0, _.useEffect)(() => e?.(), [e]), /* @__PURE__ */ (0, T.jsx)(Tc, {});
+function Dc({ onReady: e }) {
+	return (0, _.useEffect)(() => e?.(), [e]), /* @__PURE__ */ (0, T.jsx)(Ec, {});
 }
 // react-ui/src/surfaces/EngineHeader.tsx
-function Dc() {
+function Oc() {
 	return /* @__PURE__ */ (0, T.jsxs)("header", {
 		className: "engine-header",
 		children: [/* @__PURE__ */ (0, T.jsxs)("a", {
@@ -22155,111 +22181,115 @@ function Dc() {
 	});
 }
 // react-ui/src/surfaces/Downloads.tsx
-var Oc = "v1.4.5", kc = "46F3CABDE6A5B58C8F59D5E15E811E33C7D66917DA84D9BA5A53BCD34620BDAB";
-function Ac() {
-	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [/* @__PURE__ */ (0, T.jsx)(Dc, {}), /* @__PURE__ */ (0, T.jsxs)("main", {
-		className: "engine-main",
-		"aria-labelledby": "download-title",
-		children: [
-			/* @__PURE__ */ (0, T.jsxs)("section", {
-				className: "engine-card",
-				children: [
-					/* @__PURE__ */ (0, T.jsxs)("p", {
-						className: "version",
-						children: ["Windows · ", Oc]
-					}),
-					/* @__PURE__ */ (0, T.jsx)("h1", {
-						id: "download-title",
-						children: "Motor de exportación local"
-					}),
-					/* @__PURE__ */ (0, T.jsx)("p", { children: "Exporta sesiones a PDF en A4 y Word editable con sus tablas y fórmulas desde Space Lab." }),
-					/* @__PURE__ */ (0, T.jsxs)("div", {
-						className: "engine-actions",
-						children: [/* @__PURE__ */ (0, T.jsxs)("a", {
-							href: `https://github.com/dppablito4-oss/space-lab-sesiones-educ/releases/download/${Oc}/pablitopyhost.exe`,
-							className: "btn-download",
-							children: [/* @__PURE__ */ (0, T.jsx)(Mi, {
-								size: 19,
-								"aria-hidden": "true"
-							}), " Descargar para Windows"]
-						}), /* @__PURE__ */ (0, T.jsx)("a", {
-							className: "btn-alternate",
-							href: "#instalacion",
-							children: "Ver cómo instalar"
-						})]
-					})
-				]
-			}),
-			/* @__PURE__ */ (0, T.jsxs)("section", {
-				className: "engine-card",
-				id: "instalacion",
-				"aria-labelledby": "install-title",
-				children: [
-					/* @__PURE__ */ (0, T.jsx)("h2", {
-						id: "install-title",
-						children: "Instala y vincula el motor"
-					}),
-					/* @__PURE__ */ (0, T.jsxs)("ol", {
-						className: "engine-steps",
-						children: [
-							/* @__PURE__ */ (0, T.jsxs)("li", { children: [
-								"Descarga ",
-								/* @__PURE__ */ (0, T.jsx)("strong", { children: "pablitopyhost.exe" }),
-								" y comprueba su hash SHA-256 con el valor publicado abajo."
-							] }),
-							/* @__PURE__ */ (0, T.jsx)("li", { children: "Ejecuta el archivo y mantén abierta la ventana del motor durante la exportación." }),
-							/* @__PURE__ */ (0, T.jsxs)("li", { children: [
-								"Abre el enlace de vinculación que muestra el motor y elige ",
-								/* @__PURE__ */ (0, T.jsx)("strong", { children: "Vincular con Motor Local" }),
+var kc = "v1.4.5", Ac = "46F3CABDE6A5B58C8F59D5E15E811E33C7D66917DA84D9BA5A53BCD34620BDAB";
+function jc() {
+	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [
+		/* @__PURE__ */ (0, T.jsx)(Oc, {}),
+		/* @__PURE__ */ (0, T.jsxs)("main", {
+			className: "engine-main",
+			"aria-labelledby": "download-title",
+			children: [
+				/* @__PURE__ */ (0, T.jsxs)("section", {
+					className: "engine-card",
+					children: [
+						/* @__PURE__ */ (0, T.jsxs)("p", {
+							className: "version",
+							children: ["Windows · ", kc]
+						}),
+						/* @__PURE__ */ (0, T.jsx)("h1", {
+							id: "download-title",
+							children: "Motor de exportación local"
+						}),
+						/* @__PURE__ */ (0, T.jsx)("p", { children: "Exporta sesiones a PDF en A4 y Word editable con sus tablas y fórmulas desde Space Lab." }),
+						/* @__PURE__ */ (0, T.jsxs)("div", {
+							className: "engine-actions",
+							children: [/* @__PURE__ */ (0, T.jsxs)("a", {
+								href: `https://github.com/dppablito4-oss/space-lab-sesiones-educ/releases/download/${kc}/pablitopyhost.exe`,
+								className: "btn-download",
+								children: [/* @__PURE__ */ (0, T.jsx)(Mi, {
+									size: 19,
+									"aria-hidden": "true"
+								}), " Descargar para Windows"]
+							}), /* @__PURE__ */ (0, T.jsx)("a", {
+								className: "btn-alternate",
+								href: "#instalacion",
+								children: "Ver cómo instalar"
+							})]
+						})
+					]
+				}),
+				/* @__PURE__ */ (0, T.jsxs)("section", {
+					className: "engine-card",
+					id: "instalacion",
+					"aria-labelledby": "install-title",
+					children: [
+						/* @__PURE__ */ (0, T.jsx)("h2", {
+							id: "install-title",
+							children: "Instala y vincula el motor"
+						}),
+						/* @__PURE__ */ (0, T.jsxs)("ol", {
+							className: "engine-steps",
+							children: [
+								/* @__PURE__ */ (0, T.jsxs)("li", { children: [
+									"Descarga ",
+									/* @__PURE__ */ (0, T.jsx)("strong", { children: "pablitopyhost.exe" }),
+									" y comprueba su hash SHA-256 con el valor publicado abajo."
+								] }),
+								/* @__PURE__ */ (0, T.jsx)("li", { children: "Ejecuta el archivo y mantén abierta la ventana del motor durante la exportación." }),
+								/* @__PURE__ */ (0, T.jsxs)("li", { children: [
+									"Abre el enlace de vinculación que muestra el motor y elige ",
+									/* @__PURE__ */ (0, T.jsx)("strong", { children: "Vincular con Motor Local" }),
+									"."
+								] })
+							]
+						}),
+						/* @__PURE__ */ (0, T.jsxs)("details", {
+							className: "engine-details",
+							children: [/* @__PURE__ */ (0, T.jsx)("summary", { children: "Si Windows SmartScreen bloquea el archivo" }), /* @__PURE__ */ (0, T.jsxs)("p", { children: [
+								"Windows puede mostrar una advertencia porque el ejecutable no cuenta con firma digital. Tras verificar la descarga, elige ",
+								/* @__PURE__ */ (0, T.jsx)("strong", { children: "Más información" }),
+								" y luego ",
+								/* @__PURE__ */ (0, T.jsx)("strong", { children: "Ejecutar de todas formas" }),
 								"."
-							] })
-						]
-					}),
-					/* @__PURE__ */ (0, T.jsxs)("details", {
-						className: "engine-details",
-						children: [/* @__PURE__ */ (0, T.jsx)("summary", { children: "Si Windows SmartScreen bloquea el archivo" }), /* @__PURE__ */ (0, T.jsxs)("p", { children: [
-							"Windows puede mostrar una advertencia porque el ejecutable no cuenta con firma digital. Tras verificar la descarga, elige ",
-							/* @__PURE__ */ (0, T.jsx)("strong", { children: "Más información" }),
-							" y luego ",
-							/* @__PURE__ */ (0, T.jsx)("strong", { children: "Ejecutar de todas formas" }),
-							"."
-						] })]
-					})
-				]
-			}),
-			/* @__PURE__ */ (0, T.jsxs)("section", {
-				className: "engine-card",
-				"aria-labelledby": "checksum-title",
-				children: [
-					/* @__PURE__ */ (0, T.jsx)("h2", {
-						id: "checksum-title",
-						children: "Verifica la descarga"
-					}),
-					/* @__PURE__ */ (0, T.jsxs)("dl", {
-						className: "engine-facts",
-						children: [
-							/* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsx)("dt", { children: "Hash SHA-256" }), /* @__PURE__ */ (0, T.jsx)("dd", { children: /* @__PURE__ */ (0, T.jsx)("code", { children: kc }) })] }),
-							/* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsx)("dt", { children: "Publicación" }), /* @__PURE__ */ (0, T.jsx)("dd", { children: "24 de octubre de 2026, 02:24 UTC" })] }),
-							/* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsx)("dt", { children: "Tamaño" }), /* @__PURE__ */ (0, T.jsx)("dd", { children: "106.536.121 bytes" })] })
-						]
-					}),
-					/* @__PURE__ */ (0, T.jsxs)("div", {
-						className: "engine-links",
-						children: [/* @__PURE__ */ (0, T.jsx)("a", {
-							href: `https://github.com/dppablito4-oss/space-lab-sesiones-educ/tree/${Oc}/backend`,
-							children: "Código fuente en GitHub"
-						}), /* @__PURE__ */ (0, T.jsx)("a", {
-							href: "https://github.com/dppablito4-oss/space-lab-sesiones-educ/blob/main/docs/reports/AUDITORIA_SEGURIDAD_MOTOR_LOCAL.md",
-							children: "Auditoría técnica"
-						})]
-					})
-				]
-			})
-		]
-	})] });
+							] })]
+						})
+					]
+				}),
+				/* @__PURE__ */ (0, T.jsxs)("section", {
+					className: "engine-card",
+					"aria-labelledby": "checksum-title",
+					children: [
+						/* @__PURE__ */ (0, T.jsx)("h2", {
+							id: "checksum-title",
+							children: "Verifica la descarga"
+						}),
+						/* @__PURE__ */ (0, T.jsxs)("dl", {
+							className: "engine-facts",
+							children: [
+								/* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsx)("dt", { children: "Hash SHA-256" }), /* @__PURE__ */ (0, T.jsx)("dd", { children: /* @__PURE__ */ (0, T.jsx)("code", { children: Ac }) })] }),
+								/* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsx)("dt", { children: "Publicación" }), /* @__PURE__ */ (0, T.jsx)("dd", { children: "24 de octubre de 2026, 02:24 UTC" })] }),
+								/* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsx)("dt", { children: "Tamaño" }), /* @__PURE__ */ (0, T.jsx)("dd", { children: "106.536.121 bytes" })] })
+							]
+						}),
+						/* @__PURE__ */ (0, T.jsxs)("div", {
+							className: "engine-links",
+							children: [/* @__PURE__ */ (0, T.jsx)("a", {
+								href: `https://github.com/dppablito4-oss/space-lab-sesiones-educ/tree/${kc}/backend`,
+								children: "Código fuente en GitHub"
+							}), /* @__PURE__ */ (0, T.jsx)("a", {
+								href: "https://github.com/dppablito4-oss/space-lab-sesiones-educ/blob/main/docs/reports/AUDITORIA_SEGURIDAD_MOTOR_LOCAL.md",
+								children: "Auditoría técnica"
+							})]
+						})
+					]
+				})
+			]
+		}),
+		/* @__PURE__ */ (0, T.jsx)(xc, {})
+	] });
 }
 // react-ui/src/ConnectionPage.tsx
-function jc() {
+function Mc() {
 	let [e, t] = (0, _.useState)("ready"), [n, r] = (0, _.useState)(""), i = (0, _.useRef)(""), a = (0, _.useRef)(null);
 	(0, _.useEffect)(() => (i.current = new URLSearchParams(window.location.search).get("token") || "", i.current || (t("error"), r("Falta el token de enlace seguro. Asegúrate de abrir la URL enviada por el ejecutable.")), () => a.current?.abort()), []), (0, _.useEffect)(() => {
 		if (e !== "connected") return;
@@ -22288,58 +22318,62 @@ function jc() {
 			t("error"), r(e instanceof Error && e.message === "TOKEN_EXPIRED" ? "El token de enlace está vencido. Abre de nuevo el enlace de vinculación en pablitopyhost.exe." : "No se pudo establecer la conexión segura. Mantén abierto pablitopyhost.exe y permite a este sitio conectarse al motor local antes de reintentar.");
 		}
 	}
-	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [/* @__PURE__ */ (0, T.jsx)(Dc, {}), /* @__PURE__ */ (0, T.jsx)("main", {
-		className: "engine-main",
-		"aria-labelledby": "title",
-		children: /* @__PURE__ */ (0, T.jsxs)("section", {
-			id: "card",
-			className: "engine-card",
-			children: [
-				/* @__PURE__ */ (0, T.jsx)("h1", {
-					id: "title",
-					children: e === "connected" ? "Motor Enlazado" : "Enlazar motor local"
-				}),
-				/* @__PURE__ */ (0, T.jsx)("p", {
-					id: "description",
-					children: e === "connected" ? "El motor local está vinculado. El editor se abrirá en unos segundos." : "Mantén abierto el motor de exportación en Windows y vincúlalo con este navegador."
-				}),
-				/* @__PURE__ */ (0, T.jsx)("div", {
-					id: "status-message",
-					className: "engine-status",
-					role: "status",
-					children: n
-				}),
-				/* @__PURE__ */ (0, T.jsxs)("div", {
-					className: "engine-actions",
-					children: [/* @__PURE__ */ (0, T.jsx)("button", {
-						id: "btn-connect",
-						className: "btn-primary",
-						type: "button",
-						onClick: () => void o(),
-						disabled: e === "checking" || e === "connected" || e === "error" && !i.current,
-						children: /* @__PURE__ */ (0, T.jsx)("span", {
-							id: "btn-text",
-							children: e === "checking" ? "Comprobando conexión…" : e === "connected" ? "Conexión verificada" : "Vincular con Motor Local"
+	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [
+		/* @__PURE__ */ (0, T.jsx)(Oc, {}),
+		/* @__PURE__ */ (0, T.jsx)("main", {
+			className: "engine-main",
+			"aria-labelledby": "title",
+			children: /* @__PURE__ */ (0, T.jsxs)("section", {
+				id: "card",
+				className: "engine-card",
+				children: [
+					/* @__PURE__ */ (0, T.jsx)("h1", {
+						id: "title",
+						children: e === "connected" ? "Motor Enlazado" : "Enlazar motor local"
+					}),
+					/* @__PURE__ */ (0, T.jsx)("p", {
+						id: "description",
+						children: e === "connected" ? "El motor local está vinculado. El editor se abrirá en unos segundos." : "Mantén abierto el motor de exportación en Windows y vincúlalo con este navegador."
+					}),
+					/* @__PURE__ */ (0, T.jsx)("div", {
+						id: "status-message",
+						className: "engine-status",
+						role: "status",
+						children: n
+					}),
+					/* @__PURE__ */ (0, T.jsxs)("div", {
+						className: "engine-actions",
+						children: [/* @__PURE__ */ (0, T.jsx)("button", {
+							id: "btn-connect",
+							className: "btn-primary",
+							type: "button",
+							onClick: () => void o(),
+							disabled: e === "checking" || e === "connected" || e === "error" && !i.current,
+							children: /* @__PURE__ */ (0, T.jsx)("span", {
+								id: "btn-text",
+								children: e === "checking" ? "Comprobando conexión…" : e === "connected" ? "Conexión verificada" : "Vincular con Motor Local"
+							})
+						}), /* @__PURE__ */ (0, T.jsx)("a", {
+							className: "btn-alternate",
+							href: "descargas_landing.html",
+							children: "Descargar motor local"
+						})]
+					}),
+					/* @__PURE__ */ (0, T.jsx)("div", {
+						className: "engine-links",
+						children: /* @__PURE__ */ (0, T.jsx)("a", {
+							href: "./",
+							children: "Volver a Space Lab"
 						})
-					}), /* @__PURE__ */ (0, T.jsx)("a", {
-						className: "btn-alternate",
-						href: "descargas_landing.html",
-						children: "Descargar motor local"
-					})]
-				}),
-				/* @__PURE__ */ (0, T.jsx)("div", {
-					className: "engine-links",
-					children: /* @__PURE__ */ (0, T.jsx)("a", {
-						href: "./",
-						children: "Volver a Space Lab"
 					})
-				})
-			]
-		})
-	})] });
+				]
+			})
+		}),
+		/* @__PURE__ */ (0, T.jsx)(xc, {})
+	] });
 }
 // react-ui/src/runtime.ts
-async function Mc() {
+async function Nc() {
 	let e = window.SpaceLabFrontend;
 	if (!window.SpaceLabControllerBoot) throw Error("No se cargó el arranque de la aplicación.");
 	await window.SpaceLabControllerBoot.start(), document.querySelectorAll("[data-theme-selector],#theme-preference").forEach((e) => {
@@ -22347,7 +22381,7 @@ async function Mc() {
 		t && (e.value = t.getPreference(), e.addEventListener("change", () => t.setPreference(e.value)));
 	}), e.ready = !0, window.dispatchEvent(new CustomEvent("spacelab:frontend-ready"));
 }
-function Nc() {
+function Pc() {
 	let e = window.matchMedia("(prefers-reduced-motion: reduce)"), t, n = (n) => {
 		if (e.matches) return;
 		let r = n.detail?.view, i = r === "app" ? document.querySelector("#app-view .preview-area") : r === "home" ? document.getElementById("home-main") : r ? document.getElementById(`${r}-view`) : document.querySelector(".sl-main");
@@ -22367,7 +22401,7 @@ function Nc() {
 	};
 }
 // react-ui/src/main.tsx
-function Pc() {
+function Fc() {
 	let e = document.getElementById("react-preview-root");
 	if (!e || new URLSearchParams(location.search).get("ui") === "legacy") return;
 	[
@@ -22382,17 +22416,17 @@ function Pc() {
 	}
 	n();
 }
-var Fc = document.getElementById("frontend-root"), Ic = document.getElementById("standalone-root");
-window.SpaceLabFrontend?.mode === "recovery" || (Ic ? (0, v.hydrateRoot)(Ic, Ic.dataset.page === "Downloads" ? /* @__PURE__ */ (0, T.jsx)(Ac, {}) : /* @__PURE__ */ (0, T.jsx)(jc, {})) : Fc ? (window.SpaceLabFrontend = {
+var Ic = document.getElementById("frontend-root"), Lc = document.getElementById("standalone-root");
+window.SpaceLabFrontend?.mode === "recovery" || (Lc ? (0, v.hydrateRoot)(Lc, Lc.dataset.page === "Downloads" ? /* @__PURE__ */ (0, T.jsx)(jc, {}) : /* @__PURE__ */ (0, T.jsx)(Mc, {})) : Ic ? (window.SpaceLabFrontend = {
 	hydrated: !1,
 	ready: !1,
 	failures: []
-}, (0, v.hydrateRoot)(Fc, /* @__PURE__ */ (0, T.jsx)(Ec, { onReady: () => {
+}, (0, v.hydrateRoot)(Ic, /* @__PURE__ */ (0, T.jsx)(Dc, { onReady: () => {
 	window.SpaceLabFrontend.hydrated = !0, Xs();
-	let e = Nc(), t = Rs();
-	return Mc().then(Pc), () => {
+	let e = Pc(), t = Rs();
+	return Nc().then(Fc), () => {
 		e(), t();
 	};
 } }), { onRecoverableError(e) {
 	window.SpaceLabFrontend.failures.push("hydration"), console.error("Frontend hydration failed", e);
-} })) : Pc());
+} })) : Fc());

@@ -2,6 +2,7 @@ import React,{useEffect,useRef,useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {LayoutDashboard,Users,Coins,Layers,Sparkles,ScrollText,ShieldCheck,Settings,Menu,ArrowLeft,SunMoon,RefreshCw,LogOut,Search,Clock3} from 'lucide-react';
 import {context,friendly,getClient,read,write,type AdminClient,type Context,type Page,type Row} from './api';
+import {CosmitoWidget} from '../surfaces/CosmitoWidget';
 import './style.css';
 
 const sections=[
@@ -168,6 +169,7 @@ function App() {
   </>}
   </main><footer className="ac-footer">Space Lab · Centro de administración · Los módulos pendientes no ejecutan operaciones.</footer></div>
   {proposal&&<Confirmation proposal={proposal} busy={busy} error={modalError} submit={commit} cancel={()=>{if(!busy)setProposal(null);}}/>}
+  <CosmitoWidget/>
  </div>;
 }
 

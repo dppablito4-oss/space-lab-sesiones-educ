@@ -120,7 +120,7 @@ def run() -> None:
                 page.locator('#input-docente').fill('Docente de prueba')
 
                 assert page.locator("#chatbot-container").evaluate(
-                    "element => getComputedStyle(element).display === 'none'"
+                    "element => { const s = getComputedStyle(element); return s.display !== 'none' && s.visibility !== 'hidden' && element.getBoundingClientRect().width > 0; }"
                 )
                 page.click('[data-tab="tab-design"]')
                 assert page.locator("#tab-design").is_visible()

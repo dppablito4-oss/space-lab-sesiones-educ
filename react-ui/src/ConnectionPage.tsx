@@ -1,5 +1,6 @@
 import {useEffect,useRef,useState} from 'react';
 
+import {CosmitoWidget} from './surfaces/CosmitoWidget';
 import {EngineHeader} from './surfaces/EngineHeader';
 
 export function ConnectionPage() {
@@ -61,5 +62,6 @@ export function ConnectionPage() {
                 <div className="engine-links"><a href="./">Volver a Space Lab</a></div>
             </section>
         </main>
+        <CosmitoWidget/>
     </>;
 }

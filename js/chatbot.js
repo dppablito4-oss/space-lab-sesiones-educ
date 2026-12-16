@@ -165,15 +165,35 @@ window.Chatbot = (() => {
         const hintEl = bubble.querySelector('.chatbot-mascot-hint');
         let hintIndex = 0;
 
+        function getContextKey() {
+            if (document.getElementById('admin-root')) return 'admin';
+            if (document.body.classList.contains('downloads-page')) return 'downloads';
+            if (document.body.classList.contains('connection-page')) return 'connection';
+            if (document.body.dataset.reactPreview === 'wizard') return 'wizard';
+            if (document.body.dataset.reactPreview === 'planning') return 'planning';
+            if (document.body.classList.contains('landing-active')) return 'landing';
+            if (document.body.classList.contains('home-active')) return 'home';
+            return 'editor';
+        }
+
         function getContextualHints() {
             const hour = new Date().getHours();
             const isNight = hour >= 20 || hour < 5;
+            const ctx = getContextKey();
             let base;
-            if (document.body.classList.contains('landing-active')) {
+            if (ctx === 'admin') {
+                base = ['Cosmito', 'Panel de control', '¿Revisamos la operación?'];
+            } else if (ctx === 'downloads') {
+                base = ['Cosmito', '¿Ayuda para instalar?', 'Motor local PDF y Word'];
+            } else if (ctx === 'connection') {
+                base = ['Cosmito', '¿Enlazamos el motor?', 'Mantén abierto el host'];
+            } else if (ctx === 'planning') {
+                base = ['Cosmito', '¿Armamos una unidad?', 'Ideas para tu secuencia'];
+            } else if (ctx === 'landing') {
                 base = ['Cosmito', '¿Creamos una sesión?', 'Pregúntame lo que quieras'];
-            } else if (document.body.classList.contains('home-active')) {
+            } else if (ctx === 'home') {
                 base = ['Cosmito', '¿Retomamos una sesión?', '¿Te ayudo a planificar?'];
-            } else if (document.body.dataset.reactPreview === 'wizard') {
+            } else if (ctx === 'wizard') {
                 base = ['Cosmito', '¿Ideas de actividades?', 'Puedo afinar tus criterios'];
             } else {
                 base = ['Cosmito', '¿Ajustamos tu hoja A4?', '¿Creamos una rúbrica?'];
@@ -197,11 +217,8 @@ window.Chatbot = (() => {
             hintIndex += 1;
         }
 
+        let lastContextKey = getContextKey();
         pickCosmitoHint('Cosmito');
-        window.addEventListener('spacelab:view-changed', () => {
-            hintIndex = 0;
-            pickCosmitoHint();
-        });
 
         const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (reducedMotion) return;
@@ -363,12 +380,91 @@ window.Chatbot = (() => {
 
         function getOrchestratorPrompts() {
             const signedIn = isSignedIn();
+            const ctx = getContextKey();
             const hour = new Date().getHours();
             const isNight = hour >= 20 || hour < 5;
             const nightPrompt = isNight
                 ? [{ text: 'Planificando de noche, ¡ánimo! Recuerda estirar un ratito.', action: 'stretching' }]
                 : [];
-            if (document.body.classList.contains('landing-active')) {
+            if (ctx === 'admin') {
+                return [
+                    {
+                        text: '¡Hola! Estoy aquí en el centro de administración por si necesitas ayuda.',
+                        ctaLabel: 'Abrir chat',
+                        onCta: () => toggleChat(),
+                        action: 'waving',
+                    },
+                    {
+                        text: '¿Quieres volver a tu taller docente? Te llevo en un clic.',
+                        ctaLabel: 'Ir a Mi espacio',
+                        onCta: () => { window.location.href = 'index.html#/home'; },
+                        action: 'jumping',
+                    },
+                    {
+                        text: 'Puedes arrastrarme a cualquier esquina y te espero ahí.',
+                        action: 'winking',
+                    },
+                    ...nightPrompt,
+                ];
+            }
+            if (ctx === 'downloads') {
+                return [
+                    {
+                        text: 'Descarga pablitopyhost.exe y comprueba su hash SHA-256 antes de ejecutarlo.',
+                        action: 'waving',
+                    },
+                    {
+                        text: 'Cuando tengas el motor abierto y vinculado, vuelve directo al editor.',
+                        ctaLabel: 'Ir a Space Lab',
+                        onCta: () => { window.location.href = './#/app'; },
+                        action: 'jumping',
+                    },
+                    {
+                        text: '¿Tienes dudas con la instalación? Haz clic en mí y conversamos.',
+                        ctaLabel: 'Abrir chat',
+                        onCta: () => toggleChat(),
+                        action: 'winking',
+                    },
+                    ...nightPrompt,
+                ];
+            }
+            if (ctx === 'connection') {
+                return [
+                    {
+                        text: 'Mantén abierto pablitopyhost.exe y pulsa «Vincular con Motor Local» para conectar.',
+                        ctaLabel: 'Vincular ahora',
+                        onCta: () => { document.getElementById('btn-connect')?.click(); },
+                        action: 'waving',
+                    },
+                    {
+                        text: '¿Todavía no tienes el motor instalado? Ve a la página de descargas.',
+                        ctaLabel: 'Descargar motor',
+                        onCta: () => { window.location.href = 'descargas_landing.html'; },
+                        action: 'jumping',
+                    },
+                    {
+                        text: 'Puedes arrastrarme a cualquier esquina y te espero ahí.',
+                        action: 'winking',
+                    },
+                    ...nightPrompt,
+                ];
+            }
+            if (ctx === 'planning') {
+                return [
+                    {
+                        text: '¿Armamos una unidad o experiencia de aprendizaje juntos? Cuéntame tu tema.',
+                        ctaLabel: 'Abrir chat',
+                        onCta: () => toggleChat(),
+                        action: 'waving',
+                    },
+                    {
+                        text: 'Puedes arrastrarme a cualquier esquina y te espero ahí.',
+                        action: 'winking',
+                    },
+                    ...nightPrompt,
+                ];
+            }
+            if (ctx === 'landing') {
                 if (!signedIn) {
                     return [
                         {
@@ -426,7 +522,7 @@ window.Chatbot = (() => {
                     ...nightPrompt,
                 ];
             }
-            if (document.body.classList.contains('home-active')) {
+            if (ctx === 'home') {
                 const countText = document.getElementById('home-session-count')?.textContent?.trim();
                 if (countText === '0') {
                     return [
@@ -457,7 +553,7 @@ window.Chatbot = (() => {
                     ...nightPrompt,
                 ];
             }
-            if (document.body.dataset.reactPreview === 'wizard') {
+            if (ctx === 'wizard') {
                 const list = [
                     {
                         text: 'Dime el tema o grado y te ayudo a pulir criterios y actividades en el chat.',
@@ -559,11 +655,19 @@ window.Chatbot = (() => {
             }, 20000);
         };
 
-        window.addEventListener('spacelab:view-changed', () => {
+        const handleContextChange = () => {
+            const nextKey = getContextKey();
+            if (nextKey === lastContextKey) return;
+            lastContextKey = nextKey;
+            hintIndex = 0;
+            pickCosmitoHint();
             orchestratorIndex = 0;
             speechMutedUntil = 0;
             window.setTimeout(runOrchestrator, 900);
-        });
+        };
+        window.addEventListener('spacelab:view-changed', handleContextChange);
+        window.addEventListener('spacelab:frontend-navigate', handleContextChange);
+        window.addEventListener('hashchange', handleContextChange);
 
         // Celebrations on real app events (save, generate, export Word/PDF)
         window.addEventListener('spacelab:session-saved', () => {
@@ -812,16 +916,16 @@ window.Chatbot = (() => {
     }
 
     function init() {
-        if (initialized) return;
-        container = document.getElementById('chatbot-container');
+        const nextContainer = document.getElementById('chatbot-container');
+        if (!nextContainer) return;
+        if (initialized && container === nextContainer) return;
+        container = nextContainer;
         bubble = document.getElementById('chatbot-bubble');
         windowChat = document.getElementById('chatbot-window');
         messagesContainer = document.getElementById('chatbot-messages');
         inputField = document.getElementById('chatbot-input');
         btnSend = document.getElementById('btn-send-chat');
         btnClose = document.getElementById('btn-close-chatbot');
-
-        if (!container) return;
         initialized = true;
 
         bindEvents();
@@ -906,10 +1010,13 @@ window.Chatbot = (() => {
         }
 
         if (!user) {
-            appendMessage('bot', 'Para conversar con el Asistente Pedagógico IA y recibir sugerencias personalizadas, por favor inicia sesión o crea tu cuenta gratuita.');
-            scrollBottom();
             if (window.AuthUi && typeof window.AuthUi.openModal === 'function') {
+                appendMessage('bot', 'Para conversar con el Asistente Pedagógico IA y recibir sugerencias personalizadas, por favor inicia sesión o crea tu cuenta gratuita.');
+                scrollBottom();
                 window.AuthUi.openModal();
+            } else {
+                appendMessage('bot', 'Para conversar con Cosmito IA, inicia sesión primero desde Space Lab (index.html#/home).');
+                scrollBottom();
             }
             return;
         }
@@ -1109,7 +1216,7 @@ window.Chatbot = (() => {
         .dot-bounce {
             width: 6px;
             height: 6px;
-            background-color: var(--text-secondary);
+            background-color: var(--color-muted-foreground, var(--text-secondary, #4B524A));
             border-radius: 50%;
             display: inline-block;
             animation: bounce-dot 1.4s infinite ease-in-out both;
@@ -1121,3 +1228,7 @@ window.Chatbot = (() => {
     `;
     document.head.appendChild(style);
 })();
+
+if (window.__spacelabCosmitoMounted && document.getElementById('chatbot-container')) {
+    window.Chatbot.init();
+}
