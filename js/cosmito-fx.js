@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════
-   COSMITO FX — Canvas Full-Screen (Rayos Thor, Partículas, Naves)
+   COSMITO FX — Canvas Full-Screen (Rayos Thor, Bifrost, Tiza, Partículas)
    + Sintetizador Web Audio API (0 KB de assets)
    Space Lab — Sesiones Educativas
    ═══════════════════════════════════════════════════ */
@@ -20,6 +20,7 @@ window.CosmitoFX = (() => {
     let flashAlpha = 0;
     let flashColor = '#E0F2FE';
     let tractorBeam = null;
+    let bifrostBeam = null;
 
     function prefersReducedMotion() {
         return Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -52,7 +53,6 @@ window.CosmitoFX = (() => {
 
     window.addEventListener('resize', resizeCanvas, { passive: true });
 
-    // ─── Web Audio API Synthesizer (no external files) ───
     function isSoundEnabled() {
         if (prefersReducedMotion()) return false;
         const cfg = window.CosmitoConfig?.get?.();
@@ -94,8 +94,7 @@ window.CosmitoFX = (() => {
                 osc.start(now);
                 osc.stop(now + 0.17);
             } else if (type === 'pet') {
-                const notes = [523.25, 659.25, 783.99];
-                notes.forEach((freq, idx) => {
+                [523.25, 659.25, 783.99].forEach((freq, idx) => {
                     const osc = ac.createOscillator();
                     const gain = ac.createGain();
                     osc.type = 'sine';
@@ -107,6 +106,21 @@ window.CosmitoFX = (() => {
                     osc.connect(gain).connect(ac.destination);
                     osc.start(t);
                     osc.stop(t + 0.24);
+                });
+            } else if (type === 'bifrost') {
+                [293.66, 440, 587.33, 880].forEach((freq, idx) => {
+                    const osc = ac.createOscillator();
+                    const gain = ac.createGain();
+                    osc.type = 'sine';
+                    const t = now + idx * 0.05;
+                    osc.frequency.setValueAtTime(freq, t);
+                    osc.frequency.exponentialRampToValueAtTime(freq * 1.12, t + 0.5);
+                    gain.gain.setValueAtTime(0.001, t);
+                    gain.gain.linearRampToValueAtTime(0.06, t + 0.08);
+                    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.65);
+                    osc.connect(gain).connect(ac.destination);
+                    osc.start(t);
+                    osc.stop(t + 0.68);
                 });
             } else if (type === 'ship') {
                 const osc = ac.createOscillator();
@@ -187,11 +201,8 @@ window.CosmitoFX = (() => {
         }
     }
 
-    // ─── Fractal Lightning Generator (Thor) ───
     function buildBoltSegments(x1, y1, x2, y2, displace, depth) {
-        if (depth <= 0) {
-            return [{ x1, y1, x2, y2 }];
-        }
+        if (depth <= 0) return [{ x1, y1, x2, y2 }];
         const mx = (x1 + x2) / 2 + (Math.random() - 0.5) * displace;
         const my = (y1 + y2) / 2 + (Math.random() - 0.5) * displace;
         return [
@@ -208,10 +219,8 @@ window.CosmitoFX = (() => {
             const branchStart = segs[Math.floor(segs.length * (0.3 + Math.random() * 0.4))];
             const angle = Math.atan2(y2 - y1, x2 - x1) + (Math.random() > 0.5 ? 0.55 : -0.55);
             const len = Math.hypot(x2 - x1, y2 - y1) * 0.42;
-            const bx = branchStart.x2 + Math.cos(angle) * len;
-            const by = branchStart.y2 + Math.sin(angle) * len;
             bolts.push({
-                segs: buildBoltSegments(branchStart.x2, branchStart.y2, bx, by, 38, 3),
+                segs: buildBoltSegments(branchStart.x2, branchStart.y2, branchStart.x2 + Math.cos(angle) * len, branchStart.y2 + Math.sin(angle) * len, 38, 3),
                 color,
                 width: width * 0.55,
                 life: life * 0.85,
@@ -236,16 +245,87 @@ window.CosmitoFX = (() => {
             const angle = Math.random() * Math.PI * 2;
             const speed = 70 + Math.random() * 240;
             particles.push({
+                kind: 'spark', x, y,
+                vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
+                size: 2 + Math.random() * 3, color,
+                life: 0.35 + Math.random() * 0.45, maxLife: 0.8, gravity: 160,
+            });
+        }
+        startLoop();
+    }
+
+    function spawnBifrost(x, y) {
+        if (prefersReducedMotion()) return;
+        ensureCanvas();
+        bifrostBeam = { x, y: y + 36, life: 1.75, maxLife: 1.75 };
+        playSound('bifrost');
+        const rainbow = ['#EF4444', '#F97316', '#FACC15', '#22C55E', '#38BDF8', '#A855F7'];
+        for (let i = 0; i < 24; i++) {
+            particles.push({
+                kind: 'star',
+                x: x + (Math.random() - 0.5) * 64,
+                y: y + 25 - Math.random() * 140,
+                vx: (Math.random() - 0.5) * 50,
+                vy: -90 - Math.random() * 110,
+                size: 4 + Math.random() * 4.5,
+                color: rainbow[i % rainbow.length],
+                life: 0.9 + Math.random() * 0.6,
+                maxLife: 1.5,
+                gravity: -20,
+                rot: Math.random() * Math.PI,
+                vrot: 6,
+            });
+        }
+        shockwaves.push({ x, y: y + 24, r: 10, maxR: 95, color: '#FACC15', life: 0.65, maxLife: 0.65 });
+        startLoop();
+    }
+
+    function spawnChalkDust(x, y) {
+        if (prefersReducedMotion()) return;
+        ensureCanvas();
+        const symbols = ['a+b', '∑', 'CNEB', '✓', 'π', '1+1'];
+        for (let i = 0; i < 12; i++) {
+            particles.push({
                 kind: 'spark',
-                x,
-                y,
-                vx: Math.cos(angle) * speed,
-                vy: Math.sin(angle) * speed,
-                size: 2 + Math.random() * 3,
-                color,
-                life: 0.35 + Math.random() * 0.45,
-                maxLife: 0.8,
-                gravity: 160,
+                x: x + (Math.random() - 0.5) * 34,
+                y: y - 8 + (Math.random() - 0.5) * 24,
+                vx: (Math.random() - 0.5) * 60,
+                vy: -30 - Math.random() * 40,
+                size: 2 + Math.random() * 2.5,
+                color: i % 3 === 0 ? '#FEF08A' : '#F8FAFC',
+                life: 0.55 + Math.random() * 0.4,
+                maxLife: 0.95,
+                gravity: 60,
+            });
+        }
+        floatingTexts.push({
+            text: symbols[Math.floor(Math.random() * symbols.length)],
+            x: x + (Math.random() - 0.5) * 28,
+            y: y - 34,
+            vy: -34,
+            color: '#F8FAFC',
+            stroke: '#0F5C4A',
+            size: 14,
+            life: 0.9,
+            maxLife: 0.9,
+        });
+        startLoop();
+    }
+
+    function spawnMagic(x, y) {
+        if (prefersReducedMotion()) return;
+        ensureCanvas();
+        const colors = ['#A855F7', '#FDE047', '#38BDF8', '#F0ABFC'];
+        for (let i = 0; i < 16; i++) {
+            const angle = Math.random() * Math.PI * 2;
+            const speed = 55 + Math.random() * 120;
+            particles.push({
+                kind: 'star', x, y: y - 6,
+                vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed - 25,
+                size: 4.5 + Math.random() * 4.5,
+                color: colors[i % colors.length],
+                life: 0.7 + Math.random() * 0.5, maxLife: 1.2, gravity: 20,
+                rot: Math.random() * Math.PI, vrot: 7,
             });
         }
         startLoop();
@@ -279,30 +359,17 @@ window.CosmitoFX = (() => {
             const angle = (Math.PI * 2 * i) / 10 + Math.random() * 0.25;
             const speed = 85 + Math.random() * 130;
             particles.push({
-                kind: 'star',
-                x,
-                y: y - 14,
-                vx: Math.cos(angle) * speed,
-                vy: Math.sin(angle) * speed - 40,
+                kind: 'star', x, y: y - 14,
+                vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed - 40,
                 size: 6 + Math.random() * 5,
                 color: starColors[i % starColors.length],
-                life: 0.55 + Math.random() * 0.3,
-                maxLife: 0.85,
-                gravity: 220,
-                rot: Math.random() * Math.PI,
-                vrot: (Math.random() - 0.5) * 9,
+                life: 0.55 + Math.random() * 0.3, maxLife: 0.85,
+                gravity: 220, rot: Math.random() * Math.PI, vrot: (Math.random() - 0.5) * 9,
             });
         }
         floatingTexts.push({
-            text: word,
-            x: x + (Math.random() - 0.5) * 24,
-            y: y - 42,
-            vy: -52,
-            color: '#FDE047',
-            stroke: '#0F172A',
-            size: 18,
-            life: 0.85,
-            maxLife: 0.85,
+            text: word, x: x + (Math.random() - 0.5) * 24, y: y - 42,
+            vy: -52, color: '#FDE047', stroke: '#0F172A', size: 18, life: 0.85, maxLife: 0.85,
         });
         playSound('bonk');
         startLoop();
@@ -321,9 +388,7 @@ window.CosmitoFX = (() => {
                 vy: 50 + Math.random() * 60 - vy * 0.1,
                 size: 3 + Math.random() * 3.5,
                 color: colors[Math.floor(Math.random() * colors.length)],
-                life: 0.25 + Math.random() * 0.22,
-                maxLife: 0.47,
-                gravity: 30,
+                life: 0.25 + Math.random() * 0.22, maxLife: 0.47, gravity: 30,
             });
         }
         startLoop();
@@ -336,18 +401,12 @@ window.CosmitoFX = (() => {
             const angle = -Math.PI / 2 + (Math.random() - 0.5) * 2.1;
             const speed = 130 + Math.random() * 230;
             particles.push({
-                kind: 'confetti',
-                x,
-                y,
-                vx: Math.cos(angle) * speed,
-                vy: Math.sin(angle) * speed,
+                kind: 'confetti', x, y,
+                vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
                 size: 5 + Math.random() * 5,
                 color: colors[i % colors.length],
-                life: 1.0 + Math.random() * 0.7,
-                maxLife: 1.7,
-                gravity: 320,
-                rot: Math.random() * Math.PI * 2,
-                vrot: (Math.random() - 0.5) * 11,
+                life: 1.0 + Math.random() * 0.7, maxLife: 1.7,
+                gravity: 320, rot: Math.random() * Math.PI * 2, vrot: (Math.random() - 0.5) * 11,
             });
         }
         playSound('celebrate');
@@ -368,13 +427,8 @@ window.CosmitoFX = (() => {
             flashAlpha = 0.52;
 
             const targets = [
-                [0, 0],
-                [W, 0],
-                [0, H],
-                [W, H],
-                [W * 0.5, 0],
-                [W * 0.25, H * 0.5],
-                [W * 0.75, H * 0.35],
+                [0, 0], [W, 0], [0, H], [W, H],
+                [W * 0.5, 0], [W * 0.25, H * 0.5], [W * 0.75, H * 0.35],
             ];
             targets.forEach(([tx, ty], i) => {
                 window.setTimeout(() => {
@@ -404,15 +458,11 @@ window.CosmitoFX = (() => {
                 const speed = 380 + Math.random() * 520;
                 particles.push({
                     kind: 'warp',
-                    x: ox + Math.cos(angle) * 20,
-                    y: oy + Math.sin(angle) * 20,
-                    vx: Math.cos(angle) * speed,
-                    vy: Math.sin(angle) * speed,
+                    x: ox + Math.cos(angle) * 20, y: oy + Math.sin(angle) * 20,
+                    vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
                     size: 2 + Math.random() * 2.5,
                     color: i % 3 === 0 ? '#FDE047' : '#76F3FF',
-                    life: 0.65 + Math.random() * 0.45,
-                    maxLife: 1.1,
-                    gravity: 0,
+                    life: 0.65 + Math.random() * 0.45, maxLife: 1.1, gravity: 0,
                 });
             }
             shockwaves.push({ x: ox, y: oy, r: 18, maxR: Math.max(W, H) * 0.6, color: '#38BDF8', life: 0.65, maxLife: 0.65 });
@@ -429,9 +479,7 @@ window.CosmitoFX = (() => {
                         vy: -24,
                         color: idx % 2 === 0 ? '#EF4444' : '#0F5C4A',
                         stroke: '#FFFFFF',
-                        size: 22,
-                        life: 1.25,
-                        maxLife: 1.25,
+                        size: 22, life: 1.25, maxLife: 1.25,
                     });
                     spawnSparks(ox, oy, 6, '#F59E0B');
                     startLoop();
@@ -503,6 +551,30 @@ window.CosmitoFX = (() => {
             flashAlpha = Math.max(0, flashAlpha - dt * 1.6);
         }
 
+        // Bifrost rainbow pillar from sky onto Thor
+        if (bifrostBeam) {
+            bifrostBeam.life -= dt;
+            if (bifrostBeam.life <= 0) {
+                bifrostBeam = null;
+            } else {
+                const progress = bifrostBeam.life / bifrostBeam.maxLife;
+                const alpha = Math.sin(progress * Math.PI) * 0.55;
+                const width = 44 + Math.sin(now * 0.015) * 6;
+                const grad = ctx.createLinearGradient(bifrostBeam.x - width, 0, bifrostBeam.x + width, 0);
+                grad.addColorStop(0, 'rgba(239,68,68,0)');
+                grad.addColorStop(0.18, `rgba(239,68,68,${alpha})`);
+                grad.addColorStop(0.35, `rgba(250,204,21,${alpha})`);
+                grad.addColorStop(0.5, `rgba(255,255,255,${alpha * 1.2})`);
+                grad.addColorStop(0.65, `rgba(56,189,248,${alpha})`);
+                grad.addColorStop(0.82, `rgba(168,85,247,${alpha})`);
+                grad.addColorStop(1, 'rgba(168,85,247,0)');
+                ctx.save();
+                ctx.fillStyle = grad;
+                ctx.fillRect(bifrostBeam.x - width, 0, width * 2, bifrostBeam.y);
+                ctx.restore();
+            }
+        }
+
         if (tractorBeam) {
             tractorBeam.life -= dt;
             if (tractorBeam.life <= 0) {
@@ -528,10 +600,7 @@ window.CosmitoFX = (() => {
         for (let i = shockwaves.length - 1; i >= 0; i--) {
             const sw = shockwaves[i];
             sw.life -= dt;
-            if (sw.life <= 0) {
-                shockwaves.splice(i, 1);
-                continue;
-            }
+            if (sw.life <= 0) { shockwaves.splice(i, 1); continue; }
             const t = 1 - sw.life / sw.maxLife;
             const r = sw.r + (sw.maxR - sw.r) * t;
             ctx.save();
@@ -547,10 +616,7 @@ window.CosmitoFX = (() => {
         for (let i = bolts.length - 1; i >= 0; i--) {
             const b = bolts[i];
             b.life -= dt;
-            if (b.life <= 0) {
-                bolts.splice(i, 1);
-                continue;
-            }
+            if (b.life <= 0) { bolts.splice(i, 1); continue; }
             const alpha = Math.max(0, b.life / b.maxLife);
             ctx.save();
             ctx.lineCap = 'round';
@@ -566,7 +632,6 @@ window.CosmitoFX = (() => {
                 ctx.lineTo(s.x2, s.y2);
             });
             ctx.stroke();
-
             ctx.strokeStyle = '#FFFFFF';
             ctx.shadowBlur = 4;
             ctx.lineWidth = Math.max(1, b.width * 0.42);
@@ -577,10 +642,7 @@ window.CosmitoFX = (() => {
         for (let i = particles.length - 1; i >= 0; i--) {
             const p = particles[i];
             p.life -= dt;
-            if (p.life <= 0) {
-                particles.splice(i, 1);
-                continue;
-            }
+            if (p.life <= 0) { particles.splice(i, 1); continue; }
             p.vy += (p.gravity || 0) * dt;
             p.x += p.vx * dt;
             p.y += p.vy * dt;
@@ -620,10 +682,7 @@ window.CosmitoFX = (() => {
         for (let i = floatingTexts.length - 1; i >= 0; i--) {
             const ft = floatingTexts[i];
             ft.life -= dt;
-            if (ft.life <= 0) {
-                floatingTexts.splice(i, 1);
-                continue;
-            }
+            if (ft.life <= 0) { floatingTexts.splice(i, 1); continue; }
             ft.y += ft.vy * dt;
             const alpha = Math.min(1, ft.life / (ft.maxLife * 0.4));
             ctx.save();
@@ -644,7 +703,8 @@ window.CosmitoFX = (() => {
             floatingTexts.length > 0 ||
             shockwaves.length > 0 ||
             flashAlpha > 0.005 ||
-            Boolean(tractorBeam);
+            Boolean(tractorBeam) ||
+            Boolean(bifrostBeam);
 
         if (stillActive) {
             rafId = window.requestAnimationFrame(step);
@@ -664,6 +724,9 @@ window.CosmitoFX = (() => {
     return {
         playSound,
         spawnSparks,
+        spawnBifrost,
+        spawnChalkDust,
+        spawnMagic,
         spawnHearts,
         spawnBonk,
         spawnThruster,
