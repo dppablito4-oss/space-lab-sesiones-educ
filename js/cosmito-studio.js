@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════
-   COSMITO STUDIO — Capas SVG, Menú Radial (Anticlic) y Taller de Personalización
+   COSMITO STUDIO — Capas SVG, Etiqueta en Frente y Taller de Personalización
    Space Lab — Sesiones Educativas
    ═══════════════════════════════════════════════════ */
 
@@ -10,9 +10,10 @@ window.CosmitoStudio = (() => {
     const escapeAttr = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
     let activeContainer = null;
-    let radialMenu = null;
     let studioModal = null;
-    let radialHandlers = null;
+    let studioHandlers = null;
+    let activeTab = 'identity';
+    let liveShipBoarded = false;
 
     function svgFromMarkup(markup) {
         const wrapper = document.createElementNS(SVG_NS, 'svg');
@@ -135,13 +136,30 @@ window.CosmitoStudio = (() => {
                     </g>
                 </g>
             `,
+            foreheadTag: `
+                <g class="mascot-forehead-wrap" aria-hidden="true">
+                    <text class="mascot-forehead-tag" x="32" y="18.6" text-anchor="middle">Cosmo AI</text>
+                </g>
+            `,
             hand: `
                 <g class="mascot-slot-hand" aria-hidden="true">
+                    <g class="cosmito-hand-stormbreaker">
+                        <path d="M51 34c-1 7 1 14-1 23" stroke="#92400E" stroke-width="3.2" stroke-linecap="round"/>
+                        <path d="M44 26h14l4 8-5 5H45z" fill="#94A3B8" stroke="#0F172A" stroke-width="1.9" stroke-linejoin="round"/>
+                        <path d="M58 26l4 8-5 5" fill="#E2E8F0" stroke="#0F172A" stroke-width="1.6" stroke-linejoin="round"/>
+                        <path d="M44 29h6v7h-6z" fill="#64748B" stroke="#0F172A" stroke-width="1.5"/>
+                        <path class="mjolnir-spark" d="M44 23l3-4M62 28l4-3M61 39l4 2" stroke="#38BDF8" stroke-width="1.7" stroke-linecap="round"/>
+                    </g>
                     <g class="cosmito-hand-mjolnir">
                         <rect x="50" y="39" width="3.2" height="17" rx="1.4" fill="#92400E" stroke="#0F172A" stroke-width="1.6"/>
                         <rect x="44" y="30" width="15" height="10.5" rx="2.4" fill="#94A3B8" stroke="#0F172A" stroke-width="2"/>
                         <path d="M47 35h9" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round"/>
                         <path class="mjolnir-spark" d="M43 29l3-4M60 31l4-3M58 42l3 3" stroke="#7DD3FC" stroke-width="1.6" stroke-linecap="round"/>
+                    </g>
+                    <g class="cosmito-hand-chalk">
+                        <rect x="51" y="36" width="3.4" height="14" rx="1.4" transform="rotate(22 52.7 43)" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+                        <rect x="47" y="48" width="10" height="5.5" rx="1.5" fill="#D97706" stroke="#0F172A" stroke-width="1.5"/>
+                        <rect x="47" y="51.5" width="10" height="2" fill="#334155"/>
                     </g>
                     <g class="cosmito-hand-coffee">
                         <rect x="48" y="45" width="10" height="10" rx="2" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.8"/>
@@ -203,6 +221,7 @@ window.CosmitoStudio = (() => {
         }
         if (headGroup) {
             headGroup.appendChild(svgFromMarkup(layers.head));
+            headGroup.appendChild(svgFromMarkup(layers.foreheadTag));
         }
         if (gazeGroup) {
             const tmp = document.createElementNS(SVG_NS, 'svg');
@@ -227,8 +246,9 @@ window.CosmitoStudio = (() => {
         }
     }
 
-    function applyVisualConfigToSvg(svg, cfg, idPrefix = 'cosmito') {
+    function applyVisualConfigToSvg(svg, cfg, idPrefix = 'cosmito', options = {}) {
         if (!svg || !cfg) return;
+        const { forceShowVehicle = false } = options;
         const pal = window.CosmitoConfig?.getResolvedPalette?.(cfg) || {
             headTop: '#A8CCFF',
             headMid: '#5E8EFF',
@@ -281,49 +301,59 @@ window.CosmitoStudio = (() => {
             capePath.setAttribute('fill', capeColors[cfg.palette] || '#DC2626');
         }
 
+        // Forehead name label (e.g., "Cosmo AI", "Thorcito AI")
+        const foreheadTag = svg.querySelector('.mascot-forehead-tag');
+        if (foreheadTag) {
+            const label = window.CosmitoConfig?.getForeheadLabel?.(cfg) || `${cfg.name || 'Cosmo'} AI`;
+            foreheadTag.textContent = label;
+            const len = label.length;
+            const fontSize = len <= 8 ? 4.8 : len <= 12 ? 4.1 : 3.4;
+            foreheadTag.style.fontSize = `${fontSize}px`;
+        }
+
         svg.dataset.archetype = cfg.archetype;
         svg.dataset.headgear = cfg.headgear;
         svg.dataset.backgear = cfg.backgear;
         svg.dataset.handgear = cfg.handgear;
         svg.dataset.vehicle = cfg.vehicle;
+        svg.dataset.shipBoarded = (forceShowVehicle || liveShipBoarded) && cfg.vehicle !== 'none' ? '1' : '0';
+    }
+
+    function setShipBoarded(boarded) {
+        liveShipBoarded = Boolean(boarded);
+        applyConfigToLiveDom();
+    }
+
+    function isShipBoarded() {
+        const cfg = window.CosmitoConfig?.get?.();
+        return Boolean(liveShipBoarded && cfg && cfg.vehicle !== 'none');
     }
 
     function applyConfigToLiveDom(cfg = window.CosmitoConfig?.get?.()) {
         if (!activeContainer || !cfg) return;
         const svg = activeContainer.querySelector('.chatbot-mascot-svg');
-        applyVisualConfigToSvg(svg, cfg, 'cosmito');
+        applyVisualConfigToSvg(svg, cfg, 'cosmito', { forceShowVehicle: false });
 
         activeContainer.dataset.archetype = cfg.archetype;
         activeContainer.dataset.headgear = cfg.headgear;
         activeContainer.dataset.backgear = cfg.backgear;
         activeContainer.dataset.handgear = cfg.handgear;
         activeContainer.dataset.vehicle = cfg.vehicle;
-        activeContainer.classList.toggle('is-in-ship', cfg.vehicle !== 'none');
+        activeContainer.classList.toggle('is-in-ship', Boolean(liveShipBoarded && cfg.vehicle !== 'none'));
 
-        const name = cfg.name || 'Cosmito';
+        const label = window.CosmitoConfig?.getForeheadLabel?.(cfg) || `${cfg.name || 'Cosmo'} AI`;
         const speechName = activeContainer.querySelector('.cosmito-speech-name');
-        if (speechName) speechName.textContent = name;
+        if (speechName) speechName.textContent = label;
         const titleEl = activeContainer.querySelector('.chatbot-title');
-        if (titleEl) titleEl.textContent = name;
+        if (titleEl) titleEl.textContent = label;
         const bubble = activeContainer.querySelector('#chatbot-bubble');
         if (bubble) {
-            bubble.setAttribute('title', `Preguntar a ${name} (clic derecho para opciones)`);
-            bubble.setAttribute('aria-label', `Preguntar a ${name}`);
+            bubble.setAttribute('title', `${label} — Clic para conversar, clic derecho para golpe`);
+            bubble.setAttribute('aria-label', `Conversar con ${label}`);
         }
         const hintEl = activeContainer.querySelector('.chatbot-mascot-hint');
         if (hintEl && (hintEl.textContent === 'Cosmito' || !hintEl.textContent)) {
-            hintEl.textContent = name;
-        }
-        const soundBtn = radialMenu?.querySelector('[data-radial-action="sound"]');
-        if (soundBtn) {
-            soundBtn.setAttribute('aria-pressed', String(cfg.soundEnabled !== false));
-            const lbl = soundBtn.querySelector('span');
-            if (lbl) lbl.textContent = cfg.soundEnabled !== false ? 'Sonido ON' : 'Silencio';
-        }
-        const shipBtn = radialMenu?.querySelector('[data-radial-action="ship"]');
-        if (shipBtn) {
-            const lbl = shipBtn.querySelector('span');
-            if (lbl) lbl.textContent = cfg.vehicle !== 'none' ? 'Bajar nave' : 'Nave OVNI';
+            hintEl.textContent = label;
         }
     }
 
@@ -350,8 +380,8 @@ window.CosmitoStudio = (() => {
         btn.type = 'button';
         btn.id = 'btn-cosmito-customize';
         btn.className = 'btn-close-chat cosmito-customize-btn';
-        btn.title = 'Personalizar mascota';
-        btn.setAttribute('aria-label', 'Personalizar mascota');
+        btn.title = 'Configurar mascota';
+        btn.setAttribute('aria-label', 'Configurar mascota');
         btn.innerHTML = `
             <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <circle cx="13.5" cy="6.5" r="0.5" fill="currentColor"/>
@@ -378,76 +408,37 @@ window.CosmitoStudio = (() => {
         if (bubble) bubble.appendChild(meter);
     }
 
-    function ensureRadialMenu(container) {
-        if (radialMenu && container.contains(radialMenu)) return radialMenu;
-        radialMenu = document.createElement('div');
-        radialMenu.id = 'cosmito-radial-menu';
-        radialMenu.className = 'cosmito-radial-menu hidden';
-        radialMenu.setAttribute('role', 'menu');
-        radialMenu.setAttribute('aria-label', 'Acciones rápidas de mascota');
-        radialMenu.innerHTML = `
-            <button type="button" role="menuitem" class="cosmito-radial-item" data-radial-action="pet">
-                <em aria-hidden="true">❤️</em><span>Cariñito</span>
-            </button>
-            <button type="button" role="menuitem" class="cosmito-radial-item" data-radial-action="bonk">
-                <em aria-hidden="true">💥</em><span>Golpecito</span>
-            </button>
-            <button type="button" role="menuitem" class="cosmito-radial-item" data-radial-action="ship">
-                <em aria-hidden="true">🛸</em><span>Nave OVNI</span>
-            </button>
-            <button type="button" role="menuitem" class="cosmito-radial-item" data-radial-action="customize">
-                <em aria-hidden="true">🎨</em><span>Personalizar</span>
-            </button>
-            <button type="button" role="menuitem" class="cosmito-radial-item" data-radial-action="ultimate">
-                <em aria-hidden="true">⚡</em><span>Lanzar poder</span>
-            </button>
-            <button type="button" role="menuitem" class="cosmito-radial-item" data-radial-action="sound">
-                <em aria-hidden="true">🔊</em><span>Sonido ON</span>
-            </button>
-        `;
-        radialMenu.addEventListener('click', (e) => {
-            const btn = e.target.closest('[data-radial-action]');
-            if (!btn) return;
-            e.stopPropagation();
-            const action = btn.dataset.radialAction;
-            closeRadialMenu();
-            if (action === 'customize') {
-                openStudioModal();
-            } else if (action === 'sound') {
-                const cfg = window.CosmitoConfig?.get?.();
-                window.CosmitoConfig?.save?.({ soundEnabled: !(cfg?.soundEnabled !== false) });
-            } else if (radialHandlers && typeof radialHandlers[action] === 'function') {
-                radialHandlers[action]();
-            }
-        });
-        container.appendChild(radialMenu);
-        return radialMenu;
-    }
-
-    function openRadialMenu() {
-        if (!radialMenu || !activeContainer) return;
-        radialMenu.classList.remove('hidden');
-        activeContainer.classList.add('is-radial-open');
-    }
-
-    function closeRadialMenu() {
-        if (!radialMenu || !activeContainer) return;
-        radialMenu.classList.add('hidden');
-        activeContainer.classList.remove('is-radial-open');
-    }
-
-    function toggleRadialMenu() {
-        if (!radialMenu) return;
-        if (radialMenu.classList.contains('hidden')) openRadialMenu();
-        else closeRadialMenu();
-    }
-
-    function renderPillButtons(items, field, currentVal) {
+    function renderChoiceChips(items, field, currentVal) {
         return items.map(item => `
-            <button type="button" class="cosmito-pill ${item.id === currentVal ? 'is-active' : ''}" data-field="${field}" data-value="${item.id}">
-                ${item.label}
+            <button type="button" class="cosmito-chip ${item.id === currentVal ? 'is-active' : ''}" data-field="${field}" data-value="${item.id}" aria-pressed="${item.id === currentVal ? 'true' : 'false'}">
+                ${escapeAttr(item.label)}
             </button>
         `).join('');
+    }
+
+    function getThemeLabel(cfg) {
+        const map = {
+            thor: 'Mitología nórdica',
+            profe: 'Modo docente',
+            astronauta: 'Exploración espacial',
+            mago: 'Hechicero del CNEB',
+            cosmito: 'Cosmito clásico',
+        };
+        const theme = window.CosmitoConfig?.getCharacterTheme?.(cfg) || 'cosmito';
+        return map[theme] || 'Cosmito clásico';
+    }
+
+    function setActiveTab(tabId) {
+        activeTab = tabId;
+        if (!studioModal) return;
+        studioModal.querySelectorAll('[data-studio-tab]').forEach(btn => {
+            const selected = btn.dataset.studioTab === tabId;
+            btn.classList.toggle('is-active', selected);
+            btn.setAttribute('aria-selected', selected ? 'true' : 'false');
+        });
+        studioModal.querySelectorAll('[data-studio-panel]').forEach(panel => {
+            panel.hidden = panel.dataset.studioPanel !== tabId;
+        });
     }
 
     function buildStudioModal() {
@@ -461,108 +452,134 @@ window.CosmitoStudio = (() => {
         modal.setAttribute('aria-labelledby', 'cosmito-studio-title');
 
         const presetsHtml = window.CosmitoConfig.PRESETS.map(p => `
-            <button type="button" class="cosmito-preset-btn" data-preset="${p.id}">
+            <button type="button" class="cosmito-preset-chip" data-preset="${p.id}">
                 <span aria-hidden="true">${p.emoji}</span>
-                <span>${p.label}</span>
+                <span>${escapeAttr(p.label)}</span>
             </button>
         `).join('');
 
         const palettesHtml = window.CosmitoConfig.PALETTES.map(p => `
-            <button type="button" class="cosmito-swatch ${p.id === cfg.palette && !cfg.customColor ? 'is-active' : ''}" data-field="palette" data-value="${p.id}" title="${p.label}" aria-label="Color ${p.label}" style="--swatch-a:${p.headTop};--swatch-b:${p.headMid};--swatch-c:${p.headBot};"></button>
+            <button type="button" class="cosmito-swatch ${p.id === cfg.palette && !cfg.customColor ? 'is-active' : ''}" data-field="palette" data-value="${p.id}" title="${escapeAttr(p.label)}" aria-label="Paleta ${escapeAttr(p.label)}" style="--swatch-a:${p.headTop};--swatch-b:${p.headMid};--swatch-c:${p.headBot};"></button>
         `).join('');
+
+        const foreheadLabel = window.CosmitoConfig.getForeheadLabel(cfg);
 
         modal.innerHTML = `
             <div class="cosmito-studio-card">
-                <div class="cosmito-studio-header">
-                    <div>
-                        <h3 id="cosmito-studio-title">Taller de Mascota IA</h3>
-                        <p class="cosmito-studio-sub">Personaliza su nombre, traje, casco, nave espacial y poder especial.</p>
+                <header class="cosmito-studio-header">
+                    <div class="cosmito-studio-title-wrap">
+                        <h3 id="cosmito-studio-title">Configurar mascota</h3>
+                        <p class="cosmito-studio-sub">Define su nombre, vestuario, nave y personalidad.</p>
                     </div>
-                    <button type="button" class="cosmito-studio-close" id="cosmito-studio-close" aria-label="Cerrar taller">✕</button>
-                </div>
+                    <button type="button" class="cosmito-studio-close" id="cosmito-studio-close" aria-label="Cerrar configuración">✕</button>
+                </header>
 
                 <div class="cosmito-studio-body">
-                    <div class="cosmito-studio-preview-col">
+                    <aside class="cosmito-studio-stage-col">
                         <div class="cosmito-studio-stage" id="cosmito-studio-stage"></div>
-                        <div class="cosmito-studio-quick-actions">
-                            <button type="button" class="cosmito-studio-mini-btn" id="cosmito-btn-test-power">⚡ Probar poder</button>
-                            <button type="button" class="cosmito-studio-mini-btn" id="cosmito-btn-random">🎲 Aleatorio</button>
-                            <button type="button" class="cosmito-studio-mini-btn" id="cosmito-btn-reset">↺ Clásico</button>
+                        <div class="cosmito-stage-caption">
+                            <strong id="cosmito-stage-name">${escapeAttr(foreheadLabel)}</strong>
+                            <span id="cosmito-stage-theme">${escapeAttr(getThemeLabel(cfg))}</span>
                         </div>
-                        <div class="cosmito-studio-tip">
-                            <strong>Tip:</strong> Haz <em>clic derecho</em> sobre tu mascota para cariñito, nave o golpecito. ¡Si la sacudes o la golpeas varias veces, libera su poder!
+                        <div class="cosmito-stage-actions">
+                            <button type="button" class="cosmito-stage-btn" id="cosmito-btn-test-power">Probar poder</button>
+                            <button type="button" class="cosmito-stage-btn" id="cosmito-btn-random">Aleatorio</button>
                         </div>
-                    </div>
+                        <p class="cosmito-stage-guide">
+                            Clic para conversar · Clic derecho para dar golpes · Frota su cabeza para cariñito.
+                        </p>
+                    </aside>
 
-                    <div class="cosmito-studio-controls-col">
-                        <div class="cosmito-control-group">
-                            <label class="cosmito-control-label">Presets rápidos</label>
-                            <div class="cosmito-presets-row">${presetsHtml}</div>
+                    <section class="cosmito-studio-config-col">
+                        <div class="cosmito-studio-tabs" role="tablist" aria-label="Secciones de configuración">
+                            <button type="button" role="tab" class="cosmito-tab is-active" data-studio-tab="identity" aria-selected="true">Identidad</button>
+                            <button type="button" role="tab" class="cosmito-tab" data-studio-tab="gear" aria-selected="false">Traje y nave</button>
+                            <button type="button" role="tab" class="cosmito-tab" data-studio-tab="powers" aria-selected="false">Poderes y audio</button>
                         </div>
 
-                        <div class="cosmito-control-row-2">
-                            <div class="cosmito-control-group">
-                                <label class="cosmito-control-label" for="cosmito-name-input">Nombre de tu mascota</label>
-                                <input type="text" id="cosmito-name-input" class="cosmito-text-input" maxlength="22" placeholder="Ej: Thorito, Profe Bot..." value="${escapeAttr(cfg.name)}"/>
+                        <div class="cosmito-tab-panel" data-studio-panel="identity">
+                            <div class="cosmito-field">
+                                <label class="cosmito-field-label">Personajes listos</label>
+                                <div class="cosmito-presets-row">${presetsHtml}</div>
                             </div>
-                            <div class="cosmito-control-group">
-                                <label class="cosmito-control-label">Personalidad IA</label>
-                                <div class="cosmito-pills-wrap" data-group="personality">${renderPillButtons(window.CosmitoConfig.PERSONALITIES, 'personality', cfg.personality)}</div>
+
+                            <div class="cosmito-field">
+                                <label class="cosmito-field-label" for="cosmito-name-input">Nombre en la frente</label>
+                                <div class="cosmito-name-input-row">
+                                    <input type="text" id="cosmito-name-input" class="cosmito-text-input" maxlength="18" placeholder="Ej: Thorcito, Cosmo, Profe..." value="${escapeAttr(cfg.name)}"/>
+                                    <span class="cosmito-name-suffix" aria-hidden="true">AI</span>
+                                </div>
+                            </div>
+
+                            <div class="cosmito-field">
+                                <label class="cosmito-field-label">Arquetipo</label>
+                                <div class="cosmito-chips-wrap" data-group="archetype">${renderChoiceChips(window.CosmitoConfig.ARCHETYPES, 'archetype', cfg.archetype)}</div>
+                            </div>
+
+                            <div class="cosmito-field">
+                                <label class="cosmito-field-label">Estilo de diálogos</label>
+                                <div class="cosmito-chips-wrap" data-group="personality">${renderChoiceChips(window.CosmitoConfig.PERSONALITIES, 'personality', cfg.personality)}</div>
                             </div>
                         </div>
 
-                        <div class="cosmito-control-group">
-                            <label class="cosmito-control-label">Estilo / Arquetipo</label>
-                            <div class="cosmito-pills-wrap" data-group="archetype">${renderPillButtons(window.CosmitoConfig.ARCHETYPES, 'archetype', cfg.archetype)}</div>
+                        <div class="cosmito-tab-panel" data-studio-panel="gear" hidden>
+                            <div class="cosmito-field">
+                                <label class="cosmito-field-label">Color</label>
+                                <div class="cosmito-swatches-row">
+                                    ${palettesHtml}
+                                    <label class="cosmito-custom-color-wrap" title="Elegir color personalizado">
+                                        <input type="color" id="cosmito-custom-color" value="${escapeAttr(cfg.customColor || '#5E8EFF')}" aria-label="Elegir color personalizado"/>
+                                        <span>Libre</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="cosmito-field">
+                                <label class="cosmito-field-label">Casco o cabeza</label>
+                                <div class="cosmito-chips-wrap" data-group="headgear">${renderChoiceChips(window.CosmitoConfig.HEADGEAR, 'headgear', cfg.headgear)}</div>
+                            </div>
+
+                            <div class="cosmito-field">
+                                <label class="cosmito-field-label">Espalda y objeto en mano</label>
+                                <div class="cosmito-chips-wrap" data-group="backgear">${renderChoiceChips(window.CosmitoConfig.BACKGEAR, 'backgear', cfg.backgear)}</div>
+                                <div class="cosmito-chips-wrap cosmito-chips-sub" data-group="handgear">${renderChoiceChips(window.CosmitoConfig.HANDGEAR, 'handgear', cfg.handgear)}</div>
+                            </div>
+
+                            <div class="cosmito-field">
+                                <label class="cosmito-field-label">Nave espacial</label>
+                                <div class="cosmito-chips-wrap" data-group="vehicle">${renderChoiceChips(window.CosmitoConfig.VEHICLES, 'vehicle', cfg.vehicle)}</div>
+                                <p class="cosmito-field-hint">Cuando tiene nave asignada, tu mascota decide sola cuándo subir o bajar.</p>
+                            </div>
                         </div>
 
-                        <div class="cosmito-control-group">
-                            <label class="cosmito-control-label">Color y paleta</label>
-                            <div class="cosmito-swatches-row">
-                                ${palettesHtml}
-                                <label class="cosmito-custom-color-wrap" title="Color personalizado">
-                                    <input type="color" id="cosmito-custom-color" value="${cfg.customColor || '#5E8EFF'}" aria-label="Elegir color personalizado"/>
-                                    <span>Libre</span>
+                        <div class="cosmito-tab-panel" data-studio-panel="powers" hidden>
+                            <div class="cosmito-field">
+                                <label class="cosmito-field-label">Poder especial al enojarse</label>
+                                <div class="cosmito-chips-wrap" data-group="ultimate">${renderChoiceChips(window.CosmitoConfig.ULTIMATES, 'ultimate', cfg.ultimate)}</div>
+                                <p class="cosmito-field-hint">Se activa si la sacudes o le das varios golpes seguidos con clic derecho.</p>
+                            </div>
+
+                            <div class="cosmito-field">
+                                <label class="cosmito-switch-row">
+                                    <input type="checkbox" id="cosmito-sound-checkbox" ${cfg.soundEnabled !== false ? 'checked' : ''}/>
+                                    <span>
+                                        <strong>Efectos de sonido</strong>
+                                        <small>Truenos, Bifrost, cariñitos y golpes cómicos.</small>
+                                    </span>
                                 </label>
                             </div>
-                        </div>
 
-                        <div class="cosmito-control-group">
-                            <label class="cosmito-control-label">Casco / Cabeza</label>
-                            <div class="cosmito-pills-wrap" data-group="headgear">${renderPillButtons(window.CosmitoConfig.HEADGEAR, 'headgear', cfg.headgear)}</div>
-                        </div>
-
-                        <div class="cosmito-control-row-2">
-                            <div class="cosmito-control-group">
-                                <label class="cosmito-control-label">Espalda</label>
-                                <div class="cosmito-pills-wrap" data-group="backgear">${renderPillButtons(window.CosmitoConfig.BACKGEAR, 'backgear', cfg.backgear)}</div>
-                            </div>
-                            <div class="cosmito-control-group">
-                                <label class="cosmito-control-label">Objeto en mano</label>
-                                <div class="cosmito-pills-wrap" data-group="handgear">${renderPillButtons(window.CosmitoConfig.HANDGEAR, 'handgear', cfg.handgear)}</div>
+                            <div class="cosmito-field">
+                                <button type="button" class="cosmito-reset-link" id="cosmito-btn-reset">Restablecer a Cosmo clásico</button>
                             </div>
                         </div>
-
-                        <div class="cosmito-control-row-2">
-                            <div class="cosmito-control-group">
-                                <label class="cosmito-control-label">Nave / Vehículo</label>
-                                <div class="cosmito-pills-wrap" data-group="vehicle">${renderPillButtons(window.CosmitoConfig.VEHICLES, 'vehicle', cfg.vehicle)}</div>
-                            </div>
-                            <div class="cosmito-control-group">
-                                <label class="cosmito-control-label">Poder al enojarse</label>
-                                <div class="cosmito-pills-wrap" data-group="ultimate">${renderPillButtons(window.CosmitoConfig.ULTIMATES, 'ultimate', cfg.ultimate)}</div>
-                            </div>
-                        </div>
-                    </div>
+                    </section>
                 </div>
 
-                <div class="cosmito-studio-footer">
-                    <label class="cosmito-sound-toggle">
-                        <input type="checkbox" id="cosmito-sound-checkbox" ${cfg.soundEnabled !== false ? 'checked' : ''}/>
-                        <span>Efectos de sonido (truenos, cariñitos, bonk)</span>
-                    </label>
-                    <button type="button" class="cosmito-studio-done-btn" id="cosmito-studio-done">¡Listo, guardar!</button>
-                </div>
+                <footer class="cosmito-studio-footer">
+                    <span class="cosmito-studio-status">Se guarda automáticamente en tu perfil</span>
+                    <button type="button" class="cosmito-studio-done-btn" id="cosmito-studio-done">Listo</button>
+                </footer>
             </div>
         `;
 
@@ -572,14 +589,19 @@ window.CosmitoStudio = (() => {
             const clone = liveSvg.cloneNode(true);
             clone.dataset.cosmitoEnhanced = '0';
             clone.classList.add('cosmito-preview-svg');
-            clone.querySelectorAll('.mascot-anger-aura, .mascot-slot-vehicle-back, .mascot-slot-vehicle-front, .mascot-slot-back, .mascot-archetype-torso, .mascot-slot-head, .mascot-slot-hand, .mascot-eyes-annoyed, .mascot-eyes-angry, .mascot-eyes-bonked').forEach(n => n.remove());
+            clone.querySelectorAll('.mascot-anger-aura, .mascot-slot-vehicle-back, .mascot-slot-vehicle-front, .mascot-slot-back, .mascot-archetype-torso, .mascot-slot-head, .mascot-forehead-wrap, .mascot-slot-hand, .mascot-eyes-annoyed, .mascot-eyes-angry, .mascot-eyes-bonked').forEach(n => n.remove());
             enhanceSvgElement(clone, 'cosmito-preview');
-            applyVisualConfigToSvg(clone, cfg, 'cosmito-preview');
+            applyVisualConfigToSvg(clone, cfg, 'cosmito-preview', { forceShowVehicle: true });
             stage.appendChild(clone);
         }
 
         modal.addEventListener('click', (e) => {
             if (e.target === modal) closeStudioModal();
+            const tabBtn = e.target.closest('[data-studio-tab]');
+            if (tabBtn) {
+                setActiveTab(tabBtn.dataset.studioTab);
+                return;
+            }
             const presetBtn = e.target.closest('[data-preset]');
             if (presetBtn) {
                 window.CosmitoConfig.applyPreset(presetBtn.dataset.preset);
@@ -600,34 +622,32 @@ window.CosmitoStudio = (() => {
             window.CosmitoConfig.save({ name: nameInput.value });
         });
 
-        const colorInput = modal.querySelector('#cosmito-custom-color');
-        colorInput?.addEventListener('input', () => {
-            window.CosmitoConfig.save({ customColor: colorInput.value });
+        const customColor = modal.querySelector('#cosmito-custom-color');
+        customColor?.addEventListener('input', () => {
+            window.CosmitoConfig.save({ customColor: customColor.value });
         });
 
-        const soundCheckbox = modal.querySelector('#cosmito-sound-checkbox');
-        soundCheckbox?.addEventListener('change', () => {
-            window.CosmitoConfig.save({ soundEnabled: soundCheckbox.checked });
+        const soundCheck = modal.querySelector('#cosmito-sound-checkbox');
+        soundCheck?.addEventListener('change', () => {
+            window.CosmitoConfig.save({ soundEnabled: soundCheck.checked });
         });
 
         modal.querySelector('#cosmito-studio-close')?.addEventListener('click', closeStudioModal);
-        modal.querySelector('#cosmito-studio-done')?.addEventListener('click', () => {
-            closeStudioModal();
-            window.CosmitoFX?.playSound?.('celebrate');
-        });
+        modal.querySelector('#cosmito-studio-done')?.addEventListener('click', closeStudioModal);
         modal.querySelector('#cosmito-btn-random')?.addEventListener('click', () => {
             window.CosmitoConfig.randomize();
-            window.CosmitoFX?.playSound?.('pet');
+            window.CosmitoFX?.playSound?.('celebrate');
         });
         modal.querySelector('#cosmito-btn-reset')?.addEventListener('click', () => {
             window.CosmitoConfig.reset();
         });
         modal.querySelector('#cosmito-btn-test-power')?.addEventListener('click', () => {
-            const ult = window.CosmitoConfig.getResolvedUltimate();
-            const rect = modal.querySelector('#cosmito-studio-stage')?.getBoundingClientRect();
-            const cx = rect ? rect.left + rect.width / 2 : window.innerWidth / 2;
-            const cy = rect ? rect.top + rect.height / 2 : window.innerHeight / 2;
-            window.CosmitoFX?.triggerUltimate?.(ult, cx, cy);
+            const cur = window.CosmitoConfig.get();
+            const ult = window.CosmitoConfig.getResolvedUltimate(cur);
+            const rect = stage?.getBoundingClientRect();
+            const ox = rect ? rect.left + rect.width / 2 : window.innerWidth / 2;
+            const oy = rect ? rect.top + rect.height / 2 : window.innerHeight / 2;
+            window.CosmitoFX?.triggerUltimate?.(ult, ox, oy);
         });
 
         document.body.appendChild(modal);
@@ -635,85 +655,86 @@ window.CosmitoStudio = (() => {
         return modal;
     }
 
-    function syncStudioModalUi(cfg) {
-        if (!studioModal) return;
+    function syncStudioModal(cfg = window.CosmitoConfig?.get?.()) {
+        if (!studioModal || !cfg) return;
         const previewSvg = studioModal.querySelector('.cosmito-preview-svg');
-        applyVisualConfigToSvg(previewSvg, cfg, 'cosmito-preview');
+        if (previewSvg) applyVisualConfigToSvg(previewSvg, cfg, 'cosmito-preview', { forceShowVehicle: true });
+
+        const stageName = studioModal.querySelector('#cosmito-stage-name');
+        if (stageName) stageName.textContent = window.CosmitoConfig.getForeheadLabel(cfg);
+        const stageTheme = studioModal.querySelector('#cosmito-stage-theme');
+        if (stageTheme) stageTheme.textContent = getThemeLabel(cfg);
 
         const nameInput = studioModal.querySelector('#cosmito-name-input');
         if (nameInput && document.activeElement !== nameInput) {
             nameInput.value = cfg.name;
         }
-        const soundCheckbox = studioModal.querySelector('#cosmito-sound-checkbox');
-        if (soundCheckbox) soundCheckbox.checked = cfg.soundEnabled !== false;
+        const customColor = studioModal.querySelector('#cosmito-custom-color');
+        if (customColor && cfg.customColor) {
+            customColor.value = cfg.customColor;
+        }
+        const soundCheck = studioModal.querySelector('#cosmito-sound-checkbox');
+        if (soundCheck) soundCheck.checked = cfg.soundEnabled !== false;
 
-        ['archetype', 'headgear', 'backgear', 'handgear', 'vehicle', 'ultimate', 'personality'].forEach(field => {
-            studioModal.querySelectorAll(`[data-field="${field}"]`).forEach(btn => {
-                btn.classList.toggle('is-active', btn.dataset.value === cfg[field]);
-            });
-        });
-        studioModal.querySelectorAll('[data-field="palette"]').forEach(btn => {
-            btn.classList.toggle('is-active', !cfg.customColor && btn.dataset.value === cfg.palette);
+        studioModal.querySelectorAll('[data-field]').forEach(btn => {
+            const { field, value } = btn.dataset;
+            const active = field === 'palette'
+                ? (!cfg.customColor && cfg.palette === value)
+                : cfg[field] === value;
+            btn.classList.toggle('is-active', active);
+            if (btn.classList.contains('cosmito-chip')) {
+                btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+            }
         });
     }
 
     function openStudioModal() {
-        closeRadialMenu();
         const modal = buildStudioModal();
-        syncStudioModalUi(window.CosmitoConfig.get());
+        setActiveTab(activeTab || 'identity');
+        syncStudioModal();
         modal.classList.remove('hidden');
-        document.body.classList.add('cosmito-studio-open');
+        const closeBtn = modal.querySelector('#cosmito-studio-close');
+        closeBtn?.focus?.();
     }
 
     function closeStudioModal() {
         if (!studioModal) return;
         studioModal.classList.add('hidden');
-        document.body.classList.remove('cosmito-studio-open');
     }
 
     function init(container, handlers = {}) {
-        if (!container) return;
+        if (!container || !window.CosmitoConfig) return;
         activeContainer = container;
-        radialHandlers = handlers;
+        studioHandlers = handlers;
+
         const svg = container.querySelector('.chatbot-mascot-svg');
         enhanceSvgElement(svg, 'cosmito');
-        injectAngerMeter(container);
         injectHeaderCustomizeButton(container);
-        ensureRadialMenu(container);
+        injectAngerMeter(container);
 
-        const cfg = window.CosmitoConfig?.get?.();
-        applyConfigToLiveDom(cfg);
-        window.CosmitoConfig?.syncFromAccount?.();
+        applyConfigToLiveDom(window.CosmitoConfig.get());
+        window.CosmitoConfig.syncFromAccount?.();
+
+        if (!window.__cosmitoStudioBound) {
+            window.__cosmitoStudioBound = true;
+            window.addEventListener('spacelab:cosmito-config-changed', (e) => {
+                applyConfigToLiveDom(e.detail);
+                syncStudioModal(e.detail);
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeStudioModal();
+                }
+            });
+        }
     }
-
-    window.addEventListener('spacelab:cosmito-config-changed', (e) => {
-        const cfg = e.detail || window.CosmitoConfig?.get?.();
-        applyConfigToLiveDom(cfg);
-        syncStudioModalUi(cfg);
-    });
-
-    document.addEventListener('pointerdown', (e) => {
-        if (radialMenu && !radialMenu.classList.contains('hidden')) {
-            if (!e.target.closest('#cosmito-radial-menu') && !e.target.closest('#chatbot-bubble')) {
-                closeRadialMenu();
-            }
-        }
-    });
-
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-            closeRadialMenu();
-            closeStudioModal();
-        }
-    });
 
     return {
         init,
         applyConfigToLiveDom,
+        setShipBoarded,
+        isShipBoarded,
         updateAngerMeter,
-        openRadialMenu,
-        closeRadialMenu,
-        toggleRadialMenu,
         openStudioModal,
         closeStudioModal,
     };
