@@ -9,7 +9,8 @@ const SpaceLabProfileFields = (() => {
         'ugel',
         'docente',
         'director',
-        'nivel'
+        'nivel',
+        'cosmito_config'
     ]);
 
     function sanitizeUpdate(profileData) {

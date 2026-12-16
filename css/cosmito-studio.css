@@ -1,0 +1,851 @@
+/* ═══════════════════════════════════════════════════
+   COSMITO SUPERCHARGED — Skins, Nave Autónoma, Furia, Diálogos y Taller
+   Space Lab — Sesiones Educativas
+   ═══════════════════════════════════════════════════ */
+
+.cosmito-fx-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 10020;
+}
+
+/* Give Cosmito comfortable space below by default for the compact speech bubble */
+#chatbot-container.chatbot-container {
+    bottom: max(148px, env(safe-area-inset-bottom));
+}
+
+/* Forehead name tag inside mascot SVG */
+.chatbot-mascot-svg .mascot-forehead-tag {
+    font-family: var(--sl-font-display, "Bricolage Grotesque", system-ui, sans-serif);
+    font-weight: 800;
+    font-size: 4.5px;
+    letter-spacing: 0.02em;
+    fill: #FFFFFF;
+    paint-order: stroke;
+    stroke: rgba(15, 23, 42, 0.78);
+    stroke-width: 1.45px;
+    stroke-linejoin: round;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* Default hidden modular SVG layers */
+.chatbot-mascot-svg .mascot-anger-aura,
+.chatbot-mascot-svg .mascot-eyes-annoyed,
+.chatbot-mascot-svg .mascot-eyes-angry,
+.chatbot-mascot-svg .mascot-eyes-bonked,
+.chatbot-mascot-svg .mascot-slot-vehicle-back > g,
+.chatbot-mascot-svg .mascot-slot-vehicle-front > g,
+.chatbot-mascot-svg .mascot-slot-back > g,
+.chatbot-mascot-svg .mascot-archetype-torso > g,
+.chatbot-mascot-svg .mascot-slot-head > g,
+.chatbot-mascot-svg .mascot-slot-hand > g {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 180ms var(--sl-ease, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+/* Active modular SVG slots */
+.chatbot-mascot-svg[data-archetype="superheroe"] .cosmito-arch-superheroe,
+.chatbot-mascot-svg[data-archetype="humano"] .cosmito-arch-humano,
+.chatbot-mascot-svg[data-archetype="humano"] .cosmito-arch-humano-hair,
+.chatbot-mascot-svg[data-archetype="astronauta"] .cosmito-arch-astronauta,
+.chatbot-mascot-svg[data-headgear="space_helmet"] .cosmito-head-space_helmet,
+.chatbot-mascot-svg[data-headgear="thor_helmet"] .cosmito-head-thor_helmet,
+.chatbot-mascot-svg[data-headgear="glasses"] .cosmito-head-glasses,
+.chatbot-mascot-svg[data-headgear="crown"] .cosmito-head-crown,
+.chatbot-mascot-svg[data-headgear="cap"] .cosmito-head-cap,
+.chatbot-mascot-svg[data-headgear="wizard_hat"] .cosmito-head-wizard_hat,
+.chatbot-mascot-svg[data-backgear="cape"] .cosmito-back-cape,
+.chatbot-mascot-svg[data-backgear="jetpack"] .cosmito-back-jetpack,
+.chatbot-mascot-svg[data-handgear="stormbreaker"] .cosmito-hand-stormbreaker,
+.chatbot-mascot-svg[data-handgear="mjolnir"] .cosmito-hand-mjolnir,
+.chatbot-mascot-svg[data-handgear="chalk"] .cosmito-hand-chalk,
+.chatbot-mascot-svg[data-handgear="coffee"] .cosmito-hand-coffee,
+.chatbot-mascot-svg[data-handgear="wand"] .cosmito-hand-wand,
+.chatbot-mascot-svg[data-handgear="pointer"] .cosmito-hand-pointer,
+.chatbot-mascot-svg[data-ship-boarded="1"][data-vehicle="ufo"] .cosmito-veh-ufo,
+.chatbot-mascot-svg[data-ship-boarded="1"][data-vehicle="rocket"] .cosmito-veh-rocket,
+.chatbot-mascot-svg[data-ship-boarded="1"][data-vehicle="cloud_nimbus"] .cosmito-veh-cloud_nimbus {
+    opacity: 1;
+}
+
+/* Hide legs only when actually seated inside UFO or Rocket */
+.chatbot-mascot-svg[data-ship-boarded="1"][data-vehicle="ufo"] .mascot-legs,
+.chatbot-mascot-svg[data-ship-boarded="1"][data-vehicle="rocket"] .mascot-legs {
+    opacity: 0;
+}
+
+/* Dynamic banking tilt when dragging spaceship / cape */
+#chatbot-container .mascot-action {
+    transform: rotate(var(--cosmito-move-tilt, 0deg));
+}
+.chatbot-mascot-svg .cosmito-back-cape {
+    transform-origin: 32px 44px;
+    transform: skewX(calc(var(--cosmito-move-tilt, 0deg) * -0.45));
+}
+
+/* ─── Compact Conversation Bubble Below Mascot + Separate CTA Pill ─── */
+#chatbot-container.chatbot-container .cosmito-speech,
+#chatbot-container.chatbot-container[data-panel-v="below"] .cosmito-speech,
+#chatbot-container.chatbot-container[data-panel-v="above"] .cosmito-speech {
+    position: absolute;
+    top: calc(100% + 6px);
+    bottom: auto;
+    right: 0;
+    left: auto;
+    width: max-content;
+    max-width: min(232px, calc(100vw - 24px));
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px;
+    z-index: 4;
+}
+#chatbot-container.chatbot-container[data-panel-h="right"] .cosmito-speech,
+#chatbot-container.chatbot-container[data-panel-h="right"][data-panel-v="below"] .cosmito-speech,
+#chatbot-container.chatbot-container[data-panel-h="right"][data-panel-v="above"] .cosmito-speech {
+    left: 0;
+    right: auto;
+    align-items: flex-start;
+}
+#chatbot-container .cosmito-speech-header {
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    margin: 0;
+    z-index: 2;
+}
+#chatbot-container .cosmito-speech-name {
+    display: none;
+}
+#chatbot-container .cosmito-speech-close {
+    width: 18px;
+    height: 18px;
+    border-radius: 999px;
+    opacity: 0.65;
+}
+#chatbot-container .cosmito-speech-close:hover {
+    opacity: 1;
+    background: var(--color-card-surface, #EFECE4);
+}
+#chatbot-container .cosmito-speech-close .ui-icon {
+    width: 11px;
+    height: 11px;
+}
+#chatbot-container .cosmito-speech-text {
+    position: relative;
+    margin: 0;
+    max-width: 100%;
+    padding: 6px 24px 6px 11px;
+    border-radius: 14px;
+    border: 1px solid var(--color-border, #D8D3C8);
+    background: var(--color-card, #FFFFFF);
+    color: var(--color-foreground, #181A17);
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+    font-family: var(--sl-font-body, "Source Sans 3", system-ui, sans-serif);
+    font-size: 0.78rem;
+    line-height: 1.35;
+}
+#chatbot-container .cosmito-speech-actions {
+    margin: 0;
+    padding: 3px;
+    border-radius: 10px;
+    border: 1px solid var(--color-border, #D8D3C8);
+    background: var(--color-card, #FFFFFF);
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.1);
+    display: inline-flex;
+    align-items: center;
+}
+#chatbot-container .cosmito-speech-actions.hidden {
+    display: none;
+}
+#chatbot-container .cosmito-speech-cta {
+    min-height: 24px;
+    padding: 3px 9px;
+    font-size: 0.74rem;
+    font-weight: 650;
+    border-radius: 7px;
+}
+
+/* Emotion eyes priority */
+#chatbot-container.is-annoyed .mascot-eyes-idle,
+#chatbot-container.is-annoyed .mascot-eyes-happy,
+#chatbot-container.is-annoyed .mascot-eyes-wink {
+    opacity: 0 !important;
+}
+#chatbot-container.is-annoyed .mascot-eyes-annoyed {
+    opacity: 1 !important;
+}
+
+#chatbot-container.is-angry .mascot-eyes-idle,
+#chatbot-container.is-angry .mascot-eyes-happy,
+#chatbot-container.is-angry .mascot-eyes-wink,
+#chatbot-container.is-angry .mascot-eyes-surprised,
+#chatbot-container.is-angry .mascot-eyes-annoyed {
+    opacity: 0 !important;
+}
+#chatbot-container.is-angry .mascot-eyes-angry,
+#chatbot-container.is-angry .mascot-anger-aura {
+    opacity: 1 !important;
+}
+#chatbot-container.is-angry .chatbot-mascot-svg {
+    filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.72)) drop-shadow(0 0 20px rgba(239, 68, 68, 0.45));
+}
+
+#chatbot-container.is-bonked .mascot-eyes-idle,
+#chatbot-container.is-bonked .mascot-eyes-happy,
+#chatbot-container.is-bonked .mascot-eyes-annoyed,
+#chatbot-container.is-bonked .mascot-eyes-angry {
+    opacity: 0 !important;
+}
+#chatbot-container.is-bonked .mascot-eyes-bonked {
+    opacity: 1 !important;
+}
+
+#chatbot-container.is-petted .mascot-eyes-idle,
+#chatbot-container.is-petted .mascot-eyes-annoyed,
+#chatbot-container.is-petted .mascot-eyes-angry {
+    opacity: 0 !important;
+}
+#chatbot-container.is-petted .mascot-eyes-happy,
+#chatbot-container.is-petted .mascot-chest-heart {
+    opacity: 1 !important;
+}
+#chatbot-container.is-petted .mascot-chest-prompt {
+    opacity: 0 !important;
+}
+
+/* Anger Meter */
+.cosmito-anger-meter {
+    position: absolute;
+    top: auto;
+    bottom: calc(100% + 34px);
+    left: 50%;
+    transform: translateX(-50%) scale(0.9);
+    width: 56px;
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 180ms ease, transform 180ms ease;
+}
+.cosmito-anger-meter.is-visible {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+}
+.cosmito-anger-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #FACC15, #F97316, #EF4444);
+    transition: width 140ms ease;
+}
+.cosmito-anger-meter[data-level="high"] .cosmito-anger-fill {
+    background: linear-gradient(90deg, #EF4444, #38BDF8);
+}
+
+/* Header customize button */
+.cosmito-header-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+}
+.cosmito-customize-btn:hover {
+    color: var(--color-primary) !important;
+}
+
+/* ─── Profile Modal Mascot Card ─── */
+.profile-mascot-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--color-border, #D8D3C8);
+    background: var(--color-card-surface, #EFECE4);
+}
+.profile-mascot-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+.profile-mascot-kicker {
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--color-primary, #0F5C4A);
+}
+.profile-mascot-info strong {
+    font-family: var(--sl-font-display, "Bricolage Grotesque", system-ui, sans-serif);
+    font-size: 0.96rem;
+    line-height: 1.2;
+    color: var(--color-foreground, #181A17);
+}
+.profile-mascot-info small {
+    font-size: 0.8rem;
+    color: var(--color-muted-foreground, #4B524A);
+}
+
+/* ─── Studio Customization Modal (Editorial Botanical, DESIGN.md) ─── */
+.cosmito-studio-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 10018;
+    background: rgba(16, 17, 20, 0.52);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+.cosmito-studio-backdrop.hidden {
+    display: none;
+}
+.cosmito-studio-card {
+    width: min(740px, 100%);
+    max-height: min(88dvh, 660px);
+    display: flex;
+    flex-direction: column;
+    border-radius: 16px;
+    background: var(--color-card, #FFFFFF);
+    color: var(--color-foreground, #181A17);
+    border: 1px solid var(--color-border, #D8D3C8);
+    box-shadow: 0 20px 50px rgba(16, 17, 20, 0.24);
+    overflow: hidden;
+}
+.cosmito-studio-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--color-border, #D8D3C8);
+}
+.cosmito-studio-title-wrap h3 {
+    margin: 0;
+    font: 700 1.1rem/1.2 var(--sl-font-display, "Bricolage Grotesque", system-ui, sans-serif);
+}
+.cosmito-studio-sub {
+    margin: 2px 0 0;
+    font-size: 0.84rem;
+    color: var(--color-muted-foreground, #4B524A);
+}
+.cosmito-studio-close {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: 1px solid var(--color-border, #D8D3C8);
+    background: transparent;
+    color: var(--color-foreground, #181A17);
+    cursor: pointer;
+    font-size: 0.95rem;
+    flex-shrink: 0;
+    transition: background 140ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.cosmito-studio-close:hover {
+    background: var(--color-card-surface, #EFECE4);
+}
+.cosmito-studio-body {
+    display: grid;
+    grid-template-columns: 224px 1fr;
+    min-height: 0;
+    flex: 1;
+    overflow: hidden;
+}
+.cosmito-studio-stage-col {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 18px;
+    background: var(--color-background, #F7F5F0);
+    border-right: 1px solid var(--color-border, #D8D3C8);
+}
+.cosmito-studio-stage {
+    height: 196px;
+    border-radius: 12px;
+    border: 1px solid var(--color-border, #D8D3C8);
+    background: var(--color-card, #FFFFFF);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+.cosmito-preview-svg {
+    width: 148px;
+    height: 166px;
+}
+.cosmito-stage-caption {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    text-align: center;
+}
+.cosmito-stage-caption strong {
+    font: 700 0.96rem/1.2 var(--sl-font-display, "Bricolage Grotesque", system-ui, sans-serif);
+    color: var(--color-foreground, #181A17);
+}
+.cosmito-stage-caption span {
+    font-size: 0.78rem;
+    color: var(--color-muted-foreground, #4B524A);
+}
+.cosmito-stage-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+}
+.cosmito-stage-btn {
+    padding: 7px 8px;
+    border-radius: 8px;
+    border: 1px solid var(--color-border, #D8D3C8);
+    background: var(--color-card, #FFFFFF);
+    color: var(--color-foreground, #181A17);
+    font: 600 0.8rem/1.1 var(--sl-font-body, "Source Sans 3", system-ui, sans-serif);
+    cursor: pointer;
+    transition: border-color 140ms ease, background 140ms ease;
+}
+.cosmito-stage-btn:hover {
+    border-color: var(--color-primary, #0F5C4A);
+    background: var(--color-card-surface, #EFECE4);
+}
+.cosmito-stage-guide {
+    margin: auto 0 0;
+    font-size: 0.75rem;
+    line-height: 1.45;
+    color: var(--color-muted-foreground, #4B524A);
+    text-align: center;
+}
+
+.cosmito-studio-config-col {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+}
+.cosmito-studio-tabs {
+    display: flex;
+    gap: 4px;
+    padding: 12px 20px 0;
+    border-bottom: 1px solid var(--color-border, #D8D3C8);
+}
+.cosmito-tab {
+    position: relative;
+    padding: 8px 12px 10px;
+    border: 0;
+    background: transparent;
+    color: var(--color-muted-foreground, #4B524A);
+    font: 600 0.85rem/1.2 var(--sl-font-body, "Source Sans 3", system-ui, sans-serif);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: color 140ms ease, border-color 140ms ease;
+}
+.cosmito-tab:hover {
+    color: var(--color-foreground, #181A17);
+}
+.cosmito-tab.is-active {
+    color: var(--color-primary, #0F5C4A);
+    border-bottom-color: var(--color-primary, #0F5C4A);
+}
+.cosmito-tab-panel {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+.cosmito-tab-panel[hidden] {
+    display: none;
+}
+.cosmito-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+.cosmito-field-label {
+    font: 600 0.82rem/1.2 var(--sl-font-body, "Source Sans 3", system-ui, sans-serif);
+    color: var(--color-foreground, #181A17);
+}
+.cosmito-field-hint {
+    margin: 0;
+    font-size: 0.76rem;
+    line-height: 1.4;
+    color: var(--color-muted-foreground, #4B524A);
+}
+.cosmito-presets-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+.cosmito-preset-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--color-border, #D8D3C8);
+    background: var(--color-background, #F7F5F0);
+    color: var(--color-foreground, #181A17);
+    font: 600 0.8rem/1 var(--sl-font-body, "Source Sans 3", system-ui, sans-serif);
+    cursor: pointer;
+    transition: border-color 140ms ease, background 140ms ease;
+}
+.cosmito-preset-chip:hover {
+    border-color: var(--color-primary, #0F5C4A);
+    background: var(--color-card-surface, #EFECE4);
+}
+.cosmito-name-input-row {
+    display: flex;
+    align-items: center;
+    border-radius: 10px;
+    border: 1px solid var(--color-border, #D8D3C8);
+    background: var(--color-background, #F7F5F0);
+    overflow: hidden;
+    transition: border-color 140ms ease;
+}
+.cosmito-name-input-row:focus-within {
+    border-color: var(--color-primary, #0F5C4A);
+}
+.cosmito-text-input {
+    flex: 1;
+    border: 0;
+    padding: 8px 11px;
+    background: transparent;
+    color: var(--color-foreground, #181A17);
+    font: 600 0.88rem/1.2 var(--sl-font-body, "Source Sans 3", system-ui, sans-serif);
+}
+.cosmito-text-input:focus {
+    outline: none;
+}
+.cosmito-name-suffix {
+    padding: 0 12px;
+    font: 700 0.78rem/1 var(--sl-font-display, "Bricolage Grotesque", system-ui, sans-serif);
+    color: var(--color-muted-foreground, #4B524A);
+    border-left: 1px solid var(--color-border, #D8D3C8);
+}
+.cosmito-chips-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+.cosmito-chips-sub {
+    margin-top: 2px;
+}
+.cosmito-chip {
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--color-border, #D8D3C8);
+    background: var(--color-background, #F7F5F0);
+    color: var(--color-foreground, #181A17);
+    font: 550 0.8rem/1.15 var(--sl-font-body, "Source Sans 3", system-ui, sans-serif);
+    cursor: pointer;
+    transition: border-color 140ms ease, background 140ms ease, color 140ms ease;
+}
+.cosmito-chip:hover {
+    border-color: var(--color-primary, #0F5C4A);
+}
+.cosmito-chip.is-active {
+    background: var(--color-primary, #0F5C4A);
+    border-color: var(--color-primary, #0F5C4A);
+    color: var(--color-primary-foreground, #FFFFFF);
+}
+.cosmito-swatches-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+.cosmito-swatch {
+    width: 26px;
+    height: 26px;
+    border-radius: 999px;
+    border: 2px solid var(--color-border, #D8D3C8);
+    background: radial-gradient(circle at 35% 30%, var(--swatch-a), var(--swatch-b) 55%, var(--swatch-c));
+    cursor: pointer;
+    padding: 0;
+    transition: transform 140ms ease, border-color 140ms ease;
+}
+.cosmito-swatch.is-active {
+    border-color: var(--color-foreground, #181A17);
+    box-shadow: 0 0 0 2px var(--color-primary, #0F5C4A);
+    transform: scale(1.08);
+}
+.cosmito-custom-color-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--color-border, #D8D3C8);
+    background: var(--color-background, #F7F5F0);
+    font-size: 0.78rem;
+    color: var(--color-foreground, #181A17);
+    cursor: pointer;
+}
+.cosmito-custom-color-wrap input[type="color"] {
+    width: 18px;
+    height: 18px;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+}
+.cosmito-switch-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--color-border, #D8D3C8);
+    background: var(--color-background, #F7F5F0);
+    cursor: pointer;
+}
+.cosmito-switch-row input {
+    margin-top: 3px;
+    accent-color: var(--color-primary, #0F5C4A);
+}
+.cosmito-switch-row span {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.cosmito-switch-row strong {
+    font-size: 0.84rem;
+    font-weight: 600;
+}
+.cosmito-switch-row small {
+    font-size: 0.76rem;
+    color: var(--color-muted-foreground, #4B524A);
+}
+.cosmito-reset-link {
+    align-self: flex-start;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--color-muted-foreground, #4B524A);
+    font-size: 0.8rem;
+    text-decoration: underline;
+    cursor: pointer;
+}
+.cosmito-reset-link:hover {
+    color: var(--color-foreground, #181A17);
+}
+.cosmito-studio-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 20px;
+    border-top: 1px solid var(--color-border, #D8D3C8);
+    background: var(--color-background, #F7F5F0);
+}
+.cosmito-studio-status {
+    font-size: 0.78rem;
+    color: var(--color-muted-foreground, #4B524A);
+}
+.cosmito-studio-done-btn {
+    padding: 8px 18px;
+    border-radius: 9px;
+    border: 0;
+    background: var(--color-primary, #0F5C4A);
+    color: var(--color-primary-foreground, #FFFFFF);
+    font: 650 0.85rem/1 var(--sl-font-body, "Source Sans 3", system-ui, sans-serif);
+    cursor: pointer;
+}
+.cosmito-studio-done-btn:hover {
+    background: var(--color-primary-hover, #0B4638);
+}
+
+@media (max-width: 680px) {
+    .cosmito-studio-body {
+        grid-template-columns: 1fr;
+        overflow-y: auto;
+    }
+    .cosmito-studio-stage-col {
+        border-right: 0;
+        border-bottom: 1px solid var(--color-border, #D8D3C8);
+    }
+    .cosmito-studio-stage {
+        height: 156px;
+    }
+    .cosmito-studio-config-col {
+        overflow: visible;
+    }
+}
+
+/* ─── Motion & Character-Specific Exercise Animations ─── */
+@media (prefers-reduced-motion: no-preference) {
+    #chatbot-container.is-angry .mascot-action {
+        animation: cosmito-angry-shake 220ms linear infinite;
+    }
+    #chatbot-container.is-angry .mascot-anger-aura {
+        animation: cosmito-aura-spin 2.2s linear infinite;
+        transform-origin: 32px 36px;
+    }
+    #chatbot-container.is-bonked .mascot-action {
+        animation: cosmito-bonk-squash 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    #chatbot-container.is-petted .mascot-action {
+        animation: cosmito-pet-happy 560ms ease-in-out 2;
+    }
+    /* Thor tossing Stormbreaker / Mjölnir hand-to-hand */
+    #chatbot-container.is-thor-juggle .mascot-slot-hand {
+        transform-origin: 50px 44px;
+        animation: cosmito-axe-juggle 1.15s cubic-bezier(0.16, 1, 0.3, 1) 2;
+    }
+    #chatbot-container.is-thor-juggle .mascot-action {
+        animation: cosmito-juggle-sway 1.15s ease-in-out 2;
+    }
+    /* Thor invoking Bifrost + heroic stretch */
+    #chatbot-container.is-thor-bifrost .mascot-action {
+        animation: cosmito-bifrost-stretch 2.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    #chatbot-container.is-thor-bifrost .mascot-arm-right {
+        animation: cosmito-bifrost-arm 2.4s ease-in-out both;
+    }
+    /* Profe writing on blackboard with chalk */
+    #chatbot-container.is-profe-chalk .mascot-arm-right {
+        animation: cosmito-chalk-write 640ms ease-in-out 4;
+    }
+    #chatbot-container.is-profe-chalk .mascot-action {
+        animation: cosmito-chalk-sway 1.28s ease-in-out 2;
+    }
+    /* Astronauta 360° zero-gravity float */
+    #chatbot-container.is-astro-float .mascot-action {
+        transform-origin: 32px 40px;
+        animation: cosmito-zero-g 2.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    /* Mago casting wand sparkles */
+    #chatbot-container.is-mage-cast .mascot-arm-right {
+        animation: cosmito-wand-cast 820ms ease-in-out 3;
+    }
+    .chatbot-mascot-svg .cosmito-flame {
+        transform-origin: 32px 62px;
+        animation: cosmito-flame-flicker 180ms ease-in-out infinite alternate;
+    }
+    .chatbot-mascot-svg .ufo-light-1 { animation: cosmito-ufo-blink 900ms ease-in-out 0ms infinite; }
+    .chatbot-mascot-svg .ufo-light-2 { animation: cosmito-ufo-blink 900ms ease-in-out 220ms infinite; }
+    .chatbot-mascot-svg .ufo-light-3 { animation: cosmito-ufo-blink 900ms ease-in-out 440ms infinite; }
+    .chatbot-mascot-svg .ufo-light-4 { animation: cosmito-ufo-blink 900ms ease-in-out 660ms infinite; }
+    html.cosmito-screen-shake body {
+        animation: cosmito-viewport-shake 260ms ease-in-out;
+    }
+
+    @keyframes cosmito-angry-shake {
+        0%, 100% { transform: translate(0, 0) rotate(0deg); }
+        25%      { transform: translate(-2.4px, -1px) rotate(-3deg); }
+        50%      { transform: translate(2.4px, 1px) rotate(3deg); }
+        75%      { transform: translate(-1.8px, 1px) rotate(-2deg); }
+    }
+    @keyframes cosmito-aura-spin {
+        from { transform: rotate(0deg) scale(0.96); }
+        50%  { transform: rotate(180deg) scale(1.06); }
+        to   { transform: rotate(360deg) scale(0.96); }
+    }
+    @keyframes cosmito-bonk-squash {
+        0%   { transform: scale(1, 1) translateY(0); }
+        22%  { transform: scale(1.28, 0.68) translateY(9px); }
+        52%  { transform: scale(0.9, 1.14) translateY(-6px) rotate(-5deg); }
+        78%  { transform: scale(1.06, 0.95) translateY(2px) rotate(3deg); }
+        100% { transform: scale(1, 1) translateY(0) rotate(0deg); }
+    }
+    @keyframes cosmito-pet-happy {
+        0%, 100% { transform: scale(1, 1) rotate(0deg); }
+        30%      { transform: scale(1.06, 0.95) rotate(-6deg) translateY(-2px); }
+        70%      { transform: scale(1.06, 0.95) rotate(6deg) translateY(-2px); }
+    }
+    @keyframes cosmito-axe-juggle {
+        0%   { transform: translate(0, 0) rotate(0deg); }
+        28%  { transform: translate(-22px, -18px) rotate(-180deg); }
+        52%  { transform: translate(-36px, 0px) rotate(-360deg); }
+        78%  { transform: translate(-18px, -18px) rotate(-180deg); }
+        100% { transform: translate(0, 0) rotate(0deg); }
+    }
+    @keyframes cosmito-juggle-sway {
+        0%, 100% { transform: rotate(0deg) translateY(0); }
+        25%      { transform: rotate(-6deg) translateY(-2px); }
+        75%      { transform: rotate(6deg) translateY(-2px); }
+    }
+    @keyframes cosmito-bifrost-stretch {
+        0%, 100% { transform: scale(1, 1) translateY(0); }
+        30%, 70% { transform: scale(0.94, 1.12) translateY(-8px); }
+    }
+    @keyframes cosmito-bifrost-arm {
+        0%, 100% { transform: rotate(0deg); }
+        25%, 75% { transform: rotate(-52deg) translateY(-4px); }
+    }
+    @keyframes cosmito-chalk-write {
+        0%, 100% { transform: rotate(0deg) translate(0, 0); }
+        30%      { transform: rotate(-32deg) translate(3px, -5px); }
+        65%      { transform: rotate(-18deg) translate(-2px, -3px); }
+    }
+    @keyframes cosmito-chalk-sway {
+        0%, 100% { transform: translateX(0); }
+        50%      { transform: translateX(4px); }
+    }
+    @keyframes cosmito-zero-g {
+        0%   { transform: translateY(0) rotate(0deg); }
+        45%  { transform: translateY(-10px) rotate(180deg); }
+        100% { transform: translateY(0) rotate(360deg); }
+    }
+    @keyframes cosmito-wand-cast {
+        0%, 100% { transform: rotate(0deg); }
+        40%      { transform: rotate(-42deg) translateY(-4px); }
+        70%      { transform: rotate(10deg); }
+    }
+    @keyframes cosmito-flame-flicker {
+        from { transform: scaleY(0.86); opacity: 0.85; }
+        to   { transform: scaleY(1.16); opacity: 1; }
+    }
+    @keyframes cosmito-ufo-blink {
+        0%, 100% { opacity: 0.35; }
+        50%      { opacity: 1; }
+    }
+    @keyframes cosmito-viewport-shake {
+        0%, 100% { transform: translate(0, 0); }
+        20%      { transform: translate(-4px, 3px); }
+        40%      { transform: translate(4px, -3px); }
+        60%      { transform: translate(-3px, -2px); }
+        80%      { transform: translate(3px, 2px); }
+    }
+}
+
+/* Permanent floating name tag above the mascot's head (dialogs go below, never over it) */
+#chatbot-container .cosmito-name-float {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: 140px;
+    padding: 2px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(15, 23, 42, 0.86);
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.24);
+    color: #FFFFFF;
+    font-family: var(--sl-font-display, "Bricolage Grotesque", system-ui, sans-serif);
+    font-weight: 800;
+    font-size: 0.7rem;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    pointer-events: none;
+    z-index: 3;
+}
+.chatbot-mascot-svg .mascot-forehead-tag {
+    display: none;
+}

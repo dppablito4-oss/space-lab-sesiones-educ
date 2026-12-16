@@ -12,6 +12,46 @@ window.SpaceLabProfileModal = (() => {
         return clean.slice(0, 2).toUpperCase() || 'D';
     }
 
+    function getMascotSummary() {
+        const cfg = window.CosmitoConfig?.get?.();
+        if (!cfg) return { label: 'Cosmo AI', detail: 'Personaliza nombre, traje, nave y poderes' };
+        const label = window.CosmitoConfig.getForeheadLabel?.(cfg) || `${cfg.name || 'Cosmo'} AI`;
+        const themeNames = {
+            thor: 'Mitología nórdica',
+            profe: 'Modo docente',
+            astronauta: 'Exploración espacial',
+            mago: 'Hechicero',
+            cosmito: 'Cosmito clásico',
+        };
+        const theme = themeNames[window.CosmitoConfig.getCharacterTheme?.(cfg)] || 'Cosmito clásico';
+        const vehicleObj = window.CosmitoConfig.VEHICLES?.find(v => v.id === cfg.vehicle);
+        const shipPart = cfg.vehicle && cfg.vehicle !== 'none' && vehicleObj ? ` · ${vehicleObj.label}` : '';
+        return { label, detail: `${theme}${shipPart}` };
+    }
+
+    function syncMascotSummary() {
+        if (!dialogEl) return;
+        const summary = getMascotSummary();
+        const nameEl = dialogEl.querySelector('#profile-mascot-name');
+        const detailEl = dialogEl.querySelector('#profile-mascot-detail');
+        if (nameEl) nameEl.textContent = summary.label;
+        if (detailEl) detailEl.textContent = summary.detail;
+    }
+
+    function openMascotConfigurator() {
+        close();
+        if (window.CosmitoStudio?.openStudioModal) {
+            window.CosmitoStudio.openStudioModal();
+            return;
+        }
+        if (window.Chatbot?.init) {
+            window.Chatbot.init();
+            window.setTimeout(() => {
+                window.CosmitoStudio?.openStudioModal?.();
+            }, 350);
+        }
+    }
+
     function ensureDialog() {
         if (dialogEl && document.body.contains(dialogEl)) return dialogEl;
         const existing = document.getElementById('profile-modal');
@@ -96,6 +136,15 @@ window.SpaceLabProfileModal = (() => {
                         <input id="profile-input-director" name="director" type="text" maxlength="120" placeholder="Nombre del director o directora">
                     </div>
 
+                    <div class="profile-mascot-card">
+                        <div class="profile-mascot-info">
+                            <span class="profile-mascot-kicker">Mascota IA</span>
+                            <strong id="profile-mascot-name">Cosmo AI</strong>
+                            <small id="profile-mascot-detail">Cosmito clásico</small>
+                        </div>
+                        <button type="button" id="profile-btn-cosmito" class="btn btn-secondary btn-sm">Configurar mascota</button>
+                    </div>
+
                     <p id="profile-modal-error" class="profile-form-error" role="alert" hidden></p>
 
                     <footer class="profile-dialog-actions">
@@ -121,7 +170,9 @@ window.SpaceLabProfileModal = (() => {
             if (avatarEl) avatarEl.textContent = getInitials(docenteInput.value || 'D');
         });
 
+        dialog.querySelector('#profile-btn-cosmito')?.addEventListener('click', openMascotConfigurator);
         dialog.querySelector('#profile-modal-form')?.addEventListener('submit', handleSubmit);
+        window.addEventListener('spacelab:cosmito-config-changed', syncMascotSummary);
         document.body.appendChild(dialog);
         dialogEl = dialog;
         return dialog;
@@ -169,6 +220,7 @@ window.SpaceLabProfileModal = (() => {
         dialog.querySelector('#profile-input-dre').value = profile?.dre || '';
         dialog.querySelector('#profile-input-ugel').value = profile?.ugel || '';
         dialog.querySelector('#profile-input-director').value = profile?.director || '';
+        syncMascotSummary();
 
         if (typeof dialog.showModal === 'function') {
             if (!dialog.open) dialog.showModal();
@@ -203,7 +255,7 @@ window.SpaceLabProfileModal = (() => {
             institucion: form.querySelector('#profile-input-institucion').value.trim(),
             dre: form.querySelector('#profile-input-dre').value.trim(),
             ugel: form.querySelector('#profile-input-ugel').value.trim(),
-            director: form.querySelector('#profile-input-director').value.trim()
+            director: form.querySelector('#profile-input-director').value.trim(),
         };
 
         const submitBtn = form.querySelector('#profile-modal-submit');
@@ -220,32 +272,21 @@ window.SpaceLabProfileModal = (() => {
                 throw new Error('No se pudo guardar el perfil. Verifica tu sesión e inténtalo nuevamente.');
             }
             window.AuthUi?.applyProfileUpdate?.(payload);
-
-            const fieldMap = {
-                docente: 'input-docente',
-                institucion: 'input-institucion',
-                dre: 'input-dre',
-                ugel: 'input-ugel',
-                director: 'input-director'
-            };
-            Object.entries(fieldMap).forEach(([key, id]) => {
-                const input = document.getElementById(id);
-                if (input && payload[key] && !input.value.trim()) {
-                    input.value = payload[key];
-                    input.dispatchEvent(new Event('input', { bubbles: true }));
-                    input.dispatchEvent(new Event('change', { bubbles: true }));
-                }
-            });
-
-            if (typeof Toast !== 'undefined') Toast.success('Perfil actualizado');
+            if (window.SpaceLabHome?.syncProfileState) {
+                window.SpaceLabHome.syncProfileState(payload);
+            }
+            window.Toast?.success?.('Perfil docente actualizado.');
             close();
         } catch (error) {
-            setError(error?.message || 'No se pudo guardar el perfil. Inténtalo nuevamente.');
+            setError(error?.message || 'No se pudo actualizar tu perfil.');
         } finally {
             isSaving = false;
             if (submitBtn) submitBtn.disabled = false;
         }
     }
 
-    return { open, close };
+    return {
+        open,
+        close,
+    };
 })();
