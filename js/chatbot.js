@@ -588,8 +588,8 @@ window.Chatbot = (() => {
         const IDLE_CYCLE_MS = 30000;
         let idleCycleMode = 'nap';
         let workoutToggle = false;
-        let target = { eyeX: 0, eyeY: 0, faceX: 0, faceY: 0, turn: 0, yaw: 0, pitch: 0 };
-        let current = { eyeX: 0, eyeY: 0, faceX: 0, faceY: 0, turn: 0, yaw: 0, pitch: 0 };
+        let target = { lookX: 0, lookY: 0, headTilt: 0, headX: 0, headY: 0 };
+        let current = { lookX: 0, lookY: 0, headTilt: 0, headX: 0, headY: 0 };
         let rafId = 0;
 
         function wakeUpRoutine() {
@@ -648,7 +648,7 @@ window.Chatbot = (() => {
             container.classList.add('is-sleepy');
             pickCosmitoHint('Zzz...');
             speak('Zzz... descansando un ratito.', { duration: 3200 });
-            target = { eyeX: 0, eyeY: 0, faceX: 0, faceY: 0, turn: 0, yaw: 0, pitch: 0 };
+            target = { lookX: 0, lookY: 0, headTilt: 0, headX: 0, headY: 0 };
             scheduleTick();
             queueStep(13000, () => {
                 if (container.classList.contains('is-sleepy')) {
@@ -705,9 +705,9 @@ window.Chatbot = (() => {
             } else {
                 pickCosmitoHint();
             }
-            target.turn = 0;
-            target.yaw = 0;
-            target.pitch = 0;
+            target.headTilt = 0;
+            target.headX = 0;
+            target.headY = 0;
             scheduleTick();
         });
         bubble.addEventListener('pointerleave', () => {
@@ -715,13 +715,11 @@ window.Chatbot = (() => {
         });
 
         function writeVars() {
-            bubble.style.setProperty('--cosmito-eye-x', current.eyeX.toFixed(2));
-            bubble.style.setProperty('--cosmito-eye-y', current.eyeY.toFixed(2));
-            bubble.style.setProperty('--cosmito-face-x', current.faceX.toFixed(2));
-            bubble.style.setProperty('--cosmito-face-y', current.faceY.toFixed(2));
-            bubble.style.setProperty('--cosmito-turn', current.turn.toFixed(2));
-            bubble.style.setProperty('--cosmito-yaw', current.yaw.toFixed(2));
-            bubble.style.setProperty('--cosmito-pitch', current.pitch.toFixed(2));
+            bubble.style.setProperty('--cosmito-look-x', current.lookX.toFixed(3));
+            bubble.style.setProperty('--cosmito-look-y', current.lookY.toFixed(3));
+            bubble.style.setProperty('--cosmito-head-tilt', current.headTilt.toFixed(2));
+            bubble.style.setProperty('--cosmito-head-x', current.headX.toFixed(2));
+            bubble.style.setProperty('--cosmito-head-y', current.headY.toFixed(2));
         }
 
         function tick() {
@@ -729,7 +727,7 @@ window.Chatbot = (() => {
             let active = false;
             for (const key of Object.keys(target)) {
                 const diff = target[key] - current[key];
-                if (Math.abs(diff) > 0.05) {
+                if (Math.abs(diff) > 0.005) {
                     current[key] += diff * ease;
                     active = true;
                 } else {
@@ -744,6 +742,26 @@ window.Chatbot = (() => {
             if (!rafId) rafId = window.requestAnimationFrame(tick);
         }
 
+        // Watch text being typed in #chatbot-input like the Codex mascot
+        if (inputField) {
+            const lookAtTyping = () => {
+                if (!isCosmitoVisible() || container.classList.contains('is-sleepy')) return;
+                resetActivity(false);
+                const progress = Math.min(1, (inputField.value || '').length / 36);
+                const lx = -0.75 + progress * 1.5;
+                target = {
+                    lookX: lx,
+                    lookY: 0.85,
+                    headTilt: lx * 8,
+                    headX: lx * 1.8,
+                    headY: 2.6,
+                };
+                scheduleTick();
+            };
+            inputField.addEventListener('input', lookAtTyping);
+            inputField.addEventListener('focus', lookAtTyping);
+        }
+
         window.addEventListener('pointermove', (e) => {
             if (!isCosmitoVisible()) return;
             resetActivity(false);
@@ -755,32 +773,24 @@ window.Chatbot = (() => {
             const dy = e.clientY - cy;
             const dist = Math.hypot(dx, dy);
 
-            const strength = Math.min(1, dist / 140);
-            const norm = Math.max(dist, 36);
-            const eyeX = (dx / norm) * 4.4 * strength;
-            const eyeY = (dy / norm) * 3.0 * strength;
-
-            // Upright horizontal body turning (yaw/rotateY) with gentle head lean instead of flipping upside down
-            const yaw = isHovering ? 0 : clamp((dx / 220) * 38, -38, 38);
-            const pitch = isHovering ? 0 : clamp((-dy / 260) * 12, -12, 12);
-            const turn = isHovering ? 0 : clamp((dx / 320) * 6, -6, 6);
-            const faceX = isHovering ? eyeX * 0.3 : clamp((dx / 180) * 5.2, -5.2, 5.2);
-            const faceY = isHovering ? eyeY * 0.3 : eyeY * 0.45;
+            // 2.5D head-only counter-parallax (body stays upright and completely undeformed)
+            const strength = Math.min(1, dist / 150);
+            const norm = Math.max(dist, 42);
+            const nx = (dx / norm) * strength;
+            const ny = (dy / norm) * strength;
 
             target = {
-                eyeX: isHovering ? eyeX * 0.45 : eyeX,
-                eyeY: isHovering ? eyeY * 0.45 : eyeY,
-                faceX,
-                faceY,
-                turn,
-                yaw,
-                pitch,
+                lookX: isHovering ? nx * 0.35 : nx,
+                lookY: isHovering ? ny * 0.35 : ny,
+                headTilt: isHovering ? 0 : clamp(nx * 10 + (ny > 0 ? nx * 3 : 0), -11, 11),
+                headX: isHovering ? 0 : nx * 2.2,
+                headY: isHovering ? 0 : (ny > 0 ? ny * 2.8 : ny * 1.4),
             };
             scheduleTick();
         }, { passive: true });
 
         document.documentElement.addEventListener('pointerleave', () => {
-            target = { eyeX: 0, eyeY: 0, faceX: 0, faceY: 0, turn: 0, yaw: 0, pitch: 0 };
+            target = { lookX: 0, lookY: 0, headTilt: 0, headX: 0, headY: 0 };
             scheduleTick();
         });
     }

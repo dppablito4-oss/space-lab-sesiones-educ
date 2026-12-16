@@ -20937,413 +20937,526 @@ function wc() {
 							height: "94",
 							fill: "none",
 							"aria-hidden": "true",
-							children: [/* @__PURE__ */ (0, T.jsx)("ellipse", {
-								className: "mascot-shadow",
-								cx: "32",
-								cy: "74.5",
-								rx: "15",
-								ry: "3.6",
-								fill: "#0F172A"
-							}), /* @__PURE__ */ (0, T.jsx)("g", {
-								className: "mascot-float",
-								children: /* @__PURE__ */ (0, T.jsxs)("g", {
-									className: "mascot-action",
-									children: [
-										/* @__PURE__ */ (0, T.jsxs)("g", {
-											className: "mascot-fx-zzz",
-											"aria-hidden": "true",
-											children: [/* @__PURE__ */ (0, T.jsx)("path", {
-												d: "M47 9h5l-5 5h5",
-												stroke: "#76F3FF",
-												strokeWidth: "1.9",
-												strokeLinecap: "round",
-												strokeLinejoin: "round"
-											}), /* @__PURE__ */ (0, T.jsx)("path", {
-												d: "M54 3h4l-4 4h4",
-												stroke: "#9EC0FF",
-												strokeWidth: "1.6",
-												strokeLinecap: "round",
-												strokeLinejoin: "round"
-											})]
-										}),
-										/* @__PURE__ */ (0, T.jsxs)("g", {
-											className: "mascot-fx-sparkles",
-											"aria-hidden": "true",
-											children: [
-												/* @__PURE__ */ (0, T.jsx)("path", {
-													className: "mascot-sparkle-1",
-													d: "M10 8l1.3 3.1 3.1 1.3-3.1 1.3L10 16.8l-1.3-3.1-3.1-1.3 3.1-1.3z",
-													fill: "#76F3FF"
-												}),
-												/* @__PURE__ */ (0, T.jsx)("path", {
-													className: "mascot-sparkle-2",
-													d: "M54 6l1.4 3.4 3.4 1.4-3.4 1.4L54 15.6l-1.4-3.4-3.4-1.4 3.4-1.4z",
-													fill: "#FDE047"
-												}),
-												/* @__PURE__ */ (0, T.jsx)("path", {
-													className: "mascot-sparkle-3",
-													d: "M57 24l1 2.4 2.4 1-2.4 1-1 2.4-1-2.4-2.4-1 2.4-1z",
-													fill: "#76F3FF"
-												})
-											]
-										}),
-										/* @__PURE__ */ (0, T.jsxs)("g", {
-											className: "mascot-rig",
-											children: [
-												/* @__PURE__ */ (0, T.jsx)("g", {
-													className: "mascot-arm-left-wrap",
-													children: /* @__PURE__ */ (0, T.jsx)("path", {
-														className: "mascot-arm-left",
-														d: "M18 46.5c-4.5 1-7.2 4.4-6.2 7.4.8 2.4 3.5 3.1 6.1 1.6 1.5-.9 2.4-2.5 2.7-4.5",
-														fill: "#4C7CF3",
-														stroke: "#0F172A",
-														strokeWidth: "2.4",
-														strokeLinecap: "round",
-														strokeLinejoin: "round"
-													})
-												}),
-												/* @__PURE__ */ (0, T.jsx)("g", {
-													className: "mascot-arm-right",
-													children: /* @__PURE__ */ (0, T.jsx)("path", {
-														d: "M46 46.5c4.5 1 7.2 4.4 6.2 7.4-.8 2.4-3.5 3.1-6.1 1.6-1.5-.9-2.4-2.5-2.7-4.5",
-														fill: "#4C7CF3",
-														stroke: "#0F172A",
-														strokeWidth: "2.4",
-														strokeLinecap: "round",
-														strokeLinejoin: "round"
-													})
-												}),
-												/* @__PURE__ */ (0, T.jsxs)("g", {
-													className: "mascot-legs",
-													children: [
-														/* @__PURE__ */ (0, T.jsx)("path", {
-															className: "mascot-leg-left",
-															d: "M22 54.5v9.2c0 2.7 2 4.6 4.6 4.6s4.4-1.8 4.4-4.6v-7.5",
-															fill: "#3B63D6",
-															stroke: "#0F172A",
-															strokeWidth: "2.5",
-															strokeLinecap: "round",
-															strokeLinejoin: "round"
-														}),
-														/* @__PURE__ */ (0, T.jsx)("path", {
-															className: "mascot-leg-right",
-															d: "M33 56.2v7.5c0 2.8 1.9 4.6 4.4 4.6s4.6-1.9 4.6-4.6v-9.2",
-															fill: "#3B63D6",
-															stroke: "#0F172A",
-															strokeWidth: "2.5",
-															strokeLinecap: "round",
-															strokeLinejoin: "round"
-														}),
-														/* @__PURE__ */ (0, T.jsx)("path", {
-															d: "M24.6 64.6h3.4M36 64.6h3.4",
-															stroke: "#8BB2FF",
-															strokeWidth: "1.6",
-															strokeLinecap: "round",
-															opacity: "0.8"
-														})
-													]
-												}),
-												/* @__PURE__ */ (0, T.jsx)("rect", {
-													x: "20.5",
-													y: "42",
-													width: "23",
-													height: "16.5",
-													rx: "7.5",
-													fill: "#4C7CF3",
-													stroke: "#0F172A",
-													strokeWidth: "2.4"
-												}),
-												/* @__PURE__ */ (0, T.jsx)("path", {
-													d: "M24 46.5c2.2-1.8 6-2.4 10-2",
-													stroke: "#7AA4FF",
-													strokeWidth: "2",
+							children: [
+								/* @__PURE__ */ (0, T.jsxs)("defs", { children: [
+									/* @__PURE__ */ (0, T.jsxs)("radialGradient", {
+										id: "cosmito-head-grad",
+										cx: "42%",
+										cy: "26%",
+										r: "72%",
+										children: [
+											/* @__PURE__ */ (0, T.jsx)("stop", {
+												offset: "0%",
+												stopColor: "#A8CCFF"
+											}),
+											/* @__PURE__ */ (0, T.jsx)("stop", {
+												offset: "48%",
+												stopColor: "#5E8EFF"
+											}),
+											/* @__PURE__ */ (0, T.jsx)("stop", {
+												offset: "100%",
+												stopColor: "#2E56D6"
+											})
+										]
+									}),
+									/* @__PURE__ */ (0, T.jsxs)("radialGradient", {
+										id: "cosmito-body-grad",
+										cx: "42%",
+										cy: "24%",
+										r: "76%",
+										children: [
+											/* @__PURE__ */ (0, T.jsx)("stop", {
+												offset: "0%",
+												stopColor: "#86B1FF"
+											}),
+											/* @__PURE__ */ (0, T.jsx)("stop", {
+												offset: "52%",
+												stopColor: "#4C7CF3"
+											}),
+											/* @__PURE__ */ (0, T.jsx)("stop", {
+												offset: "100%",
+												stopColor: "#294BC0"
+											})
+										]
+									}),
+									/* @__PURE__ */ (0, T.jsxs)("linearGradient", {
+										id: "cosmito-visor-grad",
+										x1: "0%",
+										y1: "0%",
+										x2: "0%",
+										y2: "100%",
+										children: [/* @__PURE__ */ (0, T.jsx)("stop", {
+											offset: "0%",
+											stopColor: "#1E2E5E"
+										}), /* @__PURE__ */ (0, T.jsx)("stop", {
+											offset: "100%",
+											stopColor: "#0D1532"
+										})]
+									}),
+									/* @__PURE__ */ (0, T.jsx)("clipPath", {
+										id: "cosmito-visor-clip",
+										children: /* @__PURE__ */ (0, T.jsx)("rect", {
+											x: "17",
+											y: "19.5",
+											width: "30",
+											height: "19.5",
+											rx: "7"
+										})
+									})
+								] }),
+								/* @__PURE__ */ (0, T.jsx)("ellipse", {
+									className: "mascot-shadow",
+									cx: "32",
+									cy: "74.5",
+									rx: "15",
+									ry: "3.6",
+									fill: "#0F172A"
+								}),
+								/* @__PURE__ */ (0, T.jsx)("g", {
+									className: "mascot-float",
+									children: /* @__PURE__ */ (0, T.jsxs)("g", {
+										className: "mascot-action",
+										children: [
+											/* @__PURE__ */ (0, T.jsxs)("g", {
+												className: "mascot-fx-zzz",
+												"aria-hidden": "true",
+												children: [/* @__PURE__ */ (0, T.jsx)("path", {
+													d: "M47 9h5l-5 5h5",
+													stroke: "#76F3FF",
+													strokeWidth: "1.9",
 													strokeLinecap: "round",
-													opacity: "0.85"
-												}),
-												/* @__PURE__ */ (0, T.jsxs)("g", {
-													className: "mascot-chest",
-													children: [
-														/* @__PURE__ */ (0, T.jsx)("g", {
-															className: "mascot-chest-prompt",
-															children: /* @__PURE__ */ (0, T.jsx)("path", {
-																d: "M27.5 48.2l3.8 2.6-3.8 2.6M34.2 53.2h4.2",
-																stroke: "#FFFFFF",
-																strokeWidth: "2.2",
+													strokeLinejoin: "round"
+												}), /* @__PURE__ */ (0, T.jsx)("path", {
+													d: "M54 3h4l-4 4h4",
+													stroke: "#9EC0FF",
+													strokeWidth: "1.6",
+													strokeLinecap: "round",
+													strokeLinejoin: "round"
+												})]
+											}),
+											/* @__PURE__ */ (0, T.jsxs)("g", {
+												className: "mascot-fx-sparkles",
+												"aria-hidden": "true",
+												children: [
+													/* @__PURE__ */ (0, T.jsx)("path", {
+														className: "mascot-sparkle-1",
+														d: "M10 8l1.3 3.1 3.1 1.3-3.1 1.3L10 16.8l-1.3-3.1-3.1-1.3 3.1-1.3z",
+														fill: "#76F3FF"
+													}),
+													/* @__PURE__ */ (0, T.jsx)("path", {
+														className: "mascot-sparkle-2",
+														d: "M54 6l1.4 3.4 3.4 1.4-3.4 1.4L54 15.6l-1.4-3.4-3.4-1.4 3.4-1.4z",
+														fill: "#FDE047"
+													}),
+													/* @__PURE__ */ (0, T.jsx)("path", {
+														className: "mascot-sparkle-3",
+														d: "M57 24l1 2.4 2.4 1-2.4 1-1 2.4-1-2.4-2.4-1 2.4-1z",
+														fill: "#76F3FF"
+													})
+												]
+											}),
+											/* @__PURE__ */ (0, T.jsxs)("g", {
+												className: "mascot-torso-group",
+												children: [
+													/* @__PURE__ */ (0, T.jsx)("g", {
+														className: "mascot-arm-left-wrap",
+														children: /* @__PURE__ */ (0, T.jsx)("path", {
+															className: "mascot-arm-left",
+															d: "M18 46.5c-4.5 1-7.2 4.4-6.2 7.4.8 2.4 3.5 3.1 6.1 1.6 1.5-.9 2.4-2.5 2.7-4.5",
+															fill: "url(#cosmito-body-grad)",
+															stroke: "#0F172A",
+															strokeWidth: "2.4",
+															strokeLinecap: "round",
+															strokeLinejoin: "round"
+														})
+													}),
+													/* @__PURE__ */ (0, T.jsx)("g", {
+														className: "mascot-arm-right",
+														children: /* @__PURE__ */ (0, T.jsx)("path", {
+															d: "M46 46.5c4.5 1 7.2 4.4 6.2 7.4-.8 2.4-3.5 3.1-6.1 1.6-1.5-.9-2.4-2.5-2.7-4.5",
+															fill: "url(#cosmito-body-grad)",
+															stroke: "#0F172A",
+															strokeWidth: "2.4",
+															strokeLinecap: "round",
+															strokeLinejoin: "round"
+														})
+													}),
+													/* @__PURE__ */ (0, T.jsxs)("g", {
+														className: "mascot-legs",
+														children: [
+															/* @__PURE__ */ (0, T.jsx)("path", {
+																className: "mascot-leg-left",
+																d: "M22 54.5v9.2c0 2.7 2 4.6 4.6 4.6s4.4-1.8 4.4-4.6v-7.5",
+																fill: "url(#cosmito-body-grad)",
+																stroke: "#0F172A",
+																strokeWidth: "2.5",
 																strokeLinecap: "round",
 																strokeLinejoin: "round"
+															}),
+															/* @__PURE__ */ (0, T.jsx)("path", {
+																className: "mascot-leg-right",
+																d: "M33 56.2v7.5c0 2.8 1.9 4.6 4.4 4.6s4.6-1.9 4.6-4.6v-9.2",
+																fill: "url(#cosmito-body-grad)",
+																stroke: "#0F172A",
+																strokeWidth: "2.5",
+																strokeLinecap: "round",
+																strokeLinejoin: "round"
+															}),
+															/* @__PURE__ */ (0, T.jsx)("path", {
+																d: "M24.6 64.6h3.4M36 64.6h3.4",
+																stroke: "#B6D3FF",
+																strokeWidth: "1.6",
+																strokeLinecap: "round",
+																opacity: "0.82"
 															})
+														]
+													}),
+													/* @__PURE__ */ (0, T.jsx)("rect", {
+														x: "20.5",
+														y: "42",
+														width: "23",
+														height: "16.5",
+														rx: "7.5",
+														fill: "url(#cosmito-body-grad)",
+														stroke: "#0F172A",
+														strokeWidth: "2.4"
+													}),
+													/* @__PURE__ */ (0, T.jsx)("ellipse", {
+														cx: "32",
+														cy: "43.5",
+														rx: "10",
+														ry: "2.6",
+														fill: "#172A6B",
+														opacity: "0.45"
+													}),
+													/* @__PURE__ */ (0, T.jsx)("path", {
+														d: "M24 46.8c2.2-1.6 6-2.2 10-1.8",
+														stroke: "#B6D3FF",
+														strokeWidth: "1.8",
+														strokeLinecap: "round",
+														opacity: "0.72"
+													}),
+													/* @__PURE__ */ (0, T.jsxs)("g", {
+														className: "mascot-chest",
+														children: [
+															/* @__PURE__ */ (0, T.jsx)("g", {
+																className: "mascot-chest-prompt",
+																children: /* @__PURE__ */ (0, T.jsx)("path", {
+																	d: "M27.5 48.2l3.8 2.6-3.8 2.6M34.2 53.2h4.2",
+																	stroke: "#FFFFFF",
+																	strokeWidth: "2.2",
+																	strokeLinecap: "round",
+																	strokeLinejoin: "round"
+																})
+															}),
+															/* @__PURE__ */ (0, T.jsx)("g", {
+																className: "mascot-chest-heart",
+																children: /* @__PURE__ */ (0, T.jsx)("path", {
+																	d: "M32 54.4s-4.4-2.6-4.4-5.2a2.4 2.4 0 0 1 4.4-1.3 2.4 2.4 0 0 1 4.4 1.3c0 2.6-4.4 5.2-4.4 5.2z",
+																	fill: "#FF9ED2"
+																})
+															}),
+															/* @__PURE__ */ (0, T.jsx)("g", {
+																className: "mascot-chest-spark",
+																children: /* @__PURE__ */ (0, T.jsx)("path", {
+																	d: "M32 46.8l1.2 2.8 2.8 1.2-2.8 1.2-1.2 2.8-1.2-2.8-2.8-1.2 2.8-1.2z",
+																	fill: "#FDE047"
+																})
+															})
+														]
+													})
+												]
+											}),
+											/* @__PURE__ */ (0, T.jsxs)("g", {
+												className: "mascot-head",
+												children: [/* @__PURE__ */ (0, T.jsxs)("g", {
+													className: "mascot-cloud-back",
+													children: [
+														/* @__PURE__ */ (0, T.jsx)("path", {
+															d: "M18.2 41.2c-5.6-.8-9.2-5.4-8.4-10.8.5-3.4 2.7-6.1 5.7-7.4-.4-5.9 3.7-11.2 9.7-11.9 2.3-.3 4.5.2 6.5 1.3 2.5-3.2 6.7-4.9 11-4.1 5.6 1 9.5 5.9 9.2 11.4 3.4 1.6 5.6 5 5.4 9-.3 5.7-5 10.6-10.8 11.4l-28.3 1.1z",
+															fill: "url(#cosmito-head-grad)",
+															stroke: "#0F172A",
+															strokeWidth: "2.4",
+															strokeLinejoin: "round"
+														}),
+														/* @__PURE__ */ (0, T.jsx)("ellipse", {
+															cx: "26",
+															cy: "17.5",
+															rx: "7",
+															ry: "4.4",
+															fill: "#CBE0FF",
+															opacity: "0.52"
+														}),
+														/* @__PURE__ */ (0, T.jsx)("ellipse", {
+															cx: "42",
+															cy: "16.5",
+															rx: "6.2",
+															ry: "3.8",
+															fill: "#CBE0FF",
+															opacity: "0.45"
+														}),
+														/* @__PURE__ */ (0, T.jsx)("path", {
+															d: "M19.8 18.4c1.3-3.1 4.1-5.1 7.4-5.3M32.4 11.9c3.2-1.4 6.8-1 9.5 1",
+															stroke: "#DCEBFF",
+															strokeWidth: "2.4",
+															strokeLinecap: "round",
+															opacity: "0.82"
+														})
+													]
+												}), /* @__PURE__ */ (0, T.jsxs)("g", {
+													className: "mascot-visor",
+													children: [
+														/* @__PURE__ */ (0, T.jsx)("rect", {
+															x: "17",
+															y: "19.5",
+															width: "30",
+															height: "19.5",
+															rx: "7",
+															fill: "url(#cosmito-visor-grad)",
+															stroke: "#0F172A",
+															strokeWidth: "2.4"
+														}),
+														/* @__PURE__ */ (0, T.jsx)("path", {
+															d: "M21 22.2h16",
+															stroke: "#6488D8",
+															strokeWidth: "1.4",
+															strokeLinecap: "round",
+															opacity: "0.42"
 														}),
 														/* @__PURE__ */ (0, T.jsx)("g", {
-															className: "mascot-chest-heart",
-															children: /* @__PURE__ */ (0, T.jsx)("path", {
-																d: "M32 54.4s-4.4-2.6-4.4-5.2a2.4 2.4 0 0 1 4.4-1.3 2.4 2.4 0 0 1 4.4 1.3c0 2.6-4.4 5.2-4.4 5.2z",
-																fill: "#FF9ED2"
-															})
-														}),
-														/* @__PURE__ */ (0, T.jsx)("g", {
-															className: "mascot-chest-spark",
-															children: /* @__PURE__ */ (0, T.jsx)("path", {
-																d: "M32 46.8l1.2 2.8 2.8 1.2-2.8 1.2-1.2 2.8-1.2-2.8-2.8-1.2 2.8-1.2z",
-																fill: "#FDE047"
+															clipPath: "url(#cosmito-visor-clip)",
+															children: /* @__PURE__ */ (0, T.jsxs)("g", {
+																className: "mascot-gaze",
+																children: [
+																	/* @__PURE__ */ (0, T.jsxs)("g", {
+																		className: "mascot-eyes-idle",
+																		children: [
+																			/* @__PURE__ */ (0, T.jsx)("rect", {
+																				x: "24.2",
+																				y: "25.8",
+																				width: "4.4",
+																				height: "6.8",
+																				rx: "2.2",
+																				fill: "#76F3FF"
+																			}),
+																			/* @__PURE__ */ (0, T.jsx)("rect", {
+																				x: "35.4",
+																				y: "25.8",
+																				width: "4.4",
+																				height: "6.8",
+																				rx: "2.2",
+																				fill: "#76F3FF"
+																			}),
+																			/* @__PURE__ */ (0, T.jsx)("circle", {
+																				cx: "25.6",
+																				cy: "27.4",
+																				r: "1",
+																				fill: "#E0FDFF"
+																			}),
+																			/* @__PURE__ */ (0, T.jsx)("circle", {
+																				cx: "36.8",
+																				cy: "27.4",
+																				r: "1",
+																				fill: "#E0FDFF"
+																			})
+																		]
+																	}),
+																	/* @__PURE__ */ (0, T.jsxs)("g", {
+																		className: "mascot-eyes-happy",
+																		children: [
+																			/* @__PURE__ */ (0, T.jsx)("ellipse", {
+																				className: "mascot-blush",
+																				cx: "22.5",
+																				cy: "33.2",
+																				rx: "2.4",
+																				ry: "1.3",
+																				fill: "#FF8EC7",
+																				opacity: "0.82"
+																			}),
+																			/* @__PURE__ */ (0, T.jsx)("ellipse", {
+																				className: "mascot-blush",
+																				cx: "41.5",
+																				cy: "33.2",
+																				rx: "2.4",
+																				ry: "1.3",
+																				fill: "#FF8EC7",
+																				opacity: "0.82"
+																			}),
+																			/* @__PURE__ */ (0, T.jsx)("path", {
+																				d: "M23.5 30.2c1.2-2.8 4.4-2.8 5.6 0",
+																				stroke: "#76F3FF",
+																				strokeWidth: "2.6",
+																				strokeLinecap: "round"
+																			}),
+																			/* @__PURE__ */ (0, T.jsx)("path", {
+																				d: "M34.9 30.2c1.2-2.8 4.4-2.8 5.6 0",
+																				stroke: "#76F3FF",
+																				strokeWidth: "2.6",
+																				strokeLinecap: "round"
+																			})
+																		]
+																	}),
+																	/* @__PURE__ */ (0, T.jsxs)("g", {
+																		className: "mascot-eyes-wink",
+																		children: [
+																			/* @__PURE__ */ (0, T.jsx)("ellipse", {
+																				className: "mascot-blush",
+																				cx: "22.5",
+																				cy: "33.2",
+																				rx: "2.4",
+																				ry: "1.3",
+																				fill: "#FF8EC7",
+																				opacity: "0.72"
+																			}),
+																			/* @__PURE__ */ (0, T.jsx)("ellipse", {
+																				className: "mascot-blush",
+																				cx: "41.5",
+																				cy: "33.2",
+																				rx: "2.4",
+																				ry: "1.3",
+																				fill: "#FF8EC7",
+																				opacity: "0.72"
+																			}),
+																			/* @__PURE__ */ (0, T.jsx)("rect", {
+																				x: "24.2",
+																				y: "25.8",
+																				width: "4.4",
+																				height: "6.8",
+																				rx: "2.2",
+																				fill: "#76F3FF"
+																			}),
+																			/* @__PURE__ */ (0, T.jsx)("circle", {
+																				cx: "25.6",
+																				cy: "27.4",
+																				r: "1",
+																				fill: "#E0FDFF"
+																			}),
+																			/* @__PURE__ */ (0, T.jsx)("path", {
+																				d: "M34.5 29.8c1.3-2.5 4.4-2.5 5.7 0",
+																				stroke: "#76F3FF",
+																				strokeWidth: "2.6",
+																				strokeLinecap: "round"
+																			})
+																		]
+																	}),
+																	/* @__PURE__ */ (0, T.jsxs)("g", {
+																		className: "mascot-eyes-sleepy",
+																		children: [/* @__PURE__ */ (0, T.jsx)("path", {
+																			d: "M23.6 29.4c1.2 2.2 4.2 2.2 5.4 0",
+																			stroke: "#76F3FF",
+																			strokeWidth: "2.3",
+																			strokeLinecap: "round",
+																			opacity: "0.82"
+																		}), /* @__PURE__ */ (0, T.jsx)("path", {
+																			d: "M35 29.4c1.2 2.2 4.2 2.2 5.4 0",
+																			stroke: "#76F3FF",
+																			strokeWidth: "2.3",
+																			strokeLinecap: "round",
+																			opacity: "0.82"
+																		})]
+																	}),
+																	/* @__PURE__ */ (0, T.jsxs)("g", {
+																		className: "mascot-eyes-surprised",
+																		children: [
+																			/* @__PURE__ */ (0, T.jsx)("circle", {
+																				cx: "26.4",
+																				cy: "29.2",
+																				r: "3.4",
+																				fill: "#76F3FF"
+																			}),
+																			/* @__PURE__ */ (0, T.jsx)("circle", {
+																				cx: "37.6",
+																				cy: "29.2",
+																				r: "3.4",
+																				fill: "#76F3FF"
+																			}),
+																			/* @__PURE__ */ (0, T.jsx)("circle", {
+																				cx: "27.4",
+																				cy: "28",
+																				r: "1.2",
+																				fill: "#FFFFFF"
+																			}),
+																			/* @__PURE__ */ (0, T.jsx)("circle", {
+																				cx: "38.6",
+																				cy: "28",
+																				r: "1.2",
+																				fill: "#FFFFFF"
+																			})
+																		]
+																	}),
+																	/* @__PURE__ */ (0, T.jsxs)("g", {
+																		className: "mascot-eyes-tickled",
+																		children: [
+																			/* @__PURE__ */ (0, T.jsx)("ellipse", {
+																				className: "mascot-blush",
+																				cx: "22.5",
+																				cy: "33.2",
+																				rx: "2.6",
+																				ry: "1.4",
+																				fill: "#FF8EC7",
+																				opacity: "0.95"
+																			}),
+																			/* @__PURE__ */ (0, T.jsx)("ellipse", {
+																				className: "mascot-blush",
+																				cx: "41.5",
+																				cy: "33.2",
+																				rx: "2.6",
+																				ry: "1.4",
+																				fill: "#FF8EC7",
+																				opacity: "0.95"
+																			}),
+																			/* @__PURE__ */ (0, T.jsx)("path", {
+																				d: "M23.8 26.8l4.4 2.4-4.4 2.4",
+																				stroke: "#76F3FF",
+																				strokeWidth: "2.5",
+																				strokeLinecap: "round",
+																				strokeLinejoin: "round"
+																			}),
+																			/* @__PURE__ */ (0, T.jsx)("path", {
+																				d: "M40.2 26.8l-4.4 2.4 4.4 2.4",
+																				stroke: "#76F3FF",
+																				strokeWidth: "2.5",
+																				strokeLinecap: "round",
+																				strokeLinejoin: "round"
+																			})
+																		]
+																	}),
+																	/* @__PURE__ */ (0, T.jsxs)("g", {
+																		className: "mascot-eyes-thinking",
+																		children: [
+																			/* @__PURE__ */ (0, T.jsx)("circle", {
+																				className: "thinking-dot-1",
+																				cx: "24.5",
+																				cy: "29.2",
+																				r: "2.1",
+																				fill: "#76F3FF"
+																			}),
+																			/* @__PURE__ */ (0, T.jsx)("circle", {
+																				className: "thinking-dot-2",
+																				cx: "32",
+																				cy: "29.2",
+																				r: "2.1",
+																				fill: "#76F3FF"
+																			}),
+																			/* @__PURE__ */ (0, T.jsx)("circle", {
+																				className: "thinking-dot-3",
+																				cx: "39.5",
+																				cy: "29.2",
+																				r: "2.1",
+																				fill: "#76F3FF"
+																			})
+																		]
+																	})
+																]
 															})
 														})
 													]
-												}),
-												/* @__PURE__ */ (0, T.jsx)("path", {
-													d: "M18.2 41.2c-5.6-.8-9.2-5.4-8.4-10.8.5-3.4 2.7-6.1 5.7-7.4-.4-5.9 3.7-11.2 9.7-11.9 2.3-.3 4.5.2 6.5 1.3 2.5-3.2 6.7-4.9 11-4.1 5.6 1 9.5 5.9 9.2 11.4 3.4 1.6 5.6 5 5.4 9-.3 5.7-5 10.6-10.8 11.4l-28.3 1.1z",
-													fill: "#5B8BFF",
-													stroke: "#0F172A",
-													strokeWidth: "2.4",
-													strokeLinejoin: "round"
-												}),
-												/* @__PURE__ */ (0, T.jsx)("path", {
-													d: "M19.8 18.4c1.3-3.1 4.1-5.1 7.4-5.3M32.4 11.9c3.2-1.4 6.8-1 9.5 1",
-													stroke: "#9EC0FF",
-													strokeWidth: "2.6",
-													strokeLinecap: "round",
-													opacity: "0.85"
-												}),
-												/* @__PURE__ */ (0, T.jsxs)("g", {
-													className: "mascot-visor",
-													children: [/* @__PURE__ */ (0, T.jsx)("rect", {
-														x: "17",
-														y: "19.5",
-														width: "30",
-														height: "19.5",
-														rx: "7",
-														fill: "#131F42",
-														stroke: "#0F172A",
-														strokeWidth: "2.4"
-													}), /* @__PURE__ */ (0, T.jsxs)("g", {
-														className: "mascot-gaze",
-														children: [
-															/* @__PURE__ */ (0, T.jsxs)("g", {
-																className: "mascot-eyes-idle",
-																children: [
-																	/* @__PURE__ */ (0, T.jsx)("rect", {
-																		x: "24.2",
-																		y: "25.8",
-																		width: "4.4",
-																		height: "6.8",
-																		rx: "2.2",
-																		fill: "#76F3FF"
-																	}),
-																	/* @__PURE__ */ (0, T.jsx)("rect", {
-																		x: "35.4",
-																		y: "25.8",
-																		width: "4.4",
-																		height: "6.8",
-																		rx: "2.2",
-																		fill: "#76F3FF"
-																	}),
-																	/* @__PURE__ */ (0, T.jsx)("circle", {
-																		cx: "25.6",
-																		cy: "27.4",
-																		r: "1",
-																		fill: "#E0FDFF"
-																	}),
-																	/* @__PURE__ */ (0, T.jsx)("circle", {
-																		cx: "36.8",
-																		cy: "27.4",
-																		r: "1",
-																		fill: "#E0FDFF"
-																	})
-																]
-															}),
-															/* @__PURE__ */ (0, T.jsxs)("g", {
-																className: "mascot-eyes-happy",
-																children: [
-																	/* @__PURE__ */ (0, T.jsx)("ellipse", {
-																		className: "mascot-blush",
-																		cx: "22.5",
-																		cy: "33.2",
-																		rx: "2.4",
-																		ry: "1.3",
-																		fill: "#FF8EC7",
-																		opacity: "0.82"
-																	}),
-																	/* @__PURE__ */ (0, T.jsx)("ellipse", {
-																		className: "mascot-blush",
-																		cx: "41.5",
-																		cy: "33.2",
-																		rx: "2.4",
-																		ry: "1.3",
-																		fill: "#FF8EC7",
-																		opacity: "0.82"
-																	}),
-																	/* @__PURE__ */ (0, T.jsx)("path", {
-																		d: "M23.5 30.2c1.2-2.8 4.4-2.8 5.6 0",
-																		stroke: "#76F3FF",
-																		strokeWidth: "2.6",
-																		strokeLinecap: "round"
-																	}),
-																	/* @__PURE__ */ (0, T.jsx)("path", {
-																		d: "M34.9 30.2c1.2-2.8 4.4-2.8 5.6 0",
-																		stroke: "#76F3FF",
-																		strokeWidth: "2.6",
-																		strokeLinecap: "round"
-																	})
-																]
-															}),
-															/* @__PURE__ */ (0, T.jsxs)("g", {
-																className: "mascot-eyes-wink",
-																children: [
-																	/* @__PURE__ */ (0, T.jsx)("ellipse", {
-																		className: "mascot-blush",
-																		cx: "22.5",
-																		cy: "33.2",
-																		rx: "2.4",
-																		ry: "1.3",
-																		fill: "#FF8EC7",
-																		opacity: "0.72"
-																	}),
-																	/* @__PURE__ */ (0, T.jsx)("ellipse", {
-																		className: "mascot-blush",
-																		cx: "41.5",
-																		cy: "33.2",
-																		rx: "2.4",
-																		ry: "1.3",
-																		fill: "#FF8EC7",
-																		opacity: "0.72"
-																	}),
-																	/* @__PURE__ */ (0, T.jsx)("rect", {
-																		x: "24.2",
-																		y: "25.8",
-																		width: "4.4",
-																		height: "6.8",
-																		rx: "2.2",
-																		fill: "#76F3FF"
-																	}),
-																	/* @__PURE__ */ (0, T.jsx)("circle", {
-																		cx: "25.6",
-																		cy: "27.4",
-																		r: "1",
-																		fill: "#E0FDFF"
-																	}),
-																	/* @__PURE__ */ (0, T.jsx)("path", {
-																		d: "M34.5 29.8c1.3-2.5 4.4-2.5 5.7 0",
-																		stroke: "#76F3FF",
-																		strokeWidth: "2.6",
-																		strokeLinecap: "round"
-																	})
-																]
-															}),
-															/* @__PURE__ */ (0, T.jsxs)("g", {
-																className: "mascot-eyes-sleepy",
-																children: [/* @__PURE__ */ (0, T.jsx)("path", {
-																	d: "M23.6 29.4c1.2 2.2 4.2 2.2 5.4 0",
-																	stroke: "#76F3FF",
-																	strokeWidth: "2.3",
-																	strokeLinecap: "round",
-																	opacity: "0.82"
-																}), /* @__PURE__ */ (0, T.jsx)("path", {
-																	d: "M35 29.4c1.2 2.2 4.2 2.2 5.4 0",
-																	stroke: "#76F3FF",
-																	strokeWidth: "2.3",
-																	strokeLinecap: "round",
-																	opacity: "0.82"
-																})]
-															}),
-															/* @__PURE__ */ (0, T.jsxs)("g", {
-																className: "mascot-eyes-surprised",
-																children: [
-																	/* @__PURE__ */ (0, T.jsx)("circle", {
-																		cx: "26.4",
-																		cy: "29.2",
-																		r: "3.4",
-																		fill: "#76F3FF"
-																	}),
-																	/* @__PURE__ */ (0, T.jsx)("circle", {
-																		cx: "37.6",
-																		cy: "29.2",
-																		r: "3.4",
-																		fill: "#76F3FF"
-																	}),
-																	/* @__PURE__ */ (0, T.jsx)("circle", {
-																		cx: "27.4",
-																		cy: "28",
-																		r: "1.2",
-																		fill: "#FFFFFF"
-																	}),
-																	/* @__PURE__ */ (0, T.jsx)("circle", {
-																		cx: "38.6",
-																		cy: "28",
-																		r: "1.2",
-																		fill: "#FFFFFF"
-																	})
-																]
-															}),
-															/* @__PURE__ */ (0, T.jsxs)("g", {
-																className: "mascot-eyes-tickled",
-																children: [
-																	/* @__PURE__ */ (0, T.jsx)("ellipse", {
-																		className: "mascot-blush",
-																		cx: "22.5",
-																		cy: "33.2",
-																		rx: "2.6",
-																		ry: "1.4",
-																		fill: "#FF8EC7",
-																		opacity: "0.95"
-																	}),
-																	/* @__PURE__ */ (0, T.jsx)("ellipse", {
-																		className: "mascot-blush",
-																		cx: "41.5",
-																		cy: "33.2",
-																		rx: "2.6",
-																		ry: "1.4",
-																		fill: "#FF8EC7",
-																		opacity: "0.95"
-																	}),
-																	/* @__PURE__ */ (0, T.jsx)("path", {
-																		d: "M23.8 26.8l4.4 2.4-4.4 2.4",
-																		stroke: "#76F3FF",
-																		strokeWidth: "2.5",
-																		strokeLinecap: "round",
-																		strokeLinejoin: "round"
-																	}),
-																	/* @__PURE__ */ (0, T.jsx)("path", {
-																		d: "M40.2 26.8l-4.4 2.4 4.4 2.4",
-																		stroke: "#76F3FF",
-																		strokeWidth: "2.5",
-																		strokeLinecap: "round",
-																		strokeLinejoin: "round"
-																	})
-																]
-															}),
-															/* @__PURE__ */ (0, T.jsxs)("g", {
-																className: "mascot-eyes-thinking",
-																children: [
-																	/* @__PURE__ */ (0, T.jsx)("circle", {
-																		className: "thinking-dot-1",
-																		cx: "24.5",
-																		cy: "29.2",
-																		r: "2.1",
-																		fill: "#76F3FF"
-																	}),
-																	/* @__PURE__ */ (0, T.jsx)("circle", {
-																		className: "thinking-dot-2",
-																		cx: "32",
-																		cy: "29.2",
-																		r: "2.1",
-																		fill: "#76F3FF"
-																	}),
-																	/* @__PURE__ */ (0, T.jsx)("circle", {
-																		className: "thinking-dot-3",
-																		cx: "39.5",
-																		cy: "29.2",
-																		r: "2.1",
-																		fill: "#76F3FF"
-																	})
-																]
-															})
-														]
-													})]
-												})
-											]
-										})
-									]
+												})]
+											})
+										]
+									})
 								})
-							})]
+							]
 						}),
 						"\n"
 					]

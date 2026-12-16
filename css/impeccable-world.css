@@ -564,20 +564,39 @@ body[data-react-preview="wizard"] #chatbot-container {
     overflow: visible;
     filter: drop-shadow(0 6px 12px rgb(15 23 42 / 24%));
 }
-.mascot-rig {
-    transform-origin: 32px 37px;
-    transform: perspective(320px)
-        rotateY(calc(var(--cosmito-yaw, 0) * 1deg))
-        rotateX(calc(var(--cosmito-pitch, 0) * 1deg))
-        rotateZ(calc(var(--cosmito-turn, 0) * 1deg));
+/* 2.5D head-only counter-parallax (body stays upright and undeformed) */
+.mascot-head {
+    transform-origin: 32px 41px;
+    transform: translate(
+            calc(var(--cosmito-head-x, 0) * 1px),
+            calc(var(--cosmito-head-y, 0) * 1px)
+        )
+        rotate(calc(var(--cosmito-head-tilt, 0) * 1deg));
     will-change: transform;
 }
-.mascot-visor,
-.mascot-chest {
-    transform: translate(calc(var(--cosmito-face-x, 0) * 1px), calc(var(--cosmito-face-y, 0) * 1px));
+.mascot-cloud-back {
+    transform: translate(
+        calc(var(--cosmito-look-x, 0) * -1.8px),
+        calc(var(--cosmito-look-y, 0) * -1.3px)
+    );
+}
+.mascot-visor {
+    transform: translate(
+        calc(var(--cosmito-look-x, 0) * 4.6px),
+        calc(var(--cosmito-look-y, 0) * 3.4px)
+    );
 }
 .mascot-gaze {
-    transform: translate(calc(var(--cosmito-eye-x, 0) * 1px), calc(var(--cosmito-eye-y, 0) * 1px));
+    transform: translate(
+        calc(var(--cosmito-look-x, 0) * 2.4px),
+        calc(var(--cosmito-look-y, 0) * 1.8px)
+    );
+}
+.mascot-chest {
+    transform: translate(
+        calc(var(--cosmito-look-x, 0) * 1.4px),
+        calc(var(--cosmito-look-y, 0) * 0.6px)
+    );
 }
 .mascot-eyes-happy,
 .mascot-eyes-wink,
@@ -1032,11 +1051,11 @@ body[data-react-preview="wizard"] #chatbot-container {
         to   { transform: rotate(-10deg); }
     }
     @keyframes mascot-burpee {
-        0%, 100% { transform: perspective(320px) translateY(0) rotateX(0deg) scale(1, 1); }
-        18%      { transform: perspective(320px) translateY(7px) rotateX(8deg) scale(1.13, 0.85); }
-        42%      { transform: perspective(320px) translateY(11px) rotateX(22deg) scale(1.16, 0.78); }
-        64%      { transform: perspective(320px) translateY(5px) rotateX(-4deg) scale(1.1, 0.88); }
-        84%      { transform: perspective(320px) translateY(-20px) rotateX(0deg) scale(0.92, 1.12); }
+        0%, 100% { transform: translateY(0) scale(1, 1); }
+        18%      { transform: translateY(7px) scale(1.13, 0.85); }
+        42%      { transform: translateY(11px) scale(1.18, 0.78); }
+        64%      { transform: translateY(5px) scale(1.1, 0.88); }
+        84%      { transform: translateY(-20px) scale(0.92, 1.12); }
     }
     @keyframes mascot-burpee-arm-left {
         0%, 100% { transform: rotate(0deg); }
@@ -1064,6 +1083,12 @@ body[data-react-preview="wizard"] #chatbot-container {
     }
     #chatbot-container.is-celebrating .mascot-action {
         animation: mascot-celebrate 1150ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    #chatbot-container.is-celebrating .mascot-arm-left-wrap {
+        animation: mascot-cheer-left 1150ms ease-in-out both;
+    }
+    #chatbot-container.is-celebrating .mascot-arm-right {
+        animation: mascot-cheer-right 1150ms ease-in-out both;
     }
     #chatbot-container.is-celebrating .mascot-shadow {
         animation: mascot-shadow-jump 1150ms ease-in-out both;
@@ -1168,11 +1193,19 @@ body[data-react-preview="wizard"] #chatbot-container {
         100% { transform: translate(4px, -7px); opacity: 0; }
     }
     @keyframes mascot-celebrate {
-        0%   { transform: perspective(320px) translateY(0) rotateY(0deg) scale(1, 1); }
-        16%  { transform: perspective(320px) translateY(3px) rotateY(0deg) scale(1.07, 0.91); }
-        50%  { transform: perspective(320px) translateY(-16px) rotateY(190deg) scale(0.95, 1.07); }
-        80%  { transform: perspective(320px) translateY(2px) rotateY(360deg) scale(1.05, 0.94); }
-        100% { transform: perspective(320px) translateY(0) rotateY(360deg) scale(1, 1); }
+        0%, 100% { transform: translateY(0) scale(1, 1); }
+        16%      { transform: translateY(3px) scale(1.08, 0.9); }
+        38%      { transform: translateY(-18px) scale(0.93, 1.09); }
+        58%      { transform: translateY(2px) scale(1.07, 0.92); }
+        78%      { transform: translateY(-12px) scale(0.95, 1.06); }
+    }
+    @keyframes mascot-cheer-left {
+        0%, 100% { transform: rotate(0deg); }
+        35%, 78% { transform: rotate(72deg); }
+    }
+    @keyframes mascot-cheer-right {
+        0%, 100% { transform: rotate(0deg); }
+        35%, 78% { transform: rotate(-72deg); }
     }
     @keyframes mascot-giggle {
         0%, 100% { transform: rotate(0deg) translateY(0); }
