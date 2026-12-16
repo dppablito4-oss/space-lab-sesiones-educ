@@ -538,10 +538,10 @@ window.Chatbot = (() => {
                 const isClosed = !windowChat || windowChat.classList.contains('hidden');
                 const isBusy = sequenceActive || container.classList.contains('is-sleepy') || container.classList.contains('is-thinking');
                 if (isCosmitoVisible() && !dragging && !isHovering && isClosed && !isBusy) {
-                    const pool = ['jumping', 'winking', 'waving'];
+                    const pool = ['jumping', 'winking', 'waving', 'celebrating'];
                     const candidates = pool.filter(name => name !== lastAction);
                     const name = candidates[Math.floor(Math.random() * candidates.length)];
-                    const durMap = { jumping: 780, winking: 1050, waving: 1300 };
+                    const durMap = { jumping: 780, winking: 1050, waving: 1300, celebrating: 1150 };
                     triggerCosmitoAction(name, durMap[name]);
                 }
                 scheduleIdleAction();
@@ -760,19 +760,21 @@ window.Chatbot = (() => {
             const eyeX = (dx / norm) * 4.4 * strength;
             const eyeY = (dy / norm) * 3.0 * strength;
 
-            // 270° body sweep (-135° to +135°); stay upright when hovering so cute eyes face the user
-            const rawDeg = Math.atan2(dx, -dy) * (180 / Math.PI);
-            const turnWeight = Math.min(1, dist / 90);
-            const turn = isHovering ? 0 : clamp(rawDeg, -135, 135) * turnWeight;
+            // Upright horizontal body turning (yaw/rotateY) with gentle head lean instead of flipping upside down
+            const yaw = isHovering ? 0 : clamp((dx / 220) * 38, -38, 38);
+            const pitch = isHovering ? 0 : clamp((-dy / 260) * 12, -12, 12);
+            const turn = isHovering ? 0 : clamp((dx / 320) * 6, -6, 6);
+            const faceX = isHovering ? eyeX * 0.3 : clamp((dx / 180) * 5.2, -5.2, 5.2);
+            const faceY = isHovering ? eyeY * 0.3 : eyeY * 0.45;
 
             target = {
                 eyeX: isHovering ? eyeX * 0.45 : eyeX,
                 eyeY: isHovering ? eyeY * 0.45 : eyeY,
-                faceX: isHovering ? eyeX * 0.25 : eyeX * 0.48,
-                faceY: isHovering ? eyeY * 0.25 : eyeY * 0.42,
+                faceX,
+                faceY,
                 turn,
-                yaw: isHovering ? 0 : clamp((dx / 240) * 26, -26, 26),
-                pitch: isHovering ? 0 : clamp((-dy / 240) * 16, -16, 16),
+                yaw,
+                pitch,
             };
             scheduleTick();
         }, { passive: true });
