@@ -264,11 +264,16 @@ window.SpaceLabProfileModal = (() => {
         if (submitBtn) submitBtn.disabled = true;
 
         try {
-            const updated = await window.SupabaseClient.updateUserProfile(payload);
-            const currentUser = window.SupabaseClient.getSessionUserSync?.() || await window.SupabaseClient.getCurrentUser?.();
-            window.AuthUi?.applyProfileUpdate?.(updated, currentUser);
+            if (!window.SupabaseClient?.updateUserProfile) {
+                throw new Error('La actualización de perfil no está disponible en este momento.');
+            }
+            const saved = await window.SupabaseClient.updateUserProfile(payload);
+            if (saved === false) {
+                throw new Error('No se pudo guardar el perfil. Verifica tu sesión e inténtalo nuevamente.');
+            }
+            window.AuthUi?.applyProfileUpdate?.(payload);
             if (window.SpaceLabHome?.syncProfileState) {
-                window.SpaceLabHome.syncProfileState(updated);
+                window.SpaceLabHome.syncProfileState(payload);
             }
             window.Toast?.success?.('Perfil docente actualizado.');
             close();

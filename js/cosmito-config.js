@@ -286,7 +286,7 @@ window.CosmitoConfig = (() => {
         astronauta: {
             annoyed: [
                 '¡Houston, tenemos turbulencia severa!',
-                '¡Cuidado con el casco, me estás sacudendo!',
+                '¡Cuidado con el casco, me estás sacudiendo!',
                 '¡Alerta de mareo en gravedad cero!',
             ],
             angry: [
