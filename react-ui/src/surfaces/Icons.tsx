@@ -3,7 +3,7 @@ import type {CSSProperties} from 'react';
 export function Icons() {
     return <>
 {" "}
-<svg className="ui-icon-sprite" aria-hidden="true" style={{"display": "none !important", "position": "absolute", "width": "0", "height": "0"} as CSSProperties}>
+<svg className="ui-icon-sprite" aria-hidden="true" style={{"display": "none", "position": "absolute", "width": "0", "height": "0"} as CSSProperties}>
 {"\n"}
 <symbol id="icon-edit" viewBox="0 0 24 24">
 <path d="M12 20h9">

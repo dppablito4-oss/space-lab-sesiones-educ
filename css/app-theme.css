@@ -15,8 +15,7 @@ body,
 .btn:hover,
 .form-input:hover,
 .form-select:hover,
-.form-textarea:hover,
-.admin-body .admin-table tr:hover td {
+.form-textarea:hover {
     background: var(--color-muted);
 }
 

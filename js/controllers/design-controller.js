@@ -248,8 +248,8 @@ window.SpaceLabDesignController = (() => {
             // 3. Position the Resize Handle
             const handle = getOrCreateResizeHandle();
             handle.style.display = 'block';
-            handle.style.top = `${window.scrollY + rect.bottom - 5}px`;
-            handle.style.left = `${window.scrollX + rect.right - 5}px`;
+            handle.style.top = `${window.scrollY + rect.bottom - 8}px`;
+            handle.style.left = `${window.scrollX + rect.right - 8}px`;
         }
         
         function initLogoEditorListeners() {
@@ -311,8 +311,8 @@ window.SpaceLabDesignController = (() => {
                 const rect = target.getBoundingClientRect();
                 const handle = document.getElementById('logo-resize-handle');
                 if (handle) {
-                    handle.style.top = `${window.scrollY + rect.bottom - 5}px`;
-                    handle.style.left = `${window.scrollX + rect.right - 5}px`;
+                    handle.style.top = `${window.scrollY + rect.bottom - 8}px`;
+                    handle.style.left = `${window.scrollX + rect.right - 8}px`;
                 }
                 saveCurrentState();
             });
@@ -332,8 +332,8 @@ window.SpaceLabDesignController = (() => {
                 const rect = target.getBoundingClientRect();
                 const handle = document.getElementById('logo-resize-handle');
                 if (handle) {
-                    handle.style.top = `${window.scrollY + rect.bottom - 5}px`;
-                    handle.style.left = `${window.scrollX + rect.right - 5}px`;
+                    handle.style.top = `${window.scrollY + rect.bottom - 8}px`;
+                    handle.style.left = `${window.scrollX + rect.right - 8}px`;
                 }
                 saveCurrentState();
             });
@@ -367,8 +367,8 @@ window.SpaceLabDesignController = (() => {
                 const rect = target.getBoundingClientRect();
                 const handle = document.getElementById('logo-resize-handle');
                 if (handle) {
-                    handle.style.top = `${window.scrollY + rect.bottom - 5}px`;
-                    handle.style.left = `${window.scrollX + rect.right - 5}px`;
+                    handle.style.top = `${window.scrollY + rect.bottom - 8}px`;
+                    handle.style.left = `${window.scrollX + rect.right - 8}px`;
                 }
                 saveCurrentState();
             });

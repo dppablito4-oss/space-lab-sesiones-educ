@@ -13716,7 +13716,7 @@ function tm() {
 			className: "ui-icon-sprite",
 			"aria-hidden": "true",
 			style: {
-				display: "none !important",
+				display: "none",
 				position: "absolute",
 				width: "0",
 				height: "0"
@@ -14291,6 +14291,9 @@ function bm() {
 		/* @__PURE__ */ T.jsxs("div", {
 			id: "auth-modal",
 			className: "load-modal hidden",
+			role: "dialog",
+			"aria-modal": "true",
+			"aria-labelledby": "auth-title",
 			style: { zIndex: "9999" },
 			children: [
 				"\n",
@@ -14313,7 +14316,7 @@ function bm() {
 								position: "absolute",
 								top: "1rem",
 								right: "1rem",
-								color: "#71717a"
+								color: "var(--color-muted-foreground)"
 							},
 							children: /* @__PURE__ */ T.jsx("svg", {
 								className: "ui-icon",
@@ -14333,14 +14336,13 @@ function bm() {
 								"\n",
 								/* @__PURE__ */ T.jsxs("div", {
 									style: {
-										background: "#090a0f",
-										border: "1px solid rgba(255,255,255,0.06)",
+										background: "var(--color-card-surface)",
+										border: "1px solid var(--color-border)",
 										padding: "12px",
 										borderRadius: "8px",
 										display: "inline-flex",
 										alignItems: "center",
-										justifyContent: "center",
-										boxShadow: "var(--shadow-sm)"
+										justifyContent: "center"
 									},
 									children: [
 										"\n",
@@ -14350,7 +14352,7 @@ function bm() {
 											viewBox: "0 0 100 100",
 											fill: "none",
 											xmlns: "http://www.w3.org/2000/svg",
-											style: { filter: "drop-shadow(0px 0px 8px rgba(0, 210, 255, 0.5))" },
+											"aria-hidden": "true",
 											children: [
 												"\n",
 												/* @__PURE__ */ T.jsx("rect", {
@@ -14359,19 +14361,17 @@ function bm() {
 													width: "96",
 													height: "96",
 													rx: "28",
-													fill: "#0d0e12",
-													stroke: "#1f2937",
-													strokeWidth: "2"
+													fill: "var(--color-primary)"
 												}),
 												"\n",
 												/* @__PURE__ */ T.jsx("path", {
 													d: "M55 22C42.5 22 36.5 30 36.5 35C36.5 37.5 38.5 39.5 41 39.5C43.5 39.5 45 37.5 45.5 35.5C46.2 33 49 28.5 54.5 28.5C60.5 28.5 63 32.5 63 36.5C63 42.5 56.5 44.5 51 46.5L42.5 49.5C36.5 51.5 34.5 57.5 34.5 63.5C34.5 72.5 43.5 78 54 78C66.5 78 72 70 72 65C72 62.5 70 60.5 67.5 60.5C65 60.5 63.5 62.5 63 64.5C62.3 67 59.5 71.5 54 71.5C47.5 71.5 45 67.5 45 63.5C45 57.5 51.5 55.5 57 53.5L65.5 50.5C71.5 48.5 73.5 42.5 73.5 36.5C73.5 27.5 65.5 22 55 22Z",
-													fill: "#ffffff"
+													fill: "var(--color-primary-foreground)"
 												}),
 												"\n",
 												/* @__PURE__ */ T.jsx("path", {
 													d: "M56 25L38 52H48L44 75L62 48H52L56 25Z",
-													fill: "#ffffff"
+													fill: "var(--color-primary-foreground)"
 												}),
 												"\n"
 											]
@@ -14535,7 +14535,7 @@ function bm() {
 												width: "16px",
 												height: "16px",
 												cursor: "pointer",
-												accentColor: "#00d2ff",
+												accentColor: "var(--color-primary)",
 												margin: "0"
 											}
 										}),
@@ -14544,7 +14544,7 @@ function bm() {
 											htmlFor: "auth-terms",
 											style: {
 												fontSize: "0.8rem",
-												color: "#71717a",
+												color: "var(--color-muted-foreground)",
 												lineHeight: "1.3",
 												cursor: "pointer",
 												userSelect: "none"
@@ -14554,10 +14554,10 @@ function bm() {
 												/* @__PURE__ */ T.jsx("a", {
 													href: "#",
 													style: {
-														color: "#00d2ff",
+														color: "var(--color-primary)",
 														textDecoration: "none",
 														fontWeight: "600",
-														borderBottom: "1px dotted #00d2ff"
+														borderBottom: "1px dotted var(--color-primary)"
 													},
 													children: "Términos\n                            y Privacidad"
 												}),
@@ -14617,7 +14617,7 @@ function bm() {
 									style: {
 										background: "none",
 										border: "none",
-										color: "#71717a",
+										color: "var(--color-muted-foreground)",
 										fontSize: "0.9rem",
 										cursor: "pointer",
 										transition: "color 0.2s"
@@ -21083,6 +21083,9 @@ function vh() {
 		/* @__PURE__ */ T.jsxs("div", {
 			id: "logos-gallery-modal",
 			className: "load-modal hidden no-print",
+			role: "dialog",
+			"aria-modal": "true",
+			"aria-labelledby": "logos-gallery-title",
 			style: { zIndex: "9998" },
 			children: [
 				"\n",
@@ -21103,7 +21106,7 @@ function vh() {
 								position: "absolute",
 								top: "1rem",
 								right: "1rem",
-								color: "#71717a",
+								color: "var(--color-muted-foreground)",
 								cursor: "pointer",
 								background: "none",
 								border: "none",
@@ -21117,10 +21120,11 @@ function vh() {
 						}),
 						"\n",
 						/* @__PURE__ */ T.jsxs("h3", {
+							id: "logos-gallery-title",
 							style: {
 								margin: "0 0 1rem 0",
 								fontSize: "1.2rem",
-								color: "#fff",
+								color: "var(--color-foreground)",
 								fontWeight: "700",
 								display: "flex",
 								alignItems: "center",
@@ -21138,8 +21142,8 @@ function vh() {
 							id: "modal-logo-dropzone",
 							className: "source-file-dropzone",
 							style: {
-								border: "2px dashed rgba(0, 210, 255, 0.2)",
-								background: "rgba(0, 210, 255, 0.02)",
+								border: "2px dashed var(--color-border-control)",
+								background: "var(--color-primary-dim)",
 								borderRadius: "12px",
 								padding: "20px",
 								textAlign: "center",
@@ -21166,14 +21170,14 @@ function vh() {
 									className: "text",
 									style: {
 										fontSize: "0.8rem",
-										color: "#a1a1aa",
+										color: "var(--color-muted-foreground)",
 										lineHeight: "1.4"
 									},
 									children: [
 										"Sube tu logo para el encabezado (PNG, JPG)",
 										/* @__PURE__ */ T.jsx("br", {}),
 										/* @__PURE__ */ T.jsx("strong", {
-											style: { color: "#00d2ff" },
+											style: { color: "var(--color-primary)" },
 											children: "Se comprimirá automáticamente"
 										}),
 										" para un rendimiento ultra-rápido"
@@ -21195,7 +21199,7 @@ function vh() {
 							className: "toolbar-divider",
 							style: {
 								margin: "1.5rem 0",
-								background: "rgba(255,255,255,0.06)",
+								background: "var(--color-border)",
 								height: "1px",
 								width: "100%"
 							}
@@ -21206,7 +21210,7 @@ function vh() {
 							style: {
 								margin: "0 0 0.75rem 0",
 								fontSize: "0.9rem",
-								color: "#e4e4e7"
+								color: "var(--color-foreground)"
 							},
 							children: "Tus logos subidos previamente:"
 						}),
@@ -21220,9 +21224,9 @@ function vh() {
 								maxHeight: "200px",
 								overflowY: "auto",
 								padding: "8px",
-								background: "rgba(0,0,0,0.25)",
+								background: "var(--color-card-surface)",
 								borderRadius: "8px",
-								border: "1px solid rgba(255,255,255,0.06)",
+								border: "1px solid var(--color-border)",
 								marginBottom: "1.5rem"
 							},
 							children: ["\n", "\n"]
@@ -21266,6 +21270,9 @@ function yh() {
 		/* @__PURE__ */ T.jsxs("div", {
 			id: "refine-text-modal",
 			className: "load-modal hidden no-print",
+			role: "dialog",
+			"aria-modal": "true",
+			"aria-labelledby": "refine-text-title",
 			style: { zIndex: "9999" },
 			children: [
 				"\n",
@@ -21286,7 +21293,7 @@ function yh() {
 								position: "absolute",
 								top: "1rem",
 								right: "1rem",
-								color: "#71717a",
+								color: "var(--color-muted-foreground)",
 								cursor: "pointer",
 								background: "none",
 								border: "none",
@@ -21300,10 +21307,11 @@ function yh() {
 						}),
 						"\n",
 						/* @__PURE__ */ T.jsxs("h3", {
+							id: "refine-text-title",
 							style: {
 								margin: "0 0 1rem 0",
 								fontSize: "1.2rem",
-								color: "#fff",
+								color: "var(--color-foreground)",
 								fontWeight: "700",
 								display: "flex",
 								alignItems: "center",
@@ -21319,8 +21327,8 @@ function yh() {
 						"\n",
 						/* @__PURE__ */ T.jsxs("div", {
 							style: {
-								background: "rgba(0,0,0,0.25)",
-								border: "1px solid rgba(255,255,255,0.06)",
+								background: "var(--color-card-surface)",
+								border: "1px solid var(--color-border)",
 								padding: "12px",
 								borderRadius: "8px",
 								marginBottom: "1.25rem",
@@ -21344,7 +21352,7 @@ function yh() {
 									id: "refine-text-preview",
 									style: {
 										fontSize: "0.8rem",
-										color: "#e4e4e7",
+										color: "var(--color-foreground)",
 										margin: "0",
 										fontStyle: "italic",
 										whiteSpace: "pre-wrap"
@@ -21437,12 +21445,12 @@ function yh() {
 									rows: 2,
 									style: {
 										fontSize: "0.8rem",
-										background: "rgba(0,0,0,0.25)",
-										border: "1px solid rgba(255,255,255,0.08)",
+										background: "var(--color-card-surface)",
+										border: "1px solid var(--color-border-control)",
 										width: "100%",
 										borderRadius: "6px",
 										padding: "8px",
-										color: "#fff"
+										color: "var(--color-foreground)"
 									},
 									placeholder: "Ej. Escríbelo en forma de rima, tradúcelo a quechua, agrega preguntas..."
 								}),
@@ -21505,6 +21513,9 @@ function bh() {
 		/* @__PURE__ */ T.jsxs("div", {
 			id: "load-modal",
 			className: "load-modal hidden",
+			role: "dialog",
+			"aria-modal": "true",
+			"aria-labelledby": "load-modal-title",
 			children: [
 				"\n",
 				/* @__PURE__ */ T.jsxs("div", {
@@ -21515,11 +21526,14 @@ function bh() {
 							className: "load-modal-header",
 							children: [
 								"\n",
-								/* @__PURE__ */ T.jsxs("h3", { children: [/* @__PURE__ */ T.jsx("svg", {
-									className: "ui-icon",
-									"aria-hidden": "true",
-									children: /* @__PURE__ */ T.jsx("use", { href: "#icon-folder" })
-								}), " Cargar Sesión Guardada"] }),
+								/* @__PURE__ */ T.jsxs("h3", {
+									id: "load-modal-title",
+									children: [/* @__PURE__ */ T.jsx("svg", {
+										className: "ui-icon",
+										"aria-hidden": "true",
+										children: /* @__PURE__ */ T.jsx("use", { href: "#icon-folder" })
+									}), " Cargar Sesión Guardada"]
+								}),
 								"\n",
 								/* @__PURE__ */ T.jsx("button", {
 									id: "btn-close-load",
@@ -21569,6 +21583,8 @@ function xh() {
 		/* @__PURE__ */ T.jsxs("div", {
 			id: "logo-editor-popover",
 			className: "logo-editor-popover hidden no-print",
+			role: "dialog",
+			"aria-label": "Ajustes de Logo",
 			style: {
 				position: "absolute",
 				display: "none"
@@ -21650,7 +21666,7 @@ function xh() {
 									style: {
 										flex: "1.5",
 										fontSize: "0.75rem",
-										padding: "4px 8px !important",
+										padding: "4px 8px",
 										minWidth: "100px"
 									},
 									children: [/* @__PURE__ */ T.jsx("svg", {
@@ -21667,7 +21683,7 @@ function xh() {
 									style: {
 										flex: "1",
 										fontSize: "0.75rem",
-										padding: "4px 8px !important"
+										padding: "4px 8px"
 									},
 									title: "Mover la posición del logo en la lista",
 									children: [/* @__PURE__ */ T.jsx("svg", {
@@ -21684,7 +21700,7 @@ function xh() {
 									style: {
 										flex: "1",
 										fontSize: "0.75rem",
-										padding: "4px 8px !important",
+										padding: "4px 8px",
 										color: "var(--color-destructive)",
 										borderColor: "rgba(239, 68, 68, 0.2)"
 									},
@@ -21871,7 +21887,7 @@ function xh() {
 											style: {
 												flex: "1",
 												fontSize: "0.65rem",
-												padding: "2px 4px !important"
+												padding: "2px 4px"
 											},
 											children: "Ajustar"
 										}),
@@ -21883,7 +21899,7 @@ function xh() {
 											style: {
 												flex: "1",
 												fontSize: "0.65rem",
-												padding: "2px 4px !important"
+												padding: "2px 4px"
 											},
 											children: "Recortar"
 										}),
@@ -21895,7 +21911,7 @@ function xh() {
 											style: {
 												flex: "1",
 												fontSize: "0.65rem",
-												padding: "2px 4px !important"
+												padding: "2px 4px"
 											},
 											children: "Estirar"
 										}),

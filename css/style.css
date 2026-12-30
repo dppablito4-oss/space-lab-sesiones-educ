@@ -545,14 +545,15 @@ body {
 }
 
 .btn-accent {
-    background: linear-gradient(135deg, var(--accent-2), #6d28d9);
-    border-color: var(--accent-2);
-    color: #fff;
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-primary-foreground);
     font-weight: 600;
 }
 
 .btn-accent:hover {
-    box-shadow: 0 0 20px var(--accent-2-glow);
+    background: var(--color-primary-hover);
+    box-shadow: var(--shadow-sm);
     transform: translateY(-1px);
 }
 
@@ -592,9 +593,9 @@ body {
 }
 
 .btn-danger {
-    background: linear-gradient(135deg, var(--danger), #b91c1c);
-    border-color: var(--danger);
-    color: #fff;
+    background: var(--color-destructive);
+    border-color: var(--color-destructive);
+    color: var(--color-action-pdf-fg);
     font-weight: 600;
 }
 
@@ -2225,14 +2226,13 @@ body {
 
 /* ════════════ LOGO EDITOR FLOATING CARD ════════════ */
 .logo-editor-popover {
-    background: rgba(15, 16, 21, 0.95);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: var(--color-popover);
+    border: 1px solid var(--color-border);
     border-radius: 12px;
     padding: 14px;
     width: 250px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.05);
+    color: var(--color-foreground);
+    box-shadow: var(--shadow-md);
     z-index: 1100;
     transition: opacity 0.2s ease, transform 0.2s ease;
 }
@@ -2246,7 +2246,7 @@ body {
 .logo-editor-popover input[type="range"] {
     -webkit-appearance: none;
     appearance: none;
-    background: #27272a;
+    background: var(--color-card-surface);
     height: 4px;
     border-radius: 2px;
     outline: none;
@@ -2255,12 +2255,12 @@ body {
 .logo-editor-popover input[type="range"]::-webkit-slider-thumb {
     -webkit-appearance: none;
     appearance: none;
-    width: 12px;
-    height: 12px;
+    width: 14px;
+    height: 14px;
     border-radius: 50%;
-    background: #00d2ff;
+    background: var(--color-primary);
     cursor: pointer;
-    box-shadow: 0 0 5px rgba(0, 210, 255, 0.5);
+    box-shadow: var(--shadow-xs);
     transition: transform 0.1s ease;
 }
 
@@ -2269,25 +2269,25 @@ body {
 }
 
 .logo-editor-popover input[type="checkbox"] {
-    accent-color: #00d2ff;
+    accent-color: var(--color-primary);
 }
 
 .logo-editor-popover .btn-fit {
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    color: #a1a1aa;
+    background: var(--color-card-surface);
+    border: 1px solid var(--color-border);
+    color: var(--color-muted-foreground);
     transition: all 0.2s;
 }
 
 .logo-editor-popover .btn-fit:hover {
-    background: rgba(255, 255, 255, 0.08);
-    color: #fff;
+    background: var(--color-elevated);
+    color: var(--color-foreground);
 }
 
 .logo-editor-popover .btn-fit.active {
-    background: rgba(0, 210, 255, 0.1) !important;
-    border-color: #00d2ff !important;
-    color: #00d2ff !important;
+    background: var(--color-primary-dim) !important;
+    border-color: var(--color-primary) !important;
+    color: var(--color-primary) !important;
 }
 
 .logo-editor-popover .btn-fit:active {
@@ -2296,26 +2296,24 @@ body {
 
 .logo-editor-popover .btn-danger-ghost {
     background: transparent;
-    border: 1px solid rgba(239, 68, 68, 0.2);
-    color: #ef4444;
+    border: 1px solid var(--color-border);
+    color: var(--color-destructive);
     transition: all 0.2s;
 }
 
 .logo-editor-popover .btn-danger-ghost:hover {
-    background: rgba(239, 68, 68, 0.1);
-    border-color: #ef4444;
+    background: var(--color-destructive-bg);
+    border-color: var(--color-destructive);
 }
 
 /* ════════════ CONTEXT MENU ════════════ */
 .editor-context-menu {
-    background: rgba(15, 16, 21, 0.95);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: var(--color-popover);
+    border: 1px solid var(--color-border);
     border-radius: 8px;
     padding: 6px 0;
     width: 200px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    box-shadow: var(--shadow-md);
     z-index: 10000;
 }
 
@@ -2328,7 +2326,7 @@ body {
 .context-menu-item {
     padding: 8px 14px;
     font-size: 0.8rem;
-    color: #e4e4e7;
+    color: var(--color-foreground);
     cursor: pointer;
     display: flex;
     justify-content: space-between;
@@ -2337,61 +2335,62 @@ body {
 }
 
 .context-menu-item:hover {
-    background: rgba(0, 210, 255, 0.1) !important;
-    color: #00d2ff !important;
+    background: var(--color-primary-dim) !important;
+    color: var(--color-primary) !important;
 }
 
 .context-menu-item .shortcut {
-    color: #71717a;
+    color: var(--color-muted-foreground);
     font-size: 0.7rem;
     font-weight: 500;
 }
 
 .context-menu-divider {
     height: 1px;
-    background: rgba(255, 255, 255, 0.06);
+    background: var(--color-border);
     margin: 4px 0;
 }
 
 /* ════════════ RESIZE HANDLE ════════════ */
 .logo-resize-handle {
     position: absolute;
-    width: 10px;
-    height: 10px;
-    background: #00d2ff;
-    border: 1px solid #ffffff;
+    width: 16px;
+    height: 16px;
+    touch-action: none;
+    background: var(--color-primary);
+    border: 2px solid var(--color-card);
     cursor: se-resize;
     z-index: 10050;
-    border-radius: 2px;
-    box-shadow: 0 0 3px rgba(0,0,0,0.5);
+    border-radius: 4px;
+    box-shadow: var(--shadow-xs);
     transition: transform 0.1s ease;
 }
 .logo-resize-handle:hover {
-    transform: scale(1.3);
+    transform: scale(1.2);
 }
 
 /* ════════════ REFINE TEXT OPTIONS ════════════ */
 .refine-opt-btn {
     text-align: left !important;
     justify-content: flex-start !important;
-    border: 1px solid rgba(255,255,255,0.08) !important;
-    background: rgba(255,255,255,0.02) !important;
-    color: #a1a1aa !important;
+    border: 1px solid var(--color-border) !important;
+    background: var(--color-card-surface) !important;
+    color: var(--color-foreground) !important;
     font-size: 0.78rem !important;
     padding: 8px 12px !important;
     transition: all 0.2s !important;
 }
 
 .refine-opt-btn:hover {
-    background: rgba(255,255,255,0.06) !important;
-    color: #fff !important;
-    border-color: rgba(255,255,255,0.15) !important;
+    background: var(--color-elevated) !important;
+    color: var(--color-foreground) !important;
+    border-color: var(--color-border-control) !important;
 }
 
 .refine-opt-btn.active {
-    background: rgba(0, 210, 255, 0.12) !important;
-    border-color: #00d2ff !important;
-    color: #00d2ff !important;
+    background: var(--color-primary-dim) !important;
+    border-color: var(--color-primary) !important;
+    color: var(--color-primary) !important;
     font-weight: 600 !important;
 }
 

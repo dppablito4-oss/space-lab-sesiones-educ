@@ -137,6 +137,7 @@ window.AuthUi = (() => {
     }
     let recoveryMode = null;
     let sessionStateRequest = 0;
+    let previousFocus = null;
 
     function init() {
         if (initialized) return;
@@ -208,6 +209,13 @@ window.AuthUi = (() => {
         btnClose.addEventListener('click', closeModal);
         modal.addEventListener('click', (e) => {
             if (e.target === modal) closeModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
+                e.preventDefault();
+                e.stopPropagation();
+                closeModal();
+            }
         });
 
         // Términos y Condiciones modal events
@@ -310,6 +318,7 @@ window.AuthUi = (() => {
     function openModal() {
         if (!initialized) init();
         if (!modal) return;
+        previousFocus = typeof HTMLElement === 'function' && document.activeElement instanceof HTMLElement ? document.activeElement : null;
         setMode(true); // Empezar por defecto en Login
         modal.classList.remove('hidden');
     }
@@ -317,6 +326,7 @@ window.AuthUi = (() => {
     function openRegister() {
         if (!initialized) init();
         if (!modal) return;
+        previousFocus = typeof HTMLElement === 'function' && document.activeElement instanceof HTMLElement ? document.activeElement : null;
         setMode(false); // Empezar por defecto en Registro
         modal.classList.remove('hidden');
     }
@@ -327,7 +337,14 @@ window.AuthUi = (() => {
         const confirmation = inputConfirmPassword || document.getElementById('auth-confirm-password');
         if (password) password.value = '';
         if (confirmation) confirmation.value = '';
-        (modal || document.getElementById('auth-modal'))?.classList.add('hidden');
+        const targetModal = modal || document.getElementById('auth-modal');
+        const wasOpen = Boolean(targetModal && !targetModal.classList.contains('hidden'));
+        targetModal?.classList.add('hidden');
+        if (wasOpen) {
+            const focusTarget = previousFocus;
+            previousFocus = null;
+            focusTarget?.focus?.();
+        }
     }
 
     function showRecovery(updating) {

@@ -70,7 +70,7 @@ html, body {
     padding: 6px 12px;
     border-radius: var(--radius-sm);
     background: var(--color-primary);
-    color: #0B0B0C;
+    color: var(--color-primary-foreground);
     font-weight: 600;
     font-size: 0.76rem;
     transform: translateY(-150%);
