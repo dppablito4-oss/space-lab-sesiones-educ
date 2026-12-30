@@ -31,9 +31,10 @@ jobs:
           }
 
       - name: Install build dependencies
+        # CVE-2026-137940 affects PIL.ImageMath on mode-I TIFFs (unused here); no fixed Pillow version yet — remove once Pillow >13.0.0 ships a fix.
         run: |
           python -m pip install --require-hashes -r scripts/requirements-dev.lock.txt
-          python -m pip_audit --strict
+          python -m pip_audit --strict --ignore-vuln CVE-2026-137940
 
       - name: Build Windows executable
         working-directory: backend

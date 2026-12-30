@@ -12,9 +12,26 @@
     z-index: 10020;
 }
 
-/* Give Cosmito comfortable space below by default for the compact speech bubble */
+/* Keep Cosmito anchored safely at bottom without blocking underlying controls */
 #chatbot-container.chatbot-container {
-    bottom: max(148px, env(safe-area-inset-bottom));
+    bottom: max(20px, env(safe-area-inset-bottom));
+    pointer-events: none;
+}
+body:is([data-react-preview="wizard"], [data-react-preview="planning"], .session-quick-mode) #chatbot-container.chatbot-container {
+    bottom: calc(92px + env(safe-area-inset-bottom));
+}
+@media (max-width: 640px) {
+    body.sidebar-open #chatbot-container.chatbot-container {
+        bottom: calc(88px + env(safe-area-inset-bottom));
+    }
+}
+#chatbot-container .chatbot-bubble,
+#chatbot-container .chatbot-window,
+#chatbot-container .cosmito-speech,
+#chatbot-container .cosmito-speech-text,
+#chatbot-container .cosmito-speech-actions,
+#chatbot-container button {
+    pointer-events: auto;
 }
 
 /* Forehead name tag inside mascot SVG */
@@ -88,13 +105,12 @@
     transform: skewX(calc(var(--cosmito-move-tilt, 0deg) * -0.45));
 }
 
-/* ─── Compact Conversation Bubble Below Mascot + Separate CTA Pill ─── */
+/* ─── Compact Conversation Bubble + Separate CTA Pill ─── */
 #chatbot-container.chatbot-container .cosmito-speech,
-#chatbot-container.chatbot-container[data-panel-v="below"] .cosmito-speech,
 #chatbot-container.chatbot-container[data-panel-v="above"] .cosmito-speech {
     position: absolute;
-    top: calc(100% + 6px);
-    bottom: auto;
+    bottom: calc(100% + 36px);
+    top: auto;
     right: 0;
     left: auto;
     width: max-content;
@@ -109,6 +125,10 @@
     align-items: flex-end;
     gap: 5px;
     z-index: 4;
+}
+#chatbot-container.chatbot-container[data-panel-v="below"] .cosmito-speech {
+    top: calc(100% + 6px);
+    bottom: auto;
 }
 #chatbot-container.chatbot-container[data-panel-h="right"] .cosmito-speech,
 #chatbot-container.chatbot-container[data-panel-h="right"][data-panel-v="below"] .cosmito-speech,

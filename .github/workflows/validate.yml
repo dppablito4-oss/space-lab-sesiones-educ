@@ -35,12 +35,11 @@ jobs:
           deno-version: v2.x
 
       - name: Install backend dependencies
-        run: |
-          python -m pip install --require-hashes -r scripts/requirements-dev.lock.txt
-          python -m pip install --upgrade "filelock>=4.3.0" "opentelemetry-api>=1.45.2" "soupsieve>=4.0.0"
+        run: python -m pip install --require-hashes -r scripts/requirements-dev.lock.txt
 
       - name: Audit Python dependencies
-        run: python -m pip_audit --strict
+        # CVE-2026-137940 affects PIL.ImageMath on mode-I TIFFs (unused here); no fixed Pillow version yet — remove once Pillow >13.0.0 ships a fix.
+        run: python -m pip_audit --strict --ignore-vuln CVE-2026-137940
 
       - name: Validate Python syntax
         run: |
@@ -246,10 +245,10 @@ jobs:
           python-version: '3.11'
 
       - name: Install build dependencies
+        # CVE-2026-137940 affects PIL.ImageMath on mode-I TIFFs (unused here); no fixed Pillow version yet — remove once Pillow >13.0.0 ships a fix.
         run: |
           python -m pip install --require-hashes -r scripts/requirements-dev.lock.txt
-          python -m pip install --upgrade "filelock>=4.3.0" "opentelemetry-api>=1.45.2" "soupsieve>=4.0.0"
-          python -m pip_audit --strict
+          python -m pip_audit --strict --ignore-vuln CVE-2026-137940
 
       - name: Build EXE with PyInstaller
         working-directory: source/backend
