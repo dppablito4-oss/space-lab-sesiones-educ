@@ -78,7 +78,7 @@ window.CosmitoConfig = (() => {
         {
             id: 'clasico',
             label: 'Cosmito',
-            emoji: '☁️',
+            icon: 'cloud',
             config: {
                 name: 'Cosmo',
                 archetype: 'cosmito',
@@ -94,7 +94,7 @@ window.CosmitoConfig = (() => {
         {
             id: 'thor',
             label: 'Thor',
-            emoji: '⚡',
+            icon: 'bolt',
             config: {
                 name: 'Thorcito',
                 archetype: 'superheroe',
@@ -110,7 +110,7 @@ window.CosmitoConfig = (() => {
         {
             id: 'astronauta',
             label: 'Comandante',
-            emoji: '🛸',
+            icon: 'ufo',
             config: {
                 name: 'Astro',
                 archetype: 'astronauta',
@@ -126,7 +126,7 @@ window.CosmitoConfig = (() => {
         {
             id: 'profe',
             label: 'Profe',
-            emoji: '👓',
+            icon: 'glasses',
             config: {
                 name: 'Profe',
                 archetype: 'humano',
@@ -142,7 +142,7 @@ window.CosmitoConfig = (() => {
         {
             id: 'iron',
             label: 'Iron-Bot',
-            emoji: '🚀',
+            icon: 'rocket',
             config: {
                 name: 'Iron',
                 archetype: 'superheroe',
@@ -158,7 +158,7 @@ window.CosmitoConfig = (() => {
         {
             id: 'mago',
             label: 'Mago',
-            emoji: '✨',
+            icon: 'sparkle',
             config: {
                 name: 'Merlín',
                 archetype: 'cosmito',

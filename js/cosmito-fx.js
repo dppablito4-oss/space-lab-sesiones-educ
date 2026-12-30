@@ -12,6 +12,7 @@ window.CosmitoFX = (() => {
     let rafId = 0;
     let lastTime = 0;
     let audioCtx = null;
+    let canvasActive = false;
 
     const bolts = [];
     const particles = [];
@@ -41,8 +42,16 @@ window.CosmitoFX = (() => {
         return canvas;
     }
 
+    function collapseCanvas() {
+        canvasActive = false;
+        if (canvas) {
+            canvas.width = 0;
+            canvas.height = 0;
+        }
+    }
+
     function resizeCanvas() {
-        if (!canvas || !ctx) return;
+        if (!canvas || !ctx || !canvasActive) return;
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
         canvas.width = Math.floor(window.innerWidth * dpr);
         canvas.height = Math.floor(window.innerHeight * dpr);
@@ -52,6 +61,20 @@ window.CosmitoFX = (() => {
     }
 
     window.addEventListener('resize', resizeCanvas, { passive: true });
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden && rafId) {
+            window.cancelAnimationFrame(rafId);
+            rafId = 0;
+            bolts.length = 0;
+            particles.length = 0;
+            floatingTexts.length = 0;
+            shockwaves.length = 0;
+            flashAlpha = 0;
+            tractorBeam = null;
+            bifrostBeam = null;
+            collapseCanvas();
+        }
+    });
 
     function isSoundEnabled() {
         if (prefersReducedMotion()) return false;
@@ -240,6 +263,7 @@ window.CosmitoFX = (() => {
     }
 
     function spawnSparks(x, y, count = 14, color = '#7DD3FC') {
+        if (prefersReducedMotion()) return;
         ensureCanvas();
         for (let i = 0; i < count; i++) {
             const angle = Math.random() * Math.PI * 2;
@@ -332,6 +356,7 @@ window.CosmitoFX = (() => {
     }
 
     function spawnHearts(x, y, count = 7) {
+        if (prefersReducedMotion()) return;
         ensureCanvas();
         const colors = ['#FF6B9D', '#FF8EC7', '#FDA4AF', '#F43F5E'];
         for (let i = 0; i < count; i++) {
@@ -353,6 +378,7 @@ window.CosmitoFX = (() => {
     }
 
     function spawnBonk(x, y, word = '¡BONK!') {
+        if (prefersReducedMotion()) return;
         ensureCanvas();
         const starColors = ['#FDE047', '#F97316', '#38BDF8', '#FFFFFF'];
         for (let i = 0; i < 10; i++) {
@@ -395,6 +421,7 @@ window.CosmitoFX = (() => {
     }
 
     function spawnConfetti(x, y, count = 26) {
+        if (prefersReducedMotion()) return;
         ensureCanvas();
         const colors = ['#38BDF8', '#FDE047', '#32C86A', '#FF6B9D', '#A855F7', '#F97316'];
         for (let i = 0; i < count; i++) {
@@ -414,6 +441,7 @@ window.CosmitoFX = (() => {
     }
 
     function triggerUltimate(type, originX, originY) {
+        if (prefersReducedMotion()) return;
         ensureCanvas();
         const W = window.innerWidth;
         const H = window.innerHeight;
@@ -621,19 +649,19 @@ window.CosmitoFX = (() => {
             ctx.save();
             ctx.lineCap = 'round';
             ctx.lineJoin = 'round';
-            ctx.globalAlpha = alpha;
-            ctx.strokeStyle = b.color;
-            ctx.shadowColor = b.color;
-            ctx.shadowBlur = 18;
-            ctx.lineWidth = b.width;
             ctx.beginPath();
             b.segs.forEach((s, idx) => {
                 if (idx === 0) ctx.moveTo(s.x1, s.y1);
                 ctx.lineTo(s.x2, s.y2);
             });
+            ctx.globalAlpha = alpha * 0.28;
+            ctx.strokeStyle = b.color;
+            ctx.lineWidth = b.width * 3;
+            ctx.stroke();
+            ctx.globalAlpha = alpha;
+            ctx.lineWidth = b.width;
             ctx.stroke();
             ctx.strokeStyle = '#FFFFFF';
-            ctx.shadowBlur = 4;
             ctx.lineWidth = Math.max(1, b.width * 0.42);
             ctx.stroke();
             ctx.restore();
@@ -670,8 +698,11 @@ window.CosmitoFX = (() => {
                 ctx.rotate(p.rot || 0);
                 ctx.fillRect(-p.size * 0.5, -p.size * 0.3, p.size, p.size * 0.6);
             } else {
-                ctx.shadowColor = p.color;
-                ctx.shadowBlur = 8;
+                ctx.globalAlpha = alpha * 0.25;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size * 1.9, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.globalAlpha = alpha;
                 ctx.beginPath();
                 ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
                 ctx.fill();
@@ -709,12 +740,14 @@ window.CosmitoFX = (() => {
         if (stillActive) {
             rafId = window.requestAnimationFrame(step);
         } else {
-            ctx.clearRect(0, 0, W, H);
+            collapseCanvas();
             rafId = 0;
         }
     }
 
     function startLoop() {
+        canvasActive = true;
+        if (canvas && (canvas.width === 0 || canvas.height === 0)) resizeCanvas();
         if (!rafId) {
             lastTime = performance.now();
             rafId = window.requestAnimationFrame(step);
