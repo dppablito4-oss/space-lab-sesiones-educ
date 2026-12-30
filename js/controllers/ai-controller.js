@@ -360,7 +360,7 @@ window.SpaceLabAiController = (() => {
             // Function request below provider and gateway limits.
             const maxSizeBytes = 3 * 1024 * 1024;
             if (file.size > maxSizeBytes) {
-                Toast.warning('El archivo excede el tamaño límite de 8 MB.');
+                Toast.warning('El archivo excede el tamaño límite de 3 MB.');
                 DOM.inputSourceFile.value = '';
                 return;
             }

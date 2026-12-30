@@ -130,6 +130,7 @@ jobs:
           node tests/commercial-plan-ui.test.js
           node tests/test_ai_gateway_routing.js
           node tests/test_model_catalog.js
+          node tests/audit-ai-callers.test.js
           node tests/test_entitlements.js
           node tests/test_credit_ledger_logic.js
           node tests/credit-grant-reconciliation.test.js
@@ -221,6 +222,7 @@ jobs:
           deno test tests/server-accounting.test.ts
           deno test tests/ai-runtime.test.ts
           deno test tests/ai-capabilities.test.ts
+          deno test --allow-env tests/audit-edge-functions.test.ts
           deno check supabase/functions/openai-router/index.ts
           deno check supabase/functions/gemini-router/index.ts
           deno check supabase/functions/deepseek-router/index.ts

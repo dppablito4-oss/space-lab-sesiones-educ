@@ -97,19 +97,7 @@ export async function completeAiUsage(
   if (telemetry.costUsd !== undefined) fullArgs.p_cost_usd = telemetry.costUsd;
   if (telemetry.latencyMs !== undefined) fullArgs.p_latency_ms = telemetry.latencyMs;
 
-  let rpcResult = await client.rpc("complete_ai_usage", fullArgs);
-
-  // Si la función SQL en BD aún no tiene los nuevos parámetros opcionales, reintentar con la firma clásica
-  if (rpcResult.error && typeof (rpcResult.error as Record<string, unknown>).message === "string" &&
-      String((rpcResult.error as Record<string, unknown>).message).includes("function")) {
-    rpcResult = await client.rpc("complete_ai_usage", {
-      p_request_id: requestId,
-      p_input_tokens: tokens.input ?? null,
-      p_output_tokens: tokens.output ?? null,
-    });
-  }
-
-  const { data, error } = rpcResult;
+  const { data, error } = await client.rpc("complete_ai_usage", fullArgs);
   if (error) {
     console.error("[AI Credits] No se pudo completar el consumo:", error);
     throw new AiCreditError("ACCOUNTING_UNAVAILABLE");
@@ -119,11 +107,18 @@ export async function completeAiUsage(
   return typeof result.balance === "number" ? result.balance : null;
 }
 
-export async function refundAiUsage(client: RpcClient, requestId: string): Promise<void> {
-  const { data, error } = await client.rpc("refund_ai_usage", { p_request_id: requestId });
-  const result = asResult(data);
-  if (error || !result.ok) {
+export async function refundAiUsage(client: RpcClient, requestId: string): Promise<boolean> {
+  try {
+    const { data, error } = await client.rpc("refund_ai_usage", { p_request_id: requestId });
+    const result = asResult(data);
+    if (!error && (result.ok || result.code === "USAGE_NOT_FOUND" || result.code === "ALREADY_REFUNDED")) {
+      return true;
+    }
     console.error("[AI Credits] No se pudo devolver inmediatamente la reserva:", error || result.code);
+    return false;
+  } catch (error) {
+    console.error("[AI Credits] Excepción devolviendo la reserva:", error);
+    return false;
   }
 }
 

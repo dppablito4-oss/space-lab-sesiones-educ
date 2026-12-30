@@ -261,17 +261,25 @@ window.SupabaseClient = (() => {
 
     async function readFunctionError(error, fallbackMessage) {
         const response = error && error.context;
+        const status = response && typeof response.status === 'number' ? response.status : undefined;
         if (response && typeof response.clone === 'function') {
             try {
                 const payload = await response.clone().json();
                 if (payload && payload.error) {
-                    return `${payload.error}${payload.details ? ': ' + payload.details : ''}`;
+                    const msg = `${payload.error}${payload.details ? ': ' + payload.details : ''}`;
+                    const err = new Error(msg);
+                    if (payload.code) err.code = payload.code;
+                    if (status !== undefined) err.status = status;
+                    if (payload.requestId) err.requestId = payload.requestId;
+                    return err;
                 }
             } catch {
                 // The SDK error message below is the fallback for non-JSON responses.
             }
         }
-        return (error && error.message) || fallbackMessage;
+        const err = new Error((error && error.message) || fallbackMessage);
+        if (status !== undefined) err.status = status;
+        return err;
     }
 
     /**
@@ -314,10 +322,13 @@ window.SupabaseClient = (() => {
                     connectionError.code = 'AI_CONNECTION_ERROR';
                     throw connectionError;
                 }
-                throw new Error(await readFunctionError(error, `La función ${functionName} no está disponible.`));
+                throw await readFunctionError(error, `La función ${functionName} no está disponible.`);
             }
             if (data && typeof data === 'object' && data.error) {
-                throw new Error(data.error);
+                const payloadError = new Error(data.error);
+                if (data.code) payloadError.code = data.code;
+                if (data.requestId) payloadError.requestId = data.requestId;
+                throw payloadError;
             }
             return data;
         } finally {

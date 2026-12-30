@@ -26,7 +26,9 @@ console.log('=== TEST MODEL CATALOG & ACTIVE MODELS ===');
 assert.equal(resolveApiModel('gpt-6-luna'), 'gpt-6-luna');
 assert.equal(resolveApiModel('gpt-6.1-sol'), 'gpt-6.1-sol');
 assert.equal(resolveApiModel('gpt-6-sol'), 'gpt-6.1-sol');
-assert.equal(resolveApiModel('gemini-2.5-flash'), 'gemini-2.5-flash');
+assert.equal(resolveApiModel('gemini-helium'), 'gemini-helium');
+assert.equal(resolveApiModel('gemini-2.5-flash'), 'gemini-helium');
+assert.equal(resolveApiModel('gemini-2.0-flash'), 'gemini-helium');
 assert.equal(resolveApiModel('deepseek-chat'), 'deepseek-chat');
 assert.equal(resolveApiModel('deepseek-v3'), 'deepseek-chat');
 assert.equal(resolveApiModel('deepseek-reasoner'), 'deepseek-reasoner');
@@ -51,6 +53,10 @@ assert.equal(costLuna, 0.0027);
 // gpt-6.1-sol: input 2.00/M, output 10.00/M
 const costSol = calculateProviderCostUsd('gpt-6.1-sol', 10000, 2000);
 assert.equal(costSol, 0.04);
+
+// gemini-helium: input 1.50/M, output 7.50/M
+const costHelium = calculateProviderCostUsd('gemini-helium', 10000, 2000);
+assert.equal(costHelium, 0.03);
 
 // deepseek-reasoner (DeepSeek R1): input 0.55/M, output 2.19/M
 // 10,000 input = 0.0055, 2,000 output = 0.00438, total = 0.00988
