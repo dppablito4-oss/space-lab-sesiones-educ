@@ -270,10 +270,16 @@ const PlanningView = (() => {
         if (window.Loader?.show) window.Loader.show('Generando Unidad en Word (.docx)...');
         try {
             if (includeSessions) {
+                const exporter = (typeof window !== 'undefined' && window.SessionExport)
+                    || (typeof require !== 'undefined' ? require('../ai/session-export.js') : null);
                 payload.linkedSessions = container.sequence.filter(item => item.type === 'session')
                     .sort((a, b) => a.index - b.index).map(item => {
                         const session = window.StorageManager?.getSession?.(item.linkedDocumentRef?.id);
                         if (!session) throw new Error(`Primero genera y guarda la sesión ${item.index}: ${item.title}`);
+                        if (exporter?.buildCanonicalPayload) {
+                            const canonical = exporter.buildCanonicalPayload(session);
+                            if (canonical) return canonical;
+                        }
                         return session;
                     });
             }

@@ -1,10 +1,19 @@
 const PRODUCTION_ORIGIN = "https://sesiones.sypablitodp.site";
-const LOCAL_ORIGIN = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
+const LOCAL_ORIGIN = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d{1,5})?$/;
 const ALLOWED_HEADERS = "authorization, x-client-info, apikey, content-type, x-retry-count, traceparent, tracestate, baggage";
+
+function readOptionalEnv(name: string): string | undefined {
+  try {
+    return Deno.env.get(name);
+  } catch {
+    return undefined;
+  }
+}
 
 export function corsHeaders(req: Request): Record<string, string> {
   const origin = req.headers.get("Origin");
-  const allowedOrigin = origin && (origin === PRODUCTION_ORIGIN || LOCAL_ORIGIN.test(origin))
+  const allowLocalOrigins = readOptionalEnv("ALLOW_LOCAL_ORIGINS") !== "false";
+  const allowedOrigin = origin && (origin === PRODUCTION_ORIGIN || (allowLocalOrigins && LOCAL_ORIGIN.test(origin)))
     ? origin
     : PRODUCTION_ORIGIN;
   return {
@@ -43,4 +52,70 @@ export function jsonResponse(
     status,
     headers: { ...corsHeaders(req), "Content-Type": "application/json", ...extraHeaders },
   });
+}
+
+export type ReadJsonResult<T = unknown> =
+  | { ok: true; data: T }
+  | { ok: false; status: 400 | 413; error: string; code: "INVALID_JSON" | "PAYLOAD_TOO_LARGE" };
+
+export async function readJsonWithLimit<T = unknown>(
+  req: Request,
+  maxBytes: number,
+): Promise<ReadJsonResult<T>> {
+  const contentLengthHeader = req.headers.get("content-length");
+  if (contentLengthHeader) {
+    const declaredLength = Number(contentLengthHeader);
+    if (Number.isFinite(declaredLength) && declaredLength > maxBytes) {
+      return {
+        ok: false,
+        status: 413,
+        error: "La solicitud excede el tamaño máximo permitido.",
+        code: "PAYLOAD_TOO_LARGE",
+      };
+    }
+  }
+
+  let totalBytes = 0;
+  const chunks: Uint8Array[] = [];
+  if (req.body) {
+    const reader = req.body.getReader();
+    try {
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        totalBytes += value.byteLength;
+        if (totalBytes > maxBytes) {
+          await reader.cancel().catch(() => {});
+          return {
+            ok: false,
+            status: 413,
+            error: "La solicitud excede el tamaño máximo permitido.",
+            code: "PAYLOAD_TOO_LARGE",
+          };
+        }
+        chunks.push(value);
+      }
+    } finally {
+      reader.releaseLock();
+    }
+  }
+
+  const combined = new Uint8Array(totalBytes);
+  let offset = 0;
+  for (const chunk of chunks) {
+    combined.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+
+  try {
+    const text = new TextDecoder().decode(combined);
+    return { ok: true, data: JSON.parse(text) as T };
+  } catch {
+    return {
+      ok: false,
+      status: 400,
+      error: "Solicitud JSON inválida.",
+      code: "INVALID_JSON",
+    };
+  }
 }

@@ -31,7 +31,7 @@ def _presentation(data: dict) -> PresentationV1:
     padding = raw.get("cellPadding")
     if padding not in {"compact", "standard", "comfortable", "spacious"}:
         px = _int(raw.get("padding"), 4)
-        padding = "compact" if px <= 2 else "comfortable" if px >= 6 else "standard"
+        padding = "compact" if px <= 2 else "spacious" if px >= 8 else "comfortable" if px >= 6 else "standard"
     def hex_color(value, fallback):
         value = _str(value).upper()
         return value if re.fullmatch(r"#[0-9A-F]{6}", value) else fallback
@@ -69,6 +69,8 @@ def _arr(v) -> List[str]:
 
 
 def _int(v, fallback: int = 0) -> int:
+    if isinstance(v, bool):
+        return fallback
     if isinstance(v, int):
         return v
     if isinstance(v, str):
@@ -79,7 +81,7 @@ def _int(v, fallback: int = 0) -> int:
 
 def _rich(v) -> RichContent:
     s = _str(v)
-    fmt = "html" if re.search(r"<[a-z][\s\S]*>", s, re.IGNORECASE) else "text"
+    fmt = "html" if re.search(r"<[a-z][^>]*>", s, re.IGNORECASE) else "text"
     return RichContent(format=fmt, value=s)
 
 
@@ -198,10 +200,11 @@ def adapt_legacy_to_v1(data: dict, form_meta: dict | None = None) -> Tuple[Sessi
     raw_ficha = data.get("ficha_trabajo")
     ficha = None
     if isinstance(raw_ficha, dict):
+        raw_actividades = raw_ficha.get("actividades")
         ficha = FichaTrabajoV1(
             titulo=_str(raw_ficha.get("titulo")),
             indicaciones=_str(raw_ficha.get("indicaciones")),
-            actividades=_str(raw_ficha.get("actividades")),
+            actividades=raw_actividades if isinstance(raw_actividades, list) else _str(raw_actividades),
         )
 
     # ── Juego Libre Sectores ──

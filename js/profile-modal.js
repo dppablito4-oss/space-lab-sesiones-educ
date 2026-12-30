@@ -272,9 +272,6 @@ window.SpaceLabProfileModal = (() => {
                 throw new Error('No se pudo guardar el perfil. Verifica tu sesión e inténtalo nuevamente.');
             }
             window.AuthUi?.applyProfileUpdate?.(payload);
-            if (window.SpaceLabHome?.syncProfileState) {
-                window.SpaceLabHome.syncProfileState(payload);
-            }
             window.Toast?.success?.('Perfil docente actualizado.');
             close();
         } catch (error) {

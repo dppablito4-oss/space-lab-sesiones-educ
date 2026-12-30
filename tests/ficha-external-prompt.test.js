@@ -70,6 +70,32 @@ assert.match(maliciousPrompt, /Título seguro/);
 assert.match(maliciousPrompt, /Actividad segura/);
 assert.doesNotMatch(maliciousPrompt, /<img|<svg|onerror|onload/);
 
+// Account change and session clear must drop cached session, clear DOM text, and hide modal.
+const domNodes = {
+    'input-ficha-prompt': { value: 'prompt anterior' },
+    'external-ficha-prompt-text': { value: 'prompt modal anterior' },
+    'external-ficha-prompt-modal': {
+        hidden: false,
+        classList: { add(c) { if (c === 'hidden') domNodes['external-ficha-prompt-modal'].hidden = true; } }
+    }
+};
+context.document = { getElementById: id => domNodes[id] || null };
+listeners.get('spacelab:session-loaded')({ detail: { session: { metadata: { titulo: 'Sesión A' } } } });
+assert.match(context.window.ExternalFichaPrompt.getPrompt(), /Sesión A/);
+listeners.get('spacelab:account-changed')({});
+assert.equal(context.window.ExternalFichaPrompt.getPrompt(), 'Primero genera la sesión');
+assert.equal(domNodes['input-ficha-prompt'].value, '');
+assert.equal(domNodes['external-ficha-prompt-text'].value, '');
+assert.equal(domNodes['external-ficha-prompt-modal'].hidden, true);
+
+domNodes['input-ficha-prompt'].value = 'otra';
+domNodes['external-ficha-prompt-modal'].hidden = false;
+listeners.get('spacelab:session-generated')({ detail: { session: { metadata: { titulo: 'Sesión B' }, planning: { mode: 'linked' } } } });
+listeners.get('spacelab:session-cleared')({});
+assert.equal(context.window.ExternalFichaPrompt.getPrompt(), 'Primero genera la sesión');
+assert.equal(domNodes['input-ficha-prompt'].value, '');
+assert.equal(domNodes['external-ficha-prompt-modal'].hidden, true);
+
 console.log('ficha-external-prompt.test.js: OK');
 
 

@@ -6,12 +6,12 @@ function constantTimeEquals(a: string, b: string): boolean {
   const enc = new TextEncoder();
   const ab = enc.encode(a);
   const bb = enc.encode(b);
-  if (ab.length !== bb.length || ab.length === 0) return false;
-  let diff = 0;
-  for (let i = 0; i < ab.length; i += 1) {
-    diff |= ab[i] ^ bb[i];
+  const maxLen = Math.max(ab.length, bb.length);
+  let diff = ab.length ^ bb.length;
+  for (let i = 0; i < maxLen; i += 1) {
+    diff |= (ab[i] ?? 0) ^ (bb[i] ?? 0);
   }
-  return diff === 0;
+  return maxLen > 0 && diff === 0;
 }
 
 export function getInternalGatewaySecret(): string {

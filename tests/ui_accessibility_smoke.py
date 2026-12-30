@@ -58,6 +58,21 @@ def run() -> None:
                 missing_alt = page.locator("img:not([alt])").count()
                 assert missing_alt == 0, (path, missing_alt)
 
+                if path == "index.html?ui=legacy":
+                    page.wait_for_function("Boolean(window.CosmitoFX && window.AuthUi)")
+                    reduced_check = page.evaluate("""() => {
+                        window.CosmitoFX.spawnBonk(100, 100, 'TEST');
+                        window.CosmitoFX.triggerUltimate('thor', 100, 100);
+                        const fxCanvas = document.getElementById('cosmito-fx-canvas');
+                        window.AuthUi.openModal();
+                        return { fxCreated: Boolean(fxCanvas) };
+                    }""")
+                    assert not reduced_check["fxCreated"], "CosmitoFX must not spawn canvas under reduced-motion"
+                    page.wait_for_timeout(100)
+                    speech_text = page.locator("#cosmito-speech-text").text_content() or ""
+                    assert "Bienvenido" in speech_text or "cuenta" in speech_text, f"Expected auth guide speech under reduced motion, got: {speech_text!r}"
+                    page.locator("#btn-close-auth").click()
+
             browser.close()
     finally:
         server.shutdown()

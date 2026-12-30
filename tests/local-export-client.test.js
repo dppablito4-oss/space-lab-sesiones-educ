@@ -19,7 +19,11 @@ async function run() {
     const client = LocalExportClient.create({ fetchImpl });
     const status = await client.getStatus('a token&value');
     assert.deepEqual(status, { running: true, online: true, host: '127.0.0.1:8000', reason: null });
-    assert.ok(calls.some(call => call.url.endsWith('token=a%20token%26value')));
+    const verifyCall = calls.find(call => call.url.endsWith('/verificar-token'));
+    assert.ok(verifyCall, 'must call /verificar-token');
+    assert.equal(verifyCall.options.method, 'POST');
+    assert.equal(verifyCall.options.headers['Content-Type'], 'application/json');
+    assert.equal(JSON.parse(verifyCall.options.body).token, 'a token&value');
 
     const blob = await client.exportDocument('pdf', { schemaVersion: '1.0' });
     assert.equal(blob.type, 'application/pdf');

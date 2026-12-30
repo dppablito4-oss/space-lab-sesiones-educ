@@ -60,16 +60,22 @@ window.SpaceLabDesignController = (() => {
         }
         
         async function applyLogoToDocument(url, targetId) {
+            const safeUrl = sanitizeLogoUrl(url);
+            if (!safeUrl) {
+                Toast.warning('URL de logo no válida');
+                return;
+            }
+
             let id = targetId || AppState.activeLogoTarget;
         
             if (!id) {
-                addLogoToHeader(url);
+                addLogoToHeader(safeUrl);
                 return;
             }
         
             const logoImg = document.getElementById(id);
             if (logoImg) {
-                logoImg.src = url;
+                logoImg.src = safeUrl;
                 logoImg.style.display = 'block';
         
                 // Highlight effect
@@ -89,10 +95,18 @@ window.SpaceLabDesignController = (() => {
                 Toast.success('Logo actualizado');
             } else {
                 // Fallback to adding it
-                addLogoToHeader(url);
+                addLogoToHeader(safeUrl);
             }
         }
         
+        function sanitizeLogoUrl(url) {
+            const value = String(url || '').trim();
+            if (/^https?:\/\//i.test(value)) return value;
+            if (/^data:image\/(png|jpe?g|webp|gif);base64,[a-z0-9+/=]+$/i.test(value)) return value;
+            if (/^assets\/[\w./-]+$/i.test(value) && !value.includes('..')) return value;
+            return '';
+        }
+
         function addLogoToHeader(url) {
             const logosList = document.getElementById('official-header-logos-list');
             if (!logosList) {
@@ -100,19 +114,47 @@ window.SpaceLabDesignController = (() => {
                 return;
             }
         
+            const safeUrl = sanitizeLogoUrl(url);
+            if (!safeUrl) {
+                Toast.warning('URL de logo no válida');
+                return;
+            }
+
             const placeholder = document.getElementById('btn-add-header-logo');
             const id = `header-logo-${Date.now()}`;
-            const newLogoHtml = `
-                <div class="official-logo-item" draggable="true">
-                    <img id="${id}" src="${url}" class="official-logo-img" onerror="this.src='assets/logo.png'; this.onerror=function(){this.style.display='none';};" style="width: 65px; height: auto; object-fit: contain; cursor: pointer;" title="Haz clic para editar, arrastra para reordenar" draggable="false">
-                    <button type="button" class="btn-remove-logo no-print" title="Eliminar logo" aria-label="Eliminar logo" onclick="this.parentElement.remove(); window.dispatchEvent(new CustomEvent('logo-removed'));"><svg class="ui-icon" aria-hidden="true"><use href="#icon-close"></use></svg></button>
-                </div>
-            `;
-        
-            const tempDiv = document.createElement('div');
-            tempDiv.innerHTML = newLogoHtml.trim();
-            const newLogoNode = tempDiv.firstChild;
-        
+            const newLogoNode = document.createElement('div');
+            newLogoNode.className = 'official-logo-item';
+            newLogoNode.draggable = true;
+
+            const logoImg = document.createElement('img');
+            logoImg.id = id;
+            logoImg.src = safeUrl;
+            logoImg.className = 'official-logo-img';
+            logoImg.style.cssText = 'width: 65px; height: auto; object-fit: contain; cursor: pointer;';
+            logoImg.title = 'Haz clic para editar, arrastra para reordenar';
+            logoImg.draggable = false;
+            logoImg.addEventListener('error', () => {
+                if (!logoImg.dataset.fallback) {
+                    logoImg.dataset.fallback = '1';
+                    logoImg.src = 'assets/logo.png';
+                } else {
+                    logoImg.style.display = 'none';
+                }
+            });
+
+            const removeBtn = document.createElement('button');
+            removeBtn.type = 'button';
+            removeBtn.className = 'btn-remove-logo no-print';
+            removeBtn.title = 'Eliminar logo';
+            removeBtn.setAttribute('aria-label', 'Eliminar logo');
+            removeBtn.innerHTML = '<svg class="ui-icon" aria-hidden="true"><use href="#icon-close"></use></svg>';
+            removeBtn.addEventListener('click', () => {
+                newLogoNode.remove();
+                window.dispatchEvent(new CustomEvent('logo-removed'));
+            });
+
+            newLogoNode.append(logoImg, removeBtn);
+
             if (placeholder) {
                 logosList.insertBefore(newLogoNode, placeholder);
             } else {
@@ -206,8 +248,8 @@ window.SpaceLabDesignController = (() => {
             // 3. Position the Resize Handle
             const handle = getOrCreateResizeHandle();
             handle.style.display = 'block';
-            handle.style.top = `${window.scrollY + rect.bottom - 5}px`;
-            handle.style.left = `${window.scrollX + rect.right - 5}px`;
+            handle.style.top = `${window.scrollY + rect.bottom - 8}px`;
+            handle.style.left = `${window.scrollX + rect.right - 8}px`;
         }
         
         function initLogoEditorListeners() {
@@ -269,8 +311,8 @@ window.SpaceLabDesignController = (() => {
                 const rect = target.getBoundingClientRect();
                 const handle = document.getElementById('logo-resize-handle');
                 if (handle) {
-                    handle.style.top = `${window.scrollY + rect.bottom - 5}px`;
-                    handle.style.left = `${window.scrollX + rect.right - 5}px`;
+                    handle.style.top = `${window.scrollY + rect.bottom - 8}px`;
+                    handle.style.left = `${window.scrollX + rect.right - 8}px`;
                 }
                 saveCurrentState();
             });
@@ -290,8 +332,8 @@ window.SpaceLabDesignController = (() => {
                 const rect = target.getBoundingClientRect();
                 const handle = document.getElementById('logo-resize-handle');
                 if (handle) {
-                    handle.style.top = `${window.scrollY + rect.bottom - 5}px`;
-                    handle.style.left = `${window.scrollX + rect.right - 5}px`;
+                    handle.style.top = `${window.scrollY + rect.bottom - 8}px`;
+                    handle.style.left = `${window.scrollX + rect.right - 8}px`;
                 }
                 saveCurrentState();
             });
@@ -325,8 +367,8 @@ window.SpaceLabDesignController = (() => {
                 const rect = target.getBoundingClientRect();
                 const handle = document.getElementById('logo-resize-handle');
                 if (handle) {
-                    handle.style.top = `${window.scrollY + rect.bottom - 5}px`;
-                    handle.style.left = `${window.scrollX + rect.right - 5}px`;
+                    handle.style.top = `${window.scrollY + rect.bottom - 8}px`;
+                    handle.style.left = `${window.scrollX + rect.right - 8}px`;
                 }
                 saveCurrentState();
             });

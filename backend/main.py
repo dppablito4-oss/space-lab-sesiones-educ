@@ -2,9 +2,11 @@ import os
 import re
 import sys
 import json
+import queue
 import socket
 import secrets
 import asyncio
+import tempfile
 import webbrowser
 import threading
 import time
@@ -13,6 +15,7 @@ import urllib.parse
 import urllib.request
 import subprocess
 import tkinter as tk
+from html import escape as _html_escape
 from tkinter import scrolledtext
 from pathlib import Path
 from typing import List, Optional
@@ -40,8 +43,8 @@ if sys.platform.startswith('win'):
 
 from fastapi import FastAPI, HTTPException, Body, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import Response, StreamingResponse
-from pydantic import BaseModel, Field
+from fastapi.responses import JSONResponse, Response, StreamingResponse
+from pydantic import BaseModel, Field, ValidationError
 from playwright.async_api import async_playwright
 from bs4 import BeautifulSoup
 from docx_builder import build_docx_from_json, build_docx_from_html
@@ -54,33 +57,45 @@ from models.planning_document import PlanningContainerV2
 from version import ENGINE_VERSION
 from word_pdf import convert_docx_to_pdf
 from word_math import protect_math_html
-from pdf_security import render_pdf_html
+from pdf_security import render_pdf_html, sanitize_inline_style
 from request_limits import RequestSizeLimitMiddleware
 
 # Librerías para estilizar consola
 try:
-    from rich import print as rprint
     from rich.console import Console
     console = Console()
 except ImportError:
     # Fallback si no está instalado rich
     console = None
-    def rprint(*args, **kwargs):
-        print(*args, **kwargs)
 
-# Inicialización de FastAPI
+# Inicialización de FastAPI (sin docs/openapi expuestos públicamente en el motor local)
 app = FastAPI(
     title="Motor de Exportación Pedagógica",
-    description="Backend local para generación premium de PDFs y Word (.docx)"
+    description="Backend local para generación premium de PDFs y Word (.docx)",
+    docs_url=None,
+    redoc_url=None,
+    openapi_url=None,
 )
 
-ALLOWED_ORIGINS = {
-    "https://sesiones.sypablitodp.site",
-    "http://localhost:8000",
-    "http://127.0.0.1:8000",
-}
-LOCAL_ORIGIN_PATTERN = r"^https?://(?:localhost|127\.0\.0\.1)(?::\d+)?$"
+_IS_FROZEN = getattr(sys, "frozen", False)
+ALLOWED_ORIGINS = (
+    {"https://sesiones.sypablitodp.site"}
+    if _IS_FROZEN
+    else {
+        "https://sesiones.sypablitodp.site",
+        "http://localhost:8000",
+        "http://127.0.0.1:8000",
+    }
+)
+LOCAL_ORIGIN_PATTERN = (
+    None if _IS_FROZEN else r"^https?://(?:localhost|127\.0\.0\.1)(?::\d{1,5})?$"
+)
+ALLOWED_HOST_PATTERN = re.compile(
+    r"^(?:127\.0\.0\.1|localhost|testserver)(?::\d{1,5})?$", re.IGNORECASE
+)
 MAX_REQUEST_BYTES = 25 * 1024 * 1024
+_PDF_SEMAPHORE = asyncio.Semaphore(2)
+_UVICORN_SERVER = None
 
 # Configuración de CORS
 app.add_middleware(RequestSizeLimitMiddleware, max_bytes=lambda: MAX_REQUEST_BYTES)
@@ -91,19 +106,25 @@ app.add_middleware(
     allow_credentials=False,
     allow_private_network=True,
     allow_methods=["GET", "POST", "OPTIONS"],
-    allow_headers=["Content-Type"],
+    allow_headers=["Content-Type", "X-SpaceLab-Token", "X-SpaceLab-Self-Check"],
 )
 
 @app.middleware("http")
 async def protect_local_engine(request: Request, call_next):
+    host = (request.headers.get("host") or "").strip()
+    if host and not ALLOWED_HOST_PATTERN.fullmatch(host):
+        return JSONResponse(status_code=403, content={"detail": "Host no permitido."})
     response = await call_next(request)
     origin = request.headers.get("origin", "")
-    if origin in ALLOWED_ORIGINS or re.fullmatch(LOCAL_ORIGIN_PATTERN, origin):
+    origin_allowed = origin in ALLOWED_ORIGINS or (
+        LOCAL_ORIGIN_PATTERN is not None and re.fullmatch(LOCAL_ORIGIN_PATTERN, origin)
+    )
+    if origin_allowed:
         response.headers["Access-Control-Allow-Private-Network"] = "true"
     return response
 
 # Variables globales para el enlace de sesión
-if getattr(sys, 'frozen', False):
+if _IS_FROZEN:
     TOKEN_FILE = EXE_DIR / "connection_token.txt"
 else:
     TOKEN_FILE = BASE_DIR / "connection_token.txt"
@@ -119,10 +140,30 @@ PAIRING_PAGE_URL = "https://sesiones.sypablitodp.site/conexion.html"
 _SINGLE_INSTANCE_MUTEX = None
 
 
+def safe_filename(name: str, ext: str, max_len: int = 120) -> str:
+    """Sanitiza nombres de archivo para Content-Disposition sin caracteres de control ni rutas."""
+    raw = str(name or "").replace("\r", " ").replace("\n", " ").replace("\t", " ")
+    raw = raw.replace("/", "_").replace("\\", "_")
+    cleaned = re.sub(r"[\x00-\x1f\x7f]", "", raw)
+    cleaned = re.sub(r"[^a-zA-Z0-9_-]+", "_", cleaned).strip("._-")
+    if not cleaned:
+        cleaned = "Sesion_de_Aprendizaje"
+    clean_ext = ext if ext.startswith(".") else f".{ext}"
+    base = cleaned[: max(1, max_len - len(clean_ext))]
+    return f"{base}{clean_ext}"
+
+
+def _require_token(token: Optional[str]) -> None:
+    """Valida el token local en tiempo constante antes de procesar cualquier carga."""
+    supplied = str(token or "")
+    if not supplied or not secrets.compare_digest(supplied, CONNECTION_TOKEN):
+        raise HTTPException(status_code=401, detail="No autorizado: Token de conexión inválido.")
+
+
 def pairing_url(token: Optional[str] = None) -> str:
-    """Build the public pairing URL for the current or supplied token."""
+    """Build the public pairing URL carrying the token in the URL fragment."""
     active_token = token or CONNECTION_TOKEN
-    return f"{PAIRING_PAGE_URL}?token={urllib.parse.quote(active_token)}"
+    return f"{PAIRING_PAGE_URL}#token={urllib.parse.quote(active_token)}"
 
 
 def initialize_connection_token() -> str:
@@ -133,7 +174,22 @@ def initialize_connection_token() -> str:
     CONNECTION_TOKEN = secrets.token_hex(32)
     _CONNECTION_TOKEN_INITIALIZED = True
     try:
-        TOKEN_FILE.write_text(CONNECTION_TOKEN, encoding="utf-8")
+        if os.name != "nt":
+            fd = os.open(
+                str(TOKEN_FILE),
+                os.O_WRONLY | os.O_CREAT | os.O_TRUNC,
+                0o600,
+            )
+            try:
+                os.write(fd, CONNECTION_TOKEN.encode("utf-8"))
+            finally:
+                os.close(fd)
+            try:
+                os.chmod(TOKEN_FILE, 0o600)
+            except OSError:
+                pass
+        else:
+            TOKEN_FILE.write_text(CONNECTION_TOKEN, encoding="utf-8")
     except Exception:
         # The GUI still exposes the in-memory pairing URL if the executable
         # directory is read-only.
@@ -161,17 +217,24 @@ def local_port_is_busy() -> bool:
 
 def running_engine_accepts(token: Optional[str] = None) -> bool:
     """Identify our local engine and, when supplied, validate its token."""
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
     try:
-        with urllib.request.urlopen(f"{LOCAL_ENGINE_URL}/", timeout=0.75) as response:
+        with opener.open(f"{LOCAL_ENGINE_URL}/", timeout=0.75) as response:
             status = json.loads(response.read().decode("utf-8"))
         if status.get("engine") != "FastAPI + Python Export Engine":
             return False
         if token is None:
             return True
-        encoded_token = urllib.parse.quote(token)
-        with urllib.request.urlopen(
-            f"{LOCAL_ENGINE_URL}/verificar-token?token={encoded_token}", timeout=0.75
-        ) as response:
+        req = urllib.request.Request(
+            f"{LOCAL_ENGINE_URL}/verificar-token",
+            data=json.dumps({"token": token}).encode("utf-8"),
+            headers={
+                "Content-Type": "application/json",
+                "X-SpaceLab-Self-Check": "1",
+            },
+            method="POST",
+        )
+        with opener.open(req, timeout=0.75) as response:
             verification = json.loads(response.read().decode("utf-8"))
         return verification.get("status") == "Connected"
     except (OSError, ValueError, UnicodeError):
@@ -321,7 +384,6 @@ METADATA_MAP = {
     'grado': 'grado',
     'grade': 'grado',
     'seccion': 'seccion',
-    'sección': 'seccion',
     'section': 'seccion',
     'area': 'area',
     'curso': 'area',
@@ -387,15 +449,10 @@ PROPOSITO_MAP = {
     'instrumento_de_evaluacion': 'instrumento',
     'instrumentos_de_evaluacion': 'instrumento',
     'desempeno': 'desempeno',
-    'desempeño': 'desempeno',
     'desempenos': 'desempeno',
-    'desempeños': 'desempeno',
     'desempeno_grado': 'desempeno',
-    'desempeño_grado': 'desempeno',
     'desempeno_del_grado': 'desempeno',
-    'desempeño_del_grado': 'desempeno',
-    'desempenos_precisados': 'desempeno',
-    'desempeños_precisados': 'desempeno'
+    'desempenos_precisados': 'desempeno'
 }
 
 COMPETENCIA_TRANSVERSAL_MAP = {
@@ -403,11 +460,8 @@ COMPETENCIA_TRANSVERSAL_MAP = {
     'nombre': 'titulo',
     'competencia': 'titulo',
     'desempenos': 'desempenos',
-    'desempeños': 'desempenos',
     'desempeno': 'desempenos',
-    'desempeño': 'desempenos',
     'desempenos_precisados': 'desempenos',
-    'desempeños_precisados': 'desempenos',
     'criterios': 'desempenos',
     'criterios_evaluacion': 'desempenos'
 }
@@ -454,16 +508,11 @@ RECURSOS_MAP = {
 
 JUEGO_LIBRE_MAP = {
     'planificacion': 'planificacion',
-    'planificación': 'planificacion',
     'organizacion': 'organizacion',
-    'organización': 'organizacion',
     'ejecucion': 'ejecucion',
-    'ejecución': 'ejecucion',
     'orden': 'orden',
     'socializacion': 'socializacion',
-    'socialización': 'socializacion',
-    'representacion': 'representacion',
-    'representación': 'representacion'
+    'representacion': 'representacion'
 }
 
 MOMENTO_INICIO_MAP = {
@@ -510,17 +559,12 @@ MOMENTO_CIERRE_MAP = {
     'duracion': 'tiempo_total',
     'tiempo_cierre': 'tiempo_total',
     'metacognicion': 'metacognicion',
-    'metacognición': 'metacognicion',
     'preguntas_metacognicion': 'metacognicion',
     'preguntas_de_metacognicion': 'metacognicion',
     'reflexion': 'metacognicion',
-    'reflexión': 'metacognicion',
     'evaluacion': 'evaluacion',
-    'evaluación': 'evaluacion',
     'evaluacion_formativa': 'evaluacion',
-    'evaluación_formativa': 'evaluacion',
     'extension': 'extension',
-    'extensión': 'extension',
     'extension_para_casa': 'extension',
     'extension_casa': 'extension',
     'tarea': 'extension',
@@ -853,12 +897,12 @@ def normalize_sesion_data(data: dict) -> dict:
     if 'token' not in data:
         data['token'] = ""
 
-    # Limpiar campos internos temporales
-    data.pop('evaluacion', None)
-
     return data
 
 # Esquemas de Datos con Token obligatorio para mayor seguridad
+class VerifyTokenRequest(BaseModel):
+    token: str = ""
+
 class ExportPDFRequest(BaseModel):
     html_content: str
     titulo: str = "Sesion_de_Aprendizaje"
@@ -960,6 +1004,7 @@ class SesionAprendizajeRequest(BaseModel):
     ficha_trabajo: Optional[FichaTrabajoData] = None
     juego_libre_sectores: Optional[JuegoLibreSectoresData] = None
     alumnos: List[str] = Field(default_factory=list)
+    lista_cotejo_criterios: List[str] = Field(default_factory=list)
     presentation: dict = Field(default_factory=dict)
     token: str
 
@@ -975,17 +1020,26 @@ def check_status():
     }
 
 
-@app.get("/verificar-token")
-def verificar_token(token: str):
-    """Verifica si el token proveído coincide con el de la sesión actual."""
+def _verify_token_impl(token: str, request: Request):
     global CLIENT_CONNECTED
-    if token == CONNECTION_TOKEN:
-        if not CLIENT_CONNECTED:
-            CLIENT_CONNECTED = True
-            print("\n⚡ [CONEXIÓN ESTABLECIDA] El navegador se ha enlazado con éxito.\n")
-        return {"status": "Connected", "message": "Enlace establecido correctamente."}
-    else:
-        raise HTTPException(status_code=401, detail="Token de conexión inválido.")
+    _require_token(token)
+    if request.headers.get("X-SpaceLab-Self-Check") != "1" and not CLIENT_CONNECTED:
+        CLIENT_CONNECTED = True
+        print("\n⚡ [CONEXIÓN ESTABLECIDA] El navegador se ha enlazado con éxito.\n")
+    return {"status": "Connected", "message": "Enlace establecido correctamente."}
+
+
+@app.get("/verificar-token")
+def verificar_token(token: str, request: Request):
+    """Verifica si el token proveído coincide con el de la sesión actual (compatibilidad legacy)."""
+    return _verify_token_impl(token, request)
+
+
+@app.post("/verificar-token")
+def verificar_token_post(request: Request, payload: Optional[VerifyTokenRequest] = Body(default=None)):
+    """Verifica el token vía cuerpo JSON o cabecera X-SpaceLab-Token sin exponerlo en la URL."""
+    token = request.headers.get("X-SpaceLab-Token") or (payload.token if payload else "")
+    return _verify_token_impl(token, request)
 
 
 @app.post("/exportar-pdf")
@@ -994,13 +1048,11 @@ async def exportar_pdf(payload: ExportPDFRequest):
     Exporta el HTML y CSS recibido a un archivo PDF físico A4
     utilizando Playwright (Chromium headless) con paginado dinámico y reglas anti-corte de tablas.
     """
-    if payload.token != CONNECTION_TOKEN:
-        raise HTTPException(status_code=401, detail="No autorizado: Token de conexión inválido.")
+    _require_token(payload.token)
 
     try:
-        # Sanitizar el nombre del archivo
-        filename = re.sub(r'[^a-zA-Z0-9-_\s]', '', payload.titulo).replace(' ', '_')
-        nombre_archivo = f"{filename}.pdf"
+        nombre_archivo = safe_filename(payload.titulo, ".pdf")
+        safe_title = _html_escape(payload.titulo or "Sesion_de_Aprendizaje", quote=True)
 
         # HTML base mínimo — el frontend ya trae el HTML pre-paginado en divs .hoja-a4
         documento_completo = f"""
@@ -1008,7 +1060,7 @@ async def exportar_pdf(payload: ExportPDFRequest):
         <html>
         <head>
             <meta charset="utf-8">
-            <title>{payload.titulo}</title>
+            <title>{safe_title}</title>
             <style>
                 /* Glue CSS mínimo: el frontend es responsable del diseño y la paginación */
                 * {{ box-sizing: border-box; margin: 0; padding: 0; }}
@@ -1034,16 +1086,17 @@ async def exportar_pdf(payload: ExportPDFRequest):
         </html>
         """
 
-        async with async_playwright() as p:
-            ruta_motor = buscar_navegador_compatible()
-            launch_args = {"headless": True}
-            if ruta_motor:
-                launch_args["executable_path"] = ruta_motor
-            browser = await p.chromium.launch(**launch_args)
-            try:
-                pdf_bytes = await render_pdf_html(browser, documento_completo)
-            finally:
-                await browser.close()
+        async with _PDF_SEMAPHORE:
+            async with async_playwright() as p:
+                ruta_motor = buscar_navegador_compatible()
+                launch_args = {"headless": True}
+                if ruta_motor:
+                    launch_args["executable_path"] = ruta_motor
+                browser = await p.chromium.launch(**launch_args)
+                try:
+                    pdf_bytes = await render_pdf_html(browser, documento_completo)
+                finally:
+                    await browser.close()
 
         if console:
             console.print(f"[green]✓ [PDF EXPORTADO] Generado con éxito: {nombre_archivo}[/green]")
@@ -1052,14 +1105,16 @@ async def exportar_pdf(payload: ExportPDFRequest):
             content=pdf_bytes,
             media_type="application/pdf",
             headers={
-                "Content-Disposition": f"attachment; filename={nombre_archivo}",
+                "Content-Disposition": f'attachment; filename="{nombre_archivo}"',
                 "Access-Control-Expose-Headers": "Content-Disposition"
             }
         )
 
+    except HTTPException:
+        raise
     except Exception as e:
         print("[ERROR PDF]", str(e))
-        raise HTTPException(status_code=500, detail=f"Fallo al compilar PDF: {str(e)}")
+        raise HTTPException(status_code=500, detail="Fallo al compilar PDF.")
 
 
 def escape_html(text: str) -> str:
@@ -1096,8 +1151,9 @@ def sanitize_rich_html(value: str) -> str:
             if raw and str(raw).isdigit():
                 clean_attrs[name] = str(raw)
         style = str(tag.attrs.get("style", ""))
-        if style and not re.search(r"url\s*\(|expression\s*\(|javascript:|@import", style, re.I):
-            clean_attrs["style"] = style
+        safe_style = sanitize_inline_style(style)
+        if safe_style:
+            clean_attrs["style"] = safe_style
         tag.attrs = clean_attrs
     return str(soup)
 
@@ -1130,14 +1186,22 @@ def build_pdf_html_from_json(session: SesionAprendizajeRequest) -> str:
     font_size = bounded_float(presentation.get('fontSizePt'), 10, 8, 12)
     line_height = bounded_float(presentation.get('lineHeight'), 1.15, 1, 1.8)
     cell_padding = {'compact': '2px 4px', 'standard': '4px 6px', 'comfortable': '6px 8px', 'spacious': '8px 10px'}.get(presentation.get('cellPadding'), '4px 6px')
-    # 1. Cabecera con logos si existen
-    logo_left_html = ""
-    if session.metadata.logo_left_url:
-        logo_left_html = f'<img src="{escape_html(session.metadata.logo_left_url)}" class="header-logo-img" />'
+    def _format_minutes(value) -> str:
+        raw = str(value or "").strip()
+        raw = re.sub(r"\s*(?:minutos|min\.?)$", "", raw, flags=re.IGNORECASE).strip()
+        return raw
 
-    logo_right_html = ""
-    if session.metadata.logo_regional_url:
-        logo_right_html = f'<img src="{escape_html(session.metadata.logo_regional_url)}" class="header-logo-img" />'
+    def _safe_logo_html(raw_url: Optional[str]) -> str:
+        url = str(raw_url or "").strip()
+        if not url:
+            return ""
+        if re.match(r"^(?:https?://|data:image/(?:png|jpeg|jpg|webp|gif);base64,)", url, re.IGNORECASE):
+            return f'<img src="{escape_html(url)}" class="header-logo-img" alt="Logo" />'
+        return ""
+
+    # 1. Cabecera con logos si existen
+    logo_left_html = _safe_logo_html(session.metadata.logo_left_url)
+    logo_right_html = _safe_logo_html(session.metadata.logo_regional_url)
 
     # 2. Listas de propósitos
     capacidades_html = "".join([f"<li>{escape_html(c)}</li>" for c in session.proposito.capacidades])
@@ -1166,6 +1230,28 @@ def build_pdf_html_from_json(session: SesionAprendizajeRequest) -> str:
                 <td>{escape_html(enf.actitudes)}</td>
             </tr>
             """
+
+    # 4.5. Juego Libre en los Sectores (Educación Inicial)
+    jls_html = ""
+    if session.juego_libre_sectores:
+        jls_fields = [
+            ("Planificación", session.juego_libre_sectores.planificacion),
+            ("Organización", session.juego_libre_sectores.organizacion),
+            ("Ejecución o desarrollo", session.juego_libre_sectores.ejecucion),
+            ("Orden", session.juego_libre_sectores.orden),
+            ("Socialización", session.juego_libre_sectores.socializacion),
+            ("Representación", session.juego_libre_sectores.representacion),
+        ]
+        jls_rows = "".join(
+            f"<tr><td class='label-cell'>{escape_html(label)}</td><td>{render_rich_paragraph(val)}</td></tr>"
+            for label, val in jls_fields
+            if val
+        )
+        if jls_rows:
+            jls_html = (
+                "<div class='section-title'>Juego Libre en los Sectores</div>"
+                f"<table class='content-table'><tbody>{jls_rows}</tbody></table>"
+            )
 
     # 5. Momentos Didácticos (Fusión inteligente con rowspan en HTML)
     procesos_des = session.momentos.desarrollo.processes if hasattr(session.momentos.desarrollo, 'processes') else session.momentos.desarrollo.procesos
@@ -1231,7 +1317,7 @@ def build_pdf_html_from_json(session: SesionAprendizajeRequest) -> str:
                 </tr>
             </table>
             
-            <div class="ficha-act-title">🎨 Actividad: {escape_html(session.ficha_trabajo.titulo or 'Mi Ficha Práctica')}</div>
+            <div class="ficha-act-title">Actividad: {escape_html(session.ficha_trabajo.titulo or 'Mi Ficha Práctica')}</div>
             <div class="ficha-indicaciones">
                 <strong>Indicaciones: </strong><span>{escape_html(session.ficha_trabajo.indicaciones or 'Realiza la actividad según las indicaciones.')}</span>
             </div>
@@ -1247,7 +1333,7 @@ def build_pdf_html_from_json(session: SesionAprendizajeRequest) -> str:
     if not alumnos_list:
         alumnos_list = [f"Estudiante {i+1}" for i in range(30)]
 
-    criterios = session.proposito.criterios if session.proposito.criterios else []
+    criterios = session.lista_cotejo_criterios or session.proposito.criterios or []
     if not criterios:
         criterios = [
             "Expresa con diversas representaciones la comprensión sobre el tema.",
@@ -1578,10 +1664,18 @@ def build_pdf_html_from_json(session: SesionAprendizajeRequest) -> str:
     <body>
         <div class="hoja-a4">
             <!-- ════════ CABECERA INSTITUCIONAL ════════ -->
-            <!-- ════════ CABECERA INSTITUCIONAL ════════ -->
-            <div style="display: flex; justify-content: center; width: 100%; margin-bottom: 6px; padding: 4px 0;">
-                <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAIAAACRXR/mAAAACXBIWXMAAAdiAAAHYgE4epnbAAAFWmlUWHRYTUw6Y29tLmFkb2JlLnhtcAAAAAAAPD94cGFja2V0IGJlZ2luPSfvu78nIGlkPSdXNU0wTXBDZWhpSHpyZVN6TlRjemtjOWQnPz4KPHg6eG1wbWV0YSB4bWxuczp4PSdhZG9iZTpuczptZXRhLyc+CjxyZGY6UkRGIHhtbG5zOnJkZj0naHR0cDovL3d3dy53My5vcmcvMTk5OS8wMi8yMi1yZGYtc3ludGF4LW5zIyc+CgogPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9JycKICB4bWxuczpBdHRyaWI9J2h0dHA6Ly9ucy5hdHRyaWJ1dGlvbi5jb20vYWRzLzEuMC8nPgogIDxBdHRyaWI6QWRzPgogICA8cmRmOlNlcT4KICAgIDxyZGY6bGkgcmRmOnBhcnNlVHlwZT0nUmVzb3VyY2UnPgogICAgIDxBdHRyaWI6Q3JlYXRlZD4yMDI2LTA2LTEzPC9BdHRyaWI6Q3JlYXRlZD4KICAgICA8QXR0cmliOkRhdGE+eyZxdW90O2RvYyZxdW90OzomcXVvdDtEQUhHd2FUUEtHMCZxdW90OywmcXVvdDt1c2VyJnF1b3Q7OiZxdW90O1VBR1hDeDFWMUhnJnF1b3Q7LCZxdW90O2JyYW5kJnF1b3Q7OiZxdW90O0NBTlZBIC0gUFJPJnF1b3Q7fTwvQXR0cmliOkRhdGE+CiAgICAgPEF0dHJpYjpFeHRJZD5lODJlNmY3Zi0yOTFiLTQ5MGQtOGE2Zi1mOGZkMTY5ZmQ1NTk8L0F0dHJpYjpFeHRJZD4KICAgICA8QXR0cmliOkZiSWQ+NTI1MjY1OTE0MTc5NTgwPC9BdHRyaWI6RmJJZD4KICAgICA8QXR0cmliOlRvdWNoVHlwZT4yPC9BdHRyaWI6VG91Y2hUeXBlPgogICAgPC9yZGY6bGk+CiAgIDwvcmRmOlNlcT4KICA8L0F0dHJpYjpBZHM+CiA8L3JkZjpEZXNjcmlwdGlvbj4KCiA8cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0nJwogIHhtbG5zOmRjPSdodHRwOi8vcHVybC5vcmcvZGMvZWxlbWVudHMvMS4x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" style="max-height: 48px; width: auto;" alt="Space Lab Logo" />
-            </div>
+            <table class="header-table">
+                <tr>
+                    <td class="header-logos" style="text-align: left;">{logo_left_html}</td>
+                    <td class="header-text">
+                        <div class="minedu">MINISTERIO DE EDUCACIÓN</div>
+                        {f'<div class="dre">DRE {escape_html(session.metadata.dre)}</div>' if session.metadata.dre else ''}
+                        {f'<div class="ugel">UGEL {escape_html(session.metadata.ugel)}</div>' if session.metadata.ugel else ''}
+                        <div class="agp">{escape_html(session.metadata.institucion)}</div>
+                    </td>
+                    <td class="header-logos" style="text-align: right;">{logo_right_html}</td>
+                </tr>
+            </table>
             
             <div class="divider"></div>
             
@@ -1606,6 +1700,12 @@ def build_pdf_html_from_json(session: SesionAprendizajeRequest) -> str:
                     <td>{escape_html(session.metadata.area)}</td>
                 </tr>
                 <tr>
+                    <td class="label-cell">DRE</td>
+                    <td>{escape_html(session.metadata.dre)}</td>
+                    <td class="label-cell" style="width: 80px;">UGEL</td>
+                    <td colspan="3">{escape_html(session.metadata.ugel)}</td>
+                </tr>
+                <tr>
                     <td class="label-cell">Grado</td>
                     <td>{escape_html(session.metadata.grado)}</td>
                     <td class="label-cell" style="width: 80px;">Sección</td>
@@ -1617,7 +1717,7 @@ def build_pdf_html_from_json(session: SesionAprendizajeRequest) -> str:
                     <td class="label-cell">Fecha</td>
                     <td colspan="3">{escape_html(session.metadata.fecha)}</td>
                     <td class="label-cell">Duración</td>
-                    <td>{escape_html(session.metadata.duracion)} min</td>
+                    <td>{escape_html(_format_minutes(session.metadata.duracion))} min</td>
                 </tr>
             </table>
             
@@ -1645,6 +1745,7 @@ def build_pdf_html_from_json(session: SesionAprendizajeRequest) -> str:
                     <td class="label-cell">Estándar de aprendizaje</td>
                     <td style="font-size: 8.5pt; color: #475569;">{escape_html(session.proposito.estandar)}</td>
                 </tr>
+                {f'<tr><td class="label-cell">Desempeño precisado</td><td style="font-size: 8.5pt; color: #334155;">{escape_html(session.proposito.desempeno)}</td></tr>' if session.proposito.desempeno else ''}
             </table>
             
             <table class="content-table">
@@ -1673,6 +1774,9 @@ def build_pdf_html_from_json(session: SesionAprendizajeRequest) -> str:
             
             <!-- ════════ ENFOQUES TRANSVERSALES ════════ -->
             {"<table class='content-table'><thead><tr><th style='width: 30%'>ENFOQUES TRANSVERSALES</th><th style='width: 30%'>VALORES</th><th>ACTITUDES OBSERVABLES</th></tr></thead><tbody>" + enfoques_rows_html + "</tbody></table>" if enfoques_rows_html else ""}
+            
+            <!-- ════════ JUEGO LIBRE EN SECTORES ════════ -->
+            {jls_html}
             
             <!-- ════════ RECURSOS ════════ -->
             <table class="content-table" style="margin-top: 8px;">
@@ -1706,7 +1810,7 @@ def build_pdf_html_from_json(session: SesionAprendizajeRequest) -> str:
                     <tr>
                         <td class="momento-label-cell">
                             INICIO
-                            <div class="momento-time">TIEMPO: {escape_html(session.momentos.inicio.tiempo_total)} min</div>
+                            <div class="momento-time">TIEMPO: {escape_html(_format_minutes(session.momentos.inicio.tiempo_total))} min</div>
                         </td>
                         <td>
                             {inicio_actividades_html}
@@ -1720,7 +1824,7 @@ def build_pdf_html_from_json(session: SesionAprendizajeRequest) -> str:
                     <tr>
                         <td class="momento-label-cell" rowspan="{cant_procesos}">
                             DESARROLLO
-                            <div class="momento-time">TIEMPO: {escape_html(session.momentos.desarrollo.tiempo_total)} min</div>
+                            <div class="momento-time">TIEMPO: {escape_html(_format_minutes(session.momentos.desarrollo.tiempo_total))} min</div>
                         </td>
                         <td>
                             {desarrollo_primero_html}
@@ -1738,7 +1842,7 @@ def build_pdf_html_from_json(session: SesionAprendizajeRequest) -> str:
                     <tr>
                         <td class="momento-label-cell">
                             CIERRE
-                            <div class="momento-time">TIEMPO: {escape_html(session.momentos.cierre.tiempo_total)} min</div>
+                            <div class="momento-time">TIEMPO: {escape_html(_format_minutes(session.momentos.cierre.tiempo_total))} min</div>
                         </td>
                         <td>
                             {cierre_estrategias_html}
@@ -1782,25 +1886,42 @@ def v1_to_legacy_pdf_payload(doc: SessionDocumentV1, token: str) -> dict:
     SessionDocument v1 remains the source of truth; this is only used when
     native Word-to-PDF conversion is unavailable on the local machine.
     """
+    def sorted_processes(moment_obj):
+        return [
+            p for _, p in sorted(
+                enumerate(moment_obj.procesos),
+                key=lambda pair: (pair[1].orden if pair[1].orden is not None else pair[0], pair[0]),
+            )
+        ]
+
     def process_text(process):
         return process.contenido.value if process and process.contenido else ""
 
-    def moment(moment, *, as_processes=False):
-        result = {"tiempo_total": f"{moment.tiempoMinutos} min"}
+    def moment(moment_obj, *, as_processes=False):
+        ordered = sorted_processes(moment_obj)
+        result = {"tiempo_total": str(moment_obj.tiempoMinutos)}
         if as_processes:
             result["procesos"] = [
                 {"clave": p.id, "titulo": p.titulo, "contenido": [process_text(p)]}
-                for p in moment.procesos
+                for p in ordered
             ]
         else:
             # The legacy normalizer aliases 'procesos' to 'actividades' for
             # inicio. Sending both lets process dictionaries overwrite strings.
-            result["actividades"] = [process_text(p) for p in moment.procesos]
+            items = []
+            for p in ordered:
+                text = process_text(p)
+                title = (p.titulo or "").strip()
+                if title and title.casefold() not in text.casefold():
+                    items.append(f"<p><strong>{_html_escape(title)}:</strong> {text}</p>")
+                else:
+                    items.append(text)
+            result["actividades"] = items
         return result
 
-    def cierre(moment):
+    def cierre(moment_obj):
         grouped = {"metacognicion": [], "evaluacion": [], "extension": []}
-        for process in moment.procesos:
+        for process in sorted_processes(moment_obj):
             target = process.id
             if target in {"evaluacion", "evaluacion_formativa"}:
                 target = "evaluacion"
@@ -1808,7 +1929,7 @@ def v1_to_legacy_pdf_payload(doc: SessionDocumentV1, token: str) -> dict:
                 target = "metacognicion"
             grouped[target].append(process_text(process))
         return {
-            "tiempo_total": f"{moment.tiempoMinutos} min",
+            "tiempo_total": str(moment_obj.tiempoMinutos),
             **grouped,
         }
 
@@ -1842,6 +1963,7 @@ def v1_to_legacy_pdf_payload(doc: SessionDocumentV1, token: str) -> dict:
         "ficha_trabajo": doc.fichaTrabajo.model_dump() if doc.fichaTrabajo else None,
         "juego_libre_sectores": doc.juegoLibreSectores.model_dump() if doc.juegoLibreSectores else None,
         "alumnos": doc.listaCotejo.alumnos,
+        "lista_cotejo_criterios": list(doc.listaCotejo.criterios),
         "presentation": doc.presentation.model_dump(),
         "token": token,
     }
@@ -1855,71 +1977,60 @@ async def exportar_pdf_json(raw: dict = Body(...)):
     Intenta utilizar la conversión nativa de Word si está disponible en Windows,
     y si falla o no está disponible, cae de vuelta al renderizado con Playwright.
     """
+    if not isinstance(raw, dict):
+        raise HTTPException(status_code=400, detail="Carga JSON inválida.")
+    token = raw.get("token", "")
+    _require_token(token)
+
     # v1 is the canonical source. The legacy shape below is only needed by
     # the existing Chromium HTML fallback.
     canonical_doc_v1 = None
     if raw.get("schemaVersion") == "1.0":
-        token = raw.get("token", "")
-        if token != CONNECTION_TOKEN:
-            raise HTTPException(status_code=401, detail="No autorizado: Token de conexion invalido.")
         try:
             v1_data = dict(raw)
             v1_data.pop("token", None)
             canonical_doc_v1 = SessionDocumentV1(**v1_data)
             raw = v1_to_legacy_pdf_payload(canonical_doc_v1, token)
-        except Exception as exc:
-            raise HTTPException(status_code=422, detail=f"SessionDocument v1 invalido: {exc}")
+        except ValidationError as exc:
+            raise HTTPException(status_code=422, detail=f"SessionDocument v1 inválido: {exc}")
 
     # Normalizar y adaptar llaves antes de validar con Pydantic
     normalized = normalize_sesion_data(raw)
     try:
         payload = SesionAprendizajeRequest(**normalized)
-    except Exception as ve:
-        raise HTTPException(status_code=422, detail=f"Error de validación tras normalización: {str(ve)}")
-
-    if payload.token != CONNECTION_TOKEN:
-        raise HTTPException(status_code=401, detail="No autorizado: Token de conexión inválido.")
+    except ValidationError as ve:
+        raise HTTPException(status_code=422, detail=f"Error de validación tras normalización: {ve}")
 
     try:
         titulo = payload.metadata.titulo or "Sesion_de_Aprendizaje"
-        filename = re.sub(r'[^a-zA-Z0-9-_\s]', '', titulo).replace(' ', '_')
-        nombre_archivo = f"{filename}.pdf"
+        nombre_archivo = safe_filename(titulo, ".pdf")
 
         # 1. Intentar conversión nativa Word-to-PDF si estamos en Windows
         if sys.platform.startswith('win'):
-            temp_docx = None
-            temp_pdf = None
             try:
-                # Generamos primero el Word perfecto usando la función premium
-                docx_stream = (build_docx_from_v1(canonical_doc_v1)
-                               if canonical_doc_v1 else build_docx_from_json(payload))
-                
-                # Crear archivos temporales
-                temp_docx = LOCAL_BIN_DIR / f"temp_{secrets.token_hex(4)}_{filename}.docx"
-                temp_pdf = LOCAL_BIN_DIR / f"temp_{secrets.token_hex(4)}_{filename}.pdf"
-                
-                LOCAL_BIN_DIR.mkdir(exist_ok=True)
-                with open(temp_docx, "wb") as f:
-                    f.write(docx_stream.read())
-                    
-                if console:
-                    console.print(f"[yellow]⚡ Intentando conversión nativa Word-to-PDF para {nombre_archivo}...[/yellow]")
-                
-                # Ejecutar la conversión de Word en un hilo separado
-                await asyncio.to_thread(convert_docx_to_pdf, temp_docx, temp_pdf)
-                
-                # Leer los bytes del PDF resultante
-                with open(temp_pdf, "rb") as f:
-                    pdf_bytes = f.read()
-                    
+                docx_stream = await asyncio.to_thread(
+                    build_docx_from_v1 if canonical_doc_v1 else build_docx_from_json,
+                    canonical_doc_v1 if canonical_doc_v1 else payload,
+                )
+                with tempfile.TemporaryDirectory(prefix="spacelab_pdf_") as temp_dir:
+                    temp_docx = Path(temp_dir) / f"temp_{secrets.token_hex(4)}.docx"
+                    temp_pdf = Path(temp_dir) / f"temp_{secrets.token_hex(4)}.pdf"
+                    temp_docx.write_bytes(docx_stream.getvalue())
+
+                    if console:
+                        console.print(f"[yellow]⚡ Intentando conversión nativa Word-to-PDF para {nombre_archivo}...[/yellow]")
+
+                    await asyncio.to_thread(convert_docx_to_pdf, temp_docx, temp_pdf)
+                    pdf_bytes = temp_pdf.read_bytes()
+
                 if console:
                     console.print(f"[green]✓ [PDF PREMIUM CONVERTIDO] Generado vía Word con éxito: {nombre_archivo}[/green]")
-                    
+
                 return Response(
                     content=pdf_bytes,
                     media_type="application/pdf",
                     headers={
-                        "Content-Disposition": f"attachment; filename={nombre_archivo}",
+                        "Content-Disposition": f'attachment; filename="{nombre_archivo}"',
                         "Access-Control-Expose-Headers": "Content-Disposition"
                     }
                 )
@@ -1928,27 +2039,21 @@ async def exportar_pdf_json(raw: dict = Body(...)):
                     console.print(f"[yellow]⚠️ Falló conversión vía Word: {str(word_err)}. Usando fallback de Chromium...[/yellow]")
                 else:
                     print(f"[WARN WORD PDF] Falló conversión: {word_err}. Usando fallback...")
-            finally:
-                for temp_path in (temp_docx, temp_pdf):
-                    if temp_path:
-                        try:
-                            temp_path.unlink(missing_ok=True)
-                        except Exception:
-                            pass
 
         # 2. Fallback: Renderizado HTML con Playwright (Chromium headless)
         documento_html = build_pdf_html_from_json(payload)
 
-        async with async_playwright() as p:
-            ruta_motor = buscar_navegador_compatible()
-            launch_args = {"headless": True}
-            if ruta_motor:
-                launch_args["executable_path"] = ruta_motor
-            browser = await p.chromium.launch(**launch_args)
-            try:
-                pdf_bytes = await render_pdf_html(browser, documento_html, typeset_math=True)
-            finally:
-                await browser.close()
+        async with _PDF_SEMAPHORE:
+            async with async_playwright() as p:
+                ruta_motor = buscar_navegador_compatible()
+                launch_args = {"headless": True}
+                if ruta_motor:
+                    launch_args["executable_path"] = ruta_motor
+                browser = await p.chromium.launch(**launch_args)
+                try:
+                    pdf_bytes = await render_pdf_html(browser, documento_html, typeset_math=True)
+                finally:
+                    await browser.close()
 
         if console:
             console.print(f"[green]✓ [PDF PREMIUM EXPORTADO] Generado vía Chromium con éxito: {nombre_archivo}[/green]")
@@ -1957,14 +2062,16 @@ async def exportar_pdf_json(raw: dict = Body(...)):
             content=pdf_bytes,
             media_type="application/pdf",
             headers={
-                "Content-Disposition": f"attachment; filename={nombre_archivo}",
+                "Content-Disposition": f'attachment; filename="{nombre_archivo}"',
                 "Access-Control-Expose-Headers": "Content-Disposition"
             }
         )
 
+    except HTTPException:
+        raise
     except Exception as e:
         print("[ERROR PDF JSON]", str(e))
-        raise HTTPException(status_code=500, detail=f"Fallo al compilar PDF Premium: {str(e)}")
+        raise HTTPException(status_code=500, detail="Fallo al compilar PDF Premium.")
 
 
 # ────────────────────────────────────────────────────────────────────────
@@ -1977,16 +2084,11 @@ async def exportar_docx(payload: ExportDocxRequest):
     Convierte el HTML de la sesión en un archivo Word (.docx) nativo.
     Requiere token de conexión.
     """
-    if payload.token != CONNECTION_TOKEN:
-        raise HTTPException(status_code=401, detail="No autorizado: Token de conexión inválido.")
+    _require_token(payload.token)
 
     try:
-        # Sanitizar nombre del archivo
-        filename = re.sub(r'[^a-zA-Z0-9-_\s]', '', payload.titulo).replace(' ', '_')
-        nombre_archivo = f"{filename}.docx"
-
-        # Compilar archivo DOCX
-        docx_stream = build_docx_from_html(payload.html_content)
+        nombre_archivo = safe_filename(payload.titulo, ".docx")
+        docx_stream = await asyncio.to_thread(build_docx_from_html, payload.html_content)
 
         if console:
             console.print(f"[blue]✓ [WORD EXPORTADO] Generado con éxito: {nombre_archivo}[/blue]")
@@ -1995,14 +2097,16 @@ async def exportar_docx(payload: ExportDocxRequest):
             docx_stream,
             media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
             headers={
-                "Content-Disposition": f"attachment; filename={nombre_archivo}",
+                "Content-Disposition": f'attachment; filename="{nombre_archivo}"',
                 "Access-Control-Expose-Headers": "Content-Disposition"
             }
         )
 
+    except HTTPException:
+        raise
     except Exception as e:
         print("[ERROR DOCX]", str(e))
-        raise HTTPException(status_code=500, detail=f"Fallo al compilar archivo de Word (.docx): {str(e)}")
+        raise HTTPException(status_code=500, detail="Fallo al compilar archivo de Word (.docx).")
 
 
 @app.post("/exportar-docx-json")
@@ -2012,66 +2116,72 @@ async def exportar_docx_json(raw: dict = Body(...)):
     Normaliza cualquier variante de llaves del JSON antes de validar con Pydantic.
     Requiere token de conexión.
     """
+    if not isinstance(raw, dict):
+        raise HTTPException(status_code=400, detail="Carga JSON inválida.")
+    _require_token(raw.get("token", ""))
+
     # SessionDocument v1 is the canonical contract emitted by the frontend.
     # Keep the legacy path below only for imported historical sessions.
     if raw.get("schemaVersion") == "1.0":
-        token = raw.get("token", "")
-        if token != CONNECTION_TOKEN:
-            raise HTTPException(status_code=401, detail="No autorizado: Token de conexión inválido.")
         try:
             v1_payload = dict(raw)
             v1_payload.pop("token", None)
             doc_v1 = SessionDocumentV1(**v1_payload)
-            titulo = doc_v1.metadata.titulo or "Sesion_de_Aprendizaje"
-            filename = re.sub(r'[^a-zA-Z0-9-_\s]', '', titulo).replace(' ', '_')
-            nombre_archivo = f"{filename}.docx"
-            docx_stream = build_docx_from_v1(doc_v1)
+        except ValidationError as exc:
+            raise HTTPException(status_code=422, detail=f"SessionDocument v1 inválido: {exc}")
+        try:
+            nombre_archivo = safe_filename(doc_v1.metadata.titulo or "Sesion_de_Aprendizaje", ".docx")
+            docx_stream = await asyncio.to_thread(build_docx_from_v1, doc_v1)
             return StreamingResponse(
                 docx_stream,
                 media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
                 headers={
-                    "Content-Disposition": f"attachment; filename={nombre_archivo}",
+                    "Content-Disposition": f'attachment; filename="{nombre_archivo}"',
                     "Access-Control-Expose-Headers": "Content-Disposition"
                 }
             )
         except Exception as exc:
-            raise HTTPException(status_code=422, detail=f"SessionDocument v1 inválido: {exc}")
+            print("[ERROR DOCX V1]", str(exc))
+            raise HTTPException(status_code=500, detail="Fallo al compilar archivo de Word (.docx) v1.")
 
     if raw.get("schemaVersion") == "2.0":
-        token = raw.get("token", "")
-        if token != CONNECTION_TOKEN:
-            raise HTTPException(status_code=401, detail="No autorizado: Token de conexión inválido.")
         try:
             v2_payload = dict(raw)
             v2_payload.pop("token", None)
             container_v2 = PlanningContainerV2(**v2_payload)
-            titulo = container_v2.identity.title or "Unidad_de_Aprendizaje"
-            filename = re.sub(r'[^a-zA-Z0-9-_\s]', '', titulo).replace(' ', '_')
-            nombre_archivo = f"{filename}.docx"
-            docx_stream = (build_planning_bundle(container_v2, raw['linkedSessions'])
-                           if 'linkedSessions' in raw else build_docx_from_planning_v2(container_v2))
+        except ValidationError as exc:
+            raise HTTPException(status_code=422, detail=f"PlanningContainer v2 inválido: {exc}")
+        try:
+            nombre_archivo = safe_filename(container_v2.identity.title or "Unidad_de_Aprendizaje", ".docx")
+            if 'linkedSessions' in raw:
+                docx_stream = await asyncio.to_thread(build_planning_bundle, container_v2, raw['linkedSessions'])
+            else:
+                docx_stream = await asyncio.to_thread(build_docx_from_planning_v2, container_v2)
             if console:
                 console.print(f"[blue]✓ [UNIDAD EXPORTADA] Generada con éxito: {nombre_archivo}[/blue]")
             return StreamingResponse(
                 docx_stream,
                 media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
                 headers={
-                    "Content-Disposition": f"attachment; filename={nombre_archivo}",
+                    "Content-Disposition": f'attachment; filename="{nombre_archivo}"',
                     "Access-Control-Expose-Headers": "Content-Disposition"
                 }
             )
+        except ValueError as exc:
+            raise HTTPException(status_code=422, detail=f"Sesiones vinculadas inválidas: {exc}")
         except Exception as exc:
-            raise HTTPException(status_code=422, detail=f"PlanningContainer v2 inválido: {exc}")
-
+            print("[ERROR DOCX V2]", str(exc))
+            raise HTTPException(status_code=500, detail="Fallo al compilar archivo de Word (.docx) de unidad.")
 
     # Normalizar y adaptar llaves antes de validar con Pydantic
     normalized = normalize_sesion_data(raw)
     try:
         payload = SesionAprendizajeRequest(**normalized)
-    except Exception as ve:
-        raise HTTPException(status_code=422, detail=f"Error de validación tras normalización: {str(ve)}")
+    except ValidationError as ve:
+        raise HTTPException(status_code=422, detail=f"Error de validación tras normalización: {ve}")
 
     # ── SessionDocument v1 shadow conversion (preparación para futuro builder v1) ──
+    doc_v1 = None
     try:
         doc_v1, v1_warnings = adapt_legacy_to_v1(normalized)
         if v1_warnings:
@@ -2079,20 +2189,18 @@ async def exportar_docx_json(raw: dict = Body(...)):
     except Exception as v1_err:
         print(f"[V1 ADAPTER] Error (non-blocking): {v1_err}")
 
-    if payload.token != CONNECTION_TOKEN:
-        raise HTTPException(status_code=401, detail="No autorizado: Token de conexión inválido.")
-
     try:
-        titulo = payload.metadata.titulo or "Sesion_de_Aprendizaje"
-        filename = re.sub(r'[^a-zA-Z0-9-_\s]', '', titulo).replace(' ', '_')
-        nombre_archivo = f"{filename}.docx"
+        nombre_archivo = safe_filename(payload.metadata.titulo or "Sesion_de_Aprendizaje", ".docx")
 
         # Compilar archivo DOCX usando el generador nativo SessionDocument v1 (con fallback a legacy)
-        try:
-            docx_stream = build_docx_from_v1(doc_v1)
-        except Exception as v1_gen_err:
-            print(f"[WARN] Fallback a builder legacy: {v1_gen_err}")
-            docx_stream = build_docx_from_json(payload)
+        if doc_v1 is not None:
+            try:
+                docx_stream = await asyncio.to_thread(build_docx_from_v1, doc_v1)
+            except Exception as v1_gen_err:
+                print(f"[WARN] Fallback a builder legacy: {v1_gen_err}")
+                docx_stream = await asyncio.to_thread(build_docx_from_json, payload)
+        else:
+            docx_stream = await asyncio.to_thread(build_docx_from_json, payload)
 
         if console:
             console.print(f"[green]✓ [WORD PREMIUM EXPORTADO] Generado nativamente con éxito: {nombre_archivo}[/green]")
@@ -2101,14 +2209,16 @@ async def exportar_docx_json(raw: dict = Body(...)):
             docx_stream,
             media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
             headers={
-                "Content-Disposition": f"attachment; filename={nombre_archivo}",
+                "Content-Disposition": f'attachment; filename="{nombre_archivo}"',
                 "Access-Control-Expose-Headers": "Content-Disposition"
             }
         )
 
+    except HTTPException:
+        raise
     except Exception as e:
         print("[ERROR DOCX JSON]", str(e))
-        raise HTTPException(status_code=500, detail=f"Fallo al compilar archivo de Word (.docx) nativo: {str(e)}")
+        raise HTTPException(status_code=500, detail="Fallo al compilar archivo de Word (.docx) nativo.")
 
 
 # ────────────────────────────────────────────────────────────────────────
@@ -2116,18 +2226,18 @@ async def exportar_docx_json(raw: dict = Body(...)):
 # ────────────────────────────────────────────────────────────────────────
 
 def buscar_navegador_compatible():
-    """Busca un ejecutable de Chromium en la carpeta local o en el sistema."""
-    # Use evergreen system browsers, never legacy portable snapshots.
+    """Busca un ejecutable de Chromium en rutas del sistema priorizando instalaciones administradas."""
     if sys.platform.startswith('win'):
         rutas_sistema = [
             r"C:\Program Files\Google\Chrome\Application\chrome.exe",
             r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
+            r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
+            r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
             r"C:\Program Files\BraveSoftware\Brave-Browser\Application\brave.exe",
             os.path.expandvars(r"%LOCALAPPDATA%\Google\Chrome\Application\chrome.exe"),
-            r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
         ]
         for ruta in rutas_sistema:
-            if Path(ruta).exists():
+            if Path(ruta).is_file():
                 return ruta
     return None
 
@@ -2160,41 +2270,54 @@ async def startup_event():
 
 
 class TerminalRedirector:
+    """Redirige stdout/stderr a un widget Tk desde cualquier hilo mediante cola thread-safe."""
+
     def __init__(self, text_widget):
         self.text_widget = text_widget
         self.ansi_escape = re.compile(r'\x1B(?:[@-Z\\-_]|\[[0-?]*[ -/]*[@-~])')
+        self._queue: queue.SimpleQueue[str] = queue.SimpleQueue()
 
     def write(self, string):
         clean_string = self.ansi_escape.sub('', string)
-        if not clean_string: return
-        
+        if clean_string:
+            self._queue.put(clean_string)
+
+    def drain(self):
+        chunks = []
+        while True:
+            try:
+                chunks.append(self._queue.get_nowait())
+            except queue.Empty:
+                break
+        if not chunks:
+            return
         try:
             self.text_widget.configure(state='normal')
-            
-            # Limitar el historial de la terminal a las últimas 300 líneas para evitar fugas de memoria
             try:
                 line_count = int(self.text_widget.index('end-1c').split('.')[0])
                 if line_count > 300:
-                    self.text_widget.delete('1.0', '100.0') # Borra las primeras 100 líneas antiguas
+                    self.text_widget.delete('1.0', '100.0')
             except Exception:
                 pass
-
-            # Pintar de verde si detecta éxito, rojo si es error, blanco el resto
-            tag = "muted"
-            if "✓" in clean_string or "ONLINE" in clean_string or "Conectado" in clean_string or "enlazado" in clean_string: tag = "green"
-            if "❌" in clean_string or "ERROR" in clean_string or "Fallo" in clean_string: tag = "red"
-            
-            self.text_widget.insert('end', clean_string, tag)
+            for clean_string in chunks:
+                tag = "muted"
+                if "✓" in clean_string or "ONLINE" in clean_string or "Conectado" in clean_string or "enlazado" in clean_string:
+                    tag = "green"
+                if "❌" in clean_string or "ERROR" in clean_string or "Fallo" in clean_string:
+                    tag = "red"
+                self.text_widget.insert('end', clean_string, tag)
             self.text_widget.see('end')
             self.text_widget.configure(state='disabled')
         except Exception:
             pass
 
-    def flush(self): pass
+    def flush(self):
+        pass
 
 
 def start_gui():
     """Interfaz gráfica ultra-minimalista tipo terminal hacker."""
+    global _UVICORN_SERVER
     root = tk.Tk()
     root.title("S.Y. PABLITO_DP - Servidor Local")
     root.geometry("850x500")
@@ -2211,13 +2334,18 @@ def start_gui():
         except Exception:
             pass
 
+    server_thread = None
+
     # Interceptar el evento de cierre de ventana para mostrar advertencia
     from tkinter import messagebox
     def on_closing():
         if messagebox.askokcancel("Confirmar Salida", "¿Deseas cerrar el motor de exportación?\n\nSi lo cierras, se desconectará del navegador y no podrás exportar PDFs ni archivos de Word."):
+            if _UVICORN_SERVER is not None:
+                _UVICORN_SERVER.should_exit = True
+            if server_thread is not None and server_thread.is_alive():
+                server_thread.join(timeout=2.0)
             root.destroy()
-            os._exit(0) # Terminar el proceso completo para liberar el puerto 8000
-            
+
     root.protocol("WM_DELETE_WINDOW", on_closing)
 
     # 1. Widget de Texto Principal (Ocupa toda la ventana, sin bordes)
@@ -2287,12 +2415,18 @@ def start_gui():
     # Aquí insertamos la URL pura con la etiqueta 'link'
     terminal.insert("end", f"> {target_url}\n\n", "link")
 
-    sys.stdout = TerminalRedirector(terminal)
-    sys.stderr = TerminalRedirector(terminal)
+    redirector = TerminalRedirector(terminal)
+    sys.stdout = redirector
+    sys.stderr = redirector
     terminal.configure(state='disabled')
+
+    def drain_logs():
+        redirector.drain()
+        root.after(100, drain_logs)
 
     # 5. Hilo para arrancar FastAPI sin congelar la terminal UI
     def run_server_flow():
+        global _UVICORN_SERVER
         try:
             print("Escaneando motor de renderizado Chromium...")
             motor_valido = buscar_navegador_compatible()
@@ -2303,11 +2437,14 @@ def start_gui():
             
             print("Iniciando servidor local en el puerto 8000...")
             import uvicorn
-            uvicorn.run(app, host="127.0.0.1", port=8000, log_level="warning", log_config=None)
+            config = uvicorn.Config(app, host="127.0.0.1", port=8000, log_level="warning", log_config=None)
+            _UVICORN_SERVER = uvicorn.Server(config)
+            _UVICORN_SERVER.run()
         except Exception as e:
             print(f"\n❌ [ERROR CRÍTICO]: {str(e)}")
 
-    threading.Thread(target=run_server_flow, daemon=True).start()
+    server_thread = threading.Thread(target=run_server_flow, daemon=True)
+    server_thread.start()
     
     # 6. Actualizar el estado visual cuando se conecte
     def check_connection():
@@ -2326,6 +2463,7 @@ def start_gui():
         gc.collect()
         root.after(30000, force_gc)
 
+    root.after(100, drain_logs)
     root.after(2000, check_connection)
     root.after(30000, force_gc)
     root.mainloop()

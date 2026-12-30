@@ -14,6 +14,8 @@ from models.session_document import SessionDocumentV1
 def build_planning_bundle(container, sessions: list[dict]) -> BytesIO:
     items = sorted((item for item in container.sequence if item.type == 'session'),
                    key=lambda item: item.index)
+    if not isinstance(sessions, list) or any(not isinstance(s, dict) for s in sessions):
+        raise ValueError('Las sesiones vinculadas deben enviarse como una lista de objetos.')
     by_id = {session.get('id'): session for session in sessions}
     if not items or len(by_id) != len(sessions):
         raise ValueError('La secuencia está vacía o hay sesiones duplicadas.')

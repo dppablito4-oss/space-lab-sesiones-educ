@@ -276,19 +276,19 @@
         style.textContent = `
             .external-ficha-modal { position: fixed; inset: 0; z-index: 10020; display: grid; place-items: center; padding: 20px; background: rgba(4, 9, 20, .75); backdrop-filter: blur(4px); }
             .external-ficha-modal.hidden { display: none; }
-            .external-ficha-card { width: min(760px, 100%); max-height: min(840px, calc(100vh - 40px)); overflow: auto; border: 1px solid var(--color-border, #31415d); border-radius: 12px; background: var(--color-card-surface, #101827); color: var(--color-foreground, #f5f7fb); padding: 22px; box-shadow: 0 24px 70px rgba(0,0,0,.5); }
-            .external-ficha-card h3 { margin: 0 34px 6px 0; font-size: 1.05rem; font-weight: 700; color: #fff; }
-            .external-ficha-card p { margin: 0 0 12px; font-size: .8rem; line-height: 1.45; color: var(--color-muted-foreground, #b1bac9); }
+            .external-ficha-card { width: min(760px, 100%); max-height: min(840px, calc(100vh - 40px)); overflow: auto; border: 1px solid var(--color-border, #CFD6E6); border-radius: 12px; background: var(--color-card, #FFFFFF); color: var(--color-foreground, #0F172A); padding: 22px; box-shadow: 0 24px 70px rgba(0,0,0,.35); }
+            .external-ficha-card h3 { margin: 0 34px 6px 0; font-size: 1.05rem; font-weight: 700; color: var(--color-foreground, #0F172A); }
+            .external-ficha-card p { margin: 0 0 12px; font-size: .8rem; line-height: 1.45; color: var(--color-muted-foreground, #3E4B63); }
             .external-ficha-close { position: absolute; right: 14px; top: 12px; border: 0; background: transparent; color: inherit; font-size: 1.4rem; cursor: pointer; }
             .external-ficha-card-inner { position: relative; }
             .external-ficha-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
-            .external-ficha-controls label { display: block; font-size: 0.72rem; font-weight: 600; margin-bottom: 4px; color: #94a3b8; }
-            .external-ficha-controls select { width: 100%; padding: 6px 8px; border-radius: 6px; border: 1px solid var(--color-border, #31415d); background: rgba(0,0,0,0.3); color: #fff; font-size: 0.76rem; }
-            .external-ficha-text { width: 100%; min-height: 320px; box-sizing: border-box; resize: vertical; padding: 12px; border: 1px solid var(--color-border, #31415d); border-radius: 7px; background: rgba(0,0,0,.25); color: inherit; font: 12px/1.45 ui-monospace, SFMono-Regular, Consolas, monospace; }
+            .external-ficha-controls label { display: block; font-size: 0.72rem; font-weight: 600; margin-bottom: 4px; color: var(--color-muted-foreground, #3E4B63); }
+            .external-ficha-controls select { width: 100%; padding: 6px 8px; border-radius: 6px; border: 1px solid var(--color-border-control, #6E7B94); background: var(--color-card-surface, #EEF1F8); color: var(--color-foreground, #0F172A); font-size: 0.76rem; }
+            .external-ficha-text { width: 100%; min-height: 320px; box-sizing: border-box; resize: vertical; padding: 12px; border: 1px solid var(--color-border-control, #6E7B94); border-radius: 7px; background: var(--color-card-surface, #EEF1F8); color: var(--color-foreground, #0F172A); font: 12px/1.45 ui-monospace, SFMono-Regular, Consolas, monospace; }
             .external-ficha-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
-            .external-ficha-btn { border: 1px solid var(--color-border, #31415d); border-radius: 6px; padding: 8px 14px; cursor: pointer; font-weight: 650; font-size: 0.8rem; background: transparent; color: inherit; }
-            .external-ficha-btn.primary { background: var(--color-primary, #0ea5e9); border-color: var(--color-primary, #0ea5e9); color: #fff; }
-            .external-ficha-btn.primary:hover { background: #0284c7; }
+            .external-ficha-btn { border: 1px solid var(--color-border-control, #6E7B94); border-radius: 6px; padding: 8px 14px; cursor: pointer; font-weight: 650; font-size: 0.8rem; background: transparent; color: inherit; }
+            .external-ficha-btn.primary { background: var(--color-primary, #1B3168); border-color: var(--color-primary, #1B3168); color: var(--color-primary-foreground, #FFFFFF); }
+            .external-ficha-btn.primary:hover { background: var(--color-primary-hover, #132145); }
         `;
         document.head.appendChild(style);
 
@@ -331,10 +331,23 @@
             </div>`);
         document.body.appendChild(modal);
 
-        const close = () => modal.classList.add('hidden');
+        const close = () => {
+            if (modal.classList.contains('hidden')) return;
+            modal.classList.add('hidden');
+            const target = modal._previousFocus;
+            modal._previousFocus = null;
+            target?.focus?.();
+        };
         modal.querySelector('.external-ficha-close').addEventListener('click', close);
         modal.querySelector('[data-external-ficha-close]').addEventListener('click', close);
         modal.addEventListener('click', event => { if (event.target === modal) close(); });
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && !modal.classList.contains('hidden')) {
+                event.preventDefault();
+                event.stopPropagation();
+                close();
+            }
+        });
 
         const modalNivel = modal.querySelector('#select-modal-ficha-nivel');
         const modalVariante = modal.querySelector('#select-modal-ficha-variante');
@@ -401,8 +414,10 @@
         const activeSession = resolveSession(session);
         const prompt = updateApartado(activeSession, opt);
         if (modal) {
+            modal._previousFocus = typeof HTMLElement === 'function' && document.activeElement instanceof HTMLElement ? document.activeElement : null;
             modal.querySelector('#external-ficha-prompt-text').value = prompt;
             modal.classList.remove('hidden');
+            modal.querySelector('.external-ficha-close')?.focus?.();
         }
     }
 
@@ -527,6 +542,20 @@
             updateApartado(session);
             if (session.planning?.mode !== 'linked') showSuggestion(session);
         }
+    });
+
+    ['spacelab:account-changed', 'spacelab:session-cleared'].forEach(name => {
+        window.addEventListener(name, () => {
+            _lastSession = null;
+            if (typeof document !== 'undefined') {
+                const input = document.getElementById('input-ficha-prompt');
+                if (input) input.value = '';
+                const text = document.getElementById('external-ficha-prompt-text');
+                if (text) text.value = '';
+                const modal = document.getElementById('external-ficha-prompt-modal');
+                if (modal) modal.classList.add('hidden');
+            }
+        });
     });
 
     window.addEventListener('spacelab:session-loaded', event => {

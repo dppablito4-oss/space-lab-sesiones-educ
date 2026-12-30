@@ -49,7 +49,7 @@ const SessionAdapter = (() => {
     function _richContent(v) {
         const s = _str(v);
         // If it contains HTML tags, mark as html; else text
-        const isHtml = /<[a-z][\s\S]*>/i.test(s);
+        const isHtml = /<[a-z][^>]*>/i.test(s);
         return { format: isHtml ? 'html' : 'text', value: s };
     }
 

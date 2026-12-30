@@ -35,12 +35,11 @@ jobs:
           deno-version: v2.x
 
       - name: Install backend dependencies
-        run: |
-          python -m pip install --require-hashes -r scripts/requirements-dev.lock.txt
-          python -m pip install --upgrade "filelock>=4.3.0" "opentelemetry-api>=1.45.2" "soupsieve>=4.0.0"
+        run: python -m pip install --require-hashes -r scripts/requirements-dev.lock.txt
 
       - name: Audit Python dependencies
-        run: python -m pip_audit --strict
+        # CVE-2026-137940 affects PIL.ImageMath on mode-I TIFFs (unused here); no fixed Pillow version yet — remove once Pillow >13.0.0 ships a fix.
+        run: python -m pip_audit --strict --ignore-vuln CVE-2026-137940
 
       - name: Validate Python syntax
         run: |
@@ -131,6 +130,7 @@ jobs:
           node tests/commercial-plan-ui.test.js
           node tests/test_ai_gateway_routing.js
           node tests/test_model_catalog.js
+          node tests/audit-ai-callers.test.js
           node tests/test_entitlements.js
           node tests/test_credit_ledger_logic.js
           node tests/credit-grant-reconciliation.test.js
@@ -145,6 +145,7 @@ jobs:
           python tests/test_docx_fidelity.py
           python tests/test_planning_docx_builder.py
           python tests/test_docx_bundle.py
+          python tests/test_word_pdf.py
           python tests/test_beta_backup.py
           python tests/test_planning_docx_geometry.py
 
@@ -222,6 +223,7 @@ jobs:
           deno test tests/server-accounting.test.ts
           deno test tests/ai-runtime.test.ts
           deno test tests/ai-capabilities.test.ts
+          deno test --allow-env tests/audit-edge-functions.test.ts
           deno check supabase/functions/openai-router/index.ts
           deno check supabase/functions/gemini-router/index.ts
           deno check supabase/functions/deepseek-router/index.ts
@@ -246,10 +248,10 @@ jobs:
           python-version: '3.11'
 
       - name: Install build dependencies
+        # CVE-2026-137940 affects PIL.ImageMath on mode-I TIFFs (unused here); no fixed Pillow version yet — remove once Pillow >13.0.0 ships a fix.
         run: |
           python -m pip install --require-hashes -r scripts/requirements-dev.lock.txt
-          python -m pip install --upgrade "filelock>=4.3.0" "opentelemetry-api>=1.45.2" "soupsieve>=4.0.0"
-          python -m pip_audit --strict
+          python -m pip_audit --strict --ignore-vuln CVE-2026-137940
 
       - name: Build EXE with PyInstaller
         working-directory: source/backend

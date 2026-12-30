@@ -55,7 +55,18 @@ const PlanningRepository = (() => {
         }
 
         function writeAll(records) {
-            storage.setItem(storageKey(), JSON.stringify(records));
+            try {
+                storage.setItem(storageKey(), JSON.stringify(records));
+                return true;
+            } catch (error) {
+                console.error('[PlanningRepository] No se pudo guardar (almacenamiento lleno o bloqueado):', error);
+                if (error && (error.name === 'QuotaExceededError' || error.name === 'NS_ERROR_DOM_QUOTA_REACHED')) {
+                    if (typeof window !== 'undefined' && window.Toast?.warning) {
+                        window.Toast.warning('Almacenamiento local lleno. Sincroniza o libera espacio antes de guardar tu planificación.');
+                    }
+                }
+                return false;
+            }
         }
 
         function list() {
@@ -77,7 +88,9 @@ const PlanningRepository = (() => {
             const record = createRecord(container, now(), false);
             if (index >= 0) records[index] = record;
             else records.unshift(record);
-            writeAll(records);
+            if (!writeAll(records)) {
+                throw new Error('No se pudo guardar la planificación en el almacenamiento local.');
+            }
             return clone(container);
         }
 
@@ -87,8 +100,7 @@ const PlanningRepository = (() => {
             if (index < 0) return false;
             const removedAt = now();
             records[index] = { ...records[index], deletedAt: removedAt, lastSaved: removedAt, synced: false };
-            writeAll(records);
-            return true;
+            return writeAll(records);
         }
 
         async function sync() {
@@ -161,7 +173,13 @@ const PlanningRepository = (() => {
                 }
             }
             reconciled.sort((left, right) => timestamp(right.lastSaved) - timestamp(left.lastSaved));
-            writeAll(reconciled);
+            if (!writeAll(reconciled)) {
+                return {
+                    synced: false, reason: 'storage_full', uploaded, downloaded,
+                    rejected: receivedCloudRecords.length - cloudRecords.length,
+                    records: readAll(false).length
+                };
+            }
             return {
                 synced: true, uploaded, downloaded,
                 rejected: receivedCloudRecords.length - cloudRecords.length,

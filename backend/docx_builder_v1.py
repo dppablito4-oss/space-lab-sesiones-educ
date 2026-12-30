@@ -17,7 +17,7 @@ from bs4 import BeautifulSoup, Tag, NavigableString
 from docx.document import Document
 from docx.shared import Inches, Pt, RGBColor
 from docx.enum.text import WD_ALIGN_PARAGRAPH
-from docx.enum.section import WD_SECTION
+from docx.enum.section import WD_ORIENT, WD_SECTION
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from word_math import append_mixed_text, uppercase_prose, protect_math_html
@@ -128,8 +128,13 @@ def _apply_presentation(doc: Document, doc_v1: SessionDocumentV1) -> None:
     for table in doc.tables:
         for edge in table._tbl.xpath('.//w:tblBorders/*'):
             edge.set(qn('w:color'), primary)
+        seen_tcs = set()
         for row in table.rows:
             for cell in row.cells:
+                tc = cell._tc
+                if tc in seen_tcs:
+                    continue
+                seen_tcs.add(tc)
                 set_cell_margins(cell, top=vertical, bottom=vertical, left=horizontal, right=horizontal)
                 for paragraph in cell.paragraphs:
                     paragraph.paragraph_format.line_spacing = float(p.lineHeight)
@@ -186,6 +191,7 @@ def build_docx_from_v1(doc_v1: SessionDocumentV1) -> io.BytesIO:
     _preprocess_v1_latex(doc_v1)
 
     doc = new_document_from_template()
+    list_bullet_style = next((s for s in doc.styles if s.name == "List Bullet"), None)
 
     # Márgenes exactos A4
     for s in doc.sections:
@@ -249,8 +255,8 @@ def build_docx_from_v1(doc_v1: SessionDocumentV1) -> io.BytesIO:
         clean_items = [item for item in (items or []) if str(item or "").strip()]
         for i, item in enumerate(clean_items):
             p = cell.paragraphs[0] if i == 0 else cell.add_paragraph()
-            if "List Bullet" in [style.name for style in doc.styles]:
-                p.style = doc.styles["List Bullet"]
+            if list_bullet_style is not None:
+                p.style = list_bullet_style
             p.paragraph_format.space_after = Pt(2)
             append_html_to_cell_or_paragraph(p, item, default_font_size=9)
 
@@ -829,11 +835,11 @@ def build_docx_from_v1(doc_v1: SessionDocumentV1) -> io.BytesIO:
         doc.add_paragraph().paragraph_format.space_before = Pt(8)
         jls_header = doc.add_table(rows=1, cols=1)
         jls_header.autofit = False
-        jls_header.rows[0].cells[0].width = Inches(6.77)
         add_table_borders_black(jls_header)
         set_cell_text_white_bold(jls_header.cell(0, 0), "JUEGO LIBRE EN LOS SECTORES", font_size_pt=10)
         set_cell_background(jls_header.cell(0, 0), '27AE60')
         set_cell_margins(jls_header.cell(0, 0), top=100, bottom=100, left=180, right=180)
+        set_table_col_widths_and_indent(jls_header, [9749], indent_twip=0)
 
         jls_steps = [
             ("1. PLANIFICACIÓN", jls.planificacion or "Los niños y niñas eligen libremente el sector donde desean jugar."),
@@ -861,10 +867,7 @@ def build_docx_from_v1(doc_v1: SessionDocumentV1) -> io.BytesIO:
             set_cell_margins(jls_tbl.cell(ri, 1), top=80, bottom=80, left=120, right=120)
             append_html_to_cell_or_paragraph(jls_tbl.cell(ri, 1), content, default_font_size=8.5)
 
-        anchos_jls = [Inches(1.8), Inches(4.97)]
-        for row in jls_tbl.rows:
-            for ci, cell in enumerate(row.cells):
-                cell.width = anchos_jls[ci]
+        set_table_col_widths_and_indent(jls_tbl, [2592, 7157], indent_twip=0)
 
     # ── FIRMAS ──
     doc.add_paragraph().paragraph_format.space_before = Pt(40)
@@ -898,7 +901,8 @@ def build_docx_from_v1(doc_v1: SessionDocumentV1) -> io.BytesIO:
     rcs.font.size = Pt(8.5)
 
     # ── FICHA DE TRABAJO ──
-    if doc_v1.fichaTrabajo and doc_v1.fichaTrabajo.titulo:
+    ficha = doc_v1.fichaTrabajo
+    if ficha and (ficha.titulo or ficha.indicaciones or ficha.actividades):
         f_sec = doc.add_section(WD_SECTION.NEW_PAGE)
         f_sec.top_margin = Inches(0.8)
         f_sec.bottom_margin = Inches(0.8)
@@ -940,23 +944,25 @@ def build_docx_from_v1(doc_v1: SessionDocumentV1) -> io.BytesIO:
 
         p_ft_t = doc.add_paragraph()
         p_ft_t.paragraph_format.space_after = Pt(4)
-        append_mixed_text(p_ft_t, "Actividad: " + uppercase_prose(doc_v1.fichaTrabajo.titulo),
+        append_mixed_text(p_ft_t, "Actividad: " + uppercase_prose(ficha.titulo or "FICHA DE TRABAJO"),
                           bold=True, font_size=12, font_color=ACCENT_RGB)
 
-        if doc_v1.fichaTrabajo.indicaciones:
+        if ficha.indicaciones:
             p_ft_ind = doc.add_paragraph()
             p_ft_ind.paragraph_format.space_after = Pt(12)
             p_ft_ind.paragraph_format.line_spacing = 1.15
             p_ft_ind.add_run("Indicaciones: ").bold = True
             p_ft_ind.runs[0].font.size = Pt(9.5)
-            append_mixed_text(p_ft_ind, doc_v1.fichaTrabajo.indicaciones, font_size=9.5, italic=True)
+            append_mixed_text(p_ft_ind, ficha.indicaciones, font_size=9.5, italic=True)
 
-        act_html = doc_v1.fichaTrabajo.actividades or ""
+        act_html = ficha.actividades or ""
         if not re.search(r'</?(?:p|div|span|h[1-6]|ul|ol|li|table|tr|td|th|strong|em|b|i|br)\b', act_html, re.IGNORECASE):
             act_html = '<p>' + escape(act_html) + '</p>'
         soup_act = BeautifulSoup(protect_math_html(act_html), 'html.parser')
 
-        def add_act_element(element, is_bold=False, is_italic=False, list_style=None):
+        def add_act_element(element, is_bold=False, is_italic=False, list_style=None, depth=0):
+            if depth > 40:
+                return
             if isinstance(element, NavigableString) and str(element).strip():
                 p = doc.add_paragraph()
                 append_mixed_text(p, str(element), font_size=9.5)
@@ -1006,12 +1012,12 @@ def build_docx_from_v1(doc_v1: SessionDocumentV1) -> io.BytesIO:
                                         p_cell.paragraph_format.line_spacing = 1.1
                                         if cell_h.name == 'th':
                                             set_cell_background(c, 'F2F2F2')
-                                            append_html_to_cell_or_paragraph(p_cell, f"<strong>{cell_h.get_text()}</strong>")
+                                            append_html_to_cell_or_paragraph(p_cell, f"<strong>{escape(cell_h.get_text())}</strong>")
                                         else:
                                             append_html_to_cell_or_paragraph(p_cell, str(cell_h))
                 else:
                     for child in element.children:
-                        add_act_element(child, is_bold, is_italic)
+                        add_act_element(child, is_bold, is_italic, list_style, depth + 1)
 
         for child in soup_act.children:
             add_act_element(child)
@@ -1080,6 +1086,7 @@ def build_docx_from_v1(doc_v1: SessionDocumentV1) -> io.BytesIO:
     # more than the four columns present in the official reference template.
     if criterios and len(criterios) > 4:
         lc_sec = doc.add_section(WD_SECTION.NEW_PAGE)
+        lc_sec.orientation = WD_ORIENT.LANDSCAPE
         lc_sec.page_width = Inches(11.69)
         lc_sec.page_height = Inches(8.27)
         lc_sec.top_margin = Inches(0.6)
@@ -1141,6 +1148,8 @@ def build_docx_from_v1(doc_v1: SessionDocumentV1) -> io.BytesIO:
 
         lct.cell(0, 0).merge(lct.cell(1, 0))
         lct.cell(0, 1).merge(lct.cell(1, 1))
+        lct.cell(0, 0).text = "N°"
+        lct.cell(0, 1).text = "APELLIDOS Y NOMBRES"
 
         for ci, crit in enumerate(criterios):
             sc = 2 + ci * 2

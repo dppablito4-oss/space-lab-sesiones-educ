@@ -22,6 +22,12 @@ window.Chatbot = (() => {
     let chatHistory = [];
     let justDragged = false;
     let cosmitoPos = null;
+    let motionController = null;
+    let authObserver = null;
+    let angerInterval = 0;
+    let shipTimer = 0;
+    let motionRafId = 0;
+    let isSending = false;
     let triggerCosmitoAction = () => {};
     let clearSequence = () => {};
     let hideSpeech = () => {};
@@ -30,6 +36,16 @@ window.Chatbot = (() => {
     let doBonkCosmito = () => {};
     let doTriggerUltimate = () => {};
     const POS_KEY = 'spacelab_cosmito_pos';
+
+    function cleanupMotion() {
+        motionController?.abort();
+        motionController = null;
+        authObserver?.disconnect();
+        authObserver = null;
+        if (angerInterval) { window.clearInterval(angerInterval); angerInterval = 0; }
+        if (shipTimer) { window.clearTimeout(shipTimer); shipTimer = 0; }
+        if (motionRafId) { window.cancelAnimationFrame(motionRafId); motionRafId = 0; }
+    }
 
     function getMascotName() {
         return window.CosmitoConfig?.get?.()?.name || 'Cosmito';
@@ -91,6 +107,20 @@ window.Chatbot = (() => {
 
     function initCosmitoMotion() {
         if (!container || !bubble) return;
+        cleanupMotion();
+        motionController = new AbortController();
+        const { signal } = motionController;
+        let cachedCenter = null;
+        let cachedCenterAt = 0;
+        const invalidateCenter = () => { cachedCenter = null; };
+        const getCachedBubbleCenter = () => {
+            const now = performance.now();
+            if (!cachedCenter || now - cachedCenterAt > 200) {
+                cachedCenter = getBubbleCenter();
+                cachedCenterAt = now;
+            }
+            return cachedCenter;
+        };
 
         // Restore persisted position if available
         try {
@@ -108,9 +138,11 @@ window.Chatbot = (() => {
 
         // Keep Cosmito inside viewport on resize
         window.addEventListener('resize', () => {
+            invalidateCenter();
             if (cosmitoPos) applyCosmitoPosition(cosmitoPos.left, cosmitoPos.top);
             else updatePanelPlacement();
-        });
+        }, { signal, passive: true });
+        window.addEventListener('scroll', invalidateCenter, { signal, passive: true });
 
         // Free drag-and-stay positioning anywhere on screen + shake-to-anger physics
         let pointerId = null;
@@ -182,7 +214,8 @@ window.Chatbot = (() => {
             syncMoodVisuals();
         }
 
-        window.setInterval(() => {
+        angerInterval = window.setInterval(() => {
+            if (document.hidden) return;
             if (anger > 0 && !dragging) {
                 anger = Math.max(0, anger - 5);
                 syncMoodVisuals();
@@ -237,10 +270,11 @@ window.Chatbot = (() => {
 
         function scheduleAutonomousShip() {
             const delay = 28000 + Math.random() * 22000;
-            window.setTimeout(() => {
+            shipTimer = window.setTimeout(() => {
+                if (signal.aborted) return;
                 const cfg = window.CosmitoConfig?.get?.() || {};
                 const isClosed = !windowChat || windowChat.classList.contains('hidden');
-                if (cfg.vehicle && cfg.vehicle !== 'none' && isCosmitoVisible() && !dragging && isClosed && !container.classList.contains('is-sleepy') && !container.classList.contains('is-angry')) {
+                if (!document.hidden && cfg.vehicle && cfg.vehicle !== 'none' && isCosmitoVisible() && !dragging && isClosed && !container.classList.contains('is-sleepy') && !container.classList.contains('is-angry')) {
                     if (Math.random() < 0.65) {
                         setAutonomousShip(!shipBoarded, true);
                     }
@@ -260,7 +294,7 @@ window.Chatbot = (() => {
                     setAutonomousShip(true, false);
                 }
             }
-        });
+        }, { signal });
 
         doTriggerUltimate = () => {
             unleashUltimate(true);
@@ -271,7 +305,7 @@ window.Chatbot = (() => {
             e.preventDefault();
             e.stopPropagation();
             doBonkCosmito();
-        });
+        }, { signal });
 
         bubble.addEventListener('pointerdown', (e) => {
             if (e.button !== 0 && e.pointerType === 'mouse') return;
@@ -291,7 +325,7 @@ window.Chatbot = (() => {
             } catch (_err) {
                 // Ignore unsupported capture
             }
-        });
+        }, { signal });
 
         bubble.addEventListener('pointermove', (e) => {
             if (pointerId === null || e.pointerId !== pointerId) return;
@@ -333,7 +367,7 @@ window.Chatbot = (() => {
             lastDragX = e.clientX;
             lastDragY = e.clientY;
             lastDragTime = now;
-        });
+        }, { signal });
 
         const endDrag = (e) => {
             if (pointerId === null || e.pointerId !== pointerId) return;
@@ -346,6 +380,7 @@ window.Chatbot = (() => {
             bubble.style.setProperty('--cosmito-move-tilt', '0deg');
             if (dragging) {
                 dragging = false;
+                invalidateCenter();
                 container.classList.remove('is-dragging');
                 if (cosmitoPos) {
                     try {
@@ -363,8 +398,8 @@ window.Chatbot = (() => {
             }
         };
 
-        bubble.addEventListener('pointerup', endDrag);
-        bubble.addEventListener('pointercancel', endDrag);
+        bubble.addEventListener('pointerup', endDrag, { signal });
+        bubble.addEventListener('pointercancel', endDrag, { signal });
 
         // Smooth eye gaze + 270° body rotation + full Cosmito personality states
         const hintEl = bubble.querySelector('.chatbot-mascot-hint');
@@ -427,7 +462,6 @@ window.Chatbot = (() => {
         pickCosmitoHint(getMascotName());
 
         const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (reducedMotion) return;
 
         let isHovering = false;
         let actionTimer = 0;
@@ -438,7 +472,7 @@ window.Chatbot = (() => {
         const ACTION_CLASSES = ['is-jumping', 'is-waving', 'is-winking', 'is-celebrating', 'is-tickled', 'is-stretching', 'is-exercising', 'is-burpees', 'is-pushups', 'is-skipping', 'is-bonked', 'is-petted', 'is-thor-juggle', 'is-thor-bifrost', 'is-profe-chalk', 'is-astro-float', 'is-mage-cast'];
 
         triggerCosmitoAction = (action, durationMs) => {
-            if (!container || dragging) return;
+            if (reducedMotion || !container || dragging) return;
             container.classList.remove('is-sleepy');
             window.clearTimeout(actionTimer);
             container.classList.remove(...ACTION_CLASSES);
@@ -513,22 +547,22 @@ window.Chatbot = (() => {
         speechBox?.addEventListener('pointerenter', () => {
             speechHovered = true;
             window.clearTimeout(speechTimer);
-        });
+        }, { signal });
         speechBox?.addEventListener('pointerleave', () => {
             speechHovered = false;
             scheduleSpeechHide(3500);
-        });
+        }, { signal });
         speechClose?.addEventListener('click', (e) => {
             e.stopPropagation();
             speechMutedUntil = Date.now() + 90000;
             hideSpeech();
-        });
+        }, { signal });
         speechCta?.addEventListener('click', (e) => {
             e.stopPropagation();
             const fn = activeCta;
             hideSpeech();
             if (typeof fn === 'function') fn();
-        });
+        }, { signal });
 
         // Observe #auth-modal so Cosmito guides account creation / login directly
         const authModal = document.getElementById('auth-modal');
@@ -568,13 +602,15 @@ window.Chatbot = (() => {
             }
         }
         if (authModal && typeof MutationObserver === 'function') {
-            const authObserver = new MutationObserver(syncAuthGuide);
+            authObserver = new MutationObserver(syncAuthGuide);
             authObserver.observe(authModal, { attributes: true, attributeFilter: ['class'] });
             const usernameGroup = document.getElementById('auth-group-username');
             const registerTab = document.getElementById('auth-tab-register');
             if (usernameGroup) authObserver.observe(usernameGroup, { attributes: true, attributeFilter: ['class'] });
             if (registerTab) authObserver.observe(registerTab, { attributes: true, attributeFilter: ['class'] });
         }
+
+        if (reducedMotion) return;
 
         function getOrchestratorPrompts() {
             const signedIn = isSignedIn();
@@ -739,9 +775,9 @@ window.Chatbot = (() => {
             speechMutedUntil = 0;
             window.setTimeout(runOrchestrator, 900);
         };
-        window.addEventListener('spacelab:view-changed', handleContextChange);
-        window.addEventListener('spacelab:frontend-navigate', handleContextChange);
-        window.addEventListener('hashchange', handleContextChange);
+        window.addEventListener('spacelab:view-changed', handleContextChange, { signal });
+        window.addEventListener('spacelab:frontend-navigate', handleContextChange, { signal });
+        window.addEventListener('hashchange', handleContextChange, { signal });
 
         // Celebrations on real app events (save, generate, export Word/PDF)
         window.addEventListener('spacelab:session-saved', () => {
@@ -752,7 +788,7 @@ window.Chatbot = (() => {
                 pickCosmitoHint('¡Genial!');
                 speak(window.CosmitoConfig?.pickPhrase?.('saved') || '¡Sesión guardada! Qué buen trabajo, docente.', { duration: 4500, action: 'celebrating' });
             }
-        });
+        }, { signal });
         window.addEventListener('spacelab:session-generated', () => {
             if (isCosmitoVisible() && !dragging) {
                 calmDown(50);
@@ -761,7 +797,7 @@ window.Chatbot = (() => {
                 pickCosmitoHint('¡Listo!');
                 speak(window.CosmitoConfig?.pickPhrase?.('generated') || '¡Sesión lista en hoja A4! Revísala y dale tu toque final.', { duration: 5200, action: 'celebrating' });
             }
-        });
+        }, { signal });
         document.addEventListener('click', (e) => {
             if (e.target.closest?.('#btn-export-word, #btn-export-pdf')) {
                 if (isCosmitoVisible() && !dragging) {
@@ -771,7 +807,7 @@ window.Chatbot = (() => {
                     speak('¡Exportando tu documento! Ya casi está listo para el aula.', { duration: 4800, action: 'celebrating' });
                 }
             }
-        });
+        }, { signal });
 
         const IDLE_CYCLE_MS = 30000;
         let idleCycleMode = 'nap';
@@ -854,8 +890,9 @@ window.Chatbot = (() => {
             }
             window.clearTimeout(sleepTimer);
             sleepTimer = window.setTimeout(() => {
+                if (signal.aborted) return;
                 const isClosed = !windowChat || windowChat.classList.contains('hidden');
-                if (isCosmitoVisible() && !dragging && !isHovering && isClosed && !container.classList.contains('is-thinking') && !container.classList.contains('is-guiding-auth')) {
+                if (!document.hidden && isCosmitoVisible() && !dragging && !isHovering && isClosed && !container.classList.contains('is-thinking') && !container.classList.contains('is-guiding-auth')) {
                     const mode = idleCycleMode;
                     idleCycleMode = idleCycleMode === 'nap' ? 'workout' : 'nap';
                     if (mode === 'nap') napRoutine();
@@ -866,12 +903,12 @@ window.Chatbot = (() => {
             }, IDLE_CYCLE_MS);
         }
 
-        window.addEventListener('pointerdown', () => resetActivity(true), { passive: true });
-        window.addEventListener('keydown', () => resetActivity(true), { passive: true });
+        window.addEventListener('pointerdown', () => resetActivity(true), { signal, passive: true });
+        window.addEventListener('keydown', () => resetActivity(true), { signal, passive: true });
         resetActivity(true);
 
         window.setTimeout(() => {
-            if (isCosmitoVisible() && !dragging) {
+            if (!signal.aborted && isCosmitoVisible() && !dragging) {
                 runOrchestrator();
             }
         }, 2400);
@@ -896,7 +933,7 @@ window.Chatbot = (() => {
             target.headX = 0;
             target.headY = 0;
             scheduleTick();
-        });
+        }, { signal });
 
         let petLastX = 0;
         let petLastDir = 0;
@@ -925,13 +962,13 @@ window.Chatbot = (() => {
                 }
             }
             petLastDir = dir;
-        });
+        }, { signal });
 
         bubble.addEventListener('pointerleave', () => {
             isHovering = false;
             petRubCount = 0;
             petLastDir = 0;
-        });
+        }, { signal });
 
         function writeVars() {
             bubble.style.setProperty('--cosmito-look-x', current.lookX.toFixed(3));
@@ -942,6 +979,7 @@ window.Chatbot = (() => {
         }
 
         function tick() {
+            if (signal.aborted) { rafId = 0; motionRafId = 0; return; }
             const ease = 0.16;
             let active = false;
             for (const key of Object.keys(target)) {
@@ -955,17 +993,21 @@ window.Chatbot = (() => {
             }
             writeVars();
             rafId = active ? window.requestAnimationFrame(tick) : 0;
+            motionRafId = rafId;
         }
 
         function scheduleTick() {
-            if (!rafId) rafId = window.requestAnimationFrame(tick);
+            if (!rafId && !signal.aborted) {
+                rafId = window.requestAnimationFrame(tick);
+                motionRafId = rafId;
+            }
         }
 
         let gazeResetTimer = 0;
         function scheduleGazeReset() {
             window.clearTimeout(gazeResetTimer);
             gazeResetTimer = window.setTimeout(() => {
-                if (isHovering || container.classList.contains('is-sleepy')) return;
+                if (signal.aborted || isHovering || container.classList.contains('is-sleepy')) return;
                 target = { lookX: 0, lookY: 0, headTilt: 0, headX: 0, headY: 0 };
                 scheduleTick();
             }, 2500);
@@ -987,19 +1029,21 @@ window.Chatbot = (() => {
                 scheduleTick();
                 scheduleGazeReset();
             };
-            inputField.addEventListener('input', lookAtTyping);
-            inputField.addEventListener('focus', lookAtTyping);
+            inputField.addEventListener('input', lookAtTyping, { signal });
+            inputField.addEventListener('focus', lookAtTyping, { signal });
         }
 
+        let lastPointerAt = 0;
         window.addEventListener('pointermove', (e) => {
+            const now = performance.now();
+            if (now - lastPointerAt < 32) return;
+            lastPointerAt = now;
             if (!isCosmitoVisible()) return;
             resetActivity(false);
             if (container.classList.contains('is-sleepy')) return;
-            const rect = bubble.getBoundingClientRect();
-            const cx = rect.left + rect.width / 2;
-            const cy = rect.top + rect.height / 2;
-            const dx = e.clientX - cx;
-            const dy = e.clientY - cy;
+            const center = getCachedBubbleCenter();
+            const dx = e.clientX - center.x;
+            const dy = e.clientY - center.y;
             const dist = Math.hypot(dx, dy);
 
             const strength = Math.min(1, dist / 150);
@@ -1016,12 +1060,12 @@ window.Chatbot = (() => {
             };
             scheduleTick();
             scheduleGazeReset();
-        }, { passive: true });
+        }, { signal, passive: true });
 
         document.documentElement.addEventListener('pointerleave', () => {
             target = { lookX: 0, lookY: 0, headTilt: 0, headX: 0, headY: 0 };
             scheduleTick();
-        });
+        }, { signal });
     }
 
     function createRequestId() {
@@ -1035,11 +1079,13 @@ window.Chatbot = (() => {
     }
 
     function ensureCosmitoEnhancements(targetContainer, handlers) {
+        const rawBuild = document.querySelector('meta[name="app-build"]')?.getAttribute('content')?.trim() || '';
+        const versionSuffix = (rawBuild && rawBuild !== 'BUILD_ID') ? `?v=${encodeURIComponent(rawBuild)}` : '';
         if (!document.getElementById('cosmito-studio-stylesheet')) {
             const link = document.createElement('link');
             link.id = 'cosmito-studio-stylesheet';
             link.rel = 'stylesheet';
-            link.href = 'css/cosmito-studio.css';
+            link.href = 'css/cosmito-studio.css' + versionSuffix;
             document.head.appendChild(link);
         }
         const loadScript = (src) => new Promise((resolve) => {
@@ -1048,7 +1094,7 @@ window.Chatbot = (() => {
                 return;
             }
             const s = document.createElement('script');
-            s.src = src;
+            s.src = src + versionSuffix;
             s.defer = true;
             s.dataset.cosmitoMod = src;
             s.onload = () => resolve();
@@ -1154,38 +1200,44 @@ window.Chatbot = (() => {
     }
 
     async function handleSendMessage() {
+        if (isSending) return;
         const text = inputField.value.trim();
         if (!text) return;
 
-        inputField.value = '';
-        appendMessage('user', text);
-        chatHistory.push({ sender: 'user', text: text });
-        scrollBottom();
+        isSending = true;
+        if (btnSend) btnSend.disabled = true;
+        windowChat?.setAttribute('aria-busy', 'true');
+        let typingId = null;
 
-        let user = null;
         try {
-            user = window.SupabaseClient ? await window.SupabaseClient.getCurrentUser() : null;
-        } catch (authErr) {
-            console.warn('[Chatbot] Error al verificar sesión:', authErr);
-        }
+            inputField.value = '';
+            appendMessage('user', text);
+            chatHistory.push({ sender: 'user', text: text });
+            scrollBottom();
 
-        if (!user) {
-            if (window.AuthUi && typeof window.AuthUi.openModal === 'function') {
-                appendMessage('bot', 'Para conversar con el Asistente Pedagógico IA y recibir sugerencias personalizadas, por favor inicia sesión o crea tu cuenta gratuita.');
-                scrollBottom();
-                window.AuthUi.openModal();
-            } else {
-                appendMessage('bot', `Para conversar con ${getMascotName()} IA, inicia sesión primero desde Space Lab (index.html#/home).`);
-                scrollBottom();
+            let user = null;
+            try {
+                user = window.SupabaseClient ? await window.SupabaseClient.getCurrentUser() : null;
+            } catch (authErr) {
+                console.warn('[Chatbot] Error al verificar sesión:', authErr);
             }
-            return;
-        }
 
-        const typingId = appendTypingIndicator();
-        container?.classList.add('is-thinking');
-        scrollBottom();
+            if (!user) {
+                if (window.AuthUi && typeof window.AuthUi.openModal === 'function') {
+                    appendMessage('bot', 'Para conversar con el Asistente Pedagógico IA y recibir sugerencias personalizadas, por favor inicia sesión o crea tu cuenta gratuita.');
+                    scrollBottom();
+                    window.AuthUi.openModal();
+                } else {
+                    appendMessage('bot', `Para conversar con ${getMascotName()} IA, inicia sesión primero desde Space Lab (index.html#/home).`);
+                    scrollBottom();
+                }
+                return;
+            }
 
-        try {
+            typingId = appendTypingIndicator();
+            container?.classList.add('is-thinking');
+            scrollBottom();
+
             let responseText = '';
             let design = null;
             if (window.AppDesign && typeof window.AppDesign.getCurrent === 'function') {
@@ -1248,8 +1300,11 @@ window.Chatbot = (() => {
             appendMessage('bot', 'Lo siento, ocurrió un error al procesar tu consulta con IA: ' + e.message);
             scrollBottom();
         } finally {
+            isSending = false;
+            if (btnSend) btnSend.disabled = false;
+            windowChat?.removeAttribute('aria-busy');
             container?.classList.remove('is-thinking');
-            removeTypingIndicator(typingId);
+            if (typingId) removeTypingIndicator(typingId);
         }
     }
 

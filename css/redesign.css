@@ -27,7 +27,7 @@ html, body {
     background-color: var(--color-background) !important;
     color: var(--color-foreground) !important;
     font-family: var(--font) !important;
-    font-size: 14px !important;
+    font-size: 14px;
     line-height: 1.5 !important;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -70,7 +70,7 @@ html, body {
     padding: 6px 12px;
     border-radius: var(--radius-sm);
     background: var(--color-primary);
-    color: #0B0B0C;
+    color: var(--color-primary-foreground);
     font-weight: 600;
     font-size: 0.76rem;
     transform: translateY(-150%);

@@ -35,11 +35,24 @@ class EnginePairingTests(unittest.TestCase):
         def open_gui():
             # The GUI renders and binds this URL before starting the server.
             displayed_url = main.pairing_url()
-            displayed_token = parse_qs(urlsplit(displayed_url).query)["token"][0]
+            parsed = urlsplit(displayed_url)
+            self.assertEqual(parsed.query, "")
+            displayed_token = parse_qs(parsed.fragment)["token"][0]
             with TestClient(main.app) as client:
+                # Self-check header must NOT flip CLIENT_CONNECTED.
+                check_resp = client.post(
+                    "/verificar-token",
+                    json={"token": displayed_token},
+                    headers={"X-SpaceLab-Self-Check": "1"},
+                )
+                self.assertEqual(check_resp.status_code, 200)
+                self.assertFalse(main.CLIENT_CONNECTED)
+
+                # Legacy GET still works for compatibility.
                 response = client.get("/verificar-token", params={"token": displayed_token})
                 self.assertEqual(response.status_code, 200)
                 self.assertEqual(response.json()["status"], "Connected")
+                self.assertTrue(main.CLIENT_CONNECTED)
                 self.assertEqual(main.pairing_url(), displayed_url)
                 self.assertEqual(self.token_path.read_text(encoding="utf-8"), displayed_token)
 
@@ -58,8 +71,19 @@ class EnginePairingTests(unittest.TestCase):
             token = self.token_path.read_text(encoding="utf-8")
             self.assertRegex(token, r"^[0-9a-f]{64}$")
             self.assertNotEqual(token, "0" * 64)
+            self.assertEqual(client.post("/verificar-token", json={"token": token}).status_code, 200)
+            self.assertEqual(
+                client.post("/verificar-token", headers={"X-SpaceLab-Token": token}).status_code, 200
+            )
+            self.assertEqual(client.post("/verificar-token", json={"token": "incorrecto"}).status_code, 401)
             self.assertEqual(client.get("/verificar-token", params={"token": token}).status_code, 200)
             self.assertEqual(client.get("/verificar-token", params={"token": "incorrecto"}).status_code, 401)
+
+    def test_host_validation_and_disabled_docs(self):
+        with contextlib.redirect_stdout(io.StringIO()), TestClient(main.app) as client:
+            self.assertEqual(client.get("/", headers={"host": "evil.example"}).status_code, 403)
+            for doc_path in ("/docs", "/redoc", "/openapi.json"):
+                self.assertEqual(client.get(doc_path).status_code, 404)
 
 
 if __name__ == "__main__":

@@ -374,7 +374,7 @@ window.SpaceLabSessionController = (() => {
                         <span class="load-item-title">${escHTML(s.metadata?.titulo || 'Sin título')}</span>
                         <span class="load-item-meta">
                             ${escHTML(s.metadata?.area || '')} · ${escHTML(s.metadata?.grado || '')} · 
-                            ${formatDate(s.lastSaved)}
+                            ${escHTML(formatDate(s.lastSaved))}
                         </span>
                     </div>
                     <div class="load-item-actions">

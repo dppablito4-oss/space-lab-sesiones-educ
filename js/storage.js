@@ -91,9 +91,9 @@ const Storage = (() => {
     }
 
     function queueCloudSave(session) {
-        if (!window.SupabaseClient || typeof SupabaseClient.saveSessionCloud !== 'function') return;
+        if (!window.SupabaseClient || typeof SupabaseClient.saveSessionCloud !== 'function') return Promise.resolve(false);
         const ownerId = currentOwner();
-        if (!ownerId) return;
+        if (!ownerId) return Promise.resolve(false);
 
         // Each request owns an immutable snapshot and waits for the preceding save.
         // This prevents a slow, older autosave from overwriting a newer version.
@@ -105,24 +105,24 @@ const Storage = (() => {
             baseVersion: snapshot._cloudSync?.version, version: snapshot._cloudSync?.version};
         state.latestSnapshot = snapshot;
         const next = (previous?.promise || Promise.resolve()).catch(() => undefined).then(async () => {
-            if (currentOwner() !== ownerId) return;
-            if (state.redirected) return;
+            if (currentOwner() !== ownerId) return false;
+            if (state.redirected) return true;
             if (snapshot._cloudSync && snapshot._cloudSync.version === state.baseVersion) {
                 snapshot._cloudSync.version = state.version;
             }
             incrementSync();
             try {
                 const user = await SupabaseClient.getCurrentUser();
-                if (user?.id === ownerId && currentOwner() === ownerId) {
-                    try {
-                        const saved = await SupabaseClient.saveSessionCloud(snapshot, ownerId);
-                        if (saved === false) return;
-                        state.version = snapshot._cloudSync?.version;
-                        acknowledge(snapshot, ownerId);
-                    } catch (error) {
-                        if (error.code !== 'SESSION_CONFLICT' || !sync) throw error;
-                        await recoverConflict(snapshot, error, ownerId, state);
-                    }
+                if (user?.id !== ownerId || currentOwner() !== ownerId) return false;
+                try {
+                    const saved = await SupabaseClient.saveSessionCloud(snapshot, ownerId);
+                    if (saved === false) return false;
+                    state.version = snapshot._cloudSync?.version;
+                    acknowledge(snapshot, ownerId);
+                    return true;
+                } catch (error) {
+                    if (error.code !== 'SESSION_CONFLICT' || !sync) throw error;
+                    return await recoverConflict(snapshot, error, ownerId, state);
                 }
             } finally {
                 decrementSync();
@@ -474,8 +474,12 @@ const Storage = (() => {
             const results = await Promise.all(writes);
             if (results.some(result => result === false)) return false;
             accounts.assertCurrent(window.SupabaseClient, ownerId);
-            for (const session of getAllSessions(true)) {
-                if (JSON.stringify(session) !== original.get(session.id)) merged.set(session.id, session);
+            const currentLocal = new Map(getAllSessions(true).map(session => [session.id, session]));
+            for (const id of original.keys()) {
+                if (!currentLocal.has(id)) merged.delete(id);
+            }
+            for (const [id, session] of currentLocal) {
+                if (JSON.stringify(session) !== original.get(id)) merged.set(id, session);
             }
             const finalSessions = Array.from(merged.values());
             finalSessions.sort((a, b) => new Date(b.lastSaved || 0) - new Date(a.lastSaved || 0));

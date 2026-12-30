@@ -34,8 +34,3 @@ export async function getAuthenticatedContext(req: Request) {
   });
   return { user, client, accounting: serverAccounting(backendClient, user.id) };
 }
-
-export async function requireAuthenticatedUser(req: Request): Promise<Response | null> {
-  const result = await getAuthenticatedContext(req);
-  return result instanceof Response ? result : null;
-}

@@ -86,5 +86,75 @@ const edited = () => ({id: 'shared',metadata: {titulo: 'Local'},htmlContent: '<p
     changed.owner('teacher-b'); finish(); await tick();
     assert.equal(changed.storage.getAllSessions().length, 0);
     assert.equal(changed.values.size, 1, 'A stale account continuation must create no recovery key for the next account');
+
+    // Failed cloud save returning false must cause syncSessions() to return false.
+    const failedWrite = workspace(false);
+    failedWrite.values.set('spacelab_sessions:user:teacher-a', JSON.stringify([edited()]));
+    failedWrite.storage.getAllSessions();
+    const failCloud = {
+        getSessionUserSync: () => ({ id: 'teacher-a' }),
+        getCurrentUser: async () => ({ id: 'teacher-a' }),
+        getSessionsCloud: async () => [],
+        saveSessionCloud: async () => false
+    };
+    const failWindow = {
+        AccountStorage: Accounts, SessionSync: Sync, SupabaseClient: failCloud,
+        addEventListener() {}, dispatchEvent() {}, Toast: { warning() {}, error() {} }
+    };
+    const failCtx = vm.createContext({
+        window: failWindow,
+        localStorage: {
+            length: 0, key: () => null,
+            getItem: key => failedWrite.values.get(key) || null,
+            setItem: (key, value) => failedWrite.values.set(key, String(value)),
+            removeItem: key => failedWrite.values.delete(key)
+        },
+        SupabaseClient: failCloud,
+        console: { log() {}, warn() {}, error() {} },
+        setTimeout, clearTimeout,
+        CustomEvent: class { constructor(type, options) { this.type = type; this.detail = options.detail; } }
+    });
+    vm.runInContext(fs.readFileSync('js/storage.js', 'utf8'), failCtx);
+    assert.equal(await failWindow.StorageManager.syncSessions(), false, 'syncSessions must return false when saveSessionCloud returns false');
+
+    // Conflict during syncSessions without remoteSession must not resurrect the stale conflicted ID.
+    const noRemoteVals = new Map();
+    noRemoteVals.set('spacelab_sessions:user:teacher-a', JSON.stringify([edited()]));
+    const noRemoteCloud = {
+        getSessionUserSync: () => ({ id: 'teacher-a' }),
+        getCurrentUser: async () => ({ id: 'teacher-a' }),
+        getSessionsCloud: async () => [],
+        async saveSessionCloud(session) {
+            if (session.id === 'shared') {
+                const err = new Error('conflict'); err.code = 'SESSION_CONFLICT'; err.remoteSession = null; throw err;
+            }
+            session._cloudSync.version = Sync.nextVersion(session._cloudSync.version);
+            return true;
+        }
+    };
+    const noRemoteWin = {
+        AccountStorage: Accounts, SessionSync: Sync, SupabaseClient: noRemoteCloud,
+        addEventListener() {}, dispatchEvent() {}, Toast: { warning() {}, error() {} }
+    };
+    const noRemoteCtx = vm.createContext({
+        window: noRemoteWin,
+        localStorage: {
+            get length() { return noRemoteVals.size; },
+            key: index => Array.from(noRemoteVals.keys())[index],
+            getItem: key => noRemoteVals.get(key) || null,
+            setItem: (key, value) => noRemoteVals.set(key, String(value)),
+            removeItem: key => noRemoteVals.delete(key)
+        },
+        SupabaseClient: noRemoteCloud,
+        console: { log() {}, warn() {}, error() {} },
+        setTimeout, clearTimeout,
+        CustomEvent: class { constructor(type, options) { this.type = type; this.detail = options.detail; } }
+    });
+    vm.runInContext(fs.readFileSync('js/storage.js', 'utf8'), noRemoteCtx);
+    assert.equal(await noRemoteWin.StorageManager.syncSessions(), true);
+    const postConflict = noRemoteWin.StorageManager.getAllSessions();
+    assert.equal(postConflict.some(s => s.id === 'shared'), false, 'Stale conflicted ID must not be resurrected when remoteSession is null');
+    assert.equal(postConflict.some(s => s._recoveryOf === 'shared'), true, 'Recovery copy must survive syncSessions');
+
     console.log('storage-conflicts.test.js: latest queued draft recovered, durable copy, quota, corrupt key and A/B/guest boundaries OK');
 })().catch(error => {console.error(error);process.exitCode = 1;});

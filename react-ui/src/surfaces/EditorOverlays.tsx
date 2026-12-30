@@ -13,7 +13,7 @@ export function EditorOverlays() {
 <SessionLibraryDialog/>
 {"\n"}
 {"\n"}
-<div id="logo-editor-popover" className="logo-editor-popover hidden no-print" style={{"position": "absolute", "display": "none"} as CSSProperties}>
+<div id="logo-editor-popover" className="logo-editor-popover hidden no-print" role="dialog" aria-label="Ajustes de Logo" style={{"position": "absolute", "display": "none"} as CSSProperties}>
 {"\n"}
 <div className="popover-header" style={{"display": "flex", "justifyContent": "space-between", "alignItems": "center", "borderBottom": "1px solid var(--color-border)", "paddingBottom": "8px"} as CSSProperties}>
 {"\n"}
@@ -41,7 +41,7 @@ export function EditorOverlays() {
 {"\n"}
 <div className="popover-action-row" style={{"display": "flex", "gap": "6px", "flexWrap": "wrap"} as CSSProperties}>
 {"\n"}
-<button type="button" id="logo-editor-gallery-trigger" className="btn btn-ghost btn-sm" style={{"flex": "1.5", "fontSize": "0.75rem", "padding": "4px 8px !important", "minWidth": "100px"} as CSSProperties}>
+<button type="button" id="logo-editor-gallery-trigger" className="btn btn-ghost btn-sm" style={{"flex": "1.5", "fontSize": "0.75rem", "padding": "4px 8px", "minWidth": "100px"} as CSSProperties}>
 <svg className="ui-icon" aria-hidden="true">
 <use href="#icon-image">
 
@@ -50,7 +50,7 @@ export function EditorOverlays() {
 {" Galería / Subir"}
 </button>
 {"\n"}
-<button type="button" id="logo-editor-swap" className="btn btn-ghost btn-sm" style={{"flex": "1", "fontSize": "0.75rem", "padding": "4px 8px !important"} as CSSProperties} title="Mover la posición del logo en la lista">
+<button type="button" id="logo-editor-swap" className="btn btn-ghost btn-sm" style={{"flex": "1", "fontSize": "0.75rem", "padding": "4px 8px"} as CSSProperties} title="Mover la posición del logo en la lista">
 <svg className="ui-icon" aria-hidden="true">
 <use href="#icon-refresh">
 
@@ -59,7 +59,7 @@ export function EditorOverlays() {
 {" Mover"}
 </button>
 {"\n"}
-<button type="button" id="logo-editor-delete" className="btn btn-danger-ghost btn-sm" style={{"flex": "1", "fontSize": "0.75rem", "padding": "4px 8px !important", "color": "var(--color-destructive)", "borderColor": "rgba(239, 68, 68, 0.2)"} as CSSProperties}>
+<button type="button" id="logo-editor-delete" className="btn btn-danger-ghost btn-sm" style={{"flex": "1", "fontSize": "0.75rem", "padding": "4px 8px", "color": "var(--color-destructive)", "borderColor": "rgba(239, 68, 68, 0.2)"} as CSSProperties}>
 <svg className="ui-icon" aria-hidden="true">
 <use href="#icon-trash">
 
@@ -128,15 +128,15 @@ export function EditorOverlays() {
 {"\n"}
 <div className="fit-btn-group" style={{"display": "flex", "gap": "4px"} as CSSProperties}>
 {"\n"}
-<button type="button" className="btn btn-ghost btn-xs btn-fit active" data-fit="contain" style={{"flex": "1", "fontSize": "0.65rem", "padding": "2px 4px !important"} as CSSProperties}>
+<button type="button" className="btn btn-ghost btn-xs btn-fit active" data-fit="contain" style={{"flex": "1", "fontSize": "0.65rem", "padding": "2px 4px"} as CSSProperties}>
 {"Ajustar"}
 </button>
 {"\n"}
-<button type="button" className="btn btn-ghost btn-xs btn-fit" data-fit="cover" style={{"flex": "1", "fontSize": "0.65rem", "padding": "2px 4px !important"} as CSSProperties}>
+<button type="button" className="btn btn-ghost btn-xs btn-fit" data-fit="cover" style={{"flex": "1", "fontSize": "0.65rem", "padding": "2px 4px"} as CSSProperties}>
 {"Recortar"}
 </button>
 {"\n"}
-<button type="button" className="btn btn-ghost btn-xs btn-fit" data-fit="fill" style={{"flex": "1", "fontSize": "0.65rem", "padding": "2px 4px !important"} as CSSProperties}>
+<button type="button" className="btn btn-ghost btn-xs btn-fit" data-fit="fill" style={{"flex": "1", "fontSize": "0.65rem", "padding": "2px 4px"} as CSSProperties}>
 {"Estirar"}
 </button>
 {"\n"}

@@ -10,8 +10,19 @@ esquema que usa el frontend (JS).
 REGLA: No eliminar campos silenciosamente. Si un campo llega, se conserva.
 """
 from __future__ import annotations
+import re
 from typing import Any, List, Optional, Literal
 from pydantic import BaseModel, Field, field_validator, model_validator
+
+_INVALID_XML_CHARS = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\ufffe\uffff]")
+
+
+def _strip_invalid_xml(value: Any) -> Any:
+    if isinstance(value, str):
+        return _INVALID_XML_CHARS.sub("", value)
+    if isinstance(value, list):
+        return [_strip_invalid_xml(item) for item in value]
+    return value
 
 
 # ── Bloques fundamentales ──
@@ -21,14 +32,24 @@ class RichContent(BaseModel):
     format: Literal["html", "text"] = "html"
     value: str = ""
 
+    @field_validator("value", mode="before")
+    @classmethod
+    def sanitize_value(cls, v: Any) -> Any:
+        return _strip_invalid_xml(v)
+
 
 class SessionProcess(BaseModel):
     """Proceso pedagógico dentro de un momento (inicio/desarrollo/cierre)."""
     id: str
-    orden: Optional[int] = None
+    orden: Optional[int] = Field(default=None, ge=0)
     titulo: str
     methodology: Optional[str] = None
     contenido: RichContent = Field(default_factory=lambda: RichContent())
+
+    @field_validator("titulo", mode="before")
+    @classmethod
+    def sanitize_titulo(cls, v: Any) -> Any:
+        return _strip_invalid_xml(v)
 
 
 # ── Secciones del documento ──
@@ -50,11 +71,20 @@ class MetadataV1(BaseModel):
     seccion: str = ""
     area: str = ""
     numeroSesion: str = ""
-    duracionMinutos: int = 90
+    duracionMinutos: int = Field(default=90, ge=1)
     unidad: str = ""
     titulo: str = ""
     methodology: str = ""
     logos: LogosData = Field(default_factory=LogosData)
+
+    @field_validator(
+        "institucion", "dre", "ugel", "docente", "director", "fecha",
+        "nivel", "grado", "seccion", "area", "numeroSesion", "unidad",
+        "titulo", "methodology", mode="before",
+    )
+    @classmethod
+    def sanitize_strings(cls, v: Any) -> Any:
+        return _strip_invalid_xml(v)
 
     @field_validator("logos", mode="before")
     @classmethod
@@ -181,7 +211,7 @@ class RecursosV1(BaseModel):
 
 class MomentoV1(BaseModel):
     """Momento pedagógico con procesos tipados."""
-    tiempoMinutos: int = 0
+    tiempoMinutos: int = Field(default=0, ge=0)
     procesos: List[SessionProcess] = Field(default_factory=list)
 
 

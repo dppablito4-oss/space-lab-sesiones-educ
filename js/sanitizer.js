@@ -22,6 +22,8 @@
         'draggable', 'height', 'id', 'role', 'rowspan', 'scope', 'src', 'style',
         'title', 'width'
     ]);
+    // Allow only legitimate session header/logo IDs to prevent DOM clobbering.
+    const SAFE_SESSION_ID = /^(?:official-header-logos-list|btn-add-header-logo|header-logo-[a-z0-9_-]{1,48})$/i;
     const SAFE_DATA_IMAGE = /^data:image\/(?:png|jpe?g|webp|gif);base64,/i;
 
     function isSafeImageUrl(value) {
@@ -40,6 +42,9 @@
         if (/(?:expression\s*\(|javascript\s*:|@import|-moz-binding|behavior\s*:|url\s*\()/i.test(raw)) return '';
         const probe = document.createElement('span');
         probe.style.cssText = raw;
+        const pos = String(probe.style.position || '').toLowerCase();
+        if (pos === 'fixed' || pos === 'sticky') probe.style.removeProperty('position');
+        probe.style.removeProperty('z-index');
         return probe.style.cssText;
     }
 
@@ -52,7 +57,7 @@
     function cleanNode(node, allowedTags) {
         if (node.nodeType === Node.TEXT_NODE) return document.createTextNode(node.textContent || '');
         if (node.nodeType !== Node.ELEMENT_NODE) return null;
-        const tag = node.tagName;
+        const tag = String(node.tagName || '').toUpperCase();
         if (DROP_WITH_CONTENT.has(tag)) return null;
         // KaTeX contains both accessible MathML and a visual HTML copy. Store
         // its original TeX once, so editing/reopening never flattens or doubles it.
@@ -83,6 +88,11 @@
             if (name === 'style') {
                 const style = sanitizeStyle(attribute.value);
                 if (style) target.setAttribute('style', style);
+                return;
+            }
+            if (name === 'id') {
+                const id = attribute.value.trim();
+                if (SAFE_SESSION_ID.test(id)) target.setAttribute('id', id);
                 return;
             }
             if (name === 'contenteditable') {

@@ -78,7 +78,7 @@ window.CosmitoConfig = (() => {
         {
             id: 'clasico',
             label: 'Cosmito',
-            emoji: '☁️',
+            icon: 'cloud',
             config: {
                 name: 'Cosmo',
                 archetype: 'cosmito',
@@ -94,7 +94,7 @@ window.CosmitoConfig = (() => {
         {
             id: 'thor',
             label: 'Thor',
-            emoji: '⚡',
+            icon: 'bolt',
             config: {
                 name: 'Thorcito',
                 archetype: 'superheroe',
@@ -110,7 +110,7 @@ window.CosmitoConfig = (() => {
         {
             id: 'astronauta',
             label: 'Comandante',
-            emoji: '🛸',
+            icon: 'ufo',
             config: {
                 name: 'Astro',
                 archetype: 'astronauta',
@@ -126,7 +126,7 @@ window.CosmitoConfig = (() => {
         {
             id: 'profe',
             label: 'Profe',
-            emoji: '👓',
+            icon: 'glasses',
             config: {
                 name: 'Profe',
                 archetype: 'humano',
@@ -142,7 +142,7 @@ window.CosmitoConfig = (() => {
         {
             id: 'iron',
             label: 'Iron-Bot',
-            emoji: '🚀',
+            icon: 'rocket',
             config: {
                 name: 'Iron',
                 archetype: 'superheroe',
@@ -158,7 +158,7 @@ window.CosmitoConfig = (() => {
         {
             id: 'mago',
             label: 'Mago',
-            emoji: '✨',
+            icon: 'sparkle',
             config: {
                 name: 'Merlín',
                 archetype: 'cosmito',
@@ -523,10 +523,22 @@ window.CosmitoConfig = (() => {
         return bank.exercises || CHARACTER_DIALOGUES.cosmito.exercises;
     }
 
+    let accountSyncTimer = 0;
+
+    function currentOwner() {
+        return window.AccountStorage?.userId?.(window.SupabaseClient) || null;
+    }
+
+    function storageKey() {
+        const accounts = window.AccountStorage;
+        const ownerId = currentOwner();
+        return accounts ? accounts.key(STORAGE_KEY, ownerId) : STORAGE_KEY;
+    }
+
     function load() {
         if (currentConfig) return { ...currentConfig };
         try {
-            const raw = localStorage.getItem(STORAGE_KEY);
+            const raw = localStorage.getItem(storageKey());
             if (raw) {
                 currentConfig = sanitizeConfig(JSON.parse(raw));
                 return { ...currentConfig };
@@ -544,11 +556,14 @@ window.CosmitoConfig = (() => {
 
     function scheduleCloudSync(cfg) {
         window.clearTimeout(cloudSyncTimer);
+        const ownerId = currentOwner();
+        if (!ownerId) return;
         cloudSyncTimer = window.setTimeout(async () => {
             try {
+                if (currentOwner() !== ownerId) return;
                 if (!window.SupabaseClient || typeof window.SupabaseClient.updateUserProfile !== 'function') return;
                 const user = window.SupabaseClient.getSessionUserSync?.();
-                if (!user) return;
+                if (!user || user.id !== ownerId) return;
                 await window.SupabaseClient.updateUserProfile({ cosmito_config: cfg });
             } catch (_err) {
                 // Non-blocking
@@ -561,7 +576,7 @@ window.CosmitoConfig = (() => {
         const next = sanitizeConfig({ ...get(), ...(partial || {}) });
         currentConfig = next;
         try {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+            localStorage.setItem(storageKey(), JSON.stringify(next));
         } catch (_err) {
             // Ignore storage quota errors
         }
@@ -598,9 +613,12 @@ window.CosmitoConfig = (() => {
     }
 
     async function syncFromAccount() {
+        const ownerId = currentOwner();
+        if (!ownerId) return;
         try {
             if (!window.SupabaseClient || typeof window.SupabaseClient.getUserProfile !== 'function') return;
             const profile = await window.SupabaseClient.getUserProfile();
+            if (currentOwner() !== ownerId) return;
             if (profile && profile.cosmito_config && typeof profile.cosmito_config === 'object' && Object.keys(profile.cosmito_config).length > 0) {
                 save(profile.cosmito_config, { syncCloud: false });
             }
@@ -610,7 +628,12 @@ window.CosmitoConfig = (() => {
     }
 
     window.addEventListener('spacelab:account-changed', () => {
-        window.setTimeout(syncFromAccount, 300);
+        // Cada cuenta tiene su propia configuración local; descarta la en memoria y timers pendientes.
+        window.clearTimeout(cloudSyncTimer);
+        window.clearTimeout(accountSyncTimer);
+        currentConfig = null;
+        window.dispatchEvent(new CustomEvent('spacelab:cosmito-config-changed', { detail: load() }));
+        accountSyncTimer = window.setTimeout(syncFromAccount, 300);
     });
 
     return {

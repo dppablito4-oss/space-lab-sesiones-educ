@@ -32,7 +32,11 @@ const LocalExportClient = (() => {
             if (!token) return { running: true, online: false, host, reason: 'missing-token' };
 
             try {
-                const response = await fetchImpl(`http://${host}/verificar-token?token=${encodeURIComponent(token)}`, { method: 'GET' });
+                const response = await fetchImpl(`http://${host}/verificar-token`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ token })
+                });
                 if (!response.ok) return { running: true, online: false, host, reason: 'invalid-token' };
                 const data = await response.json();
                 const online = data?.status === 'Connected';

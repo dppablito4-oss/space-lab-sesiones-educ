@@ -148,14 +148,25 @@ def run():
             page.goto(base + '/conexion.html')
             expect(page.locator('#status-message')).to_contain_text('Falta el token')
             expect(page.locator('#btn-connect')).to_be_disabled()
-            page.route('http://127.0.0.1:8000/verificar-token?*', lambda route: route.fulfill(
-                status=401 if 'expired-test-token' in route.request.url else 200,
-                content_type='application/json', body='{"status":"Connected"}'))
+            def fulfill_verify(route):
+                assert route.request.method == 'POST', route.request.method
+                body = json.loads(route.request.post_data or '{}')
+                route.fulfill(
+                    status=401 if body.get('token') == 'expired-test-token' else 200,
+                    content_type='application/json',
+                    body='{"status":"Connected"}',
+                )
+            page.route('http://127.0.0.1:8000/verificar-token', fulfill_verify)
             page.goto(base + '/conexion.html?token=expired-test-token')
+            page.wait_for_function("() => !location.href.includes('expired-test-token')")
+            assert 'expired-test-token' not in page.url
             page.locator('#btn-connect').click()
             expect(page.locator('#status-message')).to_contain_text('vencido')
             assert page.evaluate('localStorage.getItem("backend_connected")') is None
-            page.goto(base + '/conexion.html?token=synthetic-react-pairing-token')
+            page.goto('about:blank')
+            page.goto(base + '/conexion.html#token=synthetic-react-pairing-token')
+            page.wait_for_function("() => !location.href.includes('synthetic-react-pairing-token')")
+            assert 'synthetic-react-pairing-token' not in page.url
             page.locator('#btn-connect').click()
             expect(page.locator('#title')).to_have_text('Motor Enlazado')
             assert page.evaluate('localStorage.getItem("connection_token")') == 'synthetic-react-pairing-token'

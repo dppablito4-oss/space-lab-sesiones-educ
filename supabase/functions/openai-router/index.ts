@@ -1,5 +1,5 @@
 import { getAuthenticatedContext } from "../_shared/auth.ts";
-import { preflightResponse, jsonResponse } from "../_shared/cors.ts";
+import { preflightResponse, jsonResponse, readJsonWithLimit } from "../_shared/cors.ts";
 import { requireInternalGateway } from "../_shared/internal-gateway.ts";
 import { providerErrorResponse, providerTimeoutResponse, configurationErrorResponse, internalErrorResponse, entitlementErrorResponse } from "../_shared/ai-errors.ts";
 import { AiCreditError, completeAiUsage, creditErrorPayload, refundAiUsage, reserveAiCredits } from "../_shared/ai-credits.ts";
@@ -8,8 +8,8 @@ import { calculateProviderCostUsd, resolveApiModel, MODEL_CATALOG } from "../_sh
 import { checkFeatureEntitlements, getRequiredFeatureKeys } from "../_shared/entitlements.ts";
 import { aiAvailabilityResponse, fetchWithTimeout, isAiTimeout, providerRequestTimeoutMs } from "../_shared/ai-runtime.ts";
 
-const ALLOWED_MODELS = new Set(["gpt-6-luna", "gpt-6.1-sol", "gpt-6-sol", "gpt-5.6-terra", "gpt-6-astra", "gpt-5.6-luna", "gpt-5.4-mini", "fast", "balanced", "max_quality", "automatic"]);
-const MAX_SOURCE_CHARS = 30_000;
+const ALLOWED_MODELS = new Set(["gpt-6-luna", "gpt-6.1-sol", "gpt-6-sol", "gpt-5.6-terra", "gpt-6-astra", "gpt-5.6-luna", "gpt-5.4-mini", "fast", "max_quality", "automatic"]);
+const MAX_REQUEST_BYTES = 6 * 1024 * 1024;
 const MAX_IMAGE_BASE64_CHARS = 4 * 1024 * 1024;
 
 Deno.serve(async (req) => {
@@ -26,7 +26,11 @@ Deno.serve(async (req) => {
 
   let aiRequest: BuiltPrompt | null = null;
   try {
-    const payload = await req.json();
+    const parsedBody = await readJsonWithLimit(req, MAX_REQUEST_BYTES);
+    if (!parsedBody.ok) {
+      return jsonResponse(req, { error: parsedBody.error, code: parsedBody.code }, parsedBody.status);
+    }
+    const payload = parsedBody.data;
     try {
       aiRequest = buildPromptRequest(payload);
     } catch (error) {
@@ -38,14 +42,23 @@ Deno.serve(async (req) => {
 
     const rawModel = payload && typeof payload === "object" ? (payload as Record<string, unknown>).model : undefined;
     const selectedModel = typeof rawModel === "string" ? rawModel : "gpt-6-luna";
-    if (!ALLOWED_MODELS.has(selectedModel)) {
+    const apiModel = resolveApiModel(selectedModel, "gpt-6-luna");
+    const modelMeta = MODEL_CATALOG[apiModel];
+    if (!ALLOWED_MODELS.has(selectedModel) || modelMeta?.provider !== "openai") {
       return jsonResponse(req, { error: "Modelo no permitido.", code: "MODEL_NOT_ALLOWED", requestId: aiRequest.requestId }, 400);
     }
 
+    const sourceFile = aiRequest.sourceFile;
+    if (sourceFile?.base64 && !sourceFile.textContent && !sourceFile.type.startsWith("image/")) {
+      return jsonResponse(req, {
+        error: "Este proveedor no admite archivos binarios que no sean imágenes. Usa el modo automático o rápido.",
+        code: "UNSUPPORTED_ATTACHMENT_FOR_PROVIDER",
+        requestId: aiRequest.requestId,
+      }, 400);
+    }
+
     // Verificación de Entitlements (en modo SHADOW para beta)
-    const hasAttachment = Boolean(aiRequest.sourceFile);
-    const resolvedModelName = resolveApiModel(selectedModel, "gpt-6-luna");
-    const modelMeta = MODEL_CATALOG[resolvedModelName];
+    const hasAttachment = Boolean(sourceFile);
     const featureKeys = getRequiredFeatureKeys(aiRequest.action, {
       hasAttachment,
       modelQuality: modelMeta?.qualityTier,
@@ -81,19 +94,19 @@ Deno.serve(async (req) => {
       throw error;
     }
 
+    let reply: string;
+    let inputTokens = 0;
+    let outputTokens = 0;
+    let latencyMs = 0;
+
     try {
-      const sourceFile = aiRequest.sourceFile;
       let userMessageContent: unknown = aiRequest.userPrompt;
-      if (sourceFile?.textContent) {
-        userMessageContent = aiRequest.userPrompt.slice(0, MAX_SOURCE_CHARS * 2);
-      } else if (sourceFile?.base64 && sourceFile.base64.length <= MAX_IMAGE_BASE64_CHARS && sourceFile.type.startsWith("image/")) {
+      if (sourceFile?.base64 && !sourceFile.textContent && sourceFile.base64.length <= MAX_IMAGE_BASE64_CHARS && sourceFile.type.startsWith("image/")) {
         userMessageContent = [
           { type: "text", text: aiRequest.userPrompt },
           { type: "image_url", image_url: { url: `data:${sourceFile.type};base64,${sourceFile.base64}` } },
         ];
       }
-
-      const apiModel = resolveApiModel(selectedModel, "gpt-6-luna");
 
       const requestBody: Record<string, unknown> = {
         model: apiModel,
@@ -114,7 +127,7 @@ Deno.serve(async (req) => {
         headers: { "Content-Type": "application/json", "Authorization": `Bearer ${apiKey}` },
         body: JSON.stringify(requestBody),
       }, providerRequestTimeoutMs(req, aiRequest.action));
-      const latencyMs = Date.now() - startTime;
+      latencyMs = Date.now() - startTime;
 
       if (!response.ok) {
         console.error(`OpenAI API Error (${response.status}):`, await response.text());
@@ -122,12 +135,13 @@ Deno.serve(async (req) => {
       }
 
       const data = await response.json();
-      const reply = data.choices?.[0]?.message?.content;
-      if (typeof reply !== "string" || !reply) throw new Error("EMPTY_PROVIDER_RESPONSE");
+      const content = data.choices?.[0]?.message?.content;
+      if (typeof content !== "string" || !content) throw new Error("EMPTY_PROVIDER_RESPONSE");
       if (data.choices?.[0]?.finish_reason === "length") {
         throw new Error("TRUNCATED_PROVIDER_RESPONSE");
       }
 
+      reply = content;
       if (aiRequest.expectsJson) {
         try {
           JSON.parse(reply);
@@ -136,35 +150,39 @@ Deno.serve(async (req) => {
         }
       }
 
-      const inputTokens = data.usage?.prompt_tokens ?? 0;
-      const outputTokens = data.usage?.completion_tokens ?? 0;
-      const costUsd = calculateProviderCostUsd(apiModel, inputTokens, outputTokens);
-
-      const balance = await completeAiUsage(
-        auth.accounting,
-        aiRequest.requestId,
-        {
-          input: inputTokens,
-          output: outputTokens,
-        },
-        {
-          providerModel: apiModel,
-          costUsd,
-          latencyMs,
-        },
-      );
-
-      return jsonResponse(req, reply, 200, {
-        "X-Request-Id": aiRequest.requestId,
-        "X-Prompt-Version": aiRequest.promptVersion,
-        "X-AI-Credits-Remaining": String(balance ?? reservation.balance),
-      });
+      inputTokens = data.usage?.prompt_tokens ?? 0;
+      outputTokens = data.usage?.completion_tokens ?? 0;
     } catch (error) {
       console.error("OpenAI provider invocation failed:", error);
       await refundAiUsage(auth.accounting, aiRequest.requestId);
       if (isAiTimeout(error)) return providerTimeoutResponse(req, aiRequest.requestId);
       return providerErrorResponse(req, aiRequest.requestId);
     }
+
+    // Never refund or trigger fallback after the provider successfully produced a reply.
+    const costUsd = calculateProviderCostUsd(apiModel, inputTokens, outputTokens);
+    let balance: number | null = reservation.balance;
+    for (let attempt = 0; attempt < 2; attempt += 1) {
+      try {
+        balance = await completeAiUsage(
+          auth.accounting,
+          aiRequest.requestId,
+          { input: inputTokens, output: outputTokens },
+          { providerModel: apiModel, costUsd, latencyMs },
+        );
+        break;
+      } catch (completeError) {
+        console.error(`[OpenAI] Error registrando consumo (intento ${attempt + 1}):`, completeError);
+        if (attempt === 0) await new Promise((resolve) => setTimeout(resolve, 150));
+      }
+    }
+
+    return jsonResponse(req, reply, 200, {
+      "X-Request-Id": aiRequest.requestId,
+      "X-Prompt-Version": aiRequest.promptVersion,
+      "X-AI-Credits-Remaining": String(balance ?? reservation.balance),
+      "X-AI-No-Fallback": "1",
+    });
   } catch (error) {
     console.error("Error en Edge Function openai-router:", error);
     return internalErrorResponse(req, aiRequest?.requestId);

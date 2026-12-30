@@ -713,66 +713,87 @@ window.SpaceLabExportController = (() => {
             return legacyPayload;
         }
         
+        let exportInFlight = false;
+
+        function buildDownloadFilename(titulo, ext) {
+            const clean = String(titulo || 'Sesion-de-Aprendizaje')
+                .replace(/[\x00-\x1f\x7f/\\:*?"<>|]/g, '')
+                .replace(/[^a-zA-Z0-9-_\s]/g, '')
+                .trim()
+                .replace(/\s+/g, '_')
+                .slice(0, 120) || 'Sesion_de_Aprendizaje';
+            return `${clean}.${ext}`;
+        }
+
+        function triggerBlobDownload(blob, filename) {
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 60_000);
+        }
+
         async function exportarAPDFBackend() {
             if (!AppState.currentSession) {
                 Toast.warning('Genera una sesión primero');
                 return;
             }
-        
+            if (exportInFlight) {
+                Toast.warning('Ya hay una exportación en curso...');
+                return;
+            }
+
+            exportInFlight = true;
             saveCurrentState();
             Loader.show('Generando PDF oficial con el motor local...');
-        
+
             try {
                 const sessionPayload = getFormDataJSON();
                 const titulo = sessionPayload.metadata.titulo || 'Sesion-de-Aprendizaje';
-        
+
                 const blob = await window.LocalExportClient.exportDocument('pdf', sessionPayload);
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = `${titulo.replace(/[^a-zA-Z0-9-_\s]/g, '')}.pdf`;
-                document.body.appendChild(a);
-                a.click();
-                document.body.removeChild(a);
-                URL.revokeObjectURL(url);
-        
+                triggerBlobDownload(blob, buildDownloadFilename(titulo, 'pdf'));
+
                 Toast.success('¡PDF exportado con éxito!');
             } catch (error) {
                 console.error('[PDF Export Local] Error:', error);
                 Toast.error('Error al exportar PDF con motor local: ' + error.message);
             } finally {
+                exportInFlight = false;
                 Loader.hide();
             }
         }
-        
+
         async function exportarAWordBackend() {
             if (!AppState.currentSession) {
                 Toast.warning('Genera una sesión primero');
                 return;
             }
-        
+            if (exportInFlight) {
+                Toast.warning('Ya hay una exportación en curso...');
+                return;
+            }
+
+            exportInFlight = true;
             saveCurrentState();
             Loader.show('Generando archivo de Word (.docx) nativo...');
-        
+
             try {
                 const sessionPayload = getFormDataJSON();
                 const titulo = sessionPayload.metadata.titulo || 'Sesion-de-Aprendizaje';
-        
+
                 const blob = await window.LocalExportClient.exportDocument('docx', sessionPayload);
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = `${titulo.replace(/[^a-zA-Z0-9-_\s]/g, '')}.docx`;
-                document.body.appendChild(a);
-                a.click();
-                document.body.removeChild(a);
-                URL.revokeObjectURL(url);
-        
+                triggerBlobDownload(blob, buildDownloadFilename(titulo, 'docx'));
+
                 Toast.success('¡Word (.docx) exportado con éxito!');
             } catch (error) {
                 console.error('[Word Export Local] Error:', error);
                 Toast.error('Error al exportar Word con motor local: ' + error.message);
             } finally {
+                exportInFlight = false;
                 Loader.hide();
             }
         }

@@ -175,9 +175,9 @@ a {
 
 /* Standalone Downloads & inline-style legacy token cleanup */
 [style*="#a5f3fc"] {
-    background: var(--color-card-surface, #EFECE4) !important;
-    color: var(--color-foreground, #181A17) !important;
-    border-color: var(--color-border, #DDD8CE) !important;
+    background: var(--color-card-surface, #EEF1F8) !important;
+    color: var(--color-foreground, #0F172A) !important;
+    border-color: var(--color-border, #CFD6E6) !important;
     font-family: var(--sl-font-mono, 'JetBrains Mono', monospace) !important;
 }
 

@@ -46,14 +46,18 @@ const AiCopilot = (() => {
         if (!sourceFile) return null;
         const base = { name: sourceFile.name || 'archivo-adjunto', type: sourceFile.type || 'application/octet-stream' };
         const maxBase64Chars = 4 * 1024 * 1024;
+        const mimeType = base.type.toLowerCase();
 
         if (provider.kind === 'gemini' && sourceFile.base64) {
             if (sourceFile.base64.length > maxBase64Chars) throw new Error('El archivo adjunto supera el límite permitido para IA.');
             return { ...base, base64: sourceFile.base64 };
         }
         if (sourceFile.textContent) return { ...base, textContent: String(sourceFile.textContent).slice(0, 30000) };
-        if (base.type.startsWith('image/') && sourceFile.base64) {
-            if (sourceFile.base64.length > maxBase64Chars) throw new Error('La imagen adjunta supera el límite permitido para IA.');
+        if (
+            (mimeType.startsWith('image/') || mimeType === 'application/pdf' || mimeType.startsWith('audio/')) &&
+            sourceFile.base64
+        ) {
+            if (sourceFile.base64.length > maxBase64Chars) throw new Error('El archivo adjunto supera el límite permitido para IA.');
             return { ...base, base64: sourceFile.base64 };
         }
         return null;

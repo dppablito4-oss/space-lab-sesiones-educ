@@ -4,11 +4,11 @@ export function RefineText() {
     return <>
 {" "}
 {"\n"}
-<div id="refine-text-modal" className="load-modal hidden no-print" style={{"zIndex": "9999"} as CSSProperties}>
+<div id="refine-text-modal" className="load-modal hidden no-print" role="dialog" aria-modal="true" aria-labelledby="refine-text-title" style={{"zIndex": "9999"} as CSSProperties}>
 {"\n"}
 <div className="load-modal-content glass-card" style={{"maxWidth": "485px", "padding": "2rem", "position": "relative"} as CSSProperties}>
 {"\n"}
-<button id="btn-close-refine-modal" className="btn btn-ghost btn-sm" aria-label="Cerrar" style={{"position": "absolute", "top": "1rem", "right": "1rem", "color": "#71717a", "cursor": "pointer", "background": "none", "border": "none", "padding": "0"} as CSSProperties}>
+<button id="btn-close-refine-modal" className="btn btn-ghost btn-sm" aria-label="Cerrar" style={{"position": "absolute", "top": "1rem", "right": "1rem", "color": "var(--color-muted-foreground)", "cursor": "pointer", "background": "none", "border": "none", "padding": "0"} as CSSProperties}>
 <svg className="ui-icon" aria-hidden="true">
 <use href="#icon-close">
 
@@ -16,7 +16,7 @@ export function RefineText() {
 </svg>
 </button>
 {"\n"}
-<h3 style={{"margin": "0 0 1rem 0", "fontSize": "1.2rem", "color": "#fff", "fontWeight": "700", "display": "flex", "alignItems": "center", "gap": "8px"} as CSSProperties}>
+<h3 id="refine-text-title" style={{"margin": "0 0 1rem 0", "fontSize": "1.2rem", "color": "var(--color-foreground)", "fontWeight": "700", "display": "flex", "alignItems": "center", "gap": "8px"} as CSSProperties}>
 <svg className="ui-icon" aria-hidden="true">
 <use href="#icon-sparkles">
 
@@ -26,13 +26,13 @@ export function RefineText() {
 </h3>
 {"\n"}
 {"\n"}
-<div style={{"background": "rgba(0,0,0,0.25)", "border": "1px solid rgba(255,255,255,0.06)", "padding": "12px", "borderRadius": "8px", "marginBottom": "1.25rem", "maxHeight": "100px", "overflowY": "auto"} as CSSProperties}>
+<div style={{"background": "var(--color-card-surface)", "border": "1px solid var(--color-border)", "padding": "12px", "borderRadius": "8px", "marginBottom": "1.25rem", "maxHeight": "100px", "overflowY": "auto"} as CSSProperties}>
 {"\n"}
 <label style={{"display": "block", "fontSize": "0.75rem", "color": "var(--text-muted)", "marginBottom": "4px", "fontWeight": "600"} as CSSProperties}>
 {"Texto seleccionado:"}
 </label>
 {"\n"}
-<p id="refine-text-preview" style={{"fontSize": "0.8rem", "color": "#e4e4e7", "margin": "0", "fontStyle": "italic", "whiteSpace": "pre-wrap"} as CSSProperties}>
+<p id="refine-text-preview" style={{"fontSize": "0.8rem", "color": "var(--color-foreground)", "margin": "0", "fontStyle": "italic", "whiteSpace": "pre-wrap"} as CSSProperties}>
 
 </p>
 {"\n"}
@@ -74,7 +74,7 @@ export function RefineText() {
 {"O escribe una orden personalizada:"}
 </label>
 {"\n"}
-<textarea id="input-refine-custom" className="form-textarea" rows={2} style={{"fontSize": "0.8rem", "background": "rgba(0,0,0,0.25)", "border": "1px solid rgba(255,255,255,0.08)", "width": "100%", "borderRadius": "6px", "padding": "8px", "color": "#fff"} as CSSProperties} placeholder="Ej. Escríbelo en forma de rima, tradúcelo a quechua, agrega preguntas...">
+<textarea id="input-refine-custom" className="form-textarea" rows={2} style={{"fontSize": "0.8rem", "background": "var(--color-card-surface)", "border": "1px solid var(--color-border-control)", "width": "100%", "borderRadius": "6px", "padding": "8px", "color": "var(--color-foreground)"} as CSSProperties} placeholder="Ej. Escríbelo en forma de rima, tradúcelo a quechua, agrega preguntas...">
 
 </textarea>
 {"\n"}

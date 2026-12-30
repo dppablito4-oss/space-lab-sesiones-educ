@@ -151,8 +151,7 @@
         linkedPlanningContext: $('#linked-planning-context'),
         linkedPlanningTitle: $('#linked-planning-title'),
         linkedPlanningPosition: $('#linked-planning-position'),
-        btnReturnPlanning: $('#btn-return-planning'),
-        spaceBg: $('#space-bg')
+        btnReturnPlanning: $('#btn-return-planning')
     };
 
     const {
@@ -182,9 +181,6 @@
 
         // Sync AI provider UI
         handleAiProviderChange();
-
-        // Initialize space background
-        initSpaceBackground();
 
         // Setup auto-save
         Storage.setupAutoSave(() => {
@@ -1119,7 +1115,7 @@
                 throwOnError: false,
                 errorColor: '#cc0000',
                 // Preserve the contenteditable attribute after KaTeX rendering
-                trust: (context) => context.command !== '\\href'
+                trust: false
             });
         } catch (err) {
             // KaTeX errors are non-fatal — session still renders normally
@@ -1408,55 +1404,19 @@
     function handleKeyboard(e) {
         const key = e.key.toLowerCase();
 
-        // Ctrl+S: Save
-        if (e.ctrlKey && key === 's') {
-            e.preventDefault();
-            handleSave();
-        }
-        // Ctrl+P: Print
-        if (e.ctrlKey && key === 'p') {
-            e.preventDefault();
-            handlePrint();
-        }
-        // Ctrl+E: Toggle edit
-        if (e.ctrlKey && key === 'e') {
-            e.preventDefault();
-            setPreviewMode(!AppState.previewMode);
-        }
-        // Ctrl+Z: Undo
-        if (e.ctrlKey && key === 'z') {
-            e.preventDefault();
-            undo();
-        }
-        // Ctrl+Y: Redo
-        if (e.ctrlKey && key === 'y') {
-            e.preventDefault();
-            redo();
-        }
-        // Ctrl+B or Ctrl+N: Bold (N is bold in Spanish MS Word)
-        if (e.ctrlKey && (key === 'b' || key === 'n')) {
-            e.preventDefault();
-            document.execCommand('bold', false, null);
-            saveCurrentState();
-        }
-        // Ctrl+I or Ctrl+K: Italic (K is italic in Spanish MS Word)
-        if (e.ctrlKey && (key === 'i' || key === 'k')) {
-            e.preventDefault();
-            document.execCommand('italic', false, null);
-            saveCurrentState();
-        }
-        // Ctrl+U: Underline
-        if (e.ctrlKey && key === 'u') {
-            e.preventDefault();
-            document.execCommand('underline', false, null);
-            saveCurrentState();
-        }
         // Escape: Close modals/sidebar
         if (e.key === 'Escape' && !e.defaultPrevented && !document.querySelector(':popover-open, dialog[open]')) {
             closeSidebar();
             DOM.loadModal.classList.add('hidden');
             const galleryModal = document.getElementById('logos-gallery-modal');
             if (galleryModal) galleryModal.classList.add('hidden');
+            const refineModal = document.getElementById('refine-text-modal');
+            if (refineModal) refineModal.classList.add('hidden');
+            const popover = document.getElementById('logo-editor-popover');
+            if (popover) {
+                popover.style.display = 'none';
+                popover.classList.add('hidden');
+            }
             const menu = document.getElementById('editor-context-menu');
             if (menu) {
                 menu.style.display = 'none';
@@ -1464,134 +1424,65 @@
             }
             hideResizeHandle();
             if (AppState.previewMode) setPreviewMode(false);
-        }
-    }
-
-    // ═══════════════════════════════════════
-    // SPACE BACKGROUND (Canvas Animation)
-    // ═══════════════════════════════════════
-
-    function initSpaceBackground() {
-        const canvas = DOM.spaceBg;
-        if (!canvas || canvas.hidden) return;
-
-        const ctx = canvas.getContext('2d');
-        let stars = [];
-
-        function resize() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-            createStars();
+            return;
         }
 
-        function createStars() {
-            stars = [];
-            const count = Math.floor((canvas.width * canvas.height) / 5000);
-            for (let i = 0; i < count; i++) {
-                const layer = Math.random() < 0.6 ? 1 : (Math.random() < 0.85 ? 2 : 3);
-                let size, speed, opacity, twinkleSpeed;
+        if (!e.ctrlKey) return;
 
-                if (layer === 1) { // Background stars
-                    size = Math.random() * 0.8 + 0.3;
-                    speed = Math.random() * 0.05 + 0.01;
-                    opacity = Math.random() * 0.5 + 0.2;
-                    twinkleSpeed = Math.random() * 0.02 + 0.005;
-                } else if (layer === 2) { // Midground stars
-                    size = Math.random() * 1.2 + 0.8;
-                    speed = Math.random() * 0.15 + 0.05;
-                    opacity = Math.random() * 0.7 + 0.3;
-                    twinkleSpeed = Math.random() * 0.04 + 0.01;
-                } else { // Foreground / Glowing stars
-                    size = Math.random() * 2.0 + 1.5;
-                    speed = Math.random() * 0.3 + 0.15;
-                    opacity = Math.random() * 0.8 + 0.4;
-                    twinkleSpeed = Math.random() * 0.06 + 0.02;
-                }
+        const appView = document.getElementById('app-view');
+        const editorActive = Boolean(appView && !appView.classList.contains('hidden'));
+        if (!editorActive) return;
 
-                stars.push({
-                    x: Math.random() * canvas.width,
-                    y: Math.random() * canvas.height,
-                    size: size,
-                    speed: speed,
-                    opacity: opacity,
-                    pulse: Math.random() * Math.PI * 2,
-                    twinkleSpeed: twinkleSpeed,
-                    layer: layer,
-                    color: Math.random() < 0.7 ? 'rgba(224, 231, 255, ' : (Math.random() < 0.5 ? 'rgba(0, 212, 255, ' : 'rgba(139, 92, 246, ')
-                });
-            }
+        const inModal = Boolean(document.querySelector('.load-modal:not(.hidden), [role="dialog"]:not(.hidden):not(#logo-editor-popover), .external-ficha-modal:not(.hidden), .pb-overlay.pb-visible'));
+        if (inModal) return;
+
+        // Inputs, textareas y selects usan sus atajos nativos (deshacer, negrita...).
+        const field = e.target instanceof Element ? e.target.closest('input, textarea, select') : null;
+        if (field && ['z', 'y', 'b', 'n', 'i', 'k', 'u'].includes(key)) return;
+
+        // Ctrl+S: Save
+        if (key === 's') {
+            e.preventDefault();
+            handleSave();
         }
-
-        function draw() {
-            // Dark base background
-            ctx.fillStyle = '#06060f';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-            // Draw Nebulas (Cyan + Purple overlay)
-            const grad1 = ctx.createRadialGradient(
-                canvas.width * 0.15, canvas.height * 0.2, 50,
-                canvas.width * 0.25, canvas.height * 0.2, canvas.width * 0.65
-            );
-            grad1.addColorStop(0, 'rgba(0, 212, 255, 0.04)');
-            grad1.addColorStop(0.5, 'rgba(139, 92, 246, 0.02)');
-            grad1.addColorStop(1, 'rgba(0, 0, 0, 0)');
-
-            const grad2 = ctx.createRadialGradient(
-                canvas.width * 0.85, canvas.height * 0.75, 50,
-                canvas.width * 0.75, canvas.height * 0.8, canvas.width * 0.55
-            );
-            grad2.addColorStop(0, 'rgba(139, 92, 246, 0.05)');
-            grad2.addColorStop(0.5, 'rgba(0, 212, 255, 0.02)');
-            grad2.addColorStop(1, 'rgba(0, 0, 0, 0)');
-
-            ctx.fillStyle = grad1;
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-            ctx.fillStyle = grad2;
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-            // Draw Stars
-            for (const star of stars) {
-                star.pulse += star.twinkleSpeed;
-                const alpha = star.opacity * (0.5 + 0.5 * Math.sin(star.pulse));
-
-                // Core star
-                ctx.beginPath();
-                ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
-                ctx.fillStyle = `${star.color}${alpha})`;
-                ctx.fill();
-
-                // Lens flare / Cross glow for foreground glowing stars (layer 3)
-                if (star.layer === 3 && alpha > 0.7) {
-                    ctx.strokeStyle = `rgba(255, 255, 255, ${(alpha - 0.7) * 0.5})`;
-                    ctx.lineWidth = 0.5;
-
-                    // Horizontal flare
-                    ctx.beginPath();
-                    ctx.moveTo(star.x - star.size * 4, star.y);
-                    ctx.lineTo(star.x + star.size * 4, star.y);
-                    ctx.stroke();
-
-                    // Vertical flare
-                    ctx.beginPath();
-                    ctx.moveTo(star.x, star.y - star.size * 4);
-                    ctx.lineTo(star.x, star.y + star.size * 4);
-                    ctx.stroke();
-                }
-
-                // Drift downwards
-                star.y += star.speed;
-                if (star.y > canvas.height) {
-                    star.y = 0;
-                    star.x = Math.random() * canvas.width;
-                }
-            }
-
-            requestAnimationFrame(draw);
+        // Ctrl+P: Print
+        if (key === 'p') {
+            e.preventDefault();
+            handlePrint();
         }
-
-        window.addEventListener('resize', resize);
-        resize();
-        draw();
+        // Ctrl+E: Toggle edit
+        if (key === 'e') {
+            e.preventDefault();
+            setPreviewMode(!AppState.previewMode);
+        }
+        // Ctrl+Z: Undo
+        if (key === 'z') {
+            e.preventDefault();
+            undo();
+        }
+        // Ctrl+Y: Redo
+        if (key === 'y') {
+            e.preventDefault();
+            redo();
+        }
+        // Ctrl+B or Ctrl+N: Bold (N is bold in Spanish MS Word)
+        if (key === 'b' || key === 'n') {
+            e.preventDefault();
+            document.execCommand('bold', false, null);
+            saveCurrentState();
+        }
+        // Ctrl+I or Ctrl+K: Italic (K is italic in Spanish MS Word)
+        if (key === 'i' || key === 'k') {
+            e.preventDefault();
+            document.execCommand('italic', false, null);
+            saveCurrentState();
+        }
+        // Ctrl+U: Underline
+        if (key === 'u') {
+            e.preventDefault();
+            document.execCommand('underline', false, null);
+            saveCurrentState();
+        }
     }
 
     // ═══════════════════════════════════════
@@ -1791,6 +1682,14 @@
         }
     }
 
+    function sanitizeLogoUrl(url) {
+        const value = String(url || '').trim();
+        if (/^https?:\/\//i.test(value)) return value;
+        if (/^data:image\/(?:png|jpe?g|webp|gif);base64,[a-z0-9+/=]+$/i.test(value)) return value;
+        if (/^assets\/[\w./-]+$/i.test(value) && !value.includes('..')) return value;
+        return '';
+    }
+
     async function loadLogosGallery() {
         const user = await SupabaseClient.getCurrentUser();
         if (!user) {
@@ -1801,14 +1700,15 @@
         renderUi(DOM.logosContainer, `<span style="grid-column: span 4; font-size: 0.7rem; text-align: center; color: var(--text-muted); padding: 4px;">Cargando...</span>`);
         try {
             const logos = await SupabaseClient.listLogos();
-            if (logos.length === 0) {
+            const safeLogos = logos.map(logo => ({ ...logo, url: sanitizeLogoUrl(logo?.url) })).filter(logo => logo.url);
+            if (safeLogos.length === 0) {
                 renderUi(DOM.logosContainer, `<span style="grid-column: span 4; font-size: 0.7rem; text-align: center; color: var(--text-muted); padding: 4px;">No hay logos subidos</span>`);
                 return;
             }
 
-            renderUi(DOM.logosContainer, logos.map(logo => `
-                <div class="logo-gallery-item" draggable="true" data-url="${logo.url}" style="position: relative; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: 6px; padding: 4px; cursor: grab; transition: all var(--transition-fast);" title="Haz clic para aplicar o arrastra al documento">
-                    <img src="${logo.url}" alt="${logo.name}" style="max-width: 100%; max-height: 100%; object-fit: contain; pointer-events: none;">
+            renderUi(DOM.logosContainer, safeLogos.map(logo => `
+                <div class="logo-gallery-item" draggable="true" data-url="${escHTML(logo.url)}" style="position: relative; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: 6px; padding: 4px; cursor: grab; transition: all var(--transition-fast);" title="Haz clic para aplicar o arrastra al documento">
+                    <img src="${escHTML(logo.url)}" alt="${escHTML(logo.name)}" style="max-width: 100%; max-height: 100%; object-fit: contain; pointer-events: none;">
                 </div>
             `).join(''));
 
@@ -2153,7 +2053,7 @@
             handle.id = 'logo-resize-handle';
             handle.className = 'logo-resize-handle no-print';
             document.body.appendChild(handle);
-            handle.addEventListener('mousedown', initResizeDrag);
+            handle.addEventListener('pointerdown', initResizeDrag);
         }
         return handle;
     }
@@ -2166,12 +2066,14 @@
     }
 
     function initResizeDrag(e) {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
         e.preventDefault();
         e.stopPropagation();
         if (!AppState.activeLogoTarget) return;
         const target = document.getElementById(AppState.activeLogoTarget);
         if (!target) return;
 
+        const pointerId = e.pointerId;
         const startX = e.clientX;
         const startY = e.clientY;
         const rect = target.getBoundingClientRect();
@@ -2180,6 +2082,9 @@
         const aspectRatio = startWidth / startHeight;
 
         const handle = document.getElementById('logo-resize-handle');
+        if (handle && pointerId !== undefined && typeof handle.setPointerCapture === 'function') {
+            try { handle.setPointerCapture(pointerId); } catch (_) {}
+        }
         const popover = document.getElementById('logo-editor-popover');
         const widthSlider = document.getElementById('logo-editor-width-slider');
         const widthVal = document.getElementById('logo-editor-width-val');
@@ -2192,7 +2097,8 @@
         document.body.style.cursor = 'se-resize';
         document.body.style.userSelect = 'none';
 
-        function onMouseMove(moveEvt) {
+        function onPointerMove(moveEvt) {
+            if (pointerId !== undefined && moveEvt.pointerId !== pointerId) return;
             const zoom = AppState.zoomScale || 1.0;
             const deltaX = (moveEvt.clientX - startX) / zoom;
             const deltaY = (moveEvt.clientY - startY) / zoom;
@@ -2235,8 +2141,8 @@
             widthVal.textContent = `${Math.round(newWidth)}px`;
 
             const newRect = target.getBoundingClientRect();
-            handle.style.top = `${window.scrollY + newRect.bottom - 5}px`;
-            handle.style.left = `${window.scrollX + newRect.right - 5}px`;
+            handle.style.top = `${window.scrollY + newRect.bottom - 8}px`;
+            handle.style.left = `${window.scrollX + newRect.right - 8}px`;
 
             if (popover && !popover.classList.contains('hidden')) {
                 let popTop = window.scrollY + newRect.bottom + 10;
@@ -2250,16 +2156,24 @@
             }
         }
 
-        function onMouseUp() {
-            window.removeEventListener('mousemove', onMouseMove);
-            window.removeEventListener('mouseup', onMouseUp);
+        function onPointerUp(upEvt) {
+            if (pointerId !== undefined && upEvt && upEvt.pointerId !== pointerId) return;
+            window.removeEventListener('pointermove', onPointerMove);
+            window.removeEventListener('pointerup', onPointerUp);
+            window.removeEventListener('pointercancel', onPointerUp);
+            try {
+                if (handle && pointerId !== undefined && handle.hasPointerCapture?.(pointerId)) {
+                    handle.releasePointerCapture(pointerId);
+                }
+            } catch (_) {}
             document.body.style.cursor = '';
             document.body.style.userSelect = '';
             saveCurrentState();
         }
 
-        window.addEventListener('mousemove', onMouseMove);
-        window.addEventListener('mouseup', onMouseUp);
+        window.addEventListener('pointermove', onPointerMove);
+        window.addEventListener('pointerup', onPointerUp);
+        window.addEventListener('pointercancel', onPointerUp);
     }
 
     async function openLogosGalleryModal() {
@@ -2280,21 +2194,22 @@
 
         const user = await SupabaseClient.getCurrentUser();
         if (!user) {
-            renderUi(container, `<span style="grid-column: span 4; font-size: 0.8rem; text-align: center; color: #a1a1aa; padding: 10px;">Inicia sesión para ver tus logos subidos</span>`);
+            renderUi(container, `<span style="grid-column: span 4; font-size: 0.8rem; text-align: center; color: var(--color-muted-foreground); padding: 10px;">Inicia sesión para ver tus logos subidos</span>`);
             return;
         }
 
-        renderUi(container, `<span style="grid-column: span 4; font-size: 0.8rem; text-align: center; color: #a1a1aa; padding: 10px;">Cargando logos de Supabase...</span>`);
+        renderUi(container, `<span style="grid-column: span 4; font-size: 0.8rem; text-align: center; color: var(--color-muted-foreground); padding: 10px;">Cargando logos de Supabase...</span>`);
         try {
             const logos = await SupabaseClient.listLogos();
-            if (logos.length === 0) {
-                renderUi(container, `<span style="grid-column: span 4; font-size: 0.8rem; text-align: center; color: #a1a1aa; padding: 10px;">No tienes logos subidos previamente</span>`);
+            const safeLogos = logos.map(logo => ({ ...logo, url: sanitizeLogoUrl(logo?.url) })).filter(logo => logo.url);
+            if (safeLogos.length === 0) {
+                renderUi(container, `<span style="grid-column: span 4; font-size: 0.8rem; text-align: center; color: var(--color-muted-foreground); padding: 10px;">No tienes logos subidos previamente</span>`);
                 return;
             }
 
-            renderUi(container, logos.map(logo => `
-                <div class="modal-logo-item" data-url="${logo.url}" style="position: relative; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 6px; cursor: pointer; transition: all 0.2s;" title="Clic para seleccionar">
-                    <img src="${logo.url}" alt="${logo.name}" style="max-width: 100%; max-height: 100%; object-fit: contain;">
+            renderUi(container, safeLogos.map(logo => `
+                <div class="modal-logo-item" data-url="${escHTML(logo.url)}" style="position: relative; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 6px; cursor: pointer; transition: all 0.2s;" title="Clic para seleccionar">
+                    <img src="${escHTML(logo.url)}" alt="${escHTML(logo.name)}" style="max-width: 100%; max-height: 100%; object-fit: contain;">
                 </div>
             `).join(''));
 

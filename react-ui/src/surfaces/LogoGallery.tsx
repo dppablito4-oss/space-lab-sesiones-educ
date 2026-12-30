@@ -4,11 +4,11 @@ export function LogoGallery() {
     return <>
 {" "}
 {"\n"}
-<div id="logos-gallery-modal" className="load-modal hidden no-print" style={{"zIndex": "9998"} as CSSProperties}>
+<div id="logos-gallery-modal" className="load-modal hidden no-print" role="dialog" aria-modal="true" aria-labelledby="logos-gallery-title" style={{"zIndex": "9998"} as CSSProperties}>
 {"\n"}
 <div className="load-modal-content glass-card" style={{"maxWidth": "520px", "padding": "2rem", "position": "relative"} as CSSProperties}>
 {"\n"}
-<button id="btn-close-gallery-modal" className="btn btn-ghost btn-sm" aria-label="Cerrar" style={{"position": "absolute", "top": "1rem", "right": "1rem", "color": "#71717a", "cursor": "pointer", "background": "none", "border": "none", "padding": "0"} as CSSProperties}>
+<button id="btn-close-gallery-modal" className="btn btn-ghost btn-sm" aria-label="Cerrar" style={{"position": "absolute", "top": "1rem", "right": "1rem", "color": "var(--color-muted-foreground)", "cursor": "pointer", "background": "none", "border": "none", "padding": "0"} as CSSProperties}>
 <svg className="ui-icon" aria-hidden="true">
 <use href="#icon-close">
 
@@ -16,7 +16,7 @@ export function LogoGallery() {
 </svg>
 </button>
 {"\n"}
-<h3 style={{"margin": "0 0 1rem 0", "fontSize": "1.2rem", "color": "#fff", "fontWeight": "700", "display": "flex", "alignItems": "center", "gap": "8px"} as CSSProperties}>
+<h3 id="logos-gallery-title" style={{"margin": "0 0 1rem 0", "fontSize": "1.2rem", "color": "var(--color-foreground)", "fontWeight": "700", "display": "flex", "alignItems": "center", "gap": "8px"} as CSSProperties}>
 <svg className="ui-icon" aria-hidden="true">
 <use href="#icon-image">
 
@@ -26,7 +26,7 @@ export function LogoGallery() {
 </h3>
 {"\n"}
 {"\n"}
-<div id="modal-logo-dropzone" className="source-file-dropzone" style={{"border": "2px dashed rgba(0, 210, 255, 0.2)", "background": "rgba(0, 210, 255, 0.02)", "borderRadius": "12px", "padding": "20px", "textAlign": "center", "cursor": "pointer", "transition": "all 0.2s", "marginBottom": "1.5rem"} as CSSProperties}>
+<div id="modal-logo-dropzone" className="source-file-dropzone" style={{"border": "2px dashed var(--color-border-control)", "background": "var(--color-primary-dim)", "borderRadius": "12px", "padding": "20px", "textAlign": "center", "cursor": "pointer", "transition": "all 0.2s", "marginBottom": "1.5rem"} as CSSProperties}>
 {"\n"}
 <span className="icon" style={{"display": "block", "marginBottom": "8px"} as CSSProperties}>
 <svg className="ui-icon" aria-hidden="true">
@@ -36,10 +36,10 @@ export function LogoGallery() {
 </svg>
 </span>
 {"\n"}
-<span className="text" style={{"fontSize": "0.8rem", "color": "#a1a1aa", "lineHeight": "1.4"} as CSSProperties}>
+<span className="text" style={{"fontSize": "0.8rem", "color": "var(--color-muted-foreground)", "lineHeight": "1.4"} as CSSProperties}>
 {"Sube tu logo para el encabezado (PNG, JPG)"}
 <br/>
-<strong style={{"color": "#00d2ff"} as CSSProperties}>
+<strong style={{"color": "var(--color-primary)"} as CSSProperties}>
 {"Se comprimirá automáticamente"}
 </strong>
 {" para un rendimiento ultra-rápido"}
@@ -50,16 +50,16 @@ export function LogoGallery() {
 </div>
 {"\n"}
 {"\n"}
-<div className="toolbar-divider" style={{"margin": "1.5rem 0", "background": "rgba(255,255,255,0.06)", "height": "1px", "width": "100%"} as CSSProperties}>
+<div className="toolbar-divider" style={{"margin": "1.5rem 0", "background": "var(--color-border)", "height": "1px", "width": "100%"} as CSSProperties}>
 
 </div>
 {"\n"}
 {"\n"}
-<h4 style={{"margin": "0 0 0.75rem 0", "fontSize": "0.9rem", "color": "#e4e4e7"} as CSSProperties}>
+<h4 style={{"margin": "0 0 0.75rem 0", "fontSize": "0.9rem", "color": "var(--color-foreground)"} as CSSProperties}>
 {"Tus logos subidos previamente:"}
 </h4>
 {"\n"}
-<div id="modal-logos-container" style={{"display": "grid", "gridTemplateColumns": "repeat(4, 1fr)", "gap": "10px", "maxHeight": "200px", "overflowY": "auto", "padding": "8px", "background": "rgba(0,0,0,0.25)", "borderRadius": "8px", "border": "1px solid rgba(255,255,255,0.06)", "marginBottom": "1.5rem"} as CSSProperties}>
+<div id="modal-logos-container" style={{"display": "grid", "gridTemplateColumns": "repeat(4, 1fr)", "gap": "10px", "maxHeight": "200px", "overflowY": "auto", "padding": "8px", "background": "var(--color-card-surface)", "borderRadius": "8px", "border": "1px solid var(--color-border)", "marginBottom": "1.5rem"} as CSSProperties}>
 {"\n"}
 {"\n"}
 </div>

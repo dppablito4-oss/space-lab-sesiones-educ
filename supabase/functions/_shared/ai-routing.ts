@@ -23,6 +23,7 @@ const LEGACY_QUALITY: Record<string, AiQuality> = {
   max_quality: "max_quality",
   "openai-gpt-6-luna": "automatic",
   "gpt-6-luna": "automatic",
+  "gemini-helium": "fast",
   "gemini-2.5-flash": "fast",
   "deepseek-chat": "balanced",
   "deepseek-v3": "balanced",
@@ -64,7 +65,7 @@ export function decideAiRoute(payload: AiRoutingInput): AiRouteDecision {
       quality,
       provider: "gemini",
       functionName: "gemini-router",
-      model: "gemini-2.5-flash",
+      model: "gemini-helium",
       reason: "attachment_multimodal",
     };
   }
@@ -74,7 +75,7 @@ export function decideAiRoute(payload: AiRoutingInput): AiRouteDecision {
       quality,
       provider: "gemini",
       functionName: "gemini-router",
-      model: "gemini-2.5-flash",
+      model: "gemini-helium",
       reason: "lightweight_pedagogy_action",
     };
   }
@@ -84,7 +85,7 @@ export function decideAiRoute(payload: AiRoutingInput): AiRouteDecision {
       quality,
       provider: "gemini",
       functionName: "gemini-router",
-      model: "gemini-2.5-flash",
+      model: "gemini-helium",
       reason: "quality_fast",
     };
   }
@@ -132,7 +133,7 @@ export function fallbackRoute(disabledProvider: AiProvider, quality: AiQuality):
     quality,
     provider: "gemini",
     functionName: "gemini-router",
-    model: "gemini-2.5-flash",
+    model: "gemini-helium",
     reason: "provider_openai_disabled",
   };
 }

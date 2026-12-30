@@ -43,12 +43,12 @@ export const MODEL_CATALOG: Record<string, ModelMetadata> = {
     qualityTier: "max_quality",
     pricing: { inputPerMillion: 2.00, outputPerMillion: 10.00 },
   },
-  "gemini-2.5-flash": {
+  "gemini-helium": {
     provider: "gemini",
-    apiModel: "gemini-2.5-flash",
-    displayName: "Gemini 2.5 Flash (Multimodal Nativo)",
+    apiModel: "gemini-helium",
+    displayName: "Gemini Helium (Multimodal Nativo)",
     qualityTier: "fast",
-    pricing: { inputPerMillion: 0.10, outputPerMillion: 0.40 },
+    pricing: { inputPerMillion: 1.50, outputPerMillion: 7.50 },
   },
   "deepseek-chat": {
     provider: "deepseek",
@@ -75,7 +75,8 @@ export const MODEL_ALIAS_MAP: Record<string, string> = {
   "gpt-6-luna": "gpt-6-luna",
   "gpt-6.1-sol": "gpt-6.1-sol",
   "gpt-6-sol": "gpt-6.1-sol",
-  "gemini-2.5-flash": "gemini-2.5-flash",
+  "gemini-helium": "gemini-helium",
+  "gemini-2.5-flash": "gemini-helium",
   "deepseek-chat": "deepseek-chat",
   "deepseek-reasoner": "deepseek-reasoner",
 
@@ -96,7 +97,7 @@ export const MODEL_ALIAS_MAP: Record<string, string> = {
   "gpt-5.4-mini": "gpt-6-luna",
   "gpt-5.6-luna": "gpt-6.1-sol",
   "gpt-6-astra": "gpt-6.1-sol",
-  "gemini-2.0-flash": "gemini-2.5-flash",
+  "gemini-2.0-flash": "gemini-helium",
 };
 
 /**

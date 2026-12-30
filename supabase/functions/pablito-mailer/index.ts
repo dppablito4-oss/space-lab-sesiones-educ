@@ -1,6 +1,29 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.39.8";
-import nodemailer from "npm:nodemailer";
-import { corsHeaders, jsonResponse, preflightResponse } from "../_shared/cors.ts";
+import nodemailer from "npm:nodemailer@6.9.16";
+import { corsHeaders, jsonResponse, preflightResponse, readJsonWithLimit } from "../_shared/cors.ts";
+
+const MAX_MAILER_BODY_BYTES = 256 * 1024;
+const ALLOWED_SMTP_PORTS = new Set([25, 465, 587]);
+const SINGLE_EMAIL_REGEX = /^[^\s@,;<>()[\]\\"]{1,64}@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)+$/;
+const PUBLIC_HOSTNAME_REGEX = /^(?=.{1,253}$)(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\.)+[a-zA-Z]{2,63}$/;
+const PRIVATE_OR_LOCAL_HOST_REGEX = /(?:^localhost$|\.local$|\.internal$|^0\.0\.0\.0$|^127\.|^10\.|^192\.168\.|^169\.254\.|^172\.(?:1[6-9]|2\d|3[01])\.|:)/i;
+
+function hasHeaderControlChars(value: string): boolean {
+  return /[\r\n\0]/.test(value);
+}
+
+function isValidSingleEmail(value: unknown): value is string {
+  return typeof value === "string" && !hasHeaderControlChars(value) && SINGLE_EMAIL_REGEX.test(value.trim());
+}
+
+function isValidPublicSmtpHost(value: unknown): value is string {
+  if (typeof value !== "string") return false;
+  const host = value.trim().toLowerCase();
+  if (!host || hasHeaderControlChars(host)) return false;
+  if (/^\d{1,3}(?:\.\d{1,3}){3}$/.test(host)) return false;
+  if (PRIVATE_OR_LOCAL_HOST_REGEX.test(host)) return false;
+  return PUBLIC_HOSTNAME_REGEX.test(host);
+}
 
 function stripHtml(html: string): string {
   return html
@@ -35,12 +58,10 @@ Deno.serve(async (req) => {
       );
     }
 
-    // Inicializar cliente Supabase con Service Role para evadir RLS de lectura completa
     const supabaseUrl = Deno.env.get("SUPABASE_URL") ?? "";
     const supabaseServiceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
     const supabaseClient = createClient(supabaseUrl, supabaseServiceKey);
 
-    // Obtener información del usuario actual mediante su JWT token
     const token = authHeader.replace("Bearer ", "");
     const { data: { user }, error: userError } = await supabaseClient.auth.getUser(token);
 
@@ -51,7 +72,6 @@ Deno.serve(async (req) => {
       );
     }
 
-    // Verificar rol en profiles
     const { data: profile, error: profileError } = await supabaseClient
       .from("profiles")
       .select("role")
@@ -65,22 +85,30 @@ Deno.serve(async (req) => {
       );
     }
 
-    let input;
-    try {
-      input = await req.json();
-    } catch {
+    const parsedBody = await readJsonWithLimit(req, MAX_MAILER_BODY_BYTES);
+    if (!parsedBody.ok) {
       return new Response(
-        JSON.stringify({ error: "Solicitud JSON inválida.", code: "INVALID_JSON" }),
-        { headers: { ...corsHeaders(req), "Content-Type": "application/json" }, status: 400 }
+        JSON.stringify({ error: parsedBody.error, code: parsedBody.code }),
+        { headers: { ...corsHeaders(req), "Content-Type": "application/json" }, status: parsedBody.status }
       );
     }
-    const { action, payload } = input || {};
-    if (!payload || !["MANUAL_BLAST", "GET_SMTP_CONFIG", "UPDATE_SMTP_CONFIG"].includes(action)) {
+    const input = parsedBody.data && typeof parsedBody.data === "object" && !Array.isArray(parsedBody.data)
+      ? parsedBody.data as Record<string, unknown>
+      : {};
+    const { action, payload } = input;
+    if (
+      !payload ||
+      typeof payload !== "object" ||
+      Array.isArray(payload) ||
+      typeof action !== "string" ||
+      !["MANUAL_BLAST", "GET_SMTP_CONFIG", "UPDATE_SMTP_CONFIG"].includes(action)
+    ) {
       return new Response(
         JSON.stringify({ error: "Acción no soportada o payload vacío." }),
         { headers: { ...corsHeaders(req), "Content-Type": "application/json" }, status: 400 }
       );
     }
+    const safePayload = payload as Record<string, unknown>;
 
     // Legacy mail endpoints must respect current account controls and step-up
     // authentication too. The service key is never used to authorize the actor.
@@ -107,17 +135,24 @@ Deno.serve(async (req) => {
     }
 
     if (action === "UPDATE_SMTP_CONFIG") {
-      const { email, password, host, port, secure } = payload;
-      if (typeof email !== "string" || typeof password !== "string" || typeof host !== "string" ||
-          !email.includes("@") || password.length < 8 || !host.trim() || !Number.isInteger(Number(port))) {
+      const { email, password, host, port, secure } = safePayload;
+      const numericPort = Number(port);
+      if (
+        !isValidSingleEmail(email) ||
+        typeof password !== "string" ||
+        password.length < 8 ||
+        !isValidPublicSmtpHost(host) ||
+        !Number.isInteger(numericPort) ||
+        !ALLOWED_SMTP_PORTS.has(numericPort)
+      ) {
         return new Response(JSON.stringify({ error: "Configuración SMTP inválida." }), { headers: { ...corsHeaders(req), "Content-Type": "application/json" }, status: 400 });
       }
       const { error } = await supabaseClient.from("corporate_email_settings").upsert({
         id: 1,
         smtp_email: email.trim(),
         smtp_app_password: password,
-        smtp_host: host.trim(),
-        smtp_port: Number(port),
+        smtp_host: host.trim().toLowerCase(),
+        smtp_port: numericPort,
         smtp_secure: Boolean(secure),
         updated_at: new Date().toISOString()
       });
@@ -125,9 +160,16 @@ Deno.serve(async (req) => {
       return new Response(JSON.stringify({ message: "Configuración SMTP actualizada." }), { headers: { ...corsHeaders(req), "Content-Type": "application/json" }, status: 200 });
     }
 
-    const { target, subject, customHtml } = payload;
-    if (typeof subject !== "string" || typeof customHtml !== "string" || !subject.trim() || !customHtml.trim() ||
-        subject.length > 200 || customHtml.length > 50_000) {
+    const { target, subject, customHtml } = safePayload;
+    if (
+      typeof subject !== "string" ||
+      typeof customHtml !== "string" ||
+      hasHeaderControlChars(subject) ||
+      !subject.trim() ||
+      !customHtml.trim() ||
+      subject.length > 200 ||
+      customHtml.length > 50_000
+    ) {
       return new Response(
         JSON.stringify({ error: "Asunto o contenido de correo inválido." }),
         { headers: { ...corsHeaders(req), "Content-Type": "application/json" }, status: 400 }
@@ -148,13 +190,20 @@ Deno.serve(async (req) => {
       );
     }
 
-    const { 
-      smtp_email: smtpEmail, 
+    const {
+      smtp_email: smtpEmail,
       smtp_app_password: smtpAppPassword,
       smtp_host: smtpHost,
       smtp_port: smtpPort,
       smtp_secure: smtpSecure
     } = smtpConfig;
+
+    if (!isValidSingleEmail(smtpEmail) || !isValidPublicSmtpHost(smtpHost) || !ALLOWED_SMTP_PORTS.has(Number(smtpPort))) {
+      return new Response(
+        JSON.stringify({ error: "La configuración SMTP almacenada no es válida." }),
+        { headers: { ...corsHeaders(req), "Content-Type": "application/json" }, status: 500 }
+      );
+    }
 
     // 3. Cargar destinatarios
     let emails: string[] = [];
@@ -166,9 +215,17 @@ Deno.serve(async (req) => {
       if (listError || !profiles) {
         throw new Error("No se pudo obtener la lista de usuarios.");
       }
-      emails = profiles.map((p) => p.email).filter(Boolean);
+      emails = profiles
+        .map((p) => p.email)
+        .filter((addr): addr is string => isValidSingleEmail(addr))
+        .map((addr) => addr.trim());
+    } else if (isValidSingleEmail(target)) {
+      emails = [target.trim()];
     } else {
-      emails = [target]; // Enviar a destinatario específico
+      return new Response(
+        JSON.stringify({ error: "Destinatario de correo inválido." }),
+        { headers: { ...corsHeaders(req), "Content-Type": "application/json" }, status: 400 }
+      );
     }
 
     if (emails.length === 0) {
@@ -185,42 +242,45 @@ Deno.serve(async (req) => {
     }
 
     // 4. Configurar Nodemailer y enviar correos
-    const isGmail = (smtpHost || "").toLowerCase().includes("gmail.com");
-    const transporterConfig: any = isGmail
+    const isGmail = smtpHost.toLowerCase() === "smtp.gmail.com" || smtpHost.toLowerCase().endsWith(".gmail.com");
+    const transporterConfig = isGmail
       ? {
           service: "gmail",
           auth: {
-            user: smtpEmail,
+            user: smtpEmail.trim(),
             pass: smtpAppPassword,
           },
         }
       : {
-          host: smtpHost || "smtp.gmail.com",
-          port: Number(smtpPort) || 465,
-          secure: smtpSecure !== undefined ? smtpSecure : true,
+          host: smtpHost.trim().toLowerCase(),
+          port: Number(smtpPort),
+          secure: Boolean(smtpSecure),
           auth: {
-            user: smtpEmail,
+            user: smtpEmail.trim(),
             pass: smtpAppPassword,
           },
         };
 
     const transporter = nodemailer.createTransport(transporterConfig);
-
-    console.log(`[Mailer] Enviando ${emails.length} correos...`);
     let sentCount = 0;
-    for (const toEmail of emails) {
-      try {
-        await transporter.sendMail({
-          from: `"Space Lab" <${smtpEmail}>`,
-          to: toEmail,
-          subject: subject,
-          text: stripHtml(customHtml),
-          html: customHtml,
-        });
-        sentCount++;
-      } catch (sendErr) {
-        console.error(`Error enviando correo a ${toEmail}:`, sendErr);
+    try {
+      console.log(`[Mailer] Enviando ${emails.length} correos...`);
+      for (const toEmail of emails) {
+        try {
+          await transporter.sendMail({
+            from: `"Space Lab" <${smtpEmail.trim()}>`,
+            to: toEmail,
+            subject: subject.trim(),
+            text: stripHtml(customHtml),
+            html: customHtml,
+          });
+          sentCount++;
+        } catch (sendErr) {
+          console.error("[Mailer] Error enviando un correo:", sendErr);
+        }
       }
+    } finally {
+      transporter.close();
     }
 
     return new Response(
@@ -231,7 +291,7 @@ Deno.serve(async (req) => {
   } catch (error) {
     console.error("Error en pablito-mailer:", error);
     return new Response(
-      JSON.stringify({ error: error instanceof Error ? error.message : String(error) }),
+      JSON.stringify({ error: "No se pudo procesar la operación de correo." }),
       { headers: { ...corsHeaders(req), "Content-Type": "application/json" }, status: 500 }
     );
   }

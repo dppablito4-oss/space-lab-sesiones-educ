@@ -9,7 +9,12 @@ export function ConnectionPage() {
     const token=useRef('');
     const abort=useRef<AbortController|null>(null);
     useEffect(()=>{
-        token.current=new URLSearchParams(window.location.search).get('token')||'';
+        const hashParams=new URLSearchParams(window.location.hash.replace(/^#/,''));
+        const searchParams=new URLSearchParams(window.location.search);
+        token.current=hashParams.get('token')||searchParams.get('token')||'';
+        if(window.location.hash||window.location.search){
+            window.history.replaceState({},document.title,window.location.pathname);
+        }
         if(!token.current){setPhase('error');setMessage('Falta el token de enlace seguro. Asegúrate de abrir la URL enviada por el ejecutable.');}
         return ()=>abort.current?.abort();
     },[]);
@@ -25,9 +30,14 @@ export function ConnectionPage() {
         const signal=abort.current.signal;
         try {
             let response:Response;
-            const query=encodeURIComponent(token.current);
-            try {response=await fetch(`http://127.0.0.1:8000/verificar-token?token=${query}`,{signal});}
-            catch(error) {if(signal.aborted)throw error;response=await fetch(`http://localhost:8000/verificar-token?token=${query}`,{signal});}
+            const requestInit:RequestInit={
+                method:'POST',
+                headers:{'Content-Type':'application/json'},
+                body:JSON.stringify({token:token.current}),
+                signal,
+            };
+            try {response=await fetch('http://127.0.0.1:8000/verificar-token',requestInit);}
+            catch(error) {if(signal.aborted)throw error;response=await fetch('http://localhost:8000/verificar-token',requestInit);}
             if(response.status===401)throw new Error('TOKEN_EXPIRED');
             if(!response.ok)throw new Error('CONNECTION_FAILED');
             const result=await response.json();

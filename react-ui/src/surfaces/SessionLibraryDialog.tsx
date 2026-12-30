@@ -3,13 +3,13 @@ export function SessionLibraryDialog() {
     return <>
 {" "}
 {"\n"}
-<div id="load-modal" className="load-modal hidden">
+<div id="load-modal" className="load-modal hidden" role="dialog" aria-modal="true" aria-labelledby="load-modal-title">
 {"\n"}
 <div className="load-modal-content glass-card">
 {"\n"}
 <div className="load-modal-header">
 {"\n"}
-<h3>
+<h3 id="load-modal-title">
 <svg className="ui-icon" aria-hidden="true">
 <use href="#icon-folder">
 

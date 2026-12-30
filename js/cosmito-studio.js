@@ -14,6 +14,16 @@ window.CosmitoStudio = (() => {
     let studioHandlers = null;
     let activeTab = 'identity';
     let liveShipBoarded = false;
+    let previousFocus = null;
+
+    const PRESET_ICONS = Object.freeze({
+        cloud: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>',
+        bolt: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>',
+        ufo: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="14" rx="9" ry="4"/><path d="M8 12a4 4 0 0 1 8 0"/></svg>',
+        glasses: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="15" r="4"/><circle cx="18" cy="15" r="4"/><path d="M14 15a2 2 0 0 0-4 0"/><path d="M2.5 13 5 7c.7-1.3 1.4-2 3-2"/><path d="M21.5 13 19 7c-.7-1.3-1.4-2-3-2"/></svg>',
+        rocket: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/></svg>',
+        sparkle: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 9.5 9.5 3 12l6.5 2.5L12 21l2.5-6.5L21 12l-6.5-2.5L12 3z"/></svg>',
+    });
 
     function svgFromMarkup(markup) {
         const wrapper = document.createElementNS(SVG_NS, 'svg');
@@ -461,7 +471,7 @@ window.CosmitoStudio = (() => {
 
         const presetsHtml = window.CosmitoConfig.PRESETS.map(p => `
             <button type="button" class="cosmito-preset-chip" data-preset="${p.id}">
-                <span aria-hidden="true">${p.emoji}</span>
+                ${PRESET_ICONS[p.icon] || ''}
                 <span>${escapeAttr(p.label)}</span>
             </button>
         `).join('');
@@ -479,7 +489,7 @@ window.CosmitoStudio = (() => {
                         <h3 id="cosmito-studio-title">Configurar mascota</h3>
                         <p class="cosmito-studio-sub">Define su nombre, vestuario, nave y personalidad.</p>
                     </div>
-                    <button type="button" class="cosmito-studio-close" id="cosmito-studio-close" aria-label="Cerrar configuración">✕</button>
+                    <button type="button" class="cosmito-studio-close" id="cosmito-studio-close" aria-label="Cerrar configuración"><svg class="ui-icon" aria-hidden="true"><use href="#icon-close"></use></svg></button>
                 </header>
 
                 <div class="cosmito-studio-body">
@@ -492,9 +502,11 @@ window.CosmitoStudio = (() => {
                         <div class="cosmito-stage-actions">
                             <button type="button" class="cosmito-stage-btn" id="cosmito-btn-test-power">Probar poder</button>
                             <button type="button" class="cosmito-stage-btn" id="cosmito-btn-random">Aleatorio</button>
+                            <button type="button" class="cosmito-stage-btn" id="cosmito-btn-pet">Cariñito</button>
+                            <button type="button" class="cosmito-stage-btn" id="cosmito-btn-bonk">Dar golpe</button>
                         </div>
                         <p class="cosmito-stage-guide">
-                            Clic para conversar · Clic derecho para dar golpes · Frota su cabeza para cariñito.
+                            Usa estos botones o interactúa directo con la mascota para darle cariñito o golpe.
                         </p>
                     </aside>
 
@@ -657,6 +669,12 @@ window.CosmitoStudio = (() => {
             const oy = rect ? rect.top + rect.height / 2 : window.innerHeight / 2;
             window.CosmitoFX?.triggerUltimate?.(ult, ox, oy);
         });
+        modal.querySelector('#cosmito-btn-pet')?.addEventListener('click', () => {
+            studioHandlers?.pet?.();
+        });
+        modal.querySelector('#cosmito-btn-bonk')?.addEventListener('click', () => {
+            studioHandlers?.bonk?.();
+        });
 
         document.body.appendChild(modal);
         studioModal = modal;
@@ -698,6 +716,7 @@ window.CosmitoStudio = (() => {
 
     function openStudioModal() {
         const modal = buildStudioModal();
+        previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
         setActiveTab(activeTab || 'identity');
         syncStudioModal();
         modal.classList.remove('hidden');
@@ -706,8 +725,11 @@ window.CosmitoStudio = (() => {
     }
 
     function closeStudioModal() {
-        if (!studioModal) return;
+        if (!studioModal || studioModal.classList.contains('hidden')) return;
         studioModal.classList.add('hidden');
+        const focusTarget = previousFocus;
+        previousFocus = null;
+        focusTarget?.focus?.();
     }
 
     function init(container, handlers = {}) {
@@ -730,7 +752,9 @@ window.CosmitoStudio = (() => {
                 syncStudioModal(e.detail);
             });
             document.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape') {
+                if (e.key === 'Escape' && studioModal && !studioModal.classList.contains('hidden')) {
+                    e.preventDefault();
+                    e.stopPropagation();
                     closeStudioModal();
                 }
             });

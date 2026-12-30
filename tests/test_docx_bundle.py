@@ -45,13 +45,13 @@ def main():
     assert doc.sections[0].page_width > doc.sections[0].page_height
     assert all(section.page_width < section.page_height for section in doc.sections[1:])
     assert all(section.header._element.xpath('.//w:drawing') for section in doc.sections)
-    for invalid in [sessions[:-1], sessions + [sessions[0]]]:
+    for invalid in [sessions[:-1], sessions + [sessions[0]], 'not-a-list', ['not-a-dict']]:
         try:
             build_planning_bundle(container, invalid)
         except ValueError:
             pass
         else:
-            raise AssertionError('Incomplete or duplicated bundle was accepted')
+            raise AssertionError(f'Incomplete, duplicated or malformed bundle was accepted: {type(invalid)}')
     print('test_docx_bundle.py: seven ordered sessions, OMML and missing-link checks OK')
 
 

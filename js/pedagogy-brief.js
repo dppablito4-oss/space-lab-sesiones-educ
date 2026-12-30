@@ -89,13 +89,14 @@ const PedagogyBrief = (() => {
         modal.className = 'pb-overlay';
         modal.setAttribute('role', 'dialog');
         modal.setAttribute('aria-modal', 'true');
+        modal.setAttribute('aria-labelledby', 'pb-title');
         renderUi(modal, `
             <div class="pb-panel">
                 <div class="pb-header">
                     <div class="pb-header-left">
                         <span class="pb-header-icon"><svg class="ui-icon" aria-hidden="true"><use href="#icon-sparkles"></use></svg></span>
                         <div>
-                            <div class="pb-title">Afinar Enfoque Pedagógico</div>
+                            <div id="pb-title" class="pb-title">Afinar Enfoque Pedagógico</div>
                             <div class="pb-subtitle">${_escHtml(areaLabel)} &middot; ${_escHtml(temaLabel)}</div>
                         </div>
                     </div>
@@ -145,23 +146,39 @@ const PedagogyBrief = (() => {
         });
     }
 
+    let _previousFocus = null;
+    function _onEscape(e) {
+        if (e.key === 'Escape') {
+            e.preventDefault();
+            e.stopPropagation();
+            _closeModal();
+        }
+    }
+
     function _showModal() {
         const modal = document.getElementById('pedagogy-brief-modal');
         if (modal) {
+            _previousFocus = typeof HTMLElement === 'function' && document.activeElement instanceof HTMLElement ? document.activeElement : null;
+            document.addEventListener?.('keydown', _onEscape);
             // Force reflow before adding visible class for CSS transition
             modal.getBoundingClientRect();
             modal.classList.add('pb-visible');
+            document.getElementById('pb-close-btn')?.focus?.();
         }
     }
 
     function _closeModal() {
         _dialogVersion += 1;
         _isGenerating = false;
+        document.removeEventListener?.('keydown', _onEscape);
         const modal = document.getElementById('pedagogy-brief-modal');
         if (modal) {
             modal.classList.remove('pb-visible');
             setTimeout(() => { if (modal.parentNode) modal.remove(); }, 300);
         }
+        const focusTarget = _previousFocus;
+        _previousFocus = null;
+        focusTarget?.focus?.();
     }
 
     function _appendMessage(role, htmlText) {

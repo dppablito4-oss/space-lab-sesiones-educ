@@ -62,7 +62,8 @@ export function createTrustedLinkedSnapshot(containerValue: unknown, requestedVa
 export function requestedLinkedSnapshot(payloadValue: unknown): JsonRecord | null {
   if (!payloadValue || typeof payloadValue !== "object" || Array.isArray(payloadValue)) return null;
   const payload = payloadValue as JsonRecord;
-  if (payload.action !== "generate_session") return null;
+  const action = typeof payload.action === "string" ? payload.action.trim() : "";
+  if (action !== "generate_session") return null;
   const input = payload.input as JsonRecord | undefined;
   const metadata = input?.metadata as JsonRecord | undefined;
   const snapshot = metadata?.inheritedContextSnapshot;

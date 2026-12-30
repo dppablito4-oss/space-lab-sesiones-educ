@@ -145,6 +145,22 @@ def test_empty_input():
     print("  ✓ Input vacío OK")
 
 
+def test_edge_normalizations():
+    print("\n[4/4] Casos borde de adaptador...")
+    doc, _ = adapt_legacy_to_v1({
+        "metadata": {"duracion": True},
+        "presentation": {"padding": "10px"},
+        "ficha_trabajo": {
+            "titulo": "Ficha",
+            "actividades": [{"numero": 1, "consigna": "Resuelve x + 1 = 3."}],
+        },
+    })
+    assert doc.metadata.duracionMinutos == 90, doc.metadata.duracionMinutos
+    assert doc.presentation.cellPadding == "spacious", doc.presentation.cellPadding
+    assert "Resuelve x + 1 = 3." in doc.fichaTrabajo.actividades
+    print("  ✓ Casos borde OK")
+
+
 if __name__ == '__main__':
     print("=" * 60)
     print("TEST ADAPTER PYTHON — Legacy → SessionDocument v1")
@@ -153,6 +169,7 @@ if __name__ == '__main__':
     test_legacy_ai_through_normalizer_and_adapter()
     test_fixtures_through_adapter()
     test_empty_input()
+    test_edge_normalizations()
 
     print("\n" + "=" * 60)
     print(">>> TODOS LOS TESTS DEL ADAPTER PYTHON PASARON <<<")
