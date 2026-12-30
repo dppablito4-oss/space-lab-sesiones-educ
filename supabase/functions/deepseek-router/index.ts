@@ -124,20 +124,20 @@ Deno.serve(async (req) => {
 
       const data = await response.json();
       const choice = data.choices?.[0];
-      const rawReply = choice?.message?.content;
-      if (typeof rawReply !== "string" || !rawReply) throw new Error("EMPTY_PROVIDER_RESPONSE");
+      const content = choice?.message?.content;
+      if (typeof content !== "string" || !content) throw new Error("EMPTY_PROVIDER_RESPONSE");
       if (choice?.finish_reason === "length") {
         throw new Error("TRUNCATED_PROVIDER_RESPONSE");
       }
+      reply = content;
       if (aiRequest.expectsJson) {
         try {
-          JSON.parse(rawReply);
+          JSON.parse(reply);
         } catch {
           throw new Error("INVALID_PROVIDER_JSON");
         }
       }
 
-      reply = rawReply;
       inputTokens = data.usage?.prompt_tokens ?? 0;
       outputTokens = data.usage?.completion_tokens ?? 0;
     } catch (error) {

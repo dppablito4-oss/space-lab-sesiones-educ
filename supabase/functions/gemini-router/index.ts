@@ -200,17 +200,16 @@ Deno.serve(async (req) => {
         throw new Error("INCOMPLETE_PROVIDER_RESPONSE");
       }
 
-      const rawReply = extractModelOutputText(data);
-      if (!rawReply) throw new Error("EMPTY_PROVIDER_RESPONSE");
+      reply = extractModelOutputText(data);
+      if (!reply) throw new Error("EMPTY_PROVIDER_RESPONSE");
       if (aiRequest.expectsJson) {
         try {
-          JSON.parse(rawReply);
+          JSON.parse(reply);
         } catch {
           throw new Error("INVALID_PROVIDER_JSON");
         }
       }
 
-      reply = rawReply;
       inputTokens = data.usage?.total_input_tokens ?? 0;
       outputTokens = (data.usage?.total_output_tokens ?? 0) + (data.usage?.total_thought_tokens ?? 0);
     } catch (error) {
