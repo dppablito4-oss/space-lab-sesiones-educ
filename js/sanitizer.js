@@ -22,13 +22,8 @@
         'draggable', 'height', 'id', 'role', 'rowspan', 'scope', 'src', 'style',
         'title', 'width'
     ]);
-    // Ids que sombrearían propiedades de window/document (DOM clobbering).
-    const BLOCKED_IDS = new Set([
-        'window', 'document', 'location', 'top', 'parent', 'self', 'frames', 'name',
-        'history', 'navigator', 'cookie', 'domain', 'body', 'forms', 'images', 'links',
-        'defaultview', 'documentelement', 'implementation', 'localstorage', 'sessionstorage',
-        'spacelabsanitizer', 'toast', 'supabaseclient', 'appstate'
-    ]);
+    // Allow only legitimate session header/logo IDs to prevent DOM clobbering.
+    const SAFE_SESSION_ID = /^(?:official-header-logos-list|btn-add-header-logo|header-logo-[a-z0-9_-]{1,48})$/i;
     const SAFE_DATA_IMAGE = /^data:image\/(?:png|jpe?g|webp|gif);base64,/i;
 
     function isSafeImageUrl(value) {
@@ -44,10 +39,12 @@
 
     function sanitizeStyle(value) {
         const raw = String(value || '');
-        if (/(?:position\s*:\s*(?:fixed|sticky)|z-index\s*:)/i.test(raw)) return '';
         if (/(?:expression\s*\(|javascript\s*:|@import|-moz-binding|behavior\s*:|url\s*\()/i.test(raw)) return '';
         const probe = document.createElement('span');
         probe.style.cssText = raw;
+        const pos = String(probe.style.position || '').toLowerCase();
+        if (pos === 'fixed' || pos === 'sticky') probe.style.removeProperty('position');
+        probe.style.removeProperty('z-index');
         return probe.style.cssText;
     }
 
@@ -95,7 +92,7 @@
             }
             if (name === 'id') {
                 const id = attribute.value.trim();
-                if (/^[\w-]{1,80}$/.test(id) && !BLOCKED_IDS.has(id.toLowerCase())) target.setAttribute('id', id);
+                if (SAFE_SESSION_ID.test(id)) target.setAttribute('id', id);
                 return;
             }
             if (name === 'contenteditable') {

@@ -1408,59 +1408,19 @@
     function handleKeyboard(e) {
         const key = e.key.toLowerCase();
 
-        // Inputs, textareas y selects usan sus atajos nativos (deshacer, negrita...).
-        const field = e.target instanceof Element ? e.target.closest('input, textarea, select') : null;
-        if (field && e.ctrlKey && ['z', 'y', 'b', 'n', 'i', 'k', 'u'].includes(key)) return;
-
-        // Ctrl+S: Save
-        if (e.ctrlKey && key === 's') {
-            e.preventDefault();
-            handleSave();
-        }
-        // Ctrl+P: Print
-        if (e.ctrlKey && key === 'p') {
-            e.preventDefault();
-            handlePrint();
-        }
-        // Ctrl+E: Toggle edit
-        if (e.ctrlKey && key === 'e') {
-            e.preventDefault();
-            setPreviewMode(!AppState.previewMode);
-        }
-        // Ctrl+Z: Undo
-        if (e.ctrlKey && key === 'z') {
-            e.preventDefault();
-            undo();
-        }
-        // Ctrl+Y: Redo
-        if (e.ctrlKey && key === 'y') {
-            e.preventDefault();
-            redo();
-        }
-        // Ctrl+B or Ctrl+N: Bold (N is bold in Spanish MS Word)
-        if (e.ctrlKey && (key === 'b' || key === 'n')) {
-            e.preventDefault();
-            document.execCommand('bold', false, null);
-            saveCurrentState();
-        }
-        // Ctrl+I or Ctrl+K: Italic (K is italic in Spanish MS Word)
-        if (e.ctrlKey && (key === 'i' || key === 'k')) {
-            e.preventDefault();
-            document.execCommand('italic', false, null);
-            saveCurrentState();
-        }
-        // Ctrl+U: Underline
-        if (e.ctrlKey && key === 'u') {
-            e.preventDefault();
-            document.execCommand('underline', false, null);
-            saveCurrentState();
-        }
         // Escape: Close modals/sidebar
         if (e.key === 'Escape' && !e.defaultPrevented && !document.querySelector(':popover-open, dialog[open]')) {
             closeSidebar();
             DOM.loadModal.classList.add('hidden');
             const galleryModal = document.getElementById('logos-gallery-modal');
             if (galleryModal) galleryModal.classList.add('hidden');
+            const refineModal = document.getElementById('refine-text-modal');
+            if (refineModal) refineModal.classList.add('hidden');
+            const popover = document.getElementById('logo-editor-popover');
+            if (popover) {
+                popover.style.display = 'none';
+                popover.classList.add('hidden');
+            }
             const menu = document.getElementById('editor-context-menu');
             if (menu) {
                 menu.style.display = 'none';
@@ -1468,6 +1428,64 @@
             }
             hideResizeHandle();
             if (AppState.previewMode) setPreviewMode(false);
+            return;
+        }
+
+        if (!e.ctrlKey) return;
+
+        const appView = document.getElementById('app-view');
+        const editorActive = Boolean(appView && !appView.classList.contains('hidden'));
+        if (!editorActive) return;
+
+        const inModal = Boolean(document.querySelector('.load-modal:not(.hidden), [role="dialog"]:not(.hidden):not(#logo-editor-popover), .external-ficha-modal:not(.hidden), .pb-overlay.pb-visible'));
+        if (inModal) return;
+
+        // Inputs, textareas y selects usan sus atajos nativos (deshacer, negrita...).
+        const field = e.target instanceof Element ? e.target.closest('input, textarea, select') : null;
+        if (field && ['z', 'y', 'b', 'n', 'i', 'k', 'u'].includes(key)) return;
+
+        // Ctrl+S: Save
+        if (key === 's') {
+            e.preventDefault();
+            handleSave();
+        }
+        // Ctrl+P: Print
+        if (key === 'p') {
+            e.preventDefault();
+            handlePrint();
+        }
+        // Ctrl+E: Toggle edit
+        if (key === 'e') {
+            e.preventDefault();
+            setPreviewMode(!AppState.previewMode);
+        }
+        // Ctrl+Z: Undo
+        if (key === 'z') {
+            e.preventDefault();
+            undo();
+        }
+        // Ctrl+Y: Redo
+        if (key === 'y') {
+            e.preventDefault();
+            redo();
+        }
+        // Ctrl+B or Ctrl+N: Bold (N is bold in Spanish MS Word)
+        if (key === 'b' || key === 'n') {
+            e.preventDefault();
+            document.execCommand('bold', false, null);
+            saveCurrentState();
+        }
+        // Ctrl+I or Ctrl+K: Italic (K is italic in Spanish MS Word)
+        if (key === 'i' || key === 'k') {
+            e.preventDefault();
+            document.execCommand('italic', false, null);
+            saveCurrentState();
+        }
+        // Ctrl+U: Underline
+        if (key === 'u') {
+            e.preventDefault();
+            document.execCommand('underline', false, null);
+            saveCurrentState();
         }
     }
 
@@ -1795,6 +1813,14 @@
         }
     }
 
+    function sanitizeLogoUrl(url) {
+        const value = String(url || '').trim();
+        if (/^https?:\/\//i.test(value)) return value;
+        if (/^data:image\/(?:png|jpe?g|webp|gif);base64,[a-z0-9+/=]+$/i.test(value)) return value;
+        if (/^assets\/[\w./-]+$/i.test(value) && !value.includes('..')) return value;
+        return '';
+    }
+
     async function loadLogosGallery() {
         const user = await SupabaseClient.getCurrentUser();
         if (!user) {
@@ -1805,12 +1831,13 @@
         renderUi(DOM.logosContainer, `<span style="grid-column: span 4; font-size: 0.7rem; text-align: center; color: var(--text-muted); padding: 4px;">Cargando...</span>`);
         try {
             const logos = await SupabaseClient.listLogos();
-            if (logos.length === 0) {
+            const safeLogos = logos.map(logo => ({ ...logo, url: sanitizeLogoUrl(logo?.url) })).filter(logo => logo.url);
+            if (safeLogos.length === 0) {
                 renderUi(DOM.logosContainer, `<span style="grid-column: span 4; font-size: 0.7rem; text-align: center; color: var(--text-muted); padding: 4px;">No hay logos subidos</span>`);
                 return;
             }
 
-            renderUi(DOM.logosContainer, logos.map(logo => `
+            renderUi(DOM.logosContainer, safeLogos.map(logo => `
                 <div class="logo-gallery-item" draggable="true" data-url="${escHTML(logo.url)}" style="position: relative; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: 6px; padding: 4px; cursor: grab; transition: all var(--transition-fast);" title="Haz clic para aplicar o arrastra al documento">
                     <img src="${escHTML(logo.url)}" alt="${escHTML(logo.name)}" style="max-width: 100%; max-height: 100%; object-fit: contain; pointer-events: none;">
                 </div>
@@ -2284,19 +2311,20 @@
 
         const user = await SupabaseClient.getCurrentUser();
         if (!user) {
-            renderUi(container, `<span style="grid-column: span 4; font-size: 0.8rem; text-align: center; color: #a1a1aa; padding: 10px;">Inicia sesión para ver tus logos subidos</span>`);
+            renderUi(container, `<span style="grid-column: span 4; font-size: 0.8rem; text-align: center; color: var(--color-muted-foreground); padding: 10px;">Inicia sesión para ver tus logos subidos</span>`);
             return;
         }
 
-        renderUi(container, `<span style="grid-column: span 4; font-size: 0.8rem; text-align: center; color: #a1a1aa; padding: 10px;">Cargando logos de Supabase...</span>`);
+        renderUi(container, `<span style="grid-column: span 4; font-size: 0.8rem; text-align: center; color: var(--color-muted-foreground); padding: 10px;">Cargando logos de Supabase...</span>`);
         try {
             const logos = await SupabaseClient.listLogos();
-            if (logos.length === 0) {
-                renderUi(container, `<span style="grid-column: span 4; font-size: 0.8rem; text-align: center; color: #a1a1aa; padding: 10px;">No tienes logos subidos previamente</span>`);
+            const safeLogos = logos.map(logo => ({ ...logo, url: sanitizeLogoUrl(logo?.url) })).filter(logo => logo.url);
+            if (safeLogos.length === 0) {
+                renderUi(container, `<span style="grid-column: span 4; font-size: 0.8rem; text-align: center; color: var(--color-muted-foreground); padding: 10px;">No tienes logos subidos previamente</span>`);
                 return;
             }
 
-            renderUi(container, logos.map(logo => `
+            renderUi(container, safeLogos.map(logo => `
                 <div class="modal-logo-item" data-url="${escHTML(logo.url)}" style="position: relative; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 6px; cursor: pointer; transition: all 0.2s;" title="Clic para seleccionar">
                     <img src="${escHTML(logo.url)}" alt="${escHTML(logo.name)}" style="max-width: 100%; max-height: 100%; object-fit: contain;">
                 </div>

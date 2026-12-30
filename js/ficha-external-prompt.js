@@ -530,7 +530,17 @@
     });
 
     ['spacelab:account-changed', 'spacelab:session-cleared'].forEach(name => {
-        window.addEventListener(name, () => { _lastSession = null; });
+        window.addEventListener(name, () => {
+            _lastSession = null;
+            if (typeof document !== 'undefined') {
+                const input = document.getElementById('input-ficha-prompt');
+                if (input) input.value = '';
+                const text = document.getElementById('external-ficha-prompt-text');
+                if (text) text.value = '';
+                const modal = document.getElementById('external-ficha-prompt-modal');
+                if (modal) modal.classList.add('hidden');
+            }
+        });
     });
 
     window.addEventListener('spacelab:session-loaded', event => {

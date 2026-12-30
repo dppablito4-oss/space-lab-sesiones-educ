@@ -109,11 +109,12 @@ def run() -> None:
     )
     rich_html = main.sanitize_rich_html(
         '<p onclick="evil()"><strong>Pregunta</strong></p>'
-        '<table style="border:1px solid #000"><tr><td>Dato</td></tr></table>'
+        '<table style="border:1px solid #000; position:fixed; z-index:99"><tr><td>Dato</td></tr></table>'
         '<script>alert(1)</script>'
     )
     assert '<strong>Pregunta</strong>' in rich_html
-    assert '<table style="border:1px solid #000">' in rich_html
+    assert '<table style="border: 1px solid #000">' in rich_html
+    assert 'position' not in rich_html and 'z-index' not in rich_html
     assert 'onclick' not in rich_html and '<script' not in rich_html
 
     canonical = main.SessionDocumentV1(**v1_payload)

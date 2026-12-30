@@ -523,9 +523,15 @@ window.CosmitoConfig = (() => {
         return bank.exercises || CHARACTER_DIALOGUES.cosmito.exercises;
     }
 
+    let accountSyncTimer = 0;
+
+    function currentOwner() {
+        return window.AccountStorage?.userId?.(window.SupabaseClient) || null;
+    }
+
     function storageKey() {
         const accounts = window.AccountStorage;
-        const ownerId = accounts?.userId?.(window.SupabaseClient) || null;
+        const ownerId = currentOwner();
         return accounts ? accounts.key(STORAGE_KEY, ownerId) : STORAGE_KEY;
     }
 
@@ -550,11 +556,14 @@ window.CosmitoConfig = (() => {
 
     function scheduleCloudSync(cfg) {
         window.clearTimeout(cloudSyncTimer);
+        const ownerId = currentOwner();
+        if (!ownerId) return;
         cloudSyncTimer = window.setTimeout(async () => {
             try {
+                if (currentOwner() !== ownerId) return;
                 if (!window.SupabaseClient || typeof window.SupabaseClient.updateUserProfile !== 'function') return;
                 const user = window.SupabaseClient.getSessionUserSync?.();
-                if (!user) return;
+                if (!user || user.id !== ownerId) return;
                 await window.SupabaseClient.updateUserProfile({ cosmito_config: cfg });
             } catch (_err) {
                 // Non-blocking
@@ -604,9 +613,12 @@ window.CosmitoConfig = (() => {
     }
 
     async function syncFromAccount() {
+        const ownerId = currentOwner();
+        if (!ownerId) return;
         try {
             if (!window.SupabaseClient || typeof window.SupabaseClient.getUserProfile !== 'function') return;
             const profile = await window.SupabaseClient.getUserProfile();
+            if (currentOwner() !== ownerId) return;
             if (profile && profile.cosmito_config && typeof profile.cosmito_config === 'object' && Object.keys(profile.cosmito_config).length > 0) {
                 save(profile.cosmito_config, { syncCloud: false });
             }
@@ -616,10 +628,12 @@ window.CosmitoConfig = (() => {
     }
 
     window.addEventListener('spacelab:account-changed', () => {
-        // Cada cuenta tiene su propia configuración local; descarta la en memoria.
+        // Cada cuenta tiene su propia configuración local; descarta la en memoria y timers pendientes.
+        window.clearTimeout(cloudSyncTimer);
+        window.clearTimeout(accountSyncTimer);
         currentConfig = null;
         window.dispatchEvent(new CustomEvent('spacelab:cosmito-config-changed', { detail: load() }));
-        window.setTimeout(syncFromAccount, 300);
+        accountSyncTimer = window.setTimeout(syncFromAccount, 300);
     });
 
     return {

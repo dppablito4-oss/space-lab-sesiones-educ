@@ -60,16 +60,22 @@ window.SpaceLabDesignController = (() => {
         }
         
         async function applyLogoToDocument(url, targetId) {
+            const safeUrl = sanitizeLogoUrl(url);
+            if (!safeUrl) {
+                Toast.warning('URL de logo no válida');
+                return;
+            }
+
             let id = targetId || AppState.activeLogoTarget;
         
             if (!id) {
-                addLogoToHeader(url);
+                addLogoToHeader(safeUrl);
                 return;
             }
         
             const logoImg = document.getElementById(id);
             if (logoImg) {
-                logoImg.src = url;
+                logoImg.src = safeUrl;
                 logoImg.style.display = 'block';
         
                 // Highlight effect
@@ -89,7 +95,7 @@ window.SpaceLabDesignController = (() => {
                 Toast.success('Logo actualizado');
             } else {
                 // Fallback to adding it
-                addLogoToHeader(url);
+                addLogoToHeader(safeUrl);
             }
         }
         

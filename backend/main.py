@@ -57,7 +57,7 @@ from models.planning_document import PlanningContainerV2
 from version import ENGINE_VERSION
 from word_pdf import convert_docx_to_pdf
 from word_math import protect_math_html
-from pdf_security import render_pdf_html
+from pdf_security import render_pdf_html, sanitize_inline_style
 from request_limits import RequestSizeLimitMiddleware
 
 # Librerías para estilizar consola
@@ -384,7 +384,6 @@ METADATA_MAP = {
     'grado': 'grado',
     'grade': 'grado',
     'seccion': 'seccion',
-    'sección': 'seccion',
     'section': 'seccion',
     'area': 'area',
     'curso': 'area',
@@ -450,15 +449,10 @@ PROPOSITO_MAP = {
     'instrumento_de_evaluacion': 'instrumento',
     'instrumentos_de_evaluacion': 'instrumento',
     'desempeno': 'desempeno',
-    'desempeño': 'desempeno',
     'desempenos': 'desempeno',
-    'desempeños': 'desempeno',
     'desempeno_grado': 'desempeno',
-    'desempeño_grado': 'desempeno',
     'desempeno_del_grado': 'desempeno',
-    'desempeño_del_grado': 'desempeno',
-    'desempenos_precisados': 'desempeno',
-    'desempeños_precisados': 'desempeno'
+    'desempenos_precisados': 'desempeno'
 }
 
 COMPETENCIA_TRANSVERSAL_MAP = {
@@ -466,11 +460,8 @@ COMPETENCIA_TRANSVERSAL_MAP = {
     'nombre': 'titulo',
     'competencia': 'titulo',
     'desempenos': 'desempenos',
-    'desempeños': 'desempenos',
     'desempeno': 'desempenos',
-    'desempeño': 'desempenos',
     'desempenos_precisados': 'desempenos',
-    'desempeños_precisados': 'desempenos',
     'criterios': 'desempenos',
     'criterios_evaluacion': 'desempenos'
 }
@@ -517,16 +508,11 @@ RECURSOS_MAP = {
 
 JUEGO_LIBRE_MAP = {
     'planificacion': 'planificacion',
-    'planificación': 'planificacion',
     'organizacion': 'organizacion',
-    'organización': 'organizacion',
     'ejecucion': 'ejecucion',
-    'ejecución': 'ejecucion',
     'orden': 'orden',
     'socializacion': 'socializacion',
-    'socialización': 'socializacion',
-    'representacion': 'representacion',
-    'representación': 'representacion'
+    'representacion': 'representacion'
 }
 
 MOMENTO_INICIO_MAP = {
@@ -573,17 +559,12 @@ MOMENTO_CIERRE_MAP = {
     'duracion': 'tiempo_total',
     'tiempo_cierre': 'tiempo_total',
     'metacognicion': 'metacognicion',
-    'metacognición': 'metacognicion',
     'preguntas_metacognicion': 'metacognicion',
     'preguntas_de_metacognicion': 'metacognicion',
     'reflexion': 'metacognicion',
-    'reflexión': 'metacognicion',
     'evaluacion': 'evaluacion',
-    'evaluación': 'evaluacion',
     'evaluacion_formativa': 'evaluacion',
-    'evaluación_formativa': 'evaluacion',
     'extension': 'extension',
-    'extensión': 'extension',
     'extension_para_casa': 'extension',
     'extension_casa': 'extension',
     'tarea': 'extension',
@@ -1170,8 +1151,9 @@ def sanitize_rich_html(value: str) -> str:
             if raw and str(raw).isdigit():
                 clean_attrs[name] = str(raw)
         style = str(tag.attrs.get("style", ""))
-        if style and not re.search(r"url\s*\(|expression\s*\(|javascript:|@import", style, re.I):
-            clean_attrs["style"] = style
+        safe_style = sanitize_inline_style(style)
+        if safe_style:
+            clean_attrs["style"] = safe_style
         tag.attrs = clean_attrs
     return str(soup)
 

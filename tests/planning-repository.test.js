@@ -163,6 +163,37 @@ function validContainer(id = 'plan-prueba-001') {
     assert.match(migration, /REVOKE ALL ON public\.planning_containers FROM PUBLIC, anon/);
     assert.match(migration, /PRIMARY KEY \(user_id, id\)/);
 
+    // QuotaExceededError must propagate from save, return false from remove, and report storage_full from sync.
+    let quotaLocked = false;
+    const quotaValues = new Map();
+    const quotaStorage = {
+        getItem: key => quotaValues.has(key) ? quotaValues.get(key) : null,
+        setItem: (key, value) => {
+            if (quotaLocked) {
+                const err = new Error('quota exceeded');
+                err.name = 'QuotaExceededError';
+                throw err;
+            }
+            quotaValues.set(key, String(value));
+        },
+        removeItem: key => quotaValues.delete(key)
+    };
+    const quotaCloud = {
+        getSessionUserSync: () => ({ id: 'user-q' }),
+        getCurrentUser: async () => ({ id: 'user-q' }),
+        getPlanningRecordsCloud: async () => [],
+        savePlanningRecordCloud: async () => true
+    };
+    const quotaRepo = PlanningRepository.create({ storage: quotaStorage, validator: PlanningContainer, cloud: quotaCloud });
+    const quotaPlan = validContainer('plan-quota-001');
+    quotaRepo.save(quotaPlan);
+    quotaLocked = true;
+    assert.throws(() => quotaRepo.save(validContainer('plan-quota-002')), /No se pudo guardar/);
+    assert.equal(quotaRepo.remove('plan-quota-001'), false);
+    const quotaSync = await quotaRepo.sync();
+    assert.equal(quotaSync.synced, false);
+    assert.equal(quotaSync.reason, 'storage_full');
+
     console.log('planning-repository.test.js: OK');
 })().catch(error => {
     console.error(error);
