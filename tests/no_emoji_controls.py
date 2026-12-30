@@ -11,7 +11,6 @@ UI_FILES = (
     "conexion.html",
     "descargas_landing.html",
     "plantilla.html",
-    "js/admin.js",
     "js/app.js",
     "js/auth-ui.js",
     "js/storage.js",

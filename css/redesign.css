@@ -27,7 +27,7 @@ html, body {
     background-color: var(--color-background) !important;
     color: var(--color-foreground) !important;
     font-family: var(--font) !important;
-    font-size: 14px !important;
+    font-size: 14px;
     line-height: 1.5 !important;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
