@@ -3,6 +3,7 @@
 from pathlib import Path
 import sys
 from copy import deepcopy
+from functools import lru_cache
 from io import BytesIO
 
 from docx import Document
@@ -27,10 +28,15 @@ def reference_template_path(kind: str = 'session') -> Path | None:
     return next((path for path in candidates if path.exists()), None)
 
 
+@lru_cache(maxsize=4)
+def _load_template_bytes(path_str: str) -> bytes:
+    return Path(path_str).read_bytes()
+
+
 def new_document_from_template(kind: str = 'session') -> DocumentObject:
     """Clear sample content while retaining headers, styles and page settings."""
     template_path = reference_template_path(kind)
-    doc = Document(template_path) if template_path else Document()
+    doc = Document(BytesIO(_load_template_bytes(str(template_path)))) if template_path else Document()
     body = doc._element.body
     for child in list(body):
         if child.tag != qn("w:sectPr"):

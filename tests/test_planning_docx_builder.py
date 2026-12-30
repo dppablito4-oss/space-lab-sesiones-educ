@@ -56,7 +56,19 @@ def main():
     minimal=Document(build_docx_from_planning_v2(PlanningContainerV2(id='draft-unit',identity={})))
     assert len(minimal.tables)==8
     assert 'Agropecuario JEC' not in text(minimal.tables[0])
-    print('test_planning_docx_builder.py: content, ordered sequence, multiple areas and draft OK')
+
+    # Inicial grade label must not append ".º" and plain "<" inequality stays intact.
+    inicial=copy.deepcopy(payload)
+    inicial['identity']['level']='initial'
+    inicial['identity']['grade']='4 años'
+    inicial['significantSituation']['context']='Comparan cantidades donde 3 < 5 y 6 > 2.'
+    init_doc=Document(build_docx_from_planning_v2(PlanningContainerV2(**inicial)))
+    assert '4 años.º' not in text(init_doc.tables[0])
+    assert '3 < 5' in text(init_doc.tables[1])
+    for tbl in init_doc.tables:
+        grid = tbl._tbl.find('{http://schemas.openxmlformats.org/wordprocessingml/2006/main}tblGrid')
+        assert grid is not None and len(grid) >= 1
+    print('test_planning_docx_builder.py: content, ordered sequence, multiple areas, Inicial and draft OK')
 
 
 if __name__=='__main__':

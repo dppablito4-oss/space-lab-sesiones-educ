@@ -143,6 +143,51 @@ def run() -> None:
     assert word_v2.content[:2] == b"PK"
     assert len(word_v2.content) > 10_000
 
+    # Invalid token must fail 401 BEFORE schema validation even with malformed v1 payload.
+    bad_auth_v1 = client.post(
+        "/exportar-docx-json",
+        json={"schemaVersion": "1.0", "token": "wrong", "metadata": "not-an-object"},
+    )
+    assert bad_auth_v1.status_code == 401, bad_auth_v1.text
+
+    # CR/LF and traversal characters in title are sanitized in Content-Disposition.
+    crlf_payload = dict(v1_payload)
+    crlf_payload["metadata"] = {**v1_payload["metadata"], "titulo": "../../mal\r\nX-Injected: 1"}
+    crlf_payload["token"] = main.CONNECTION_TOKEN
+    crlf_resp = client.post("/exportar-docx-json", json=crlf_payload)
+    assert crlf_resp.status_code == 200, crlf_resp.text
+    disp = crlf_resp.headers["content-disposition"]
+    assert "\r" not in disp and "\n" not in disp and ".." not in disp and "/" not in disp
+
+    # PDF fallback renders DRE, UGEL, desempeno, Juego Libre, listaCotejo.criterios, logos and no "min min".
+    logo_data_uri = (
+        "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8"
+        "z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+    )
+    canonical.metadata.logos.institucional = logo_data_uri
+    canonical.listaCotejo.criterios = ["Criterio exclusivo lista de cotejo"]
+    canonical.juegoLibreSectores = main.SessionDocumentV1(
+        **{
+            **v1_payload,
+            "juegoLibreSectores": {
+                "planificacion": "Eligen sectores con autonomía.",
+                "organizacion": "", "ejecucion": "", "orden": "", "socializacion": "", "representacion": "",
+            },
+        }
+    ).juegoLibreSectores
+    pdf_html = main.build_pdf_html_from_json(
+        main.SesionAprendizajeRequest(
+            **main.normalize_sesion_data(main.v1_to_legacy_pdf_payload(canonical, main.CONNECTION_TOKEN))
+        )
+    )
+    assert "min min" not in pdf_html
+    assert canonical.metadata.dre in pdf_html
+    assert canonical.metadata.ugel in pdf_html
+    assert canonical.proposito.desempeno in pdf_html
+    assert "Criterio exclusivo lista de cotejo" in pdf_html
+    assert "Eligen sectores con autonomía." in pdf_html
+    assert logo_data_uri in pdf_html
+
     print(
         "backend_smoke.py: OK "
         f"({len(word.content)} legacy, {len(word_v1.content)} v1, {len(word_v2.content)} v2 planning, CORS y límite OK)"

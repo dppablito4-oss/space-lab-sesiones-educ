@@ -14,12 +14,39 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 from bs4 import BeautifulSoup
 
 MAX_IMAGE_BYTES = 5 * 1024 * 1024
+MAX_IMAGES_PER_DOCUMENT = 10
+MAX_TOTAL_IMAGE_BYTES = 10 * 1024 * 1024
+PDF_RENDER_TIMEOUT_SECONDS = 45
 LOGO_HOST = 'koptglmifwpzrfzvipnm.supabase.co'
 LOGO_PATH = '/storage/v1/object/public/logos/'
 MATHJAX_SHA256 = 'd4295dc33744836935c1399feece5159577b34c5c8ffb9f1c6324cd82e03a882'
 DROP_TAGS = ['script', 'iframe', 'object', 'embed', 'link', 'base', 'form', 'input',
              'button', 'textarea', 'select', 'template', 'svg', 'math', 'audio', 'video']
 URL_ATTRIBUTES = {'href', 'srcset', 'action', 'formaction', 'poster', 'background', 'ping', 'srcdoc'}
+ALLOWED_INLINE_CSS_PROPS = {
+    'color', 'background-color', 'font-weight', 'font-style', 'font-size',
+    'font-family', 'text-align', 'text-decoration', 'line-height', 'margin',
+    'margin-top', 'margin-bottom', 'margin-left', 'margin-right', 'padding',
+    'padding-top', 'padding-bottom', 'padding-left', 'padding-right', 'border',
+    'border-collapse', 'width', 'max-width', 'height', 'vertical-align',
+    'white-space', 'list-style-type',
+}
+
+
+def sanitize_inline_style(style_value: str) -> str:
+    safe_declarations = []
+    for part in str(style_value or '').split(';'):
+        if ':' not in part:
+            continue
+        prop, val = part.split(':', 1)
+        prop_clean = prop.strip().lower()
+        val_clean = val.strip()
+        if prop_clean not in ALLOWED_INLINE_CSS_PROPS:
+            continue
+        if re.search(r'url\s*\(|expression\s*\(|javascript:|vbscript:|@import|position\s*:|z-index|behavior\s*:', val_clean, re.I):
+            continue
+        safe_declarations.append(f'{prop_clean}: {val_clean}')
+    return '; '.join(safe_declarations)
 
 
 def resource_root() -> Path:
@@ -71,7 +98,10 @@ def load_logo(value: str) -> str:
         except (ValueError, binascii.Error):
             return ''
     if value in ('assets/logo.png', './assets/logo.png'):
-        return validated_image((resource_root() / 'assets/logo.png').read_bytes())
+        try:
+            return validated_image((resource_root() / 'assets/logo.png').read_bytes())
+        except OSError:
+            return ''
     if not allowed_logo_url(value):
         return ''
     try:
@@ -92,20 +122,50 @@ def sanitize_pdf_html(html: str) -> str:
     for tag in soup.find_all('meta'):
         if tag.has_attr('http-equiv'):
             tag.decompose()
+
+    image_cache: dict[str, str] = {}
+    unique_images_loaded = 0
+    total_image_bytes = 0
+
     for tag in soup.find_all(True):
         for attribute in list(tag.attrs):
-            if attribute.lower().startswith('on') or attribute.lower() in URL_ATTRIBUTES:
+            attr_lower = attribute.lower()
+            if attr_lower.startswith('on') or attr_lower in URL_ATTRIBUTES:
                 del tag.attrs[attribute]
+            elif attr_lower == 'style':
+                safe_style = sanitize_inline_style(str(tag.attrs[attribute]))
+                if safe_style:
+                    tag.attrs[attribute] = safe_style
+                else:
+                    del tag.attrs[attribute]
         if tag.name == 'img':
-            image = load_logo(str(tag.get('src', '')))
+            raw_src = str(tag.get('src', ''))
+            if raw_src in image_cache:
+                cached = image_cache[raw_src]
+                if cached:
+                    tag['src'] = cached
+                else:
+                    tag.decompose()
+                continue
+            if unique_images_loaded >= MAX_IMAGES_PER_DOCUMENT:
+                tag.decompose()
+                continue
+            image = load_logo(raw_src)
             if image:
+                approx_bytes = (len(image.split(',', 1)[1]) * 3) // 4
+                if total_image_bytes + approx_bytes > MAX_TOTAL_IMAGE_BYTES:
+                    image_cache[raw_src] = ''
+                    tag.decompose()
+                    continue
+                total_image_bytes += approx_bytes
+                unique_images_loaded += 1
+                image_cache[raw_src] = image
                 tag['src'] = image
             else:
+                image_cache[raw_src] = ''
                 tag.decompose()
         elif tag.has_attr('src'):
             del tag.attrs['src']
-    # CSS remains available for pagination. All network/file URLs are blocked
-    # by the offline browser and route interception, including escaped CSS URLs.
     return str(soup)
 
 
@@ -121,22 +181,24 @@ async def render_pdf_html(browser, html: str, *, typeset_math: bool = False) -> 
     html = await asyncio.to_thread(sanitize_pdf_html, html)
     context = await browser.new_context(java_script_enabled=False, offline=True, service_workers='block')
     try:
-        await context.route('**/*', lambda route: route.abort())
-        page = await context.new_page()
-        await page.set_content(html, wait_until='load')
-        if typeset_math:
-            # DevTools evaluation can run trusted code while document scripts,
-            # event handlers and navigation remain disabled in the context.
-            await page.evaluate(r'''window.MathJax = {
-                tex: {inlineMath:[['$','$'],['\\(','\\)']], displayMath:[['$$','$$'],['\\[','\\]']],
-                    processEscapes:true, packages:['base','ams','newcommand','noundefined'],
-                    maxMacros:1000, maxBuffer:8192},
-                startup:{typeset:false}, options:{enableMenu:false}, svg:{fontCache:'local'}
-            }''')
-            await page.evaluate(mathjax_source())
-            await page.evaluate('async()=>{await MathJax.startup.promise; await MathJax.typesetPromise();}')
-        return await page.pdf(print_background=True, prefer_css_page_size=True,
-                              margin={'top':'0','bottom':'0','left':'0','right':'0'},
-                              display_header_footer=False)
+        async def _render():
+            await context.route('**/*', lambda route: route.abort())
+            page = await context.new_page()
+            await page.set_content(html, wait_until='load')
+            if typeset_math:
+                # DevTools evaluation can run trusted code while document scripts,
+                # event handlers and navigation remain disabled in the context.
+                await page.evaluate(r'''window.MathJax = {
+                    tex: {inlineMath:[['$','$'],['\\(','\\)']], displayMath:[['$$','$$'],['\\[','\\]']],
+                        processEscapes:true, packages:['base','ams','newcommand','noundefined'],
+                        maxMacros:1000, maxBuffer:8192},
+                    startup:{typeset:false}, options:{enableMenu:false}, svg:{fontCache:'local'}
+                }''')
+                await page.evaluate(mathjax_source())
+                await page.evaluate('async()=>{await MathJax.startup.promise; await MathJax.typesetPromise();}')
+            return await page.pdf(print_background=True, prefer_css_page_size=True,
+                                  margin={'top':'0','bottom':'0','left':'0','right':'0'},
+                                  display_header_footer=False)
+        return await asyncio.wait_for(_render(), timeout=PDF_RENDER_TIMEOUT_SECONDS)
     finally:
         await context.close()

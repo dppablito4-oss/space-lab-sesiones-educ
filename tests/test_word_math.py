@@ -172,6 +172,32 @@ def test_v1_builder_integration():
     Document(stream)  # El paquete sigue siendo un DOCX válido.
 
 
+def test_linear_scanning_and_edge_cases():
+    import time
+    from word_math import _render_formula_png
+
+    # Linear O(N) scanning on 50k chars of unclosed '$' signs.
+    noisy = ('precio $5 ' * 5000)
+    start = time.monotonic()
+    segments = list(split_latex_segments(noisy))
+    elapsed = time.monotonic() - start
+    assert elapsed < 0.5, f'split_latex_segments took too long: {elapsed:.3f}s'
+    assert segments
+
+    # \sum operand stops at + / =.
+    ns = {'m': 'http://schemas.openxmlformats.org/officeDocument/2006/math'}
+    eq = latex_to_omml(r'\sum_{i=1}^{n} a_i + b = c')
+    nary_e = eq.xpath('string(.//m:nary/m:e)', namespaces=ns)
+    assert '+' not in nary_e and '=' not in nary_e, nary_e
+
+    # No duplicate m:rPr inside m:r.
+    for mr in eq.xpath('.//m:r', namespaces=ns):
+        assert len(mr.xpath('./m:rPr', namespaces=ns)) <= 1
+
+    # Oversized LaTeX skips PNG rendering cleanly.
+    assert _render_formula_png('x+' * 600 + '1', 10) is None
+
+
 if __name__ == "__main__":
     tests = [
         test_segment_detection,
@@ -186,6 +212,7 @@ if __name__ == "__main__":
         test_planning_title_and_cells_keep_math,
         test_html_comparisons_and_multiline_display,
         test_v1_builder_integration,
+        test_linear_scanning_and_edge_cases,
     ]
     for test in tests:
         test()

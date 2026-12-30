@@ -145,6 +145,7 @@ jobs:
           python tests/test_docx_fidelity.py
           python tests/test_planning_docx_builder.py
           python tests/test_docx_bundle.py
+          python tests/test_word_pdf.py
           python tests/test_beta_backup.py
           python tests/test_planning_docx_geometry.py
 

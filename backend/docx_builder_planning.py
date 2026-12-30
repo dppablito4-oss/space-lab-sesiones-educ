@@ -1,6 +1,7 @@
 """Landscape planning export following the supplied Monte Alegre unit layout."""
 from html import escape
 from io import BytesIO
+import re
 
 from docx.enum.section import WD_ORIENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH
@@ -65,7 +66,7 @@ def build_docx_from_planning_v2(container: PlanningContainerV2) -> BytesIO:
         if bg:
             set_cell_background(cell, bg)
         content = _text(content)
-        if '<' in content and '>' in content:
+        if re.search(r'</?[a-zA-Z][^>]*>', content):
             append_html_to_cell_or_paragraph(cell, content, default_font_size=9)
             return
         for i, line in enumerate(split_math_lines(content)):
@@ -85,11 +86,15 @@ def build_docx_from_planning_v2(container: PlanningContainerV2) -> BytesIO:
             append_mixed_text(p,'• ' + _text(item),font_name='Arial',font_size=9,
                               font_color=RGBColor.from_string(COLORS[i % 4] if colors else '000000'))
 
+    def _compute_widths(weights):
+        widths = [TABLE_WIDTH * w // sum(weights) for w in weights]
+        widths[-1] += TABLE_WIDTH - sum(widths)
+        return widths
+
     def table(rows, weights, headers=None):
         t = doc.add_table(rows=rows, cols=len(weights))
         t.autofit = False
-        widths = [TABLE_WIDTH * w // sum(weights) for w in weights]
-        widths[-1] += TABLE_WIDTH - sum(widths)
+        widths = _compute_widths(weights)
         set_table_col_widths_and_indent(t, widths, indent_twip=0)
         add_table_borders_black(t, sz='4')
         for row in t.rows:
@@ -117,16 +122,24 @@ def build_docx_from_planning_v2(container: PlanningContainerV2) -> BytesIO:
     p._p.get_or_add_pPr().append(shade)
 
     # Same three-row merged information grid as the supplied reference.
-    info = table(3, [2170,3694,72,816,99,246,1485,1339,1136,1083,3504])
+    info_weights = [2170,3694,72,816,99,246,1485,1339,1136,1083,3504]
+    info = table(3, info_weights)
     areas = ', '.join(dict.fromkeys(e.area.officialName for e in container.curriculumMap))
     duration = ident.duration or {}
     dates = ' al '.join(filter(None, (ident.startDate, ident.endDate)))
     duration_label = dates or f"{duration.get('value', 0)} " + {'weeks':'semanas','days':'días','sessions':'sesiones'}.get(duration.get('unit'),'')
     level = {'secondary':'SECUNDARIA','primary':'PRIMARIA','initial':'INICIAL'}.get(ident.level,ident.level)
+    raw_grade = str(ident.grade or '').strip()
+    if ident.level in ('initial', 'INICIAL'):
+        grade_label = str(getattr(ident, 'age', None) or raw_grade).strip()
+    elif raw_grade and not raw_grade.endswith(('º', '°')):
+        grade_label = f'{raw_grade}.º'
+    else:
+        grade_label = raw_grade
     rows = [
         [(0,0,'Institución Educativa',True),(1,5,admin.institution,False),(6,6,'Director',True),(7,10,admin.director,False)],
         [(0,0,'Coordinador',True),(1,1,admin.coordinator,False),(2,3,'Docente',True),(4,8,admin.teacher,False),(9,9,'Nivel',True),(10,10,level,False)],
-        [(0,0,'Área(s)',True),(1,2,areas,False),(3,4,'Grado',True),(5,6,f'{ident.grade or ""}.º',False),(7,7,'Sección(es)',True),(8,8,', '.join(admin.sections),False),(9,9,'Duración',True),(10,10,duration_label,False)]]
+        [(0,0,'Área(s)',True),(1,2,areas,False),(3,4,'Edad' if ident.level in ('initial', 'INICIAL') else 'Grado',True),(5,6,grade_label,False),(7,7,'Sección(es)',True),(8,8,', '.join(admin.sections),False),(9,9,'Duración',True),(10,10,duration_label,False)]]
     for ri, fields in enumerate(rows):
         for start,end,text,label in fields:
             cell = info.cell(ri,start)
@@ -136,6 +149,7 @@ def build_docx_from_planning_v2(container: PlanningContainerV2) -> BytesIO:
             for p in cell.paragraphs:
                 for run in p.runs:
                     run.font.size = Pt(8)
+    set_table_col_widths_and_indent(info, _compute_widths(info_weights), indent_twip=0)
 
     heading('I','SITUACIÓN SIGNIFICATIVA')
     sit = container.significantSituation
@@ -161,7 +175,8 @@ def build_docx_from_planning_v2(container: PlanningContainerV2) -> BytesIO:
         fill(t.cell(i,2),entry.standard.description if entry.standard else '')
 
     heading('IV','COMPETENCIAS Y ENFOQUES TRANSVERSALES')
-    t = table(8,[12,19,69],['COMPETENCIAS TRANSVERSALES','CAPACIDADES','DESEMPEÑOS'])
+    transverse_weights = [12,19,69]
+    t = table(8,transverse_weights,['COMPETENCIAS TRANSVERSALES','CAPACIDADES','DESEMPEÑOS'])
     transverse = [
         ('Se desenvuelve en entornos virtuales generados por las TIC',['Personaliza entornos virtuales','Gestiona información del entorno virtual','Interactúa en entornos virtuales','Crea objetos virtuales en diversos formatos']),
         ('Gestiona su aprendizaje de manera autónoma',['Define metas de aprendizaje','Organiza acciones estratégicas para alcanzar sus metas de aprendizaje','Monitorea y ajusta su desempeño durante el proceso de aprendizaje'])]
@@ -178,12 +193,20 @@ def build_docx_from_planning_v2(container: PlanningContainerV2) -> BytesIO:
         fill(t.cell(start,0).merge(t.cell(end,0)),name,True,center=True)
         for offset,capacity in enumerate(capacities):
             fill(t.cell(start+offset,1),capacity,color=COLORS[offset % 4],center=True)
-        matches = [e.valuesOrAttitudes for e in container.transversalElements if e.name.casefold()==name.casefold()]
+        matches = [
+            item
+            for e in container.transversalElements
+            if e.name.casefold()==name.casefold()
+            for item in (e.valuesOrAttitudes if isinstance(e.valuesOrAttitudes, list) else [e.valuesOrAttitudes])
+            if str(item or '').strip()
+        ]
         bullets(t.cell(start,2).merge(t.cell(end,2)),matches or default_performances[i],True)
         start = end + 1
+    set_table_col_widths_and_indent(t, _compute_widths(transverse_weights), indent_twip=0)
     paragraph()
     approaches = [e for e in container.transversalElements if e.name.casefold() not in {x[0].casefold() for x in transverse}]
-    t = table(1+max(1,sum(max(1,len(e.valuesOrAttitudes)) for e in approaches)),[12,23,65],['ENFOQUE','VALORES','PRÁCTICA DE VALORES'])
+    approaches_weights = [12,23,65]
+    t = table(1+max(1,sum(max(1,len(e.valuesOrAttitudes)) for e in approaches)),approaches_weights,['ENFOQUE','VALORES','PRÁCTICA DE VALORES'])
     start = 1
     for item in approaches:
         values = item.valuesOrAttitudes or ['']
@@ -195,6 +218,7 @@ def build_docx_from_planning_v2(container: PlanningContainerV2) -> BytesIO:
             practices = item.practices[offset:offset+1] if len(item.practices)==len(values) else item.practices
             fill(t.cell(start+offset,2),practices or 'Demuestra compromiso y cooperación en las actividades pedagógicas individuales y grupales.')
         start = end + 1
+    set_table_col_widths_and_indent(t, _compute_widths(approaches_weights), indent_twip=0)
 
     heading('V','SECUENCIA DE LAS SESIONES DE APRENDIZAJE',True)
     sequence = sorted(container.sequence,key=lambda item:item.index)
@@ -216,12 +240,14 @@ def build_docx_from_planning_v2(container: PlanningContainerV2) -> BytesIO:
         fill(t.cell(ri,6),instruments if any(instruments) else [c.instrument for c in criteria if c.instrument],center=True)
 
     heading('VI','MATERIALES, RECURSOS EDUCATIVOS Y ORIENTACIONES PARA LA EVALUACIÓN')
-    t = table(3,[44,56],['MATERIALES Y RECURSOS EDUCATIVOS','ORIENTACIONES PARA LA EVALUACIÓN'])
+    res_weights = [44,56]
+    t = table(3,res_weights,['MATERIALES Y RECURSOS EDUCATIVOS','ORIENTACIONES PARA LA EVALUACIÓN'])
     bullets(t.cell(1,0),[_text(i.model_dump() if hasattr(i,'model_dump') else i) for i in container.resources])
     assessment = container.assessmentPlan
     fill(t.cell(1,1),[assessment.formativeAssessment,assessment.feedbackApproach,assessment.selfAssessment,assessment.peerAssessment,assessment.teacherAssessment,assessment.recommendedInstruments])
     bibliography = t.cell(2,0).merge(t.cell(2,1))
     fill(bibliography,'BIBLIOGRAFÍA\n'+_text([i.model_dump() if hasattr(i,'model_dump') else i for i in container.bibliography]))
+    set_table_col_widths_and_indent(t, _compute_widths(res_weights), indent_twip=0)
     paragraph()
     p = paragraph('_______________________________\t\t_______________________________',center=True)
     p.paragraph_format.keep_with_next = True

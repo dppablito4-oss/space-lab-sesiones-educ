@@ -15,17 +15,48 @@ from word_math import append_mixed_text, contains_latex, protect_math_html, spli
 if TYPE_CHECKING:
     from main import SesionAprendizajeRequest
 
+_INVALID_XML_CHARS = re.compile(r'[\x00-\x08\x0b\x0c\x0e-\x1f\ufffe\uffff]')
+
+_TCPR_ORDER = [
+    qn('w:tcW'), qn('w:gridSpan'), qn('w:hMerge'), qn('w:vMerge'),
+    qn('w:tcBorders'), qn('w:shd'), qn('w:noWrap'), qn('w:tcMar'),
+    qn('w:textDirection'), qn('w:tcFitText'), qn('w:vAlign'), qn('w:hideMark'),
+]
+
+
+def sanitize_xml_text(text: str) -> str:
+    """Elimina caracteres de control ilegales en XML 1.0 antes de escribir en DOCX."""
+    if not text:
+        return ""
+    return _INVALID_XML_CHARS.sub("", str(text))
+
+
+def _replace_tcpr_child(tcPr, element):
+    tag = element.tag
+    for existing in tcPr.findall(tag):
+        tcPr.remove(existing)
+    if tag not in _TCPR_ORDER:
+        tcPr.append(element)
+        return
+    target_idx = _TCPR_ORDER.index(tag)
+    for idx, child in enumerate(tcPr):
+        if child.tag in _TCPR_ORDER and _TCPR_ORDER.index(child.tag) > target_idx:
+            tcPr.insert(idx, element)
+            return
+    tcPr.append(element)
+
+
 def set_cell_background(cell, hex_color: str):
-    """Establece el color de fondo de una celda en Word."""
+    """Establece el color de fondo de una celda en Word sin duplicar w:shd."""
     shading_elm = OxmlElement('w:shd')
     shading_elm.set(qn('w:val'), 'clear')
     shading_elm.set(qn('w:color'), 'auto')
     shading_elm.set(qn('w:fill'), hex_color)
-    cell._tc.get_or_add_tcPr().append(shading_elm)
+    _replace_tcpr_child(cell._tc.get_or_add_tcPr(), shading_elm)
 
 
 def set_cell_margins(cell, top=120, bottom=120, left=180, right=180):
-    """Establece márgenes internos (padding) de una celda en dxa (1 pt = 20 dxa)."""
+    """Establece márgenes internos (padding) de una celda en dxa (1 pt = 20 dxa) sin duplicar w:tcMar."""
     tcPr = cell._tc.get_or_add_tcPr()
     tcMar = OxmlElement('w:tcMar')
     for margin, val in [('top', top), ('bottom', bottom), ('left', left), ('right', right)]:
@@ -33,7 +64,7 @@ def set_cell_margins(cell, top=120, bottom=120, left=180, right=180):
         node.set(qn('w:w'), str(val))
         node.set(qn('w:type'), 'dxa')
         tcMar.append(node)
-    tcPr.append(tcMar)
+    _replace_tcpr_child(tcPr, tcMar)
 
 
 def add_table_borders(table, color='CBD5E1', sz='4'):
@@ -302,36 +333,32 @@ def format_latex_to_unicode(text: str) -> str:
     """
     if not text:
         return ""
+    text = sanitize_xml_text(text)
     # Las fórmulas delimitadas deben llegar intactas al escritor híbrido de
     # Word. Esta función queda como compatibilidad para comandos sueltos en
     # documentos legacy, pero ya no aplana $...$ ni $$...$$ a texto Unicode.
     if contains_latex(text):
         return text
-    
-    # Tabla de equivalencias directas de LaTeX a Unicode
+
     # ── Convertir tablas LaTeX \begin{array}...\end{array} a texto tabular ──
     def convert_latex_table(match):
         content = match.group(1)
-        # Obtener filas
         rows_raw = re.split(r'\\\\', content)
         rows = []
         for row_raw in rows_raw:
             row_raw = row_raw.strip()
             if not row_raw:
                 continue
-            # Separar celdas por &
             cells_raw = row_raw.split('&')
             cells = [c.strip() for c in cells_raw]
             rows.append(cells)
         if not rows:
-            return text
+            return ''
         num_cols = max(len(r) for r in rows)
-        # Calcular anchos de columna
         col_widths = []
         for c in range(num_cols):
             w = max((len(r[c]) if c < len(r) else 0) for r in rows)
             col_widths.append(max(w, 4))
-        # Construir tabla unicode
         lines = []
         sep = '─' * (sum(col_widths) + num_cols * 3 + 1)
         lines.append(sep)
@@ -365,7 +392,7 @@ def format_latex_to_unicode(text: str) -> str:
         r'\Delta': 'Δ',
         r'\Sigma': 'Σ',
         r'\rightarrow': '→',
-        r'\leftarow': '←',
+        r'\leftarrow': '←',
         r'\leftrightarrow': '↔',
         r'\Rightarrow': '⇒',
         r'\Leftarrow': '⇐',
@@ -378,36 +405,33 @@ def format_latex_to_unicode(text: str) -> str:
         r'\,': ' ',
         r'\!': '',
     }
-    
-    # Remover delimitadores de dólar
+
     cleaned = text
-    cleaned = re.sub(r'\$\$(.*?)\$\$', r'\1', cleaned)
-    cleaned = re.sub(r'\$(.*?)\$', r'\1', cleaned)
-    
-    # Aplicar equivalencias de comandos
-    for key, val in replacements.items():
-        cleaned = cleaned.replace(key, val)
-        
-    # Reemplazos de potencias comunes a superíndices unicode
-    supers = {'0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', 
+    for key, val in sorted(replacements.items(), key=lambda item: len(item[0]), reverse=True):
+        if key[-1].isalpha():
+            cleaned = re.sub(re.escape(key) + r'(?![A-Za-z])', val, cleaned)
+        else:
+            cleaned = cleaned.replace(key, val)
+
+    # Solo transformar superíndices/subíndices con llaves explícitas para no dañar URLs ni snake_case.
+    supers = {'0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹',
               '+': '⁺', '-': '⁻', '=': '⁼', '(': '⁽', ')': '⁾', 'n': 'ⁿ', 'x': 'ˣ', 'y': 'ʸ', 'i': 'ⁱ'}
-    
+
     def replace_super(match):
         val = match.group(1)
         return "".join(supers.get(c, c) for c in val)
-        
-    cleaned = re.sub(r'\^\{?([0-9+\-xyn]+)\}?', replace_super, cleaned)
-    
-    # Reemplazos de subíndices comunes a unicode
-    subs = {'0': '₀', '1': '₁', '2': '₂', '3': '₃', '4': '₄', '5': '₅', '6': '₆', '7': '₇', '8': '₈', '9': '₉', 
+
+    cleaned = re.sub(r'\^\{([0-9+\-xyn]+)\}', replace_super, cleaned)
+
+    subs = {'0': '₀', '1': '₁', '2': '₂', '3': '₃', '4': '₄', '5': '₅', '6': '₆', '7': '₇', '8': '₈', '9': '₉',
             '+': '₊', '-': '₋', '=': '₌', '(': '₍', ')': '₎', 'n': 'ₙ', 'x': 'ₓ', 'y': 'ᵧ', 'i': 'ᵢ'}
-            
+
     def replace_sub(match):
         val = match.group(1)
         return "".join(subs.get(c, c) for c in val)
-        
-    cleaned = re.sub(r'\_\{?([0-9+\-xyni]+)\}?', replace_sub, cleaned)
-    
+
+    cleaned = re.sub(r'_\{([0-9+\-xyni]+)\}', replace_sub, cleaned)
+
     return cleaned
 
 
@@ -506,41 +530,73 @@ def preprocess_session_latex(session):
 def append_html_to_cell_or_paragraph(container, html_text: str, default_font_size=9.5):
     """
     Parsea HTML básico y lo agrega de forma formateada al contenedor (párrafo o celda).
-    Soporta: <strong>, <b>, <em>, <i>, <u>, <br>, <p>, <ul>, <ol>, <li>
+    Soporta: <strong>, <b>, <em>, <i>, <u>, <br>, <p>, <div>, <span>, <h1>-<h6>, <ul>, <ol>, <li>, <table>
     """
     if not html_text:
         return
-    
-    html_text = html_text.strip()
-    
+
+    html_text = sanitize_xml_text(html_text).strip()
+    if not html_text:
+        return
+
+    is_cell = hasattr(container, 'add_paragraph')
+    max_depth = 40
+
     # Si no contiene HTML, procesar como texto plano respetando saltos de línea
-    if not re.search(r'</?(strong|b|em|i|u|ul|ol|li|p|br)\b', html_text, re.IGNORECASE):
+    if not re.search(r'</?(strong|b|em|i|u|ul|ol|li|p|div|span|h[1-6]|table|tr|td|th|br)\b', html_text, re.IGNORECASE):
         lines = split_math_lines(html_text)
+        first_p = (
+            container.paragraphs[0]
+            if (is_cell and len(container.paragraphs) == 1 and not container.paragraphs[0].text and not container.paragraphs[0].runs)
+            else None
+        )
         is_first_line = True
         for line in lines:
             line_str = line.strip()
             if not line_str and not is_first_line:
                 continue
-            if hasattr(container, 'add_paragraph'):
-                p = container.add_paragraph()
+            if is_cell:
+                p = first_p if (is_first_line and first_p is not None) else container.add_paragraph()
             else:
                 p = container
+                if not is_first_line:
+                    p.add_run('\n')
             p.paragraph_format.line_spacing = 1.15
             p.paragraph_format.space_after = Pt(3)
             append_mixed_text(p, line, font_name='Arial', font_size=default_font_size)
             is_first_line = False
         return
 
-    # Parsear HTML real
     soup = BeautifulSoup(protect_math_html(html_text), 'html.parser')
-    
-    def process_node(node, current_p, bold=False, italic=False, underline=False):
+    first_used = [False]
+
+    def _new_block_p(current_p, space_after=4, space_before=None):
+        if is_cell:
+            if not first_used[0]:
+                first_used[0] = True
+                new_p = current_p
+            else:
+                new_p = container.add_paragraph()
+        else:
+            new_p = current_p
+            if first_used[0] and (new_p.text or new_p.runs):
+                new_p.add_run('\n')
+            first_used[0] = True
+        new_p.paragraph_format.line_spacing = 1.15
+        new_p.paragraph_format.space_after = Pt(space_after)
+        if space_before is not None:
+            new_p.paragraph_format.space_before = Pt(space_before)
+        return new_p
+
+    def process_node(node, current_p, bold=False, italic=False, underline=False, depth=0):
+        if depth > max_depth:
+            return
         if isinstance(node, NavigableString):
-            txt = str(node)
+            txt = sanitize_xml_text(str(node))
             if txt:
-                # Quitar saltos de línea crudos dentro de las etiquetas HTML para evitar espaciados dobles
                 txt_clean = txt.replace('\n', ' ').replace('\r', '')
                 if txt_clean.strip() or txt == ' ':
+                    first_used[0] = True
                     append_mixed_text(
                         current_p,
                         txt_clean,
@@ -555,53 +611,70 @@ def append_html_to_cell_or_paragraph(container, html_text: str, default_font_siz
             node_bold = bold or (name in ('strong', 'b'))
             node_italic = italic or (name in ('em', 'i'))
             node_underline = underline or (name == 'u')
-            
-            if name in ('p', 'div'):
-                if hasattr(container, 'add_paragraph'):
-                    new_p = container.add_paragraph()
-                else:
-                    new_p = current_p
-                new_p.paragraph_format.line_spacing = 1.15
-                new_p.paragraph_format.space_after = Pt(4)
+
+            if name in ('h1', 'h2', 'h3', 'h4', 'h5', 'h6'):
+                new_p = _new_block_p(current_p, space_after=3, space_before=4)
                 for child in node.children:
-                    process_node(child, new_p, node_bold, node_italic, node_underline)
+                    process_node(child, new_p, True, node_italic, node_underline, depth + 1)
+            elif name in ('p', 'div'):
+                new_p = _new_block_p(current_p, space_after=4)
+                for child in node.children:
+                    process_node(child, new_p, node_bold, node_italic, node_underline, depth + 1)
             elif name == 'br':
+                first_used[0] = True
                 current_p.add_run('\n')
             elif name in ('ul', 'ol'):
+                is_ordered = (name == 'ol')
+                li_index = 0
                 for child in node.children:
-                    if child.name and child.name.lower() == 'li':
-                        if hasattr(container, 'add_paragraph'):
-                            new_p = container.add_paragraph()
-                        else:
-                            new_p = current_p
-                        new_p.paragraph_format.line_spacing = 1.15
-                        new_p.paragraph_format.space_after = Pt(3)
-                        rb = new_p.add_run(u"\u25cf ")
+                    if isinstance(child, Tag) and child.name.lower() == 'li':
+                        li_index += 1
+                        new_p = _new_block_p(current_p, space_after=3)
+                        prefix = f"{li_index}. " if is_ordered else "\u25cf "
+                        rb = new_p.add_run(prefix)
                         rb.font.name = 'Arial'
-                        rb.font.size = Pt(default_font_size - 1)
-                        rb.font.color.rgb = RGBColor(41, 128, 185)
-                        
+                        rb.font.size = Pt(default_font_size if is_ordered else max(7, default_font_size - 1))
+                        rb.bold = is_ordered
+                        if not is_ordered:
+                            rb.font.color.rgb = RGBColor(41, 128, 185)
                         for li_child in child.children:
-                            process_node(li_child, new_p, node_bold, node_italic, node_underline)
+                            process_node(li_child, new_p, node_bold, node_italic, node_underline, depth + 1)
             elif name == 'li':
-                if hasattr(container, 'add_paragraph'):
-                    new_p = container.add_paragraph()
-                else:
-                    new_p = current_p
-                new_p.paragraph_format.line_spacing = 1.15
-                new_p.paragraph_format.space_after = Pt(3)
-                rb = new_p.add_run(u"\u25cf ")
+                new_p = _new_block_p(current_p, space_after=3)
+                rb = new_p.add_run("\u25cf ")
                 rb.font.name = 'Arial'
-                rb.font.size = Pt(default_font_size - 1)
+                rb.font.size = Pt(max(7, default_font_size - 1))
                 rb.font.color.rgb = RGBColor(41, 128, 185)
                 for child in node.children:
-                    process_node(child, new_p, node_bold, node_italic, node_underline)
+                    process_node(child, new_p, node_bold, node_italic, node_underline, depth + 1)
+            elif name == 'table':
+                rows = node.find_all('tr')
+                if rows and hasattr(container, 'add_table'):
+                    max_c = max((len(r.find_all(['td', 'th'])) for r in rows), default=0)
+                    if max_c > 0:
+                        nested_tbl = container.add_table(rows=len(rows), cols=max_c)
+                        add_table_borders(nested_tbl)
+                        for ri, tr in enumerate(rows):
+                            cells = tr.find_all(['td', 'th'])
+                            for ci, cell_el in enumerate(cells[:max_c]):
+                                target_c = nested_tbl.cell(ri, ci)
+                                set_cell_margins(target_c, top=40, bottom=40, left=60, right=60)
+                                if cell_el.name.lower() == 'th':
+                                    set_cell_background(target_c, 'F2F2F2')
+                                append_html_to_cell_or_paragraph(target_c, cell_el.decode_contents(), default_font_size=max(7.5, default_font_size - 0.5))
+                        first_used[0] = True
+                else:
+                    for tr in rows:
+                        row_text = " | ".join(sanitize_xml_text(c.get_text(" ", strip=True)) for c in tr.find_all(['td', 'th']))
+                        if row_text:
+                            new_p = _new_block_p(current_p, space_after=2)
+                            append_mixed_text(new_p, row_text, font_name='Arial', font_size=default_font_size, bold=node_bold)
             else:
                 for child in node.children:
-                    process_node(child, current_p, node_bold, node_italic, node_underline)
+                    process_node(child, current_p, node_bold, node_italic, node_underline, depth + 1)
 
-    if hasattr(container, 'add_paragraph'):
-        if len(container.paragraphs) == 1 and not container.paragraphs[0].text:
+    if is_cell:
+        if len(container.paragraphs) == 1 and not container.paragraphs[0].text and not container.paragraphs[0].runs:
             first_p = container.paragraphs[0]
         else:
             first_p = container.add_paragraph()
@@ -610,7 +683,7 @@ def append_html_to_cell_or_paragraph(container, html_text: str, default_font_siz
 
     first_p.paragraph_format.line_spacing = 1.15
     first_p.paragraph_format.space_after = Pt(4)
-    
+
     for child in soup.children:
         process_node(child, first_p)
 

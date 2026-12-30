@@ -13,6 +13,7 @@ import io
 import re
 from html import escape, unescape
 from functools import lru_cache
+from threading import Lock
 from typing import Iterable
 
 from docx.enum.text import WD_ALIGN_PARAGRAPH
@@ -22,37 +23,109 @@ from docx.shared import Inches, Pt
 
 
 _XML_SPACE = "{http://www.w3.org/XML/1998/namespace}space"
-_LATEX_SEGMENTS = re.compile(
-    r"(?<!\\)(\$\$[\s\S]+?(?<!\\)\$\$|\$(?!\$)(?:\\.|[^$\\])+?\$|\\\[[\s\S]+?\\\]|\\\([\s\S]+?\\\))"
-)
+_INVALID_XML_CHARS = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\ufffe\uffff]")
+_MAX_PNG_LATEX_CHARS = 1000
+_MATPLOTLIB_LOCK = Lock()
+
+
+def _clean_xml(value: str) -> str:
+    return _INVALID_XML_CHARS.sub("", value) if value else ""
 
 
 class UnsupportedLatex(ValueError):
     """La expresión debe pasar al render de imagen."""
 
 
+def _find_unescaped(text: str, needle: str, start: int) -> int:
+    pos = start
+    length = len(text)
+    while pos < length:
+        idx = text.find(needle, pos)
+        if idx == -1:
+            return -1
+        # Count preceding backslashes to skip escaped delimiters like \$ or \\$.
+        backslashes = 0
+        j = idx - 1
+        while j >= 0 and text[j] == "\\":
+            backslashes += 1
+            j -= 1
+        if backslashes % 2 == 0:
+            return idx
+        pos = idx + len(needle)
+    return -1
+
+
 def split_latex_segments(text: str):
-    """Devuelve tuplas (es_formula, contenido, es_bloque, fuente_original)."""
+    """Escáner lineal O(N) que devuelve (es_formula, contenido, es_bloque, fuente_original)."""
+    source = text or ""
+    length = len(source)
     cursor = 0
-    for match in _LATEX_SEGMENTS.finditer(text or ""):
-        if match.start() > cursor:
-            raw = text[cursor:match.start()]
-            yield False, raw, False, raw
-        raw = match.group(0)
-        display = raw.startswith("$$") or raw.startswith(r"\[")
-        if raw.startswith("$$"):
-            latex = raw[2:-2]
-        else:
-            latex = raw[2:-2] if raw.startswith((r"\[", r"\(")) else raw[1:-1]
-        yield True, latex.strip(), display, raw
-        cursor = match.end()
-    if cursor < len(text or ""):
-        raw = text[cursor:]
-        yield False, raw, False, raw
+    pos = 0
+    while pos < length:
+        ch = source[pos]
+        if ch == "\\":
+            nxt = source[pos + 1] if pos + 1 < length else ""
+            if nxt in ("[", "("):
+                # Ensure backslash itself is unescaped.
+                backslashes = 0
+                j = pos - 1
+                while j >= 0 and source[j] == "\\":
+                    backslashes += 1
+                    j -= 1
+                if backslashes % 2 == 0:
+                    close_delim = r"\]" if nxt == "[" else r"\)"
+                    end_idx = source.find(close_delim, pos + 2)
+                    if end_idx != -1 and end_idx > pos + 2:
+                        if pos > cursor:
+                            raw_text = source[cursor:pos]
+                            yield False, raw_text, False, raw_text
+                        raw = source[pos:end_idx + 2]
+                        yield True, raw[2:-2].strip(), nxt == "[", raw
+                        pos = end_idx + 2
+                        cursor = pos
+                        continue
+            pos += 2
+            continue
+        if ch == "$":
+            backslashes = 0
+            j = pos - 1
+            while j >= 0 and source[j] == "\\":
+                backslashes += 1
+                j -= 1
+            if backslashes % 2 == 1:
+                pos += 1
+                continue
+            if pos + 1 < length and source[pos + 1] == "$":
+                end_idx = _find_unescaped(source, "$$", pos + 2)
+                if end_idx != -1 and end_idx > pos + 2:
+                    if pos > cursor:
+                        raw_text = source[cursor:pos]
+                        yield False, raw_text, False, raw_text
+                    raw = source[pos:end_idx + 2]
+                    yield True, raw[2:-2].strip(), True, raw
+                    pos = end_idx + 2
+                    cursor = pos
+                    continue
+                pos += 2
+                continue
+            end_idx = _find_unescaped(source, "$", pos + 1)
+            if end_idx != -1 and end_idx > pos + 1:
+                if pos > cursor:
+                    raw_text = source[cursor:pos]
+                    yield False, raw_text, False, raw_text
+                raw = source[pos:end_idx + 1]
+                yield True, raw[1:-1].strip(), False, raw
+                pos = end_idx + 1
+                cursor = pos
+                continue
+        pos += 1
+    if cursor < length:
+        raw_text = source[cursor:]
+        yield False, raw_text, False, raw_text
 
 
 def contains_latex(text: str) -> bool:
-    return bool(_LATEX_SEGMENTS.search(text or ""))
+    return any(is_formula for is_formula, _, _, _ in split_latex_segments(text))
 
 
 def uppercase_prose(text: str) -> str:
@@ -81,13 +154,26 @@ def split_math_lines(text: str) -> list[str]:
 
 
 def _math_text(value: str):
+    cleaned = _clean_xml(value)
     run = OxmlElement("m:r")
     text = OxmlElement("m:t")
-    if value[:1].isspace() or value[-1:].isspace():
+    if cleaned[:1].isspace() or cleaned[-1:].isspace():
         text.set(_XML_SPACE, "preserve")
-    text.text = value
+    text.text = cleaned
     run.append(text)
     return run
+
+
+def _set_math_run_style(run, style_value: str) -> None:
+    properties = run.find(qn("m:rPr"))
+    if properties is None:
+        properties = OxmlElement("m:rPr")
+        run.insert(0, properties)
+    style = properties.find(qn("m:sty"))
+    if style is None:
+        style = OxmlElement("m:sty")
+        properties.append(style)
+    style.set(qn("m:val"), style_value)
 
 
 def _container(name: str, children: Iterable):
@@ -127,13 +213,15 @@ _COMMANDS = {
     "forall": "∀", "exists": "∃", "ldots": "…", "cdots": "⋯",
 }
 
+_NARY_STOP_CHARS = {"=", "+", "-", "<", ">"}
+
 
 class _Parser:
     def __init__(self, latex: str):
         self.value = latex
         self.pos = 0
 
-    def parse(self, stop: str | None = None) -> list:
+    def parse(self, stop: str | None = None, *, stop_chars: set[str] | None = None) -> list:
         output = []
         plain = []
 
@@ -145,6 +233,8 @@ class _Parser:
         while self.pos < len(self.value):
             char = self.value[self.pos]
             if stop and self.value.startswith(stop, self.pos):
+                break
+            if stop_chars and char in stop_chars and (output or plain):
                 break
             if char.isspace():
                 plain.append(" ")
@@ -269,7 +359,7 @@ class _Parser:
             if self.pos < len(self.value) and self.value[self.pos] == "[":
                 self.pos += 1
                 degree = self.parse(stop="]")
-                if self.pos >= len(self.value) or not degree:
+                if self.pos >= len(self.value) or self.value[self.pos] != "]" or not degree:
                     raise UnsupportedLatex("Índice de raíz inválido")
                 self.pos += 1
             radicand = self._argument()
@@ -284,21 +374,14 @@ class _Parser:
             return [radical]
         if command in {"text", "mathrm", "mathbf", "mathit"}:
             content = self._argument()
+            style_val = {"mathbf": "b", "mathit": "i"}.get(command, "p")
             for element in content:
                 for run in element.iter(qn("m:r")):
-                    properties = OxmlElement("m:rPr")
-                    style = OxmlElement("m:sty")
-                    style.set(qn("m:val"), {"mathbf": "b", "mathit": "i"}.get(command, "p"))
-                    properties.append(style)
-                    run.insert(0, properties)
+                    _set_math_run_style(run, style_val)
             return content
         if command in {"sin", "cos", "tan", "cot", "sec", "csc", "arcsin", "arccos", "arctan", "log", "ln", "exp", "max", "min"}:
             run = _math_text(command)
-            properties = OxmlElement("m:rPr")
-            style = OxmlElement("m:sty")
-            style.set(qn("m:val"), "p")
-            properties.append(style)
-            run.insert(0, properties)
+            _set_math_run_style(run, "p")
             return [run]
         if command in {"overline", "bar", "vec", "hat"}:
             content = self._argument()
@@ -340,7 +423,7 @@ class _Parser:
                 self.pos += 1
                 limits[marker] = self._argument()
                 self._skip_spaces()
-            content = self.parse(stop=stop)
+            content = self.parse(stop=stop, stop_chars=_NARY_STOP_CHARS)
             if not content:
                 raise UnsupportedLatex("Operador sin expresión")
             operator = OxmlElement("m:nary")
@@ -380,33 +463,30 @@ def latex_to_omml(latex: str):
 
 @lru_cache(maxsize=128)
 def _render_formula_png(latex: str, font_size: float) -> bytes | None:
-    """Renderiza MathText bajo demanda. La dependencia es opcional en runtime."""
+    """Renderiza MathText bajo demanda con lock de hilo e inversión rápida en Pillow C."""
+    if not latex or len(latex) > _MAX_PNG_LATEX_CHARS:
+        return None
     try:
         from matplotlib.font_manager import FontProperties
         from matplotlib.mathtext import math_to_image
+        from PIL import Image, ImageOps
 
         stream = io.BytesIO()
-        math_to_image(
-            f"${latex}$",
-            stream,
-            prop=FontProperties(size=max(9.0, float(font_size) * 1.35)),
-            dpi=200,
-            format="png",
-            color="black",
-        )
-        # math_to_image usa fondo blanco. Convertirlo a alfa real evita que la
-        # fórmula se vea como un rectángulo sobre celdas coloreadas de Word.
-        from PIL import Image
-
+        with _MATPLOTLIB_LOCK:
+            math_to_image(
+                f"${latex}$",
+                stream,
+                prop=FontProperties(size=max(9.0, float(font_size) * 1.35)),
+                dpi=200,
+                format="png",
+                color="black",
+            )
         stream.seek(0)
-        with Image.open(stream).convert("RGBA") as source:
-            transparent = Image.new("RGBA", source.size)
-            pixels = []
-            for red, green, blue, alpha in source.getdata():
-                luminance = round(0.299 * red + 0.587 * green + 0.114 * blue)
-                ink_alpha = min(alpha, 255 - luminance)
-                pixels.append((0, 0, 0, ink_alpha))
-            transparent.putdata(pixels)
+        with Image.open(stream) as source:
+            luminance = source.convert("L")
+            alpha_mask = ImageOps.invert(luminance)
+            transparent = Image.new("RGBA", source.size, (0, 0, 0, 0))
+            transparent.putalpha(alpha_mask)
             output = io.BytesIO()
             transparent.save(output, format="PNG", dpi=(200, 200))
         return output.getvalue()
@@ -454,7 +534,8 @@ def append_mixed_text(
     lo que permite probar el fallback sin inspeccionar detalles internos.
     """
     routes = []
-    segments = list(split_latex_segments(text or ""))
+    cleaned_input = _clean_xml(text or "")
+    segments = list(split_latex_segments(cleaned_input))
     only_display = len(segments) == 1 and segments[0][0] and segments[0][2]
     if only_display:
         paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
@@ -491,8 +572,15 @@ def append_mixed_text(
                 math_run.insert(1 if math_run.find(qn("m:rPr")) is not None else 0, props)
             paragraph._p.append(equation)
             routes.append("omml")
-        except (UnsupportedLatex, RecursionError):
-            if _append_formula_image(paragraph, value, font_size, display):
+        except RecursionError:
+            run = paragraph.add_run(original)
+            run.font.name = font_name
+            run.font.size = Pt(font_size)
+            if font_color is not None:
+                run.font.color.rgb = font_color
+            routes.append("latex-text")
+        except UnsupportedLatex:
+            if len(value) <= _MAX_PNG_LATEX_CHARS and _append_formula_image(paragraph, value, font_size, display):
                 routes.append("image")
             else:
                 run = paragraph.add_run(original)

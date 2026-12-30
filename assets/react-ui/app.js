@@ -22251,7 +22251,10 @@ window.SpaceLabFrontend?.mode === "recovery" || (tg ? y.hydrateRoot(tg, tg.datas
 	// react-ui/src/ConnectionPage.tsx
 	function() {
 		let [e, t] = v.useState("ready"), [n, r] = v.useState(""), i = v.useRef(""), a = v.useRef(null);
-		v.useEffect(() => (i.current = new URLSearchParams(window.location.search).get("token") || "", i.current || (t("error"), r("Falta el token de enlace seguro. Asegúrate de abrir la URL enviada por el ejecutable.")), () => a.current?.abort()), []), v.useEffect(() => {
+		v.useEffect(() => {
+			let e = new URLSearchParams(window.location.hash.replace(/^#/, "")), n = new URLSearchParams(window.location.search);
+			return i.current = e.get("token") || n.get("token") || "", (window.location.hash || window.location.search) && window.history.replaceState({}, document.title, window.location.pathname), i.current || (t("error"), r("Falta el token de enlace seguro. Asegúrate de abrir la URL enviada por el ejecutable.")), () => a.current?.abort();
+		}, []), v.useEffect(() => {
 			if (e !== "connected") return;
 			let t = setTimeout(() => {
 				window.location.href = "./#/app";
@@ -22263,12 +22266,17 @@ window.SpaceLabFrontend?.mode === "recovery" || (tg ? y.hydrateRoot(tg, tg.datas
 			t("checking"), r(""), a.current?.abort(), a.current = new AbortController();
 			let n = a.current.signal;
 			try {
-				let e, r = encodeURIComponent(i.current);
+				let e, r = {
+					method: "POST",
+					headers: { "Content-Type": "application/json" },
+					body: JSON.stringify({ token: i.current }),
+					signal: n
+				};
 				try {
-					e = await fetch(`http://127.0.0.1:8000/verificar-token?token=${r}`, { signal: n });
+					e = await fetch("http://127.0.0.1:8000/verificar-token", r);
 				} catch (t) {
 					if (n.aborted) throw t;
-					e = await fetch(`http://localhost:8000/verificar-token?token=${r}`, { signal: n });
+					e = await fetch("http://localhost:8000/verificar-token", r);
 				}
 				if (e.status === 401) throw Error("TOKEN_EXPIRED");
 				if (!e.ok || (await e.json()).status !== "Connected") throw Error("CONNECTION_FAILED");

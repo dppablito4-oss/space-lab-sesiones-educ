@@ -3,6 +3,7 @@ from pathlib import Path
 from threading import Lock
 
 _WORD_LOCK = Lock()
+_MSO_AUTOMATION_SECURITY_FORCE_DISABLE = 3
 
 
 def convert_docx_to_pdf(source: str | Path, destination: str | Path) -> None:
@@ -18,8 +19,15 @@ def convert_docx_to_pdf(source: str | Path, destination: str | Path) -> None:
             application = win32com.client.DispatchEx('Word.Application')
             application.Visible = False
             application.DisplayAlerts = 0
+            application.AutomationSecurity = _MSO_AUTOMATION_SECURITY_FORCE_DISABLE
             document = application.Documents.Open(
-                str(Path(source).resolve()), ReadOnly=True, AddToRecentFiles=False)
+                str(Path(source).resolve()),
+                ConfirmConversions=False,
+                ReadOnly=True,
+                AddToRecentFiles=False,
+                NoEncodingDialog=True,
+                OpenAndRepair=False,
+            )
             document.ExportAsFixedFormat(str(Path(destination).resolve()), 17)
         finally:
             try:
@@ -28,6 +36,6 @@ def convert_docx_to_pdf(source: str | Path, destination: str | Path) -> None:
             finally:
                 try:
                     if application is not None:
-                        application.Quit()
+                        application.Quit(0)
                 finally:
                     pythoncom.CoUninitialize()

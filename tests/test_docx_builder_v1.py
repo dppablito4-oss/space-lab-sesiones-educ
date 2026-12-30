@@ -194,12 +194,95 @@ def test_landscape_checklist_uses_full_page_width():
         for column in checklist._tbl.tblGrid.findall(qn('w:gridCol'))
     ]
 
+    from docx.enum.section import WD_ORIENT
+    assert rendered.sections[-1].orientation == WD_ORIENT.LANDSCAPE
     assert sum(grid_widths) == 15106
     table_width = checklist._tbl.tblPr.find(qn('w:tblW'))
     table_indent = checklist._tbl.tblPr.find(qn('w:tblInd'))
     assert int(table_width.get(qn('w:w'))) == 15106
     assert table_indent.get(qn('w:w')) == '0'
     assert min(grid_widths[2:]) >= 1100, 'Las columnas Sí/No no deben quedar comprimidas'
+    assert 'N°' in checklist.cell(0, 0).text
+    assert 'APELLIDOS Y NOMBRES' in checklist.cell(0, 1).text.upper()
+
+
+def test_block3_docx_hardening():
+    from docx_builder import append_html_to_cell_or_paragraph, format_latex_to_unicode, set_cell_background, set_cell_margins
+    fixture_path = os.path.join(TEST_DIR, 'fixtures', 'secundaria-matematica-polya.v1.json')
+    with open(fixture_path, 'r', encoding='utf-8') as f:
+        data = json.load(f)
+
+    # XML 1.0 control chars stripped without corrupting output.
+    data['metadata']['titulo'] = 'Sesión\x00\x0b\x0c Limpia'
+    data['momentos']['desarrollo']['procesos'][0]['contenido']['value'] = (
+        '<p>Texto\x01 válido con https://example.com/a_b_c y foo_bar.</p>'
+        '<ol><li>Primero</li><li>Segundo</li></ol>'
+        '<table><tr><th>Col</th></tr><tr><td>Val</td></tr></table>'
+    )
+    data['fichaTrabajo'] = {
+        'titulo': '',
+        'indicaciones': 'Resuelve los ejercicios.',
+        'actividades': '<p>Actividad sin título explícito.</p>',
+    }
+    data['presentation'] = {
+        'preset': 'moderno', 'primaryColor': '#334155', 'accentColor': '#0F766E',
+        'headerBackground': '#CCFBF1', 'fontFamily': 'Calibri', 'fontSizePt': 12,
+        'cellPadding': 'comfortable', 'lineHeight': 1.2,
+    }
+    output = build_docx_from_v1(SessionDocumentV1(**data))
+    rendered = Document(output)
+
+    all_text = ' '.join(
+        node.text or '' for node in rendered._element.body.iter() if node.tag == qn('w:t')
+    )
+    assert 'https://example.com/a_b_c' in all_text
+    assert 'foo_bar' in all_text
+    assert 'FICHA DE TRABAJO' in all_text
+    assert 'Actividad sin título explícito.' in all_text
+    assert '1.' in all_text and 'Primero' in all_text and '2.' in all_text and 'Segundo' in all_text
+    assert 'Col' in all_text and 'Val' in all_text
+
+    # No duplicate w:shd or w:tcMar per cell tcPr.
+    doc = Document()
+    table = doc.add_table(rows=1, cols=1)
+    cell = table.cell(0, 0)
+    set_cell_background(cell, 'FF0000')
+    set_cell_background(cell, '00FF00')
+    set_cell_margins(cell, top=10, bottom=10, left=10, right=10)
+    set_cell_margins(cell, top=20, bottom=20, left=20, right=20)
+    tc_pr = cell._tc.tcPr
+    assert len(tc_pr.findall(qn('w:shd'))) == 1
+    assert len(tc_pr.findall(qn('w:tcMar'))) == 1
+    assert tc_pr.find(qn('w:shd')).get(qn('w:fill')) == '00FF00'
+
+    # Merged cells must not scale font sizes multiple times.
+    max_pt = max(
+        (
+            run.font.size.pt
+            for t in rendered.tables
+            for row in t.rows
+            for c in row.cells
+            for p in c.paragraphs
+            for run in p.runs
+            if run.font.size is not None and run.text.strip()
+        ),
+        default=0,
+    )
+    assert max_pt <= 18.0, f'Merged cell font unexpectedly bloated to {max_pt}pt'
+
+    # Non-math underscores/carets untouched in prose/URLs; \leftarrow typo fixed.
+    assert 'https://example.com/a_b_c' in format_latex_to_unicode('https://example.com/a_b_c')
+    assert 'foo_bar' in format_latex_to_unicode('foo_bar')
+    assert '←' in format_latex_to_unicode(r'a \leftarrow b')
+
+    # <ol> and nested <table> render cleanly inside a cell.
+    doc2 = Document()
+    t2 = doc2.add_table(rows=1, cols=1)
+    append_html_to_cell_or_paragraph(
+        t2.cell(0, 0), '<ol><li>Uno</li><li>Dos</li></ol><table><tr><td>C1</td></tr></table>'
+    )
+    joined = ' '.join(n.text or '' for n in t2._tbl.iter() if n.tag == qn('w:t'))
+    assert 'Uno' in joined and 'Dos' in joined and 'C1' in joined
 
 
 if __name__ == '__main__':
@@ -212,6 +295,8 @@ if __name__ == '__main__':
     test_fixture_docx('primaria-con-ficha.v1.json')
     test_custom_presentation_tokens()
     test_template_fidelity_and_content_coverage()
+    test_landscape_checklist_uses_full_page_width()
+    test_block3_docx_hardening()
 
     print("\n" + "=" * 60)
     print(">>> TODOS LOS TESTS DE DOCX BUILDER V1 PASARON EXITOSAMENTE <<<")

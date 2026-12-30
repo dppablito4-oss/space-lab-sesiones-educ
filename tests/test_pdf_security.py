@@ -84,6 +84,38 @@ class PdfSecurityTests(unittest.TestCase):
         self.assertTrue(command[1].endswith('cli.js'))
         self.assertNotIn('shell', run.call_args.kwargs)
 
+    def test_inline_css_allowlist_and_image_caps(self):
+        cleaned = security.sanitize_inline_style(
+            'color: #111; position: fixed; z-index: 9999; background: url(http://evil); font-size: 10pt'
+        )
+        self.assertIn('color: #111', cleaned)
+        self.assertIn('font-size: 10pt', cleaned)
+        for forbidden in ('position', 'z-index', 'url(', 'evil'):
+            self.assertNotIn(forbidden, cleaned.lower())
+
+        tiny_png = security.validated_image((ROOT / 'assets/logo.png').read_bytes())
+        # Duplicate src is cached and counts once.
+        dup_html = ''.join(f'<img src="{tiny_png}">' for _ in range(4))
+        with patch.object(security, 'MAX_IMAGES_PER_DOCUMENT', 2):
+            self.assertEqual(security.sanitize_pdf_html(dup_html).count('<img '), 4)
+
+        # Distinct URLs stop at MAX_IMAGES_PER_DOCUMENT.
+        unique_html = ''.join(
+            f'<img src="https://{security.LOGO_HOST}{security.LOGO_PATH}img-{i}.png">'
+            for i in range(5)
+        )
+        with (
+            patch.object(security, 'MAX_IMAGES_PER_DOCUMENT', 2),
+            patch.object(security, 'load_logo', return_value=tiny_png) as loader,
+        ):
+            sanitized = security.sanitize_pdf_html(unique_html)
+        self.assertEqual(sanitized.count('<img '), 2)
+        self.assertEqual(loader.call_count, 2)
+
+        with patch.object(security, 'MAX_TOTAL_IMAGE_BYTES', 10):
+            sanitized = security.sanitize_pdf_html(f'<img src="{tiny_png}">')
+        self.assertEqual(sanitized.count('<img '), 0)
+
 
 if __name__ == '__main__':
     unittest.main()
