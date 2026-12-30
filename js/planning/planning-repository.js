@@ -55,7 +55,13 @@ const PlanningRepository = (() => {
         }
 
         function writeAll(records) {
-            storage.setItem(storageKey(), JSON.stringify(records));
+            try {
+                storage.setItem(storageKey(), JSON.stringify(records));
+                return true;
+            } catch (error) {
+                console.error('[PlanningRepository] No se pudo guardar (almacenamiento lleno o bloqueado):', error);
+                return false;
+            }
         }
 
         function list() {

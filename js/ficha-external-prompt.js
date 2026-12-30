@@ -529,6 +529,10 @@
         }
     });
 
+    ['spacelab:account-changed', 'spacelab:session-cleared'].forEach(name => {
+        window.addEventListener(name, () => { _lastSession = null; });
+    });
+
     window.addEventListener('spacelab:session-loaded', event => {
         const session = event.detail?.session;
         if (session) {

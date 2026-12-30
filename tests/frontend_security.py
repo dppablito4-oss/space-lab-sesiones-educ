@@ -70,6 +70,17 @@ def run() -> None:
     assert "assets/react-admin/admin.js" in admin_html
     assert "getClient" in admin_source
 
+    # Block 4 regressions (static): no inline handlers in logo DOM, KaTeX untrusted, no PII names.
+    design = (ROOT / "js/controllers/design-controller.js").read_text(encoding="utf-8")
+    assert "onerror=" not in design and "onclick=" not in design
+    assert "sanitizeLogoUrl" in design
+    assert "trust: false" in (ROOT / "js/app.js").read_text(encoding="utf-8")
+    templates = (ROOT / "js/templates.js").read_text(encoding="utf-8")
+    assert "Silvia Carrasco" not in templates and "ACOSTA MURGA" not in templates
+    assert "Libro de cr?ditos" not in admin_source and "Cr?ditos disponibles" not in admin_source
+    sanitizer = (ROOT / "js/sanitizer.js").read_text(encoding="utf-8")
+    assert "BLOCKED_IDS" in sanitizer and "position" in sanitizer
+
     print("frontend_security.py: OK")
 
 

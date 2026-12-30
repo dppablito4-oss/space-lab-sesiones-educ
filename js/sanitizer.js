@@ -22,6 +22,13 @@
         'draggable', 'height', 'id', 'role', 'rowspan', 'scope', 'src', 'style',
         'title', 'width'
     ]);
+    // Ids que sombrearían propiedades de window/document (DOM clobbering).
+    const BLOCKED_IDS = new Set([
+        'window', 'document', 'location', 'top', 'parent', 'self', 'frames', 'name',
+        'history', 'navigator', 'cookie', 'domain', 'body', 'forms', 'images', 'links',
+        'defaultview', 'documentelement', 'implementation', 'localstorage', 'sessionstorage',
+        'spacelabsanitizer', 'toast', 'supabaseclient', 'appstate'
+    ]);
     const SAFE_DATA_IMAGE = /^data:image\/(?:png|jpe?g|webp|gif);base64,/i;
 
     function isSafeImageUrl(value) {
@@ -37,6 +44,7 @@
 
     function sanitizeStyle(value) {
         const raw = String(value || '');
+        if (/(?:position\s*:\s*(?:fixed|sticky)|z-index\s*:)/i.test(raw)) return '';
         if (/(?:expression\s*\(|javascript\s*:|@import|-moz-binding|behavior\s*:|url\s*\()/i.test(raw)) return '';
         const probe = document.createElement('span');
         probe.style.cssText = raw;
@@ -52,7 +60,7 @@
     function cleanNode(node, allowedTags) {
         if (node.nodeType === Node.TEXT_NODE) return document.createTextNode(node.textContent || '');
         if (node.nodeType !== Node.ELEMENT_NODE) return null;
-        const tag = node.tagName;
+        const tag = String(node.tagName || '').toUpperCase();
         if (DROP_WITH_CONTENT.has(tag)) return null;
         // KaTeX contains both accessible MathML and a visual HTML copy. Store
         // its original TeX once, so editing/reopening never flattens or doubles it.
@@ -83,6 +91,11 @@
             if (name === 'style') {
                 const style = sanitizeStyle(attribute.value);
                 if (style) target.setAttribute('style', style);
+                return;
+            }
+            if (name === 'id') {
+                const id = attribute.value.trim();
+                if (/^[\w-]{1,80}$/.test(id) && !BLOCKED_IDS.has(id.toLowerCase())) target.setAttribute('id', id);
                 return;
             }
             if (name === 'contenteditable') {

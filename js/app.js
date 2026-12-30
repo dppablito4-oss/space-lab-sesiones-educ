@@ -1119,7 +1119,7 @@
                 throwOnError: false,
                 errorColor: '#cc0000',
                 // Preserve the contenteditable attribute after KaTeX rendering
-                trust: (context) => context.command !== '\\href'
+                trust: false
             });
         } catch (err) {
             // KaTeX errors are non-fatal — session still renders normally
@@ -1407,6 +1407,10 @@
 
     function handleKeyboard(e) {
         const key = e.key.toLowerCase();
+
+        // Inputs, textareas y selects usan sus atajos nativos (deshacer, negrita...).
+        const field = e.target instanceof Element ? e.target.closest('input, textarea, select') : null;
+        if (field && e.ctrlKey && ['z', 'y', 'b', 'n', 'i', 'k', 'u'].includes(key)) return;
 
         // Ctrl+S: Save
         if (e.ctrlKey && key === 's') {
@@ -1807,8 +1811,8 @@
             }
 
             renderUi(DOM.logosContainer, logos.map(logo => `
-                <div class="logo-gallery-item" draggable="true" data-url="${logo.url}" style="position: relative; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: 6px; padding: 4px; cursor: grab; transition: all var(--transition-fast);" title="Haz clic para aplicar o arrastra al documento">
-                    <img src="${logo.url}" alt="${logo.name}" style="max-width: 100%; max-height: 100%; object-fit: contain; pointer-events: none;">
+                <div class="logo-gallery-item" draggable="true" data-url="${escHTML(logo.url)}" style="position: relative; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: 6px; padding: 4px; cursor: grab; transition: all var(--transition-fast);" title="Haz clic para aplicar o arrastra al documento">
+                    <img src="${escHTML(logo.url)}" alt="${escHTML(logo.name)}" style="max-width: 100%; max-height: 100%; object-fit: contain; pointer-events: none;">
                 </div>
             `).join(''));
 
@@ -2293,8 +2297,8 @@
             }
 
             renderUi(container, logos.map(logo => `
-                <div class="modal-logo-item" data-url="${logo.url}" style="position: relative; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 6px; cursor: pointer; transition: all 0.2s;" title="Clic para seleccionar">
-                    <img src="${logo.url}" alt="${logo.name}" style="max-width: 100%; max-height: 100%; object-fit: contain;">
+                <div class="modal-logo-item" data-url="${escHTML(logo.url)}" style="position: relative; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 6px; cursor: pointer; transition: all 0.2s;" title="Clic para seleccionar">
+                    <img src="${escHTML(logo.url)}" alt="${escHTML(logo.name)}" style="max-width: 100%; max-height: 100%; object-fit: contain;">
                 </div>
             `).join(''));
 

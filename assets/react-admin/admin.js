@@ -10227,7 +10227,7 @@ var mt = [
 	},
 	{
 		id: "credits",
-		label: "Libro de cr?ditos",
+		label: "Libro de créditos",
 		icon: de,
 		permission: "credits.read"
 	},
@@ -10920,7 +10920,7 @@ at.createRoot(document.getElementById("admin-root")).render(/* @__PURE__ */ A.js
 													onClick: () => void Se(String(t.id)),
 													children: gt(e)
 												})
-											], ["balance", "Cr?ditos disponibles"]] : [
+											], ["balance", "Créditos disponibles"]] : [
 												[
 													"email",
 													"Usuario",

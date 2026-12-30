@@ -91,9 +91,9 @@ const Storage = (() => {
     }
 
     function queueCloudSave(session) {
-        if (!window.SupabaseClient || typeof SupabaseClient.saveSessionCloud !== 'function') return;
+        if (!window.SupabaseClient || typeof SupabaseClient.saveSessionCloud !== 'function') return Promise.resolve(false);
         const ownerId = currentOwner();
-        if (!ownerId) return;
+        if (!ownerId) return Promise.resolve(false);
 
         // Each request owns an immutable snapshot and waits for the preceding save.
         // This prevents a slow, older autosave from overwriting a newer version.

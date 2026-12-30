@@ -1557,19 +1557,7 @@ const Templates = (() => {
 
         // 9. Build Instrumento de Evaluacion grid
         let checklistRows = '';
-        const studentsList = (alumnos && alumnos.length > 0) ? alumnos : [
-            'ACOSTA MURGA, CLIFEER AMELEX',
-            'AGUILAR JAVIER, FARID OMAR',
-            'DURAND PLÁCIDO, JENS BRYAN STAM',
-            'MURGA CARBAJAL, JHOSSUÉ GODOFREDO',
-            'MURGS CECILIO, LIAM ERICK',
-            'PALOMINO VEGA, ARELIZ XIMENA',
-            'PALOMINO VEGA, ANDRÉ ANGELO',
-            'QUISPE SAICEDO, MARA JOSELYN',
-            'SILVA BARRETO, ESLIN LIZANDRO',
-            'TARAZONA PACHECO, WALDO',
-            'VALENCIA ROMERO, KIARA ALESSIA'
-        ];
+        const studentsList = (alumnos && alumnos.length > 0) ? alumnos : Array.from({ length: 15 }, (_, i) => `Estudiante ${i + 1}`);
         studentsList.forEach((stud, idx) => {
             const displayStudentName = stud.startsWith('Estudiante ') ? '' : stud;
             checklistRows += `
@@ -1735,7 +1723,7 @@ const Templates = (() => {
                                 <tr>
                                     <td style="width: 45%; border:none !important; text-align: center; background:transparent !important; padding:0 !important;">
                                         <div style="border-top: 1px solid #000; width: 220px; margin: 0 auto; padding-top: 5px; font-size: 9px; font-weight:700;">
-                                            Silvia Carrasco Valenzuela<br>
+                                            ${esc(m.director || 'Docente de Aula')}<br>
                                             <span style="font-weight:normal; color:#555;">Docente de Aula / Mentora</span>
                                         </div>
                                     </td>

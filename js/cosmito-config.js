@@ -523,10 +523,16 @@ window.CosmitoConfig = (() => {
         return bank.exercises || CHARACTER_DIALOGUES.cosmito.exercises;
     }
 
+    function storageKey() {
+        const accounts = window.AccountStorage;
+        const ownerId = accounts?.userId?.(window.SupabaseClient) || null;
+        return accounts ? accounts.key(STORAGE_KEY, ownerId) : STORAGE_KEY;
+    }
+
     function load() {
         if (currentConfig) return { ...currentConfig };
         try {
-            const raw = localStorage.getItem(STORAGE_KEY);
+            const raw = localStorage.getItem(storageKey());
             if (raw) {
                 currentConfig = sanitizeConfig(JSON.parse(raw));
                 return { ...currentConfig };
@@ -561,7 +567,7 @@ window.CosmitoConfig = (() => {
         const next = sanitizeConfig({ ...get(), ...(partial || {}) });
         currentConfig = next;
         try {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+            localStorage.setItem(storageKey(), JSON.stringify(next));
         } catch (_err) {
             // Ignore storage quota errors
         }
@@ -610,6 +616,9 @@ window.CosmitoConfig = (() => {
     }
 
     window.addEventListener('spacelab:account-changed', () => {
+        // Cada cuenta tiene su propia configuración local; descarta la en memoria.
+        currentConfig = null;
+        window.dispatchEvent(new CustomEvent('spacelab:cosmito-config-changed', { detail: load() }));
         window.setTimeout(syncFromAccount, 300);
     });
 
